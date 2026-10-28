@@ -5,6 +5,7 @@ import { DecisionRepository } from './repository-contract.mjs';
 
 export const DECISION_ENTITY = 'impactledger-decision';
 export const AUDIT_ENTITY = 'impactledger-audit-event';
+export const MUTATION_ENTITY = 'impactledger-mutation';
 
 function clone(value) {
   return structuredClone(value);
@@ -19,13 +20,20 @@ function entityValue(result) {
   );
 }
 
+function assertMatchingMutation(existing, mutation) {
+  if (
+    existing.fingerprint !== mutation.fingerprint ||
+    existing.actorAccountId !== mutation.actorAccountId ||
+    existing.operation !== mutation.operation ||
+    existing.decisionId !== mutation.decisionId
+  ) {
+    throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+  }
+}
+
 /**
- * Production adapter for Forge Custom Entity Store.
- *
- * Forge automatically namespaces every storage operation by app installation.
- * The installationKey is deliberately accepted only to preserve the common
- * repository contract used by the isolation tests; it is never included in a
- * storage key or trusted as an application-supplied tenant selector.
+ * Forge adapter. Forge namespaces all operations by app installation, so the
+ * installation key used by local tests is intentionally ignored here.
  */
 export class ForgeDecisionRepository extends DecisionRepository {
   constructor({ storage = kvs, FilterClass = Filter, conditions = FilterConditions } = {}) {
@@ -35,13 +43,14 @@ export class ForgeDecisionRepository extends DecisionRepository {
     this.conditions = conditions;
   }
 
-  async createDecisionWithAudit(_installationKey, decision, auditEvent) {
-    const existing = await this.getDecision(undefined, decision.id);
-    if (existing) {
-      if (existing.lastRequestFingerprint !== decision.lastRequestFingerprint) {
-        throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-      }
-      return { decision: existing, duplicate: true };
+  async getMutation(_installationKey, id) {
+    return entityValue(await this.storage.entity(MUTATION_ENTITY).get(id));
+  }
+
+  async createDecisionWithAudit(_installationKey, decision, auditEvent, mutation) {
+    const existing = await this.#reserveMutation(mutation);
+    if (existing?.state === 'completed') {
+      return { decision: clone(existing.resultDecision), duplicate: true };
     }
 
     try {
@@ -49,22 +58,21 @@ export class ForgeDecisionRepository extends DecisionRepository {
         .transact()
         .set(decision.id, clone(decision), { entityName: DECISION_ENTITY })
         .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(mutation.id, this.#completedMutation(mutation, decision, auditEvent.occurredAt), {
+          entityName: MUTATION_ENTITY,
+          conditions: this.#reservationCondition(mutation),
+        })
         .execute();
       return { decision: clone(decision), duplicate: false };
     } catch (error) {
-      const stored = await this.#recoverDuplicate(
-        decision.id,
-        decision.lastRequestId,
-        decision.lastRequestFingerprint,
-      );
-      if (stored) return { decision: stored, duplicate: true };
+      const completed = await this.#recoverCompletedMutation(mutation);
+      if (completed) return { decision: clone(completed.resultDecision), duplicate: true };
       throw error;
     }
   }
 
   async getDecision(_installationKey, id) {
-    const result = await this.storage.entity(DECISION_ENTITY).get(id);
-    return entityValue(result);
+    return entityValue(await this.storage.entity(DECISION_ENTITY).get(id));
   }
 
   async listDecisions(_installationKey, filters) {
@@ -110,8 +118,13 @@ export class ForgeDecisionRepository extends DecisionRepository {
     decision,
     auditEvent,
     expectedVersion,
-    requestId,
+    mutation,
   ) {
+    const existing = await this.#reserveMutation(mutation);
+    if (existing?.state === 'completed') {
+      return { decision: clone(existing.resultDecision), duplicate: true };
+    }
+
     const versionCondition = new this.FilterClass().and(
       'version',
       this.conditions.equalTo(expectedVersion),
@@ -124,16 +137,16 @@ export class ForgeDecisionRepository extends DecisionRepository {
           conditions: versionCondition,
         })
         .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(mutation.id, this.#completedMutation(mutation, decision, auditEvent.occurredAt), {
+          entityName: MUTATION_ENTITY,
+          conditions: this.#reservationCondition(mutation),
+        })
         .execute();
       return { decision: clone(decision), duplicate: false };
     } catch (error) {
+      const completed = await this.#recoverCompletedMutation(mutation);
+      if (completed) return { decision: clone(completed.resultDecision), duplicate: true };
       const current = await this.getDecision(undefined, decision.id);
-      if (current?.lastRequestId === requestId) {
-        if (current.lastRequestFingerprint !== decision.lastRequestFingerprint) {
-          throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-        }
-        return { decision: current, duplicate: true };
-      }
       if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
       if (current.version !== expectedVersion) {
         throw new DecisionError('CONFLICT', 'This decision changed. Reload it before trying again.');
@@ -142,28 +155,54 @@ export class ForgeDecisionRepository extends DecisionRepository {
     }
   }
 
-  async listAuditEvents(_installationKey, decisionId) {
-    const page = await this.storage
+  async listAuditEvents(_installationKey, decisionId, { cursor, limit = 50 } = {}) {
+    let query = this.storage
       .entity(AUDIT_ENTITY)
       .query()
       .index('by-decision-time', { partition: [decisionId] })
       .sort(Sort.DESC)
-      .limit(100)
-      .getMany();
-    return page.results.map((result) => clone(result.value));
+      .limit(limit);
+    if (cursor) query = query.cursor(cursor);
+    const page = await query.getMany();
+    return {
+      values: page.results.map((result) => clone(result.value)),
+      nextCursor: page.nextCursor,
+    };
   }
 
-  async #recoverDuplicate(decisionId, requestId, requestFingerprint) {
-    let current;
+  async #reserveMutation(mutation) {
     try {
-      current = await this.getDecision(undefined, decisionId);
-    } catch {
+      await this.storage.entity(MUTATION_ENTITY).set(mutation.id, clone(mutation), {
+        keyPolicy: 'FAIL_IF_EXISTS',
+      });
       return undefined;
+    } catch (error) {
+      const existing = await this.getMutation(undefined, mutation.id);
+      if (!existing) throw error;
+      assertMatchingMutation(existing, mutation);
+      return existing;
     }
-    if (current?.lastRequestId !== requestId) return undefined;
-    if (current.lastRequestFingerprint !== requestFingerprint) {
-      throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-    }
-    return current;
+  }
+
+  async #recoverCompletedMutation(mutation) {
+    const existing = await this.getMutation(undefined, mutation.id);
+    if (!existing) return undefined;
+    assertMatchingMutation(existing, mutation);
+    return existing.state === 'completed' ? existing : undefined;
+  }
+
+  #reservationCondition(mutation) {
+    return new this.FilterClass()
+      .and('state', this.conditions.equalTo('reserved'))
+      .and('fingerprint', this.conditions.equalTo(mutation.fingerprint));
+  }
+
+  #completedMutation(mutation, decision, completedAt) {
+    return {
+      ...clone(mutation),
+      state: 'completed',
+      completedAt,
+      resultDecision: clone(decision),
+    };
   }
 }

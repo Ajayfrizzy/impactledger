@@ -45,10 +45,35 @@ function mutationFingerprint(value) {
 }
 
 function publicDecision(decision) {
-  const result = { ...decision };
-  delete result.lastRequestId;
-  delete result.lastRequestFingerprint;
-  return result;
+  return { ...decision };
+}
+
+function mutationRecord({ id, fingerprint, actorAccountId, operation, decisionId, createdAt }) {
+  return {
+    id,
+    fingerprint,
+    actorAccountId,
+    operation,
+    decisionId,
+    state: 'reserved',
+    createdAt,
+  };
+}
+
+async function replayCompletedMutation(repository, installationKey, mutation) {
+  const existing = await repository.getMutation(installationKey, mutation.id);
+  if (!existing) return undefined;
+  if (
+    existing.fingerprint !== mutation.fingerprint ||
+    existing.actorAccountId !== mutation.actorAccountId ||
+    existing.operation !== mutation.operation ||
+    existing.decisionId !== mutation.decisionId
+  ) {
+    throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+  }
+  return existing.state === 'completed'
+    ? { decision: publicDecision(existing.resultDecision), duplicate: true }
+    : undefined;
 }
 
 function auditEvent({ decision, action, actorAccountId, occurredAt, changes }) {
@@ -102,7 +127,6 @@ export function createDecisionService({
           rationale: boundedText(input.rationale, 'rationale', { max: 5000 }),
           ...(projectKey ? { projectKey } : {}),
         };
-        await projectAuthorizer.requireBrowsePermission(projectKey);
         const decision = {
           id: stableId('decision', actorAccountId, clientRequestId),
           ...normalized,
@@ -112,13 +136,18 @@ export function createDecisionService({
           version: 1,
           createdAt: timestamp,
           updatedAt: timestamp,
-          lastRequestId: clientRequestId,
-          lastRequestFingerprint: mutationFingerprint({
-            operation: 'create',
-            actorAccountId,
-            ...normalized,
-          }),
         };
+        const mutation = mutationRecord({
+          id: stableId('mutation', actorAccountId, clientRequestId),
+          fingerprint: mutationFingerprint({ operation: 'create', actorAccountId, ...normalized }),
+          actorAccountId,
+          operation: 'decision.create',
+          decisionId: decision.id,
+          createdAt: timestamp,
+        });
+        const replay = await replayCompletedMutation(repository, installationKey, mutation);
+        if (replay) return replay;
+        await projectAuthorizer.requireBrowsePermission(projectKey);
         const event = auditEvent({
           decision,
           action: 'decision.created',
@@ -126,7 +155,12 @@ export function createDecisionService({
           occurredAt: timestamp,
           changes: { status: { from: '(unset)', to: 'draft' } },
         });
-        const stored = await repository.createDecisionWithAudit(installationKey, decision, event);
+        const stored = await repository.createDecisionWithAudit(
+          installationKey,
+          decision,
+          event,
+          mutation,
+        );
         return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
       });
     },
@@ -164,8 +198,28 @@ export function createDecisionService({
         if (!decision) {
           throw new DecisionError('NOT_FOUND', 'Decision not found.');
         }
-        const auditEvents = await repository.listAuditEvents(installationKey, id);
-        return { decision: publicDecision(decision), auditEvents };
+        const auditPage = await repository.listAuditEvents(installationKey, id, { limit: 50 });
+        return {
+          decision: publicDecision(decision),
+          auditEvents: auditPage.values,
+          auditNextCursor: auditPage.nextCursor,
+        };
+      });
+    },
+
+    listDecisionAudit(request) {
+      return toResolverResult(async () => {
+        const { installationKey } = trustedContext(request);
+        const input = payload(request);
+        rejectUnknownFields(input, ['decisionId', 'cursor', 'limit']);
+        const id = decisionId(input.decisionId);
+        if (!(await repository.getDecision(installationKey, id))) {
+          throw new DecisionError('NOT_FOUND', 'Decision not found.');
+        }
+        return repository.listAuditEvents(installationKey, id, {
+          cursor: cursor(input.cursor),
+          limit: pageLimit(input.limit),
+        });
       });
     },
 
@@ -189,13 +243,6 @@ export function createDecisionService({
           throw new DecisionError('NOT_FOUND', 'Decision not found.');
         }
         requireMutationAccess(current, actorAccountId);
-        if (!['draft', 'proposed'].includes(current.status)) {
-          throw new DecisionError(
-            'INVALID_TRANSITION',
-            'Approved, superseded, and archived decision content is immutable.',
-          );
-        }
-
         const normalizedPatch = {
           ...(patch.title !== undefined
             ? { title: boundedText(patch.title, 'title', { max: 120 }) }
@@ -214,11 +261,21 @@ export function createDecisionService({
           expectedVersion: version,
           patch: normalizedPatch,
         });
-        if (current.lastRequestId === clientRequestId) {
-          if (current.lastRequestFingerprint !== requestFingerprint) {
-            throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-          }
-          return { decision: publicDecision(current), duplicate: true };
+        const mutation = mutationRecord({
+          id: stableId('mutation', actorAccountId, clientRequestId),
+          fingerprint: requestFingerprint,
+          actorAccountId,
+          operation: 'decision.update',
+          decisionId: id,
+          createdAt: now(),
+        });
+        const replay = await replayCompletedMutation(repository, installationKey, mutation);
+        if (replay) return replay;
+        if (!['draft', 'proposed'].includes(current.status)) {
+          throw new DecisionError(
+            'INVALID_TRANSITION',
+            'Approved, superseded, and archived decision content is immutable.',
+          );
         }
         if (
           normalizedPatch.projectKey &&
@@ -235,7 +292,7 @@ export function createDecisionService({
             ]),
         );
         if (Object.keys(changes).length === 0) {
-          return { decision: publicDecision(current), duplicate: true };
+          return { decision: publicDecision(current), duplicate: false };
         }
         const timestamp = now();
         const updated = {
@@ -243,8 +300,6 @@ export function createDecisionService({
           ...normalizedPatch,
           version: current.version + 1,
           updatedAt: timestamp,
-          lastRequestId: clientRequestId,
-          lastRequestFingerprint: requestFingerprint,
         };
         if (
           Object.hasOwn(normalizedPatch, 'projectKey') &&
@@ -264,7 +319,7 @@ export function createDecisionService({
           updated,
           event,
           version,
-          clientRequestId,
+          mutation,
         );
         return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
       });
@@ -301,12 +356,16 @@ export function createDecisionService({
           status: nextStatus,
           ...(requestedSuccessorId ? { successorDecisionId: requestedSuccessorId } : {}),
         });
-        if (current.lastRequestId === clientRequestId) {
-          if (current.lastRequestFingerprint !== requestFingerprint) {
-            throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-          }
-          return { decision: publicDecision(current), duplicate: true };
-        }
+        const mutation = mutationRecord({
+          id: stableId('mutation', actorAccountId, clientRequestId),
+          fingerprint: requestFingerprint,
+          actorAccountId,
+          operation: 'decision.transition',
+          decisionId: id,
+          createdAt: now(),
+        });
+        const replay = await replayCompletedMutation(repository, installationKey, mutation);
+        if (replay) return replay;
         if (!ALLOWED_TRANSITIONS[current.status].includes(nextStatus)) {
           throw new DecisionError(
             'INVALID_TRANSITION',
@@ -351,8 +410,6 @@ export function createDecisionService({
           ...(successor ? { supersededByDecisionId: successor.id } : {}),
           version: current.version + 1,
           updatedAt: timestamp,
-          lastRequestId: clientRequestId,
-          lastRequestFingerprint: requestFingerprint,
         };
         const event = auditEvent({
           decision: updated,
@@ -376,7 +433,7 @@ export function createDecisionService({
           updated,
           event,
           version,
-          clientRequestId,
+          mutation,
         );
         return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
       });

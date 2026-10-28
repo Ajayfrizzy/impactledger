@@ -5,6 +5,7 @@ import {
   AUDIT_ENTITY,
   DECISION_ENTITY,
   ForgeDecisionRepository,
+  MUTATION_ENTITY,
 } from '../src/decisions/forge-repository.mjs';
 
 function decision(overrides = {}) {
@@ -19,8 +20,6 @@ function decision(overrides = {}) {
     version: 1,
     createdAt: '2026-10-28T12:00:00.000Z',
     updatedAt: '2026-10-28T12:00:00.000Z',
-    lastRequestId: '11111111-1111-4111-8111-111111111111',
-    lastRequestFingerprint: 'fingerprint-one',
     ...overrides,
   };
 }
@@ -38,33 +37,93 @@ function audit(record, overrides = {}) {
   };
 }
 
+function mutation(record, overrides = {}) {
+  return {
+    id: '11111111-1111-4111-8111-111111111111',
+    fingerprint: 'fingerprint-one',
+    actorAccountId: 'owner',
+    operation: 'decision.create',
+    decisionId: record.id,
+    state: 'reserved',
+    createdAt: record.createdAt,
+    ...overrides,
+  };
+}
+
+const INDEX_FIELDS = {
+  'by-status-updated': 'status',
+  'by-project-updated': 'projectKey',
+  'by-owner-updated': 'ownerAccountId',
+  'by-decision-time': 'decisionId',
+};
+
 class FakeStorage {
   constructor() {
     this.entities = new Map([
       [DECISION_ENTITY, new Map()],
       [AUDIT_ENTITY, new Map()],
+      [MUTATION_ENTITY, new Map()],
     ]);
     this.failTransaction = false;
     this.lastQuery = undefined;
+    this.transactionBarrierSize = 0;
+    this.transactionWaiters = [];
   }
 
   entity(name) {
     const values = this.entities.get(name);
     return {
       get: async (key) => structuredClone(values.get(key)),
+      set: async (key, value, options = {}) => {
+        if (options.keyPolicy === 'FAIL_IF_EXISTS' && values.has(key)) {
+          throw new Error('key exists');
+        }
+        values.set(key, structuredClone(value));
+      },
       query: () => ({
         index: (index, options) => {
-          const state = { index, options, filters: undefined, cursor: undefined, limit: undefined };
+          const state = {
+            index,
+            options,
+            filters: undefined,
+            cursor: undefined,
+            limit: 10,
+            direction: 'ASC',
+          };
           this.lastQuery = state;
           const builder = {
-            sort: () => builder,
+            sort: (direction) => { state.direction = direction; return builder; },
             limit: (limit) => { state.limit = limit; return builder; },
             filters: (filters) => { state.filters = filters; return builder; },
             cursor: (cursor) => { state.cursor = cursor; return builder; },
-            getMany: async () => ({
-              results: [...values.entries()].map(([key, value]) => ({ key, value: structuredClone(value) })),
-              nextCursor: 'next-page',
-            }),
+            getMany: async () => {
+              let entries = [...values.entries()];
+              const partitionField = INDEX_FIELDS[state.index];
+              if (partitionField && state.options?.partition) {
+                entries = entries.filter(([, value]) => (
+                  value[partitionField] === state.options.partition[0]
+                ));
+              }
+              for (const condition of state.filters?.filters?.() ?? []) {
+                entries = entries.filter(([, value]) => (
+                  value[condition.property] === condition.values[0]
+                ));
+              }
+              const sortField = state.index === 'by-decision-time' ? 'occurredAt' : 'updatedAt';
+              entries.sort((left, right) => {
+                const compared = String(left[1][sortField]).localeCompare(String(right[1][sortField]));
+                return state.direction === 'DESC' ? -compared : compared;
+              });
+              const offset = state.cursor?.startsWith('cursor_')
+                ? Number(state.cursor.slice('cursor_'.length))
+                : 0;
+              const page = entries.slice(offset, offset + state.limit);
+              const nextOffset = offset + page.length;
+              return {
+                results: page.map(([key, value]) => ({ key, value: structuredClone(value) })),
+                nextCursor: nextOffset < entries.length ? `cursor_${nextOffset}` : undefined,
+              };
+            },
           };
           return builder;
         },
@@ -80,13 +139,26 @@ class FakeStorage {
         return builder;
       },
       execute: async () => {
-        if (this.failTransaction) throw new Error('transaction failed');
+        if (this.transactionBarrierSize > 0) {
+          await new Promise((resolve) => {
+            this.transactionWaiters.push(resolve);
+            if (this.transactionWaiters.length === this.transactionBarrierSize) {
+              for (const release of this.transactionWaiters) release();
+              this.transactionWaiters = [];
+              this.transactionBarrierSize = 0;
+            }
+          });
+        }
+        if (this.failTransaction) {
+          this.failTransaction = false;
+          throw new Error('transaction failed');
+        }
         for (const operation of operations) {
-          const values = this.entities.get(operation.entity.entityName);
-          const current = values.get(operation.key);
-          const condition = operation.entity.conditions?.filters?.()[0];
-          if (condition && current?.[condition.property] !== condition.values[0]) {
-            throw new Error('condition failed');
+          const current = this.entities.get(operation.entity.entityName).get(operation.key);
+          for (const condition of operation.entity.conditions?.filters?.() ?? []) {
+            if (current?.[condition.property] !== condition.values[0]) {
+              throw new Error('condition failed');
+            }
           }
         }
         for (const operation of operations) {
@@ -98,127 +170,167 @@ class FakeStorage {
   }
 }
 
-describe('Forge decision repository', () => {
-  test('serializes a decision and audit event in one transaction', async () => {
+describe('Forge decision repository (simulated SDK)', () => {
+  test('reserves a create key and commits decision, audit, and receipt transactionally', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
     const record = decision();
     const event = audit(record, { action: 'decision.created' });
 
-    const result = await repository.createDecisionWithAudit('ignored-installation', record, event);
-    record.title = 'caller mutation';
+    const result = await repository.createDecisionWithAudit(
+      'ignored-installation', record, event, mutation(record),
+    );
 
     assert.equal(result.duplicate, false);
-    assert.equal(storage.entities.get(DECISION_ENTITY).get(result.decision.id).title, 'Durable record');
+    assert.equal(storage.entities.get(DECISION_ENTITY).size, 1);
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(mutation(record).id).state, 'completed');
+  });
+
+  test('allows only one concurrent first-create transaction to win', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const record = decision();
+    const request = mutation(record);
+    storage.transactionBarrierSize = 2;
+
+    const results = await Promise.all([
+      repository.createDecisionWithAudit('ignored', record, audit(record), request),
+      repository.createDecisionWithAudit('ignored', record, audit(record), request),
+    ]);
+
+    assert.equal(results.filter((result) => !result.duplicate).length, 1);
+    assert.equal(results.filter((result) => result.duplicate).length, 1);
     assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
   });
 
-  test('recovers a duplicate create after a failed transaction response', async () => {
+  test('keeps a reservation resumable when the transaction fails', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
     const record = decision();
-    storage.entities.get(DECISION_ENTITY).set(record.id, record);
+    const request = mutation(record);
     storage.failTransaction = true;
 
-    const result = await repository.createDecisionWithAudit('ignored', record, audit(record));
+    await assert.rejects(
+      repository.createDecisionWithAudit('ignored', record, audit(record), request),
+      /transaction failed/,
+    );
+    assert.equal(storage.entities.get(DECISION_ENTITY).size, 0);
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
 
-    assert.equal(result.duplicate, true);
-    assert.equal(result.decision.lastRequestId, record.lastRequestId);
+    const retried = await repository.createDecisionWithAudit(
+      'ignored', record, audit(record), request,
+    );
+    assert.equal(retried.duplicate, false);
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'completed');
   });
 
-  test('rejects reuse of an idempotency key with different content', async () => {
+  test('rejects reuse of a historical request ID with different content', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
     const record = decision();
-    storage.entities.get(DECISION_ENTITY).set(record.id, record);
+    await repository.createDecisionWithAudit('ignored', record, audit(record), mutation(record));
 
     await assert.rejects(
       repository.createDecisionWithAudit(
         'ignored',
-        decision({ title: 'Different', lastRequestFingerprint: 'fingerprint-two' }),
+        decision({ title: 'Different' }),
         audit(record),
+        mutation(record, { fingerprint: 'fingerprint-two' }),
       ),
       (error) => error.code === 'IDEMPOTENCY_CONFLICT',
     );
   });
 
-  test('rolls back failed transactions and exposes storage errors', async () => {
-    const storage = new FakeStorage();
-    const repository = new ForgeDecisionRepository({ storage });
-    const record = decision();
-    storage.failTransaction = true;
-
-    await assert.rejects(
-      repository.createDecisionWithAudit('ignored', record, audit(record)),
-      /transaction failed/,
-    );
-    assert.equal(storage.entities.get(DECISION_ENTITY).size, 0);
-    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
-  });
-
-  test('enforces optimistic concurrency and recovers duplicate updates', async () => {
+  test('enforces optimistic concurrency and retains an older mutation result', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
     const current = decision();
     storage.entities.get(DECISION_ENTITY).set(current.id, current);
-    const updated = decision({
-      title: 'Updated',
-      version: 2,
-      lastRequestId: '22222222-2222-4222-8222-222222222222',
-      lastRequestFingerprint: 'fingerprint-two',
+    const updated = decision({ title: 'Updated', version: 2 });
+    const updateMutation = mutation(updated, {
+      id: '22222222-2222-4222-8222-222222222222',
+      fingerprint: 'fingerprint-two',
+      operation: 'decision.update',
     });
 
     const saved = await repository.updateDecisionWithAudit(
-      'ignored', updated, audit(updated), 1, updated.lastRequestId,
+      'ignored', updated, audit(updated), 1, updateMutation,
     );
-    const duplicate = await repository.updateDecisionWithAudit(
-      'ignored', updated, audit(updated), 1, updated.lastRequestId,
+    storage.entities.get(DECISION_ENTITY).set(current.id, decision({ version: 3, title: 'Later' }));
+    const replay = await repository.updateDecisionWithAudit(
+      'ignored', updated, audit(updated), 1, updateMutation,
     );
-    const stale = decision({
-      version: 3,
-      lastRequestId: '33333333-3333-4333-8333-333333333333',
-      lastRequestFingerprint: 'fingerprint-three',
-    });
+    const stale = decision({ version: 4 });
 
     assert.equal(saved.duplicate, false);
-    assert.equal(duplicate.duplicate, true);
+    assert.equal(replay.duplicate, true);
+    assert.equal(replay.decision.version, 2);
     await assert.rejects(
-      repository.updateDecisionWithAudit('ignored', stale, audit(stale), 1, stale.lastRequestId),
+      repository.updateDecisionWithAudit(
+        'ignored',
+        stale,
+        audit(stale),
+        1,
+        mutation(stale, {
+          id: '33333333-3333-4333-8333-333333333333',
+          fingerprint: 'fingerprint-three',
+          operation: 'decision.update',
+        }),
+      ),
       (error) => error.code === 'CONFLICT',
     );
   });
 
-  test('selects indexed filters and preserves the opaque Forge cursor', async () => {
+  test('applies indexed and residual filters to simulated query results', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
-    storage.entities.get(DECISION_ENTITY).set(decision().id, decision());
+    storage.entities.get(DECISION_ENTITY).set('matching', decision({ projectKey: 'IMP' }));
+    storage.entities.get(DECISION_ENTITY).set('wrong-project', decision({ projectKey: 'OPS' }));
+    storage.entities.get(DECISION_ENTITY).set('wrong-status', decision({ status: 'approved', projectKey: 'IMP' }));
 
     const page = await repository.listDecisions('ignored', {
       status: 'draft',
       projectKey: 'IMP',
       ownerAccountId: 'owner',
-      cursor: 'opaque-cursor',
       limit: 20,
     });
 
     assert.equal(storage.lastQuery.index, 'by-status-updated');
     assert.deepEqual(storage.lastQuery.options.partition, ['draft']);
     assert.equal(storage.lastQuery.filters.filters().length, 2);
-    assert.equal(storage.lastQuery.cursor, 'opaque-cursor');
-    assert.equal(page.nextCursor, 'next-page');
-    assert.equal(page.values.length, 1);
+    assert.deepEqual(page.values.map((value) => value.projectKey), ['IMP']);
   });
 
-  test('queries the append-only audit stream by decision and time', async () => {
+  test('retrieves audit histories longer than 100 through opaque cursors', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
     const record = decision();
-    storage.entities.get(AUDIT_ENTITY).set('audit_1', audit(record));
+    for (let version = 1; version <= 105; version += 1) {
+      storage.entities.get(AUDIT_ENTITY).set(`audit_${version}`, audit(record, {
+        id: `audit_${version}`,
+        occurredAt: new Date(Date.UTC(2026, 9, 28, 12, 0, version)).toISOString(),
+        decisionVersion: version,
+      }));
+    }
 
-    const events = await repository.listAuditEvents('ignored', record.id);
+    const first = await repository.listAuditEvents('ignored', record.id, { limit: 50 });
+    const second = await repository.listAuditEvents('ignored', record.id, {
+      cursor: first.nextCursor,
+      limit: 50,
+    });
+    const third = await repository.listAuditEvents('ignored', record.id, {
+      cursor: second.nextCursor,
+      limit: 50,
+    });
 
-    assert.equal(storage.lastQuery.index, 'by-decision-time');
-    assert.deepEqual(storage.lastQuery.options.partition, [record.id]);
-    assert.equal(events.length, 1);
+    assert.equal(first.values.length, 50);
+    assert.equal(first.nextCursor, 'cursor_50');
+    assert.equal(second.values.length, 50);
+    assert.equal(second.nextCursor, 'cursor_100');
+    assert.equal(third.values.length, 5);
+    assert.equal(third.nextCursor, undefined);
+    assert.equal(storage.lastQuery.cursor, 'cursor_100');
   });
 });

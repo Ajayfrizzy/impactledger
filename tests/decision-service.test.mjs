@@ -285,6 +285,56 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
     assert.equal(stale.error.code, 'CONFLICT');
   });
 
+  test('returns the original result when an older request is retried after later mutations', async () => {
+    const { service } = setup();
+    const decision = await create(service);
+    const olderRequest = {
+      decisionId: decision.id,
+      expectedVersion: 1,
+      patch: { title: 'First accepted update' },
+      clientRequestId: '20202020-2020-4020-8020-202020202020',
+    };
+    const first = await service.updateDecision(request(olderRequest));
+    const later = await service.updateDecision(request({
+      decisionId: decision.id,
+      expectedVersion: 2,
+      patch: { title: 'Later accepted update' },
+      clientRequestId: '21212121-2121-4121-8121-212121212121',
+    }));
+    const replay = await service.updateDecision(request(olderRequest));
+
+    assert.equal(first.data.decision.version, 2);
+    assert.equal(later.data.decision.version, 3);
+    assert.equal(replay.data.duplicate, true);
+    assert.equal(replay.data.decision.version, 2);
+    assert.equal(replay.data.decision.title, 'First accepted update');
+
+    const current = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(current.data.decision.version, 3);
+    assert.equal(current.data.auditEvents.length, 3);
+  });
+
+  test('resumes a matching reserved mutation after a simulated transaction failure', async () => {
+    const { repository, service } = setup();
+    const decision = await create(service);
+    const mutation = {
+      decisionId: decision.id,
+      expectedVersion: 1,
+      patch: { title: 'Retry after transaction failure' },
+      clientRequestId: '22222222-2020-4222-8222-202020202020',
+    };
+    repository.failNextTransaction = true;
+
+    const failed = await service.updateDecision(request(mutation));
+    const retried = await service.updateDecision(request(mutation));
+
+    assert.equal(failed.error.code, 'INTERNAL_ERROR');
+    assert.equal(retried.ok, true);
+    assert.equal(retried.data.decision.version, 2);
+    const detail = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(detail.data.auditEvents.length, 2);
+  });
+
   test('handles a duplicate transition once and keeps approved content immutable', async () => {
     const { service } = setup();
     const decision = await create(service);
@@ -371,6 +421,45 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
     assert.equal(superseded.data.decision.supersededByDecisionId, successor.id);
   });
 
+  test('uses the secure default of requiring mutation access to a cross-team successor', async () => {
+    const { service } = setup();
+    const predecessor = await create(service);
+    const successorResult = await service.createDecision(
+      request(createPayload({
+        title: 'Other team successor',
+        clientRequestId: '23232323-2323-4323-8323-232323232323',
+      }), OTHER_ACTOR),
+    );
+    const successor = successorResult.data.decision;
+    for (const [record, actor, firstId, secondId] of [
+      [predecessor, ACTOR, '24242424-2424-4424-8424-242424242424', '25252525-2525-4525-8525-252525252525'],
+      [successor, OTHER_ACTOR, '26262626-2626-4626-8626-262626262626', '27272727-2727-4727-8727-272727272727'],
+    ]) {
+      await service.transitionDecision(request({
+        decisionId: record.id,
+        expectedVersion: 1,
+        status: 'proposed',
+        clientRequestId: firstId,
+      }, actor));
+      await service.transitionDecision(request({
+        decisionId: record.id,
+        expectedVersion: 2,
+        status: 'approved',
+        clientRequestId: secondId,
+      }, actor));
+    }
+
+    const result = await service.transitionDecision(request({
+      decisionId: predecessor.id,
+      expectedVersion: 3,
+      status: 'superseded',
+      successorDecisionId: successor.id,
+      clientRequestId: '28282828-2828-4828-8828-282828282828',
+    }));
+
+    assert.equal(result.error.code, 'FORBIDDEN');
+  });
+
   test('maps storage failures without leaking internal details', async () => {
     const { repository, service } = setup();
     repository.failNextOperation = true;
@@ -435,5 +524,37 @@ describe('decision list pagination and filtering', () => {
     assert.equal(project.data.values.length, 1);
     assert.equal(mine.data.values.length, 1);
     assert.equal(mine.data.values[0].ownerAccountId, ACTOR);
+  });
+
+  test('paginates audit history and maps page failures safely', async () => {
+    const { repository, service } = setup();
+    const decision = await create(service);
+    await service.transitionDecision(request({
+      decisionId: decision.id,
+      expectedVersion: 1,
+      status: 'proposed',
+      clientRequestId: '29292929-2929-4929-8929-292929292929',
+    }));
+    await service.transitionDecision(request({
+      decisionId: decision.id,
+      expectedVersion: 2,
+      status: 'approved',
+      clientRequestId: '30303030-3030-4030-8030-303030303030',
+    }));
+
+    const first = await service.listDecisionAudit(request({ decisionId: decision.id, limit: 2 }));
+    const second = await service.listDecisionAudit(request({
+      decisionId: decision.id,
+      cursor: first.data.nextCursor,
+      limit: 2,
+    }));
+    repository.failNextOperation = true;
+    const failed = await service.listDecisionAudit(request({ decisionId: decision.id, limit: 2 }));
+
+    assert.equal(first.data.values.length, 2);
+    assert.equal(typeof first.data.nextCursor, 'string');
+    assert.equal(second.data.values.length, 1);
+    assert.equal(second.data.nextCursor, undefined);
+    assert.equal(failed.error.code, 'INTERNAL_ERROR');
   });
 });

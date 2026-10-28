@@ -1,6 +1,7 @@
 import { invoke } from '@forge/bridge';
 
 import type {
+  AuditPage,
   DecisionDetail,
   DecisionFilters,
   DecisionPage,
@@ -49,6 +50,10 @@ export const decisionApi = {
 
   get(decisionId: string) {
     return call<DecisionDetail>('getDecision', { decisionId });
+  },
+
+  audit(decisionId: string, cursor: string) {
+    return call<AuditPage>('listDecisionAudit', { decisionId, cursor, limit: 50 });
   },
 
   create(input: {

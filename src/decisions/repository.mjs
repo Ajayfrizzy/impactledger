@@ -17,6 +17,10 @@ export class StorageUnavailableRepository extends DecisionRepository {
     this.#unavailable();
   }
 
+  async getMutation() {
+    this.#unavailable();
+  }
+
   async updateDecisionWithAudit() {
     this.#unavailable();
   }

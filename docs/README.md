@@ -6,6 +6,7 @@
 - [M0.5 smoke-test investigation](reports/M0.5-smoke-test-investigation.md)
 - [M1.1 architecture and security gate](reports/M1.1-architecture-security-gate.md)
 - [M1.1b persistent storage adapter](reports/M1.1b-persistent-storage-adapter.md)
+- [M1.1d PR review corrections](reports/M1.1d-pr-review-corrections.md)
 
 ## Product foundation
 

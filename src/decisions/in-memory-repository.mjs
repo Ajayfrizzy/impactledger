@@ -5,9 +5,21 @@ function clone(value) {
   return structuredClone(value);
 }
 
+function assertMatchingMutation(existing, mutation) {
+  if (
+    existing.fingerprint !== mutation.fingerprint ||
+    existing.actorAccountId !== mutation.actorAccountId ||
+    existing.operation !== mutation.operation ||
+    existing.decisionId !== mutation.decisionId
+  ) {
+    throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+  }
+}
+
 export class InMemoryDecisionRepository extends DecisionRepository {
   #installations = new Map();
   failNextOperation = false;
+  failNextTransaction = false;
 
   constructor() {
     super();
@@ -18,9 +30,9 @@ export class InMemoryDecisionRepository extends DecisionRepository {
       this.#installations.set(installationKey, {
         decisions: new Map(),
         auditEvents: new Map(),
+        mutations: new Map(),
       });
     }
-
     return this.#installations.get(installationKey);
   }
 
@@ -31,20 +43,52 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     }
   }
 
-  async createDecisionWithAudit(installationKey, decision, auditEvent) {
-    this.#checkFailure();
-    const store = this.#store(installationKey);
-    const existing = store.decisions.get(decision.id);
+  #reserve(store, mutation) {
+    const existing = store.mutations.get(mutation.id);
     if (existing) {
-      if (existing.lastRequestFingerprint !== decision.lastRequestFingerprint) {
-        throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-      }
-      return { decision: clone(existing), duplicate: true };
+      assertMatchingMutation(existing, mutation);
+      return existing;
     }
+    store.mutations.set(mutation.id, clone(mutation));
+    return undefined;
+  }
+
+  #complete(store, decision, auditEvent, mutation) {
+    if (this.failNextTransaction) {
+      this.failNextTransaction = false;
+      throw new Error('Simulated transaction failure');
+    }
+    const reservation = store.mutations.get(mutation.id);
+    assertMatchingMutation(reservation, mutation);
+    if (reservation.state !== 'reserved') return reservation;
 
     store.decisions.set(decision.id, clone(decision));
     store.auditEvents.set(auditEvent.id, clone(auditEvent));
-    return { decision: clone(decision), duplicate: false };
+    const completed = {
+      ...clone(mutation),
+      state: 'completed',
+      completedAt: auditEvent.occurredAt,
+      resultDecision: clone(decision),
+    };
+    store.mutations.set(mutation.id, completed);
+    return completed;
+  }
+
+  async getMutation(installationKey, id) {
+    this.#checkFailure();
+    const mutation = this.#store(installationKey).mutations.get(id);
+    return mutation ? clone(mutation) : undefined;
+  }
+
+  async createDecisionWithAudit(installationKey, decision, auditEvent, mutation) {
+    this.#checkFailure();
+    const store = this.#store(installationKey);
+    const existing = this.#reserve(store, mutation);
+    if (existing?.state === 'completed') {
+      return { decision: clone(existing.resultDecision), duplicate: true };
+    }
+    const completed = this.#complete(store, decision, auditEvent, mutation);
+    return { decision: clone(completed.resultDecision), duplicate: false };
   }
 
   async getDecision(installationKey, id) {
@@ -63,40 +107,45 @@ export class InMemoryDecisionRepository extends DecisionRepository {
       .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id));
     const values = matching.slice(offset, offset + filters.limit).map(clone);
     const nextOffset = offset + values.length;
-
     return {
       values,
       nextCursor: nextOffset < matching.length ? `cursor_${nextOffset}` : undefined,
     };
   }
 
-  async updateDecisionWithAudit(installationKey, decision, auditEvent, expectedVersion, requestId) {
+  async updateDecisionWithAudit(
+    installationKey,
+    decision,
+    auditEvent,
+    expectedVersion,
+    mutation,
+  ) {
     this.#checkFailure();
     const store = this.#store(installationKey);
+    const existing = this.#reserve(store, mutation);
+    if (existing?.state === 'completed') {
+      return { decision: clone(existing.resultDecision), duplicate: true };
+    }
     const current = store.decisions.get(decision.id);
-    if (!current) {
-      throw new DecisionError('NOT_FOUND', 'Decision not found.');
-    }
-    if (current.lastRequestId === requestId) {
-      if (current.lastRequestFingerprint !== decision.lastRequestFingerprint) {
-        throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
-      }
-      return { decision: clone(current), duplicate: true };
-    }
+    if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
     if (current.version !== expectedVersion) {
       throw new DecisionError('CONFLICT', 'This decision changed. Reload it before trying again.');
     }
-
-    store.decisions.set(decision.id, clone(decision));
-    store.auditEvents.set(auditEvent.id, clone(auditEvent));
-    return { decision: clone(decision), duplicate: false };
+    const completed = this.#complete(store, decision, auditEvent, mutation);
+    return { decision: clone(completed.resultDecision), duplicate: false };
   }
 
-  async listAuditEvents(installationKey, decisionId) {
+  async listAuditEvents(installationKey, decisionId, { cursor, limit = 50 } = {}) {
     this.#checkFailure();
-    return [...this.#store(installationKey).auditEvents.values()]
+    const offset = cursor ? Number(cursor.slice('cursor_'.length)) : 0;
+    const matching = [...this.#store(installationKey).auditEvents.values()]
       .filter((event) => event.decisionId === decisionId)
-      .sort((left, right) => right.occurredAt.localeCompare(left.occurredAt))
-      .map(clone);
+      .sort((left, right) => right.occurredAt.localeCompare(left.occurredAt));
+    const values = matching.slice(offset, offset + limit).map(clone);
+    const nextOffset = offset + values.length;
+    return {
+      values,
+      nextCursor: nextOffset < matching.length ? `cursor_${nextOffset}` : undefined,
+    };
   }
 }

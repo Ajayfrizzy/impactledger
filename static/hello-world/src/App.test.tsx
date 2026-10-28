@@ -211,4 +211,48 @@ describe('Decision register', () => {
       clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     }));
   });
+
+  it('loads older audit pages and surfaces pagination failures', async () => {
+    let auditCalls = 0;
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') {
+        return Promise.resolve(success({ ...detail, auditNextCursor: 'audit-page-2' }));
+      }
+      if (resolver === 'listDecisionAudit') {
+        auditCalls += 1;
+        if (auditCalls === 1) {
+          return Promise.resolve(success({
+            values: [{
+              ...detail.auditEvents[0],
+              id: 'audit_22222222222222222222222222222222',
+              decisionVersion: 0,
+            }],
+            nextCursor: 'audit-page-3',
+          }));
+        }
+        return Promise.resolve({
+          ok: false,
+          error: { code: 'INTERNAL_ERROR', message: 'Audit history is temporarily unavailable.' },
+        });
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Load older events' }));
+
+    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('listDecisionAudit', {
+      decisionId: decision.id,
+      cursor: 'audit-page-2',
+      limit: 50,
+    }));
+    expect(await screen.findByText(/Version 0/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Load older events' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Audit history is temporarily unavailable.',
+    );
+  });
 });

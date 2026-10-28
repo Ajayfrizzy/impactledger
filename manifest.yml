@@ -45,10 +45,6 @@ app:
             type: string
           updatedAt:
             type: string
-          lastRequestId:
-            type: string
-          lastRequestFingerprint:
-            type: string
           supersededByDecisionId:
             type: string
         indexes:
@@ -90,3 +86,21 @@ app:
               - decisionId
             range:
               - occurredAt
+      - name: impactledger-mutation
+        attributes:
+          fingerprint:
+            type: string
+          actorAccountId:
+            type: string
+          operation:
+            type: string
+          decisionId:
+            type: string
+          state:
+            type: string
+          createdAt:
+            type: string
+          completedAt:
+            type: string
+          resultDecision:
+            type: any

@@ -43,6 +43,12 @@ export interface DecisionPage {
 export interface DecisionDetail {
   decision: Decision;
   auditEvents: AuditEvent[];
+  auditNextCursor?: string;
+}
+
+export interface AuditPage {
+  values: AuditEvent[];
+  nextCursor?: string;
 }
 
 export interface MutationResult {

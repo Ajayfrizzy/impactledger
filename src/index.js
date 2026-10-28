@@ -19,6 +19,7 @@ const decisionService = createDecisionService({
 resolver.define('createDecision', (request) => decisionService.createDecision(request));
 resolver.define('listDecisions', (request) => decisionService.listDecisions(request));
 resolver.define('getDecision', (request) => decisionService.getDecision(request));
+resolver.define('listDecisionAudit', (request) => decisionService.listDecisionAudit(request));
 resolver.define('updateDecision', (request) => decisionService.updateDecision(request));
 resolver.define('transitionDecision', (request) => decisionService.transitionDecision(request));
 

@@ -320,6 +320,30 @@ export default function App() {
     }
   }
 
+  async function loadMoreAudit() {
+    if (detailState.state !== 'ready' || !detailState.detail.auditNextCursor) return;
+    setPending(true);
+    setMutationError(undefined);
+    try {
+      const page = await decisionApi.audit(
+        detailState.detail.decision.id,
+        detailState.detail.auditNextCursor,
+      );
+      setDetailState({
+        state: 'ready',
+        detail: {
+          ...detailState.detail,
+          auditEvents: [...detailState.detail.auditEvents, ...page.values],
+          auditNextCursor: page.nextCursor,
+        },
+      });
+    } catch (error) {
+      setMutationError(messageFrom(error));
+    } finally {
+      setPending(false);
+    }
+  }
+
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void loadDecisions(filters);
@@ -450,6 +474,7 @@ export default function App() {
               onCancelEdit={() => setShowEdit(false)}
               onUpdate={updateDecision}
               onTransition={(status, successorDecisionId) => void transition(status, successorDecisionId)}
+              onLoadMoreAudit={() => void loadMoreAudit()}
             />
           )}
         </aside>
@@ -469,6 +494,7 @@ function DecisionDetailPanel({
   onCancelEdit,
   onUpdate,
   onTransition,
+  onLoadMoreAudit,
 }: {
   detail: DecisionDetail;
   showEdit: boolean;
@@ -480,6 +506,7 @@ function DecisionDetailPanel({
   onCancelEdit: () => void;
   onUpdate: (values: DecisionFormValues) => void;
   onTransition: (status: DecisionStatus, successorDecisionId?: string) => void;
+  onLoadMoreAudit: () => void;
 }) {
   const decision = detail.decision;
   const [successorDecisionId, setSuccessorDecisionId] = useState('');
@@ -564,6 +591,16 @@ function DecisionDetailPanel({
                   </li>
                 ))}
               </ol>
+            )}
+            {detail.auditNextCursor && (
+              <button
+                className="button button--secondary"
+                type="button"
+                disabled={pending}
+                onClick={onLoadMoreAudit}
+              >
+                {pending ? 'Loading…' : 'Load older events'}
+              </button>
             )}
           </section>
         </>
