@@ -37,6 +37,9 @@ jobs:
         working-directory: static/hello-world
         run: npm ci
 
+      - name: Check formatting
+        run: npm run format:check
+
       - name: Lint and test backend
         run: |
           npm run lint

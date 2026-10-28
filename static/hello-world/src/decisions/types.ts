@@ -31,9 +31,7 @@ export interface ResolverError {
   fieldErrors?: Record<string, string>;
 }
 
-export type ResolverResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: ResolverError };
+export type ResolverResult<T> = { ok: true; data: T } | { ok: false; error: ResolverError };
 
 export interface DecisionPage {
   values: Decision[];

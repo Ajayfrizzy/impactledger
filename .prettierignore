@@ -1,0 +1,19 @@
+node_modules/
+static/hello-world/node_modules/
+build/
+static/hello-world/build/
+dist/
+coverage/
+.forge/
+*.tsbuildinfo
+package-lock.json
+static/hello-world/package-lock.json
+
+# Historical milestone documents are records, not maintained source files.
+docs/architecture/
+docs/plans/
+docs/security/
+docs/testing/
+docs/reports/M0*
+docs/reports/M1.1-*
+docs/reports/M1.1b-*

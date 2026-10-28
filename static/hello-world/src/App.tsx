@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 import { decisionApi, DecisionApiError } from './decisions/api';
-import type {
-  Decision,
-  DecisionDetail,
-  DecisionFilters,
-  DecisionStatus,
-} from './decisions/types';
+import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
 
 const EMPTY_FILTERS: DecisionFilters = { status: '', projectKey: '', ownedByMe: false };
 const STATUS_LABELS: Record<DecisionStatus, string> = {
@@ -95,7 +90,9 @@ function DecisionForm({
           onChange={(event) => setValues({ ...values, title: event.target.value })}
         />
         {fieldErrors.title && (
-          <p className="field-error" id={`${submitLabel}-title-error`}>{fieldErrors.title}</p>
+          <p className="field-error" id={`${submitLabel}-title-error`}>
+            {fieldErrors.title}
+          </p>
         )}
       </div>
 
@@ -107,12 +104,16 @@ function DecisionForm({
           maxLength={5000}
           required
           rows={5}
-          aria-describedby={fieldErrors.description ? `${submitLabel}-description-error` : undefined}
+          aria-describedby={
+            fieldErrors.description ? `${submitLabel}-description-error` : undefined
+          }
           aria-invalid={Boolean(fieldErrors.description)}
           onChange={(event) => setValues({ ...values, description: event.target.value })}
         />
         {fieldErrors.description && (
-          <p className="field-error" id={`${submitLabel}-description-error`}>{fieldErrors.description}</p>
+          <p className="field-error" id={`${submitLabel}-description-error`}>
+            {fieldErrors.description}
+          </p>
         )}
       </div>
 
@@ -129,13 +130,17 @@ function DecisionForm({
           onChange={(event) => setValues({ ...values, rationale: event.target.value })}
         />
         {fieldErrors.rationale && (
-          <p className="field-error" id={`${submitLabel}-rationale-error`}>{fieldErrors.rationale}</p>
+          <p className="field-error" id={`${submitLabel}-rationale-error`}>
+            {fieldErrors.rationale}
+          </p>
         )}
       </div>
 
       <div className="form-grid">
         <div className="field">
-          <label htmlFor={`${submitLabel}-project`}>Jira project key <span>(optional)</span></label>
+          <label htmlFor={`${submitLabel}-project`}>
+            Jira project key <span>(optional)</span>
+          </label>
           <input
             id={`${submitLabel}-project`}
             value={values.projectKey}
@@ -143,10 +148,14 @@ function DecisionForm({
             placeholder="IMP"
             aria-describedby={fieldErrors.projectKey ? `${submitLabel}-project-error` : undefined}
             aria-invalid={Boolean(fieldErrors.projectKey)}
-            onChange={(event) => setValues({ ...values, projectKey: event.target.value.toUpperCase() })}
+            onChange={(event) =>
+              setValues({ ...values, projectKey: event.target.value.toUpperCase() })
+            }
           />
           {fieldErrors.projectKey && (
-            <p className="field-error" id={`${submitLabel}-project-error`}>{fieldErrors.projectKey}</p>
+            <p className="field-error" id={`${submitLabel}-project-error`}>
+              {fieldErrors.projectKey}
+            </p>
           )}
         </div>
         <div className="field">
@@ -161,27 +170,41 @@ function DecisionForm({
           {pending ? 'Saving…' : submitLabel}
         </button>
         {onCancel && (
-          <button className="button button--subtle" type="button" onClick={onCancel}>Cancel</button>
+          <button className="button button--subtle" type="button" onClick={onCancel}>
+            Cancel
+          </button>
         )}
       </div>
     </form>
   );
 }
 
-function DecisionList({ decisions, onSelect }: { decisions: Decision[]; onSelect: (id: string) => void }) {
+function DecisionList({
+  decisions,
+  onSelect,
+}: {
+  decisions: Decision[];
+  onSelect: (id: string) => void;
+}) {
   return (
     <div className="decision-list">
       {decisions.map((decision) => (
         <article className="decision-card" key={decision.id}>
           <div className="decision-card__heading">
-            <span className={`lozenge lozenge--${decision.status}`}>{STATUS_LABELS[decision.status]}</span>
+            <span className={`lozenge lozenge--${decision.status}`}>
+              {STATUS_LABELS[decision.status]}
+            </span>
             {decision.projectKey && <span className="project-key">{decision.projectKey}</span>}
           </div>
           <h3>{decision.title}</h3>
           <p>{decision.description}</p>
           <div className="decision-card__footer">
             <span>Updated {formatDate(decision.updatedAt)}</span>
-            <button className="button button--link" type="button" onClick={() => onSelect(decision.id)}>
+            <button
+              className="button button--link"
+              type="button"
+              onClick={() => onSelect(decision.id)}
+            >
               View details
             </button>
           </div>
@@ -209,7 +232,9 @@ export default function App() {
       setListState((current) => ({
         state: 'ready',
         decisions:
-          cursor && current.state === 'ready' ? [...current.decisions, ...page.values] : page.values,
+          cursor && current.state === 'ready'
+            ? [...current.decisions, ...page.values]
+            : page.values,
         nextCursor: page.nextCursor,
       }));
     } catch (error) {
@@ -355,12 +380,17 @@ export default function App() {
         <div>
           <p className="eyebrow">ImpactLedger</p>
           <h1>Decision register</h1>
-          <p className="summary">Capture accountable decisions, their rationale, and lifecycle in one auditable register.</p>
+          <p className="summary">
+            Capture accountable decisions, their rationale, and lifecycle in one auditable register.
+          </p>
         </div>
         <button
           className="button button--primary"
           type="button"
-          onClick={() => { setShowCreate(true); setMutationError(undefined); }}
+          onClick={() => {
+            setShowCreate(true);
+            setMutationError(undefined);
+          }}
         >
           Create decision
         </button>
@@ -369,16 +399,29 @@ export default function App() {
       {notice && (
         <div className="banner banner--success" role="status">
           {notice}
-          <button type="button" aria-label="Dismiss notification" onClick={() => setNotice(undefined)}>×</button>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setNotice(undefined)}
+          >
+            ×
+          </button>
         </div>
       )}
 
       {showCreate && (
         <section className="panel" aria-labelledby="create-heading">
           <div className="section-heading">
-            <div><p className="eyebrow">New record</p><h2 id="create-heading">Create a decision</h2></div>
+            <div>
+              <p className="eyebrow">New record</p>
+              <h2 id="create-heading">Create a decision</h2>
+            </div>
           </div>
-          {mutationError && <div className="banner banner--error" role="alert">{mutationError}</div>}
+          {mutationError && (
+            <div className="banner banner--error" role="alert">
+              {mutationError}
+            </div>
+          )}
           <DecisionForm
             submitLabel="Create decision"
             pending={pending}
@@ -397,11 +440,18 @@ export default function App() {
               <select
                 id="status-filter"
                 value={filters.status}
-                onChange={(event) => setFilters({ ...filters, status: event.target.value as DecisionFilters['status'] })}
+                onChange={(event) =>
+                  setFilters({
+                    ...filters,
+                    status: event.target.value as DecisionFilters['status'],
+                  })
+                }
               >
                 <option value="">All statuses</option>
                 {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
                 ))}
               </select>
             </div>
@@ -411,7 +461,9 @@ export default function App() {
                 id="project-filter"
                 value={filters.projectKey}
                 placeholder="All projects"
-                onChange={(event) => setFilters({ ...filters, projectKey: event.target.value.toUpperCase() })}
+                onChange={(event) =>
+                  setFilters({ ...filters, projectKey: event.target.value.toUpperCase() })
+                }
               />
             </div>
             <label className="checkbox">
@@ -422,31 +474,61 @@ export default function App() {
               />
               Owned by me
             </label>
-            <button className="button button--secondary" type="submit">Apply filters</button>
+            <button className="button button--secondary" type="submit">
+              Apply filters
+            </button>
           </form>
 
           {listState.state === 'loading' && (
-            <div className="state-panel" role="status"><span className="spinner" />Loading decisions…</div>
+            <div className="state-panel" role="status">
+              <span className="spinner" />
+              Loading decisions…
+            </div>
           )}
           {listState.state === 'error' && (
             <div className="state-panel state-panel--error" role="alert">
-              <h2>{listState.code === 'STORAGE_UNAVAILABLE' ? 'Decision storage is not enabled' : 'Decisions are unavailable'}</h2>
+              <h2>
+                {listState.code === 'STORAGE_UNAVAILABLE'
+                  ? 'Decision storage is not enabled'
+                  : 'Decisions are unavailable'}
+              </h2>
               <p>{listState.message}</p>
-              <button className="button button--secondary" type="button" onClick={() => void loadDecisions(filters)}>Try again</button>
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => void loadDecisions(filters)}
+              >
+                Try again
+              </button>
             </div>
           )}
           {listState.state === 'ready' && listState.decisions.length === 0 && (
             <div className="state-panel">
               <h2>No decisions yet</h2>
               <p>Create the first decision or adjust the active filters.</p>
-              <button className="button button--primary" type="button" onClick={() => setShowCreate(true)}>Create decision</button>
+              <button
+                className="button button--primary"
+                type="button"
+                onClick={() => setShowCreate(true)}
+              >
+                Create decision
+              </button>
             </div>
           )}
           {listState.state === 'ready' && listState.decisions.length > 0 && (
             <>
-              <DecisionList decisions={listState.decisions} onSelect={(id) => void openDetail(id)} />
+              <DecisionList
+                decisions={listState.decisions}
+                onSelect={(id) => void openDetail(id)}
+              />
               {listState.nextCursor && (
-                <button className="button button--secondary load-more" type="button" onClick={() => void loadDecisions(filters, listState.nextCursor)}>Load more</button>
+                <button
+                  className="button button--secondary load-more"
+                  type="button"
+                  onClick={() => void loadDecisions(filters, listState.nextCursor)}
+                >
+                  Load more
+                </button>
               )}
             </>
           )}
@@ -454,13 +536,22 @@ export default function App() {
 
         <aside className="detail-column" aria-label="Decision details">
           {detailState.state === 'closed' && (
-            <div className="detail-placeholder"><h2>Select a decision</h2><p>Review its rationale, lifecycle, ownership, and audit history.</p></div>
+            <div className="detail-placeholder">
+              <h2>Select a decision</h2>
+              <p>Review its rationale, lifecycle, ownership, and audit history.</p>
+            </div>
           )}
           {detailState.state === 'loading' && (
-            <div className="state-panel" role="status"><span className="spinner" />Loading decision…</div>
+            <div className="state-panel" role="status">
+              <span className="spinner" />
+              Loading decision…
+            </div>
           )}
           {detailState.state === 'error' && (
-            <div className="state-panel state-panel--error" role="alert"><h2>Decision unavailable</h2><p>{detailState.message}</p></div>
+            <div className="state-panel state-panel--error" role="alert">
+              <h2>Decision unavailable</h2>
+              <p>{detailState.message}</p>
+            </div>
           )}
           {detailState.state === 'ready' && (
             <DecisionDetailPanel
@@ -470,10 +561,15 @@ export default function App() {
               fieldErrors={fieldErrors}
               mutationError={mutationError}
               onClose={() => setDetailState({ state: 'closed' })}
-              onStartEdit={() => { setShowEdit(true); setFieldErrors({}); }}
+              onStartEdit={() => {
+                setShowEdit(true);
+                setFieldErrors({});
+              }}
               onCancelEdit={() => setShowEdit(false)}
               onUpdate={updateDecision}
-              onTransition={(status, successorDecisionId) => void transition(status, successorDecisionId)}
+              onTransition={(status, successorDecisionId) =>
+                void transition(status, successorDecisionId)
+              }
               onLoadMoreAudit={() => void loadMoreAudit()}
             />
           )}
@@ -514,12 +610,25 @@ function DecisionDetailPanel({
     <section className="detail-panel">
       <div className="detail-heading">
         <div>
-          <span className={`lozenge lozenge--${decision.status}`}>{STATUS_LABELS[decision.status]}</span>
+          <span className={`lozenge lozenge--${decision.status}`}>
+            {STATUS_LABELS[decision.status]}
+          </span>
           <h2>{decision.title}</h2>
         </div>
-        <button className="icon-button" type="button" aria-label="Close decision details" onClick={onClose}>×</button>
+        <button
+          className="icon-button"
+          type="button"
+          aria-label="Close decision details"
+          onClick={onClose}
+        >
+          ×
+        </button>
       </div>
-      {mutationError && <div className="banner banner--error" role="alert">{mutationError}</div>}
+      {mutationError && (
+        <div className="banner banner--error" role="alert">
+          {mutationError}
+        </div>
+      )}
       {showEdit ? (
         <DecisionForm
           initial={{
@@ -537,19 +646,42 @@ function DecisionDetailPanel({
       ) : (
         <>
           <dl className="metadata">
-            <div><dt>Owner</dt><dd>{decision.ownerAccountId}</dd></div>
-            <div><dt>Project</dt><dd>{decision.projectKey ?? 'Site-wide'}</dd></div>
-            <div><dt>Version</dt><dd>{decision.version}</dd></div>
-            <div><dt>Updated</dt><dd>{formatDate(decision.updatedAt)}</dd></div>
+            <div>
+              <dt>Owner</dt>
+              <dd>{decision.ownerAccountId}</dd>
+            </div>
+            <div>
+              <dt>Project</dt>
+              <dd>{decision.projectKey ?? 'Site-wide'}</dd>
+            </div>
+            <div>
+              <dt>Version</dt>
+              <dd>{decision.version}</dd>
+            </div>
+            <div>
+              <dt>Updated</dt>
+              <dd>{formatDate(decision.updatedAt)}</dd>
+            </div>
             {decision.supersededByDecisionId && (
-              <div><dt>Successor</dt><dd>{decision.supersededByDecisionId}</dd></div>
+              <div>
+                <dt>Successor</dt>
+                <dd>{decision.supersededByDecisionId}</dd>
+              </div>
             )}
           </dl>
-          <div className="prose-section"><h3>Description</h3><p>{decision.description}</p></div>
-          <div className="prose-section"><h3>Rationale</h3><p>{decision.rationale}</p></div>
+          <div className="prose-section">
+            <h3>Description</h3>
+            <p>{decision.description}</p>
+          </div>
+          <div className="prose-section">
+            <h3>Rationale</h3>
+            <p>{decision.rationale}</p>
+          </div>
           <div className="button-row">
             {['draft', 'proposed'].includes(decision.status) && (
-              <button className="button button--secondary" type="button" onClick={onStartEdit}>Edit</button>
+              <button className="button button--secondary" type="button" onClick={onStartEdit}>
+                Edit
+              </button>
             )}
             {decision.status === 'approved' && (
               <div className="field">
@@ -564,14 +696,15 @@ function DecisionDetailPanel({
             )}
             {NEXT_STATES[decision.status].map((status) => (
               <button
-                className={status === 'archived' ? 'button button--subtle' : 'button button--primary'}
+                className={
+                  status === 'archived' ? 'button button--subtle' : 'button button--primary'
+                }
                 type="button"
                 disabled={pending || (status === 'superseded' && !successorDecisionId)}
                 key={status}
-                onClick={() => onTransition(
-                  status,
-                  status === 'superseded' ? successorDecisionId : undefined,
-                )}
+                onClick={() =>
+                  onTransition(status, status === 'superseded' ? successorDecisionId : undefined)
+                }
               >
                 Move to {STATUS_LABELS[status]}
               </button>
@@ -586,7 +719,9 @@ function DecisionDetailPanel({
                 {detail.auditEvents.map((event) => (
                   <li key={event.id}>
                     <strong>{event.action.replace('decision.', '')}</strong>
-                    <span>Version {event.decisionVersion} · {formatDate(event.occurredAt)}</span>
+                    <span>
+                      Version {event.decisionVersion} · {formatDate(event.occurredAt)}
+                    </span>
                     <span>Actor {event.actorAccountId}</span>
                   </li>
                 ))}

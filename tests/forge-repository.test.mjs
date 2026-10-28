@@ -92,26 +92,40 @@ class FakeStorage {
           };
           this.lastQuery = state;
           const builder = {
-            sort: (direction) => { state.direction = direction; return builder; },
-            limit: (limit) => { state.limit = limit; return builder; },
-            filters: (filters) => { state.filters = filters; return builder; },
-            cursor: (cursor) => { state.cursor = cursor; return builder; },
+            sort: (direction) => {
+              state.direction = direction;
+              return builder;
+            },
+            limit: (limit) => {
+              state.limit = limit;
+              return builder;
+            },
+            filters: (filters) => {
+              state.filters = filters;
+              return builder;
+            },
+            cursor: (cursor) => {
+              state.cursor = cursor;
+              return builder;
+            },
             getMany: async () => {
               let entries = [...values.entries()];
               const partitionField = INDEX_FIELDS[state.index];
               if (partitionField && state.options?.partition) {
-                entries = entries.filter(([, value]) => (
-                  value[partitionField] === state.options.partition[0]
-                ));
+                entries = entries.filter(
+                  ([, value]) => value[partitionField] === state.options.partition[0],
+                );
               }
               for (const condition of state.filters?.filters?.() ?? []) {
-                entries = entries.filter(([, value]) => (
-                  value[condition.property] === condition.values[0]
-                ));
+                entries = entries.filter(
+                  ([, value]) => value[condition.property] === condition.values[0],
+                );
               }
               const sortField = state.index === 'by-decision-time' ? 'occurredAt' : 'updatedAt';
               entries.sort((left, right) => {
-                const compared = String(left[1][sortField]).localeCompare(String(right[1][sortField]));
+                const compared = String(left[1][sortField]).localeCompare(
+                  String(right[1][sortField]),
+                );
                 return state.direction === 'DESC' ? -compared : compared;
               });
               const offset = state.cursor?.startsWith('cursor_')
@@ -178,7 +192,10 @@ describe('Forge decision repository (simulated SDK)', () => {
     const event = audit(record, { action: 'decision.created' });
 
     const result = await repository.createDecisionWithAudit(
-      'ignored-installation', record, event, mutation(record),
+      'ignored-installation',
+      record,
+      event,
+      mutation(record),
     );
 
     assert.equal(result.duplicate, false);
@@ -220,7 +237,10 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
 
     const retried = await repository.createDecisionWithAudit(
-      'ignored', record, audit(record), request,
+      'ignored',
+      record,
+      audit(record),
+      request,
     );
     assert.equal(retried.duplicate, false);
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'completed');
@@ -256,11 +276,19 @@ describe('Forge decision repository (simulated SDK)', () => {
     });
 
     const saved = await repository.updateDecisionWithAudit(
-      'ignored', updated, audit(updated), 1, updateMutation,
+      'ignored',
+      updated,
+      audit(updated),
+      1,
+      updateMutation,
     );
     storage.entities.get(DECISION_ENTITY).set(current.id, decision({ version: 3, title: 'Later' }));
     const replay = await repository.updateDecisionWithAudit(
-      'ignored', updated, audit(updated), 1, updateMutation,
+      'ignored',
+      updated,
+      audit(updated),
+      1,
+      updateMutation,
     );
     const stale = decision({ version: 4 });
 
@@ -288,7 +316,9 @@ describe('Forge decision repository (simulated SDK)', () => {
     const repository = new ForgeDecisionRepository({ storage });
     storage.entities.get(DECISION_ENTITY).set('matching', decision({ projectKey: 'IMP' }));
     storage.entities.get(DECISION_ENTITY).set('wrong-project', decision({ projectKey: 'OPS' }));
-    storage.entities.get(DECISION_ENTITY).set('wrong-status', decision({ status: 'approved', projectKey: 'IMP' }));
+    storage.entities
+      .get(DECISION_ENTITY)
+      .set('wrong-status', decision({ status: 'approved', projectKey: 'IMP' }));
 
     const page = await repository.listDecisions('ignored', {
       status: 'draft',
@@ -300,7 +330,10 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(storage.lastQuery.index, 'by-status-updated');
     assert.deepEqual(storage.lastQuery.options.partition, ['draft']);
     assert.equal(storage.lastQuery.filters.filters().length, 2);
-    assert.deepEqual(page.values.map((value) => value.projectKey), ['IMP']);
+    assert.deepEqual(
+      page.values.map((value) => value.projectKey),
+      ['IMP'],
+    );
   });
 
   test('retrieves audit histories longer than 100 through opaque cursors', async () => {
@@ -308,11 +341,14 @@ describe('Forge decision repository (simulated SDK)', () => {
     const repository = new ForgeDecisionRepository({ storage });
     const record = decision();
     for (let version = 1; version <= 105; version += 1) {
-      storage.entities.get(AUDIT_ENTITY).set(`audit_${version}`, audit(record, {
-        id: `audit_${version}`,
-        occurredAt: new Date(Date.UTC(2026, 9, 28, 12, 0, version)).toISOString(),
-        decisionVersion: version,
-      }));
+      storage.entities.get(AUDIT_ENTITY).set(
+        `audit_${version}`,
+        audit(record, {
+          id: `audit_${version}`,
+          occurredAt: new Date(Date.UTC(2026, 9, 28, 12, 0, version)).toISOString(),
+          decisionVersion: version,
+        }),
+      );
     }
 
     const first = await repository.listAuditEvents('ignored', record.id, { limit: 50 });

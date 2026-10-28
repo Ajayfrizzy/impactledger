@@ -81,7 +81,11 @@ export class ForgeDecisionRepository extends DecisionRepository {
       : filters.projectKey
         ? { name: 'by-project-updated', partition: [filters.projectKey], consumed: ['projectKey'] }
         : filters.ownerAccountId
-          ? { name: 'by-owner-updated', partition: [filters.ownerAccountId], consumed: ['ownerAccountId'] }
+          ? {
+              name: 'by-owner-updated',
+              partition: [filters.ownerAccountId],
+              consumed: ['ownerAccountId'],
+            }
           : { name: 'by-updated', consumed: [] };
 
     let query = this.storage
@@ -113,13 +117,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     };
   }
 
-  async updateDecisionWithAudit(
-    _installationKey,
-    decision,
-    auditEvent,
-    expectedVersion,
-    mutation,
-  ) {
+  async updateDecisionWithAudit(_installationKey, decision, auditEvent, expectedVersion, mutation) {
     const existing = await this.#reserveMutation(mutation);
     if (existing?.state === 'completed') {
       return { decision: clone(existing.resultDecision), duplicate: true };
@@ -149,7 +147,10 @@ export class ForgeDecisionRepository extends DecisionRepository {
       const current = await this.getDecision(undefined, decision.id);
       if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
       if (current.version !== expectedVersion) {
-        throw new DecisionError('CONFLICT', 'This decision changed. Reload it before trying again.');
+        throw new DecisionError(
+          'CONFLICT',
+          'This decision changed. Reload it before trying again.',
+        );
       }
       throw error;
     }

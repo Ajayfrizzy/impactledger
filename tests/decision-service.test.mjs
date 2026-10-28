@@ -62,9 +62,7 @@ describe('decision validation and identity', () => {
     assert.equal(valid.data.decision.status, 'draft');
     assert.equal(valid.data.decision.version, 1);
 
-    const detail = await service.getDecision(
-      request({ decisionId: valid.data.decision.id }),
-    );
+    const detail = await service.getDecision(request({ decisionId: valid.data.decision.id }));
     assert.equal(detail.ok, true);
     assert.equal(detail.data.auditEvents.length, 1);
     assert.equal(detail.data.auditEvents[0].action, 'decision.created');
@@ -73,9 +71,7 @@ describe('decision validation and identity', () => {
 
   test('rejects unknown, malformed, and oversized input', async () => {
     const { service } = setup();
-    const unknown = await service.createDecision(
-      request({ ...createPayload(), isAdmin: true }),
-    );
+    const unknown = await service.createDecision(request({ ...createPayload(), isAdmin: true }));
     const malformed = await service.createDecision(
       request(createPayload({ projectKey: '../OTHER' })),
     );
@@ -110,9 +106,7 @@ describe('decision validation and identity', () => {
     assert.equal(conflictingReuse.error.code, 'IDEMPOTENCY_CONFLICT');
     assert.equal(first.data.decision.id, second.data.decision.id);
 
-    const detail = await service.getDecision(
-      request({ decisionId: first.data.decision.id }),
-    );
+    const detail = await service.getDecision(request({ decisionId: first.data.decision.id }));
     assert.equal(detail.data.auditEvents.length, 1);
   });
 
@@ -139,9 +133,7 @@ describe('decision authorization and installation isolation', () => {
   test('allows authenticated installation users to read site-wide decisions', async () => {
     const { service } = setup();
     const decision = await create(service);
-    const result = await service.getDecision(
-      request({ decisionId: decision.id }, OTHER_ACTOR),
-    );
+    const result = await service.getDecision(request({ decisionId: decision.id }, OTHER_ACTOR));
 
     assert.equal(result.ok, true);
     assert.equal(result.data.decision.id, decision.id);
@@ -295,12 +287,14 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
       clientRequestId: '20202020-2020-4020-8020-202020202020',
     };
     const first = await service.updateDecision(request(olderRequest));
-    const later = await service.updateDecision(request({
-      decisionId: decision.id,
-      expectedVersion: 2,
-      patch: { title: 'Later accepted update' },
-      clientRequestId: '21212121-2121-4121-8121-212121212121',
-    }));
+    const later = await service.updateDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 2,
+        patch: { title: 'Later accepted update' },
+        clientRequestId: '21212121-2121-4121-8121-212121212121',
+      }),
+    );
     const replay = await service.updateDecision(request(olderRequest));
 
     assert.equal(first.data.decision.version, 2);
@@ -372,49 +366,56 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
     const { service } = setup();
     const predecessor = await create(service);
     const successorResult = await service.createDecision(
-      request(createPayload({
-        title: 'Successor decision',
-        clientRequestId: '12121212-1212-4212-8212-121212121212',
-      })),
+      request(
+        createPayload({
+          title: 'Successor decision',
+          clientRequestId: '12121212-1212-4212-8212-121212121212',
+        }),
+      ),
     );
     const successor = successorResult.data.decision;
     for (const [record, requestIds] of [
-      [predecessor, [
-        '13131313-1313-4313-8313-131313131313',
-        '15151515-1515-4515-8515-151515151515',
-      ]],
-      [successor, [
-        '14141414-1414-4414-8414-141414141414',
-        '16161616-1616-4616-8616-161616161616',
-      ]],
+      [
+        predecessor,
+        ['13131313-1313-4313-8313-131313131313', '15151515-1515-4515-8515-151515151515'],
+      ],
+      [successor, ['14141414-1414-4414-8414-141414141414', '16161616-1616-4616-8616-161616161616']],
     ]) {
-      await service.transitionDecision(request({
-        decisionId: record.id,
-        expectedVersion: 1,
-        status: 'proposed',
-        clientRequestId: requestIds[0],
-      }));
-      await service.transitionDecision(request({
-        decisionId: record.id,
-        expectedVersion: 2,
-        status: 'approved',
-        clientRequestId: requestIds[1],
-      }));
+      await service.transitionDecision(
+        request({
+          decisionId: record.id,
+          expectedVersion: 1,
+          status: 'proposed',
+          clientRequestId: requestIds[0],
+        }),
+      );
+      await service.transitionDecision(
+        request({
+          decisionId: record.id,
+          expectedVersion: 2,
+          status: 'approved',
+          clientRequestId: requestIds[1],
+        }),
+      );
     }
 
-    const missing = await service.transitionDecision(request({
-      decisionId: predecessor.id,
-      expectedVersion: 3,
-      status: 'superseded',
-      clientRequestId: '17171717-1717-4717-8717-171717171717',
-    }));
-    const superseded = await service.transitionDecision(request({
-      decisionId: predecessor.id,
-      expectedVersion: 3,
-      status: 'superseded',
-      successorDecisionId: successor.id,
-      clientRequestId: '18181818-1818-4818-8818-181818181818',
-    }));
+    const missing = await service.transitionDecision(
+      request({
+        decisionId: predecessor.id,
+        expectedVersion: 3,
+        status: 'superseded',
+        clientRequestId: '17171717-1717-4717-8717-171717171717',
+      }),
+    );
+    const superseded = await service.transitionDecision(
+      request({
+        decisionId: predecessor.id,
+        expectedVersion: 3,
+        status: 'superseded',
+        successorDecisionId: successor.id,
+        clientRequestId: '18181818-1818-4818-8818-181818181818',
+      }),
+    );
 
     assert.equal(missing.error.code, 'VALIDATION_ERROR');
     assert.equal(superseded.ok, true);
@@ -425,37 +426,62 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
     const { service } = setup();
     const predecessor = await create(service);
     const successorResult = await service.createDecision(
-      request(createPayload({
-        title: 'Other team successor',
-        clientRequestId: '23232323-2323-4323-8323-232323232323',
-      }), OTHER_ACTOR),
+      request(
+        createPayload({
+          title: 'Other team successor',
+          clientRequestId: '23232323-2323-4323-8323-232323232323',
+        }),
+        OTHER_ACTOR,
+      ),
     );
     const successor = successorResult.data.decision;
     for (const [record, actor, firstId, secondId] of [
-      [predecessor, ACTOR, '24242424-2424-4424-8424-242424242424', '25252525-2525-4525-8525-252525252525'],
-      [successor, OTHER_ACTOR, '26262626-2626-4626-8626-262626262626', '27272727-2727-4727-8727-272727272727'],
+      [
+        predecessor,
+        ACTOR,
+        '24242424-2424-4424-8424-242424242424',
+        '25252525-2525-4525-8525-252525252525',
+      ],
+      [
+        successor,
+        OTHER_ACTOR,
+        '26262626-2626-4626-8626-262626262626',
+        '27272727-2727-4727-8727-272727272727',
+      ],
     ]) {
-      await service.transitionDecision(request({
-        decisionId: record.id,
-        expectedVersion: 1,
-        status: 'proposed',
-        clientRequestId: firstId,
-      }, actor));
-      await service.transitionDecision(request({
-        decisionId: record.id,
-        expectedVersion: 2,
-        status: 'approved',
-        clientRequestId: secondId,
-      }, actor));
+      await service.transitionDecision(
+        request(
+          {
+            decisionId: record.id,
+            expectedVersion: 1,
+            status: 'proposed',
+            clientRequestId: firstId,
+          },
+          actor,
+        ),
+      );
+      await service.transitionDecision(
+        request(
+          {
+            decisionId: record.id,
+            expectedVersion: 2,
+            status: 'approved',
+            clientRequestId: secondId,
+          },
+          actor,
+        ),
+      );
     }
 
-    const result = await service.transitionDecision(request({
-      decisionId: predecessor.id,
-      expectedVersion: 3,
-      status: 'superseded',
-      successorDecisionId: successor.id,
-      clientRequestId: '28282828-2828-4828-8828-282828282828',
-    }));
+    const result = await service.transitionDecision(
+      request({
+        decisionId: predecessor.id,
+        expectedVersion: 3,
+        status: 'superseded',
+        successorDecisionId: successor.id,
+        clientRequestId: '28282828-2828-4828-8828-282828282828',
+      }),
+    );
 
     assert.equal(result.error.code, 'FORBIDDEN');
   });
@@ -529,25 +555,31 @@ describe('decision list pagination and filtering', () => {
   test('paginates audit history and maps page failures safely', async () => {
     const { repository, service } = setup();
     const decision = await create(service);
-    await service.transitionDecision(request({
-      decisionId: decision.id,
-      expectedVersion: 1,
-      status: 'proposed',
-      clientRequestId: '29292929-2929-4929-8929-292929292929',
-    }));
-    await service.transitionDecision(request({
-      decisionId: decision.id,
-      expectedVersion: 2,
-      status: 'approved',
-      clientRequestId: '30303030-3030-4030-8030-303030303030',
-    }));
+    await service.transitionDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 1,
+        status: 'proposed',
+        clientRequestId: '29292929-2929-4929-8929-292929292929',
+      }),
+    );
+    await service.transitionDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 2,
+        status: 'approved',
+        clientRequestId: '30303030-3030-4030-8030-303030303030',
+      }),
+    );
 
     const first = await service.listDecisionAudit(request({ decisionId: decision.id, limit: 2 }));
-    const second = await service.listDecisionAudit(request({
-      decisionId: decision.id,
-      cursor: first.data.nextCursor,
-      limit: 2,
-    }));
+    const second = await service.listDecisionAudit(
+      request({
+        decisionId: decision.id,
+        cursor: first.data.nextCursor,
+        limit: 2,
+      }),
+    );
     repository.failNextOperation = true;
     const failed = await service.listDecisionAudit(request({ decisionId: decision.id, limit: 2 }));
 

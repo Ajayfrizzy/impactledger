@@ -44,9 +44,14 @@ function resolverMock({ list = [decision] }: { list?: Decision[] } = {}) {
   mockedInvoke.mockImplementation((resolver) => {
     if (resolver === 'listDecisions') return Promise.resolve(success({ values: list }));
     if (resolver === 'getDecision') return Promise.resolve(success(detail));
-    if (resolver === 'createDecision') return Promise.resolve(success({ decision, duplicate: false }));
-    if (resolver === 'updateDecision') return Promise.resolve(success({ decision: { ...decision, version: 2 }, duplicate: false }));
-    if (resolver === 'transitionDecision') return Promise.resolve(success({ decision: { ...decision, status: 'proposed', version: 2 }, duplicate: false }));
+    if (resolver === 'createDecision')
+      return Promise.resolve(success({ decision, duplicate: false }));
+    if (resolver === 'updateDecision')
+      return Promise.resolve(success({ decision: { ...decision, version: 2 }, duplicate: false }));
+    if (resolver === 'transitionDecision')
+      return Promise.resolve(
+        success({ decision: { ...decision, status: 'proposed', version: 2 }, duplicate: false }),
+      );
     throw new Error(`Unexpected resolver: ${resolver}`);
   });
 }
@@ -54,7 +59,9 @@ function resolverMock({ list = [decision] }: { list?: Decision[] } = {}) {
 describe('Decision register', () => {
   beforeEach(() => {
     mockedInvoke.mockReset();
-    vi.spyOn(globalThis.crypto, 'randomUUID').mockReturnValue('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    vi.spyOn(globalThis.crypto, 'randomUUID').mockReturnValue(
+      'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    );
   });
 
   afterEach(() => cleanup());
@@ -109,7 +116,9 @@ describe('Decision register', () => {
     mockedInvoke.mockImplementation((resolver) => {
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [] }));
       if (resolver === 'createDecision') {
-        return new Promise((resolve) => { resolveCreate = resolve; });
+        return new Promise((resolve) => {
+          resolveCreate = resolve;
+        });
       }
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       throw new Error(`Unexpected resolver: ${resolver}`);
@@ -118,16 +127,22 @@ describe('Decision register', () => {
     await screen.findByRole('heading', { name: 'No decisions yet' });
     fireEvent.click(screen.getAllByRole('button', { name: 'Create decision' })[0]);
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: decision.title } });
-    fireEvent.change(screen.getByLabelText('Description'), { target: { value: decision.description } });
+    fireEvent.change(screen.getByLabelText('Description'), {
+      target: { value: decision.description },
+    });
     fireEvent.change(screen.getByLabelText('Rationale'), { target: { value: decision.rationale } });
     fireEvent.change(screen.getByLabelText(/Jira project key/), { target: { value: 'imp' } });
 
-    const createPanel = screen.getByRole('heading', { name: 'Create a decision' }).closest('section')!;
+    const createPanel = screen
+      .getByRole('heading', { name: 'Create a decision' })
+      .closest('section')!;
     const submit = within(createPanel).getByRole('button', { name: 'Create decision' });
     fireEvent.click(submit);
     await waitFor(() => expect(submit).toBeDisabled());
     fireEvent.click(submit);
-    expect(mockedInvoke.mock.calls.filter(([resolver]) => resolver === 'createDecision')).toHaveLength(1);
+    expect(
+      mockedInvoke.mock.calls.filter(([resolver]) => resolver === 'createDecision'),
+    ).toHaveLength(1);
 
     expect(mockedInvoke).toHaveBeenCalledWith('createDecision', {
       title: decision.title,
@@ -155,10 +170,14 @@ describe('Decision register', () => {
     render(<App />);
     await screen.findByRole('heading', { name: 'No decisions yet' });
     fireEvent.click(screen.getAllByRole('button', { name: 'Create decision' })[0]);
-    const createPanel = screen.getByRole('heading', { name: 'Create a decision' }).closest('section')!;
+    const createPanel = screen
+      .getByRole('heading', { name: 'Create a decision' })
+      .closest('section')!;
     fireEvent.click(within(createPanel).getByRole('button', { name: 'Create decision' }));
 
-    expect(await screen.findByText('Must contain between 1 and 120 characters.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Must contain between 1 and 120 characters.'),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText('Title')).toHaveAttribute('aria-invalid', 'true');
   });
 
@@ -169,26 +188,31 @@ describe('Decision register', () => {
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Move to Proposed' }));
 
-    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('transitionDecision', {
-      decisionId: decision.id,
-      expectedVersion: 1,
-      status: 'proposed',
-      clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-    }));
+    await waitFor(() =>
+      expect(mockedInvoke).toHaveBeenCalledWith('transitionDecision', {
+        decisionId: decision.id,
+        expectedVersion: 1,
+        status: 'proposed',
+        clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      }),
+    );
   });
 
   it('requires and submits an approved successor when superseding', async () => {
     const approvedDecision = { ...decision, status: 'approved' as const, version: 3 };
     mockedInvoke.mockImplementation((resolver) => {
-      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [approvedDecision] }));
+      if (resolver === 'listDecisions')
+        return Promise.resolve(success({ values: [approvedDecision] }));
       if (resolver === 'getDecision') {
         return Promise.resolve(success({ ...detail, decision: approvedDecision }));
       }
       if (resolver === 'transitionDecision') {
-        return Promise.resolve(success({
-          decision: { ...approvedDecision, status: 'superseded', version: 4 },
-          duplicate: false,
-        }));
+        return Promise.resolve(
+          success({
+            decision: { ...approvedDecision, status: 'superseded', version: 4 },
+            duplicate: false,
+          }),
+        );
       }
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
@@ -203,13 +227,15 @@ describe('Decision register', () => {
     });
     fireEvent.click(supersede);
 
-    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('transitionDecision', {
-      decisionId: approvedDecision.id,
-      expectedVersion: 3,
-      status: 'superseded',
-      successorDecisionId: 'decision_22222222222222222222222222222222',
-      clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-    }));
+    await waitFor(() =>
+      expect(mockedInvoke).toHaveBeenCalledWith('transitionDecision', {
+        decisionId: approvedDecision.id,
+        expectedVersion: 3,
+        status: 'superseded',
+        successorDecisionId: 'decision_22222222222222222222222222222222',
+        clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      }),
+    );
   });
 
   it('loads older audit pages and surfaces pagination failures', async () => {
@@ -222,14 +248,18 @@ describe('Decision register', () => {
       if (resolver === 'listDecisionAudit') {
         auditCalls += 1;
         if (auditCalls === 1) {
-          return Promise.resolve(success({
-            values: [{
-              ...detail.auditEvents[0],
-              id: 'audit_22222222222222222222222222222222',
-              decisionVersion: 0,
-            }],
-            nextCursor: 'audit-page-3',
-          }));
+          return Promise.resolve(
+            success({
+              values: [
+                {
+                  ...detail.auditEvents[0],
+                  id: 'audit_22222222222222222222222222222222',
+                  decisionVersion: 0,
+                },
+              ],
+              nextCursor: 'audit-page-3',
+            }),
+          );
         }
         return Promise.resolve({
           ok: false,
@@ -243,11 +273,13 @@ describe('Decision register', () => {
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Load older events' }));
 
-    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('listDecisionAudit', {
-      decisionId: decision.id,
-      cursor: 'audit-page-2',
-      limit: 50,
-    }));
+    await waitFor(() =>
+      expect(mockedInvoke).toHaveBeenCalledWith('listDecisionAudit', {
+        decisionId: decision.id,
+        cursor: 'audit-page-2',
+        limit: 50,
+      }),
+    );
     expect(await screen.findByText(/Version 0/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Load older events' }));

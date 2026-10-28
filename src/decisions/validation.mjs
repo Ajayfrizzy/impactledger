@@ -17,7 +17,8 @@ export const ALLOWED_TRANSITIONS = Object.freeze({
 });
 
 const ID_PATTERN = /^decision_[a-f0-9]{32}$/;
-const REQUEST_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const REQUEST_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const PROJECT_KEY_PATTERN = /^[A-Z][A-Z0-9_]{1,19}$/;
 
 function fail(fieldErrors) {
@@ -58,7 +59,9 @@ export function optionalProjectKey(value) {
   }
 
   if (typeof value !== 'string' || !PROJECT_KEY_PATTERN.test(value.trim().toUpperCase())) {
-    fail({ projectKey: 'Use a Jira project key containing 2–20 letters, numbers, or underscores.' });
+    fail({
+      projectKey: 'Use a Jira project key containing 2–20 letters, numbers, or underscores.',
+    });
   }
 
   return value.trim().toUpperCase();

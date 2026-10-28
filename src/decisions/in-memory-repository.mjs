@@ -103,8 +103,13 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     const matching = [...this.#store(installationKey).decisions.values()]
       .filter((decision) => !filters.status || decision.status === filters.status)
       .filter((decision) => !filters.projectKey || decision.projectKey === filters.projectKey)
-      .filter((decision) => !filters.ownerAccountId || decision.ownerAccountId === filters.ownerAccountId)
-      .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id));
+      .filter(
+        (decision) => !filters.ownerAccountId || decision.ownerAccountId === filters.ownerAccountId,
+      )
+      .sort(
+        (left, right) =>
+          right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id),
+      );
     const values = matching.slice(offset, offset + filters.limit).map(clone);
     const nextOffset = offset + values.length;
     return {
@@ -113,13 +118,7 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     };
   }
 
-  async updateDecisionWithAudit(
-    installationKey,
-    decision,
-    auditEvent,
-    expectedVersion,
-    mutation,
-  ) {
+  async updateDecisionWithAudit(installationKey, decision, auditEvent, expectedVersion, mutation) {
     this.#checkFailure();
     const store = this.#store(installationKey);
     const existing = this.#reserve(store, mutation);

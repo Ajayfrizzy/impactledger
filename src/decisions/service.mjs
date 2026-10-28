@@ -253,7 +253,9 @@ export function createDecisionService({
           ...(patch.rationale !== undefined
             ? { rationale: boundedText(patch.rationale, 'rationale', { max: 5000 }) }
             : {}),
-          ...(patch.projectKey !== undefined ? { projectKey: optionalProjectKey(patch.projectKey) } : {}),
+          ...(patch.projectKey !== undefined
+            ? { projectKey: optionalProjectKey(patch.projectKey) }
+            : {}),
         };
         const requestFingerprint = mutationFingerprint({
           operation: 'update',
@@ -277,10 +279,7 @@ export function createDecisionService({
             'Approved, superseded, and archived decision content is immutable.',
           );
         }
-        if (
-          normalizedPatch.projectKey &&
-          normalizedPatch.projectKey !== current.projectKey
-        ) {
+        if (normalizedPatch.projectKey && normalizedPatch.projectKey !== current.projectKey) {
           await projectAuthorizer.requireBrowsePermission(normalizedPatch.projectKey);
         }
         const changes = Object.fromEntries(
