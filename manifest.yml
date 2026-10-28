@@ -1,0 +1,19 @@
+modules:
+  jira:globalPage:
+    - key: impactledger-hello-world-page
+      resource: main
+      resolver:
+        function: resolver
+      title: impactledger
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/hello-world/build
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f
