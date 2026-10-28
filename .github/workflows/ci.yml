@@ -50,10 +50,6 @@ jobs:
           npm test
           npm run build
 
-      # Forge recommends pinning the CLI major in CI. Lint does not deploy or
-      # install the app and should not require Atlassian credentials.
-      - name: Validate Forge app
-        run: |
-          npm install --global @forge/cli@15
-          forge settings set usage-analytics false
-          forge lint
+      # Forge CLI 15 requires an Atlassian login even for `forge lint`.
+      # Keep that check in the local review gate rather than placing Forge
+      # credentials in this otherwise credential-free pull-request workflow.
