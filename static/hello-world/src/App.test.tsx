@@ -1,6 +1,6 @@
 import { invoke } from '@forge/bridge';
-import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
 
@@ -15,16 +15,22 @@ describe('App', () => {
     mockedInvoke.mockReset();
   });
 
+  afterEach(() => {
+    cleanup();
+  });
+
   it('invokes the existing resolver contract and displays its response', async () => {
     mockedInvoke.mockResolvedValue('Hello world!');
 
     render(<App />);
 
-    expect(screen.getByText('Loading…')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Application smoke test' })).toBeInTheDocument();
+    expect(screen.getByText('Ready')).toBeInTheDocument();
+    expect(screen.getByText('Checking resolver…')).toBeInTheDocument();
     expect(mockedInvoke).toHaveBeenCalledWith('getText', {
       example: 'my-invoke-variable',
     });
-    expect(await screen.findByText('Hello world!')).toBeInTheDocument();
+    expect(await screen.findByText('Connected — Hello world!')).toBeInTheDocument();
   });
 
   it('shows a safe message if the resolver rejects', async () => {
@@ -32,8 +38,9 @@ describe('App', () => {
 
     render(<App />);
 
+    expect(screen.getByText('Ready')).toBeInTheDocument();
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'ImpactLedger could not load. Please try again.',
+      'Unavailable — the resolver could not be reached.',
     );
   });
 });

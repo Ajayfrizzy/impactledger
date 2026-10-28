@@ -3,9 +3,16 @@ import { useEffect, useState } from 'react';
 
 const GET_TEXT_RESOLVER = 'getText';
 
+type BackendStatus =
+  | { state: 'checking'; message: string }
+  | { state: 'connected'; message: string }
+  | { state: 'error'; message: string };
+
 export default function App() {
-  const [message, setMessage] = useState<string>();
-  const [error, setError] = useState<string>();
+  const [backendStatus, setBackendStatus] = useState<BackendStatus>({
+    state: 'checking',
+    message: 'Checking resolver…',
+  });
 
   useEffect(() => {
     let isMounted = true;
@@ -23,12 +30,23 @@ export default function App() {
             typeof response === 'object' && response !== null && 'body' in response
               ? response.body
               : response;
-          setMessage(responseBody);
+
+          if (typeof responseBody !== 'string') {
+            throw new Error('The resolver returned an unexpected response.');
+          }
+
+          setBackendStatus({
+            state: 'connected',
+            message: `Connected — ${responseBody}`,
+          });
         }
       })
       .catch(() => {
         if (isMounted) {
-          setError('ImpactLedger could not load. Please try again.');
+          setBackendStatus({
+            state: 'error',
+            message: 'Unavailable — the resolver could not be reached.',
+          });
         }
       });
 
@@ -41,8 +59,35 @@ export default function App() {
     <main className="app-shell">
       <section className="status-card" aria-live="polite">
         <p className="eyebrow">ImpactLedger</p>
-        <h1>Forge app foundation</h1>
-        {error ? <p role="alert">{error}</p> : <p>{message ?? 'Loading…'}</p>}
+        <h1>Application smoke test</h1>
+        <p className="summary">
+          This panel confirms that the Custom UI frontend loaded inside Jira and can contact
+          its Forge resolver.
+        </p>
+
+        <dl className="status-list">
+          <div className="status-row">
+            <dt>Application</dt>
+            <dd>ImpactLedger</dd>
+          </div>
+          <div className="status-row">
+            <dt>Frontend</dt>
+            <dd>
+              <span className="status-indicator status-indicator--ready" aria-hidden="true" />
+              Ready
+            </dd>
+          </div>
+          <div className="status-row">
+            <dt>Backend resolver</dt>
+            <dd role={backendStatus.state === 'error' ? 'alert' : undefined}>
+              <span
+                className={`status-indicator status-indicator--${backendStatus.state}`}
+                aria-hidden="true"
+              />
+              {backendStatus.message}
+            </dd>
+          </div>
+        </dl>
       </section>
     </main>
   );
