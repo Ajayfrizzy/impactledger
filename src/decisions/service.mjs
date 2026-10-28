@@ -40,9 +40,14 @@ function stableId(prefix, ...parts) {
   return `${prefix}_${createHash('sha256').update(parts.join('\u001f')).digest('hex').slice(0, 32)}`;
 }
 
+function mutationFingerprint(value) {
+  return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+}
+
 function publicDecision(decision) {
   const result = { ...decision };
   delete result.lastRequestId;
+  delete result.lastRequestFingerprint;
   return result;
 }
 
@@ -67,7 +72,15 @@ function requireMutationAccess(decision, actorAccountId) {
   }
 }
 
-export function createDecisionService({ repository, now = () => new Date().toISOString() }) {
+export function createDecisionService({
+  repository,
+  projectAuthorizer,
+  now = () => new Date().toISOString(),
+}) {
+  if (!projectAuthorizer) {
+    throw new Error('A server-side Jira project authorizer is required.');
+  }
+
   return {
     createDecision(request) {
       return toResolverResult(async () => {
@@ -82,12 +95,17 @@ export function createDecisionService({ repository, now = () => new Date().toISO
         ]);
         const clientRequestId = requestId(input.clientRequestId);
         const timestamp = now();
-        const decision = {
-          id: stableId('decision', actorAccountId, clientRequestId),
+        const projectKey = optionalProjectKey(input.projectKey);
+        const normalized = {
           title: boundedText(input.title, 'title', { max: 120 }),
           description: boundedText(input.description, 'description', { max: 5000 }),
           rationale: boundedText(input.rationale, 'rationale', { max: 5000 }),
-          ...(optionalProjectKey(input.projectKey) ? { projectKey: optionalProjectKey(input.projectKey) } : {}),
+          ...(projectKey ? { projectKey } : {}),
+        };
+        await projectAuthorizer.requireBrowsePermission(projectKey);
+        const decision = {
+          id: stableId('decision', actorAccountId, clientRequestId),
+          ...normalized,
           status: 'draft',
           ownerAccountId: actorAccountId,
           createdByAccountId: actorAccountId,
@@ -95,6 +113,11 @@ export function createDecisionService({ repository, now = () => new Date().toISO
           createdAt: timestamp,
           updatedAt: timestamp,
           lastRequestId: clientRequestId,
+          lastRequestFingerprint: mutationFingerprint({
+            operation: 'create',
+            actorAccountId,
+            ...normalized,
+          }),
         };
         const event = auditEvent({
           decision,
@@ -166,9 +189,6 @@ export function createDecisionService({ repository, now = () => new Date().toISO
           throw new DecisionError('NOT_FOUND', 'Decision not found.');
         }
         requireMutationAccess(current, actorAccountId);
-        if (current.lastRequestId === clientRequestId) {
-          return { decision: publicDecision(current), duplicate: true };
-        }
         if (!['draft', 'proposed'].includes(current.status)) {
           throw new DecisionError(
             'INVALID_TRANSITION',
@@ -188,6 +208,24 @@ export function createDecisionService({ repository, now = () => new Date().toISO
             : {}),
           ...(patch.projectKey !== undefined ? { projectKey: optionalProjectKey(patch.projectKey) } : {}),
         };
+        const requestFingerprint = mutationFingerprint({
+          operation: 'update',
+          decisionId: id,
+          expectedVersion: version,
+          patch: normalizedPatch,
+        });
+        if (current.lastRequestId === clientRequestId) {
+          if (current.lastRequestFingerprint !== requestFingerprint) {
+            throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+          }
+          return { decision: publicDecision(current), duplicate: true };
+        }
+        if (
+          normalizedPatch.projectKey &&
+          normalizedPatch.projectKey !== current.projectKey
+        ) {
+          await projectAuthorizer.requireBrowsePermission(normalizedPatch.projectKey);
+        }
         const changes = Object.fromEntries(
           Object.entries(normalizedPatch)
             .filter(([field, value]) => current[field] !== value)
@@ -206,6 +244,7 @@ export function createDecisionService({ repository, now = () => new Date().toISO
           version: current.version + 1,
           updatedAt: timestamp,
           lastRequestId: clientRequestId,
+          lastRequestFingerprint: requestFingerprint,
         };
         if (
           Object.hasOwn(normalizedPatch, 'projectKey') &&
@@ -235,7 +274,13 @@ export function createDecisionService({ repository, now = () => new Date().toISO
       return toResolverResult(async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
-        rejectUnknownFields(input, ['decisionId', 'expectedVersion', 'status', 'clientRequestId']);
+        rejectUnknownFields(input, [
+          'decisionId',
+          'expectedVersion',
+          'status',
+          'successorDecisionId',
+          'clientRequestId',
+        ]);
         const id = decisionId(input.decisionId);
         const version = expectedVersion(input.expectedVersion);
         const nextStatus = decisionStatus(input.status);
@@ -245,7 +290,21 @@ export function createDecisionService({ repository, now = () => new Date().toISO
           throw new DecisionError('NOT_FOUND', 'Decision not found.');
         }
         requireMutationAccess(current, actorAccountId);
+        const requestedSuccessorId =
+          input.successorDecisionId === undefined
+            ? undefined
+            : decisionId(input.successorDecisionId);
+        const requestFingerprint = mutationFingerprint({
+          operation: 'transition',
+          decisionId: id,
+          expectedVersion: version,
+          status: nextStatus,
+          ...(requestedSuccessorId ? { successorDecisionId: requestedSuccessorId } : {}),
+        });
         if (current.lastRequestId === clientRequestId) {
+          if (current.lastRequestFingerprint !== requestFingerprint) {
+            throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+          }
           return { decision: publicDecision(current), duplicate: true };
         }
         if (!ALLOWED_TRANSITIONS[current.status].includes(nextStatus)) {
@@ -254,20 +313,63 @@ export function createDecisionService({ repository, now = () => new Date().toISO
             `A ${current.status} decision cannot transition to ${nextStatus}.`,
           );
         }
+        let successor;
+        if (nextStatus === 'superseded') {
+          if (input.successorDecisionId === undefined) {
+            throw new DecisionError('VALIDATION_ERROR', 'Check the highlighted fields.', {
+              fieldErrors: {
+                successorDecisionId: 'An approved successor decision is required.',
+              },
+            });
+          }
+          const successorId = requestedSuccessorId;
+          if (successorId === current.id) {
+            throw new DecisionError('VALIDATION_ERROR', 'Check the highlighted fields.', {
+              fieldErrors: { successorDecisionId: 'A decision cannot supersede itself.' },
+            });
+          }
+          successor = await repository.getDecision(installationKey, successorId);
+          if (!successor || successor.status !== 'approved') {
+            throw new DecisionError('VALIDATION_ERROR', 'Check the highlighted fields.', {
+              fieldErrors: {
+                successorDecisionId: 'Choose an approved decision in this installation.',
+              },
+            });
+          }
+          requireMutationAccess(successor, actorAccountId);
+        } else if (input.successorDecisionId !== undefined) {
+          throw new DecisionError('VALIDATION_ERROR', 'Check the highlighted fields.', {
+            fieldErrors: {
+              successorDecisionId: 'A successor is only valid when superseding a decision.',
+            },
+          });
+        }
         const timestamp = now();
         const updated = {
           ...current,
           status: nextStatus,
+          ...(successor ? { supersededByDecisionId: successor.id } : {}),
           version: current.version + 1,
           updatedAt: timestamp,
           lastRequestId: clientRequestId,
+          lastRequestFingerprint: requestFingerprint,
         };
         const event = auditEvent({
           decision: updated,
           action: 'decision.transitioned',
           actorAccountId,
           occurredAt: timestamp,
-          changes: { status: { from: current.status, to: nextStatus } },
+          changes: {
+            status: { from: current.status, to: nextStatus },
+            ...(successor
+              ? {
+                  supersededByDecisionId: {
+                    from: '(unset)',
+                    to: successor.id,
+                  },
+                }
+              : {}),
+          },
         });
         const stored = await repository.updateDecisionWithAudit(
           installationKey,

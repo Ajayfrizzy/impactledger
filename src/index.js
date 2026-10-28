@@ -1,5 +1,6 @@
 import Resolver from '@forge/resolver';
-import { StorageUnavailableRepository } from './decisions/repository.mjs';
+import { ForgeDecisionRepository } from './decisions/forge-repository.mjs';
+import { JiraProjectAuthorizer } from './decisions/project-authorizer.mjs';
 import { createDecisionService } from './decisions/service.mjs';
 import { getText } from './get-text.mjs';
 
@@ -10,12 +11,9 @@ const resolver = new Resolver();
 // contract can be verified locally without emulating the Forge runtime.
 resolver.define('getText', getText);
 
-// Persistent storage is deliberately not configured until the project's
-// zero-out-of-pocket billing gate is resolved. Registering the complete,
-// secure resolver contract now lets the Custom UI render a clear service state
-// instead of silently substituting process-local data that Forge cannot retain.
 const decisionService = createDecisionService({
-  repository: new StorageUnavailableRepository(),
+  repository: new ForgeDecisionRepository(),
+  projectAuthorizer: new JiraProjectAuthorizer(),
 });
 
 resolver.define('createDecision', (request) => decisionService.createDecision(request));

@@ -1,6 +1,10 @@
 import { DecisionError } from './errors.mjs';
+import { DecisionRepository } from './repository-contract.mjs';
 
-export class StorageUnavailableRepository {
+export class StorageUnavailableRepository extends DecisionRepository {
+  constructor() {
+    super();
+  }
   async createDecisionWithAudit() {
     this.#unavailable();
   }

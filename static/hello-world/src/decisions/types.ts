@@ -12,6 +12,7 @@ export interface Decision {
   version: number;
   createdAt: string;
   updatedAt: string;
+  supersededByDecisionId?: string;
 }
 
 export interface AuditEvent {

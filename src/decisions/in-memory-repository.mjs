@@ -1,12 +1,17 @@
 import { DecisionError } from './errors.mjs';
+import { DecisionRepository } from './repository-contract.mjs';
 
 function clone(value) {
   return structuredClone(value);
 }
 
-export class InMemoryDecisionRepository {
+export class InMemoryDecisionRepository extends DecisionRepository {
   #installations = new Map();
   failNextOperation = false;
+
+  constructor() {
+    super();
+  }
 
   #store(installationKey) {
     if (!this.#installations.has(installationKey)) {
@@ -31,6 +36,9 @@ export class InMemoryDecisionRepository {
     const store = this.#store(installationKey);
     const existing = store.decisions.get(decision.id);
     if (existing) {
+      if (existing.lastRequestFingerprint !== decision.lastRequestFingerprint) {
+        throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+      }
       return { decision: clone(existing), duplicate: true };
     }
 
@@ -70,6 +78,9 @@ export class InMemoryDecisionRepository {
       throw new DecisionError('NOT_FOUND', 'Decision not found.');
     }
     if (current.lastRequestId === requestId) {
+      if (current.lastRequestFingerprint !== decision.lastRequestFingerprint) {
+        throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
+      }
       return { decision: clone(current), duplicate: true };
     }
     if (current.version !== expectedVersion) {

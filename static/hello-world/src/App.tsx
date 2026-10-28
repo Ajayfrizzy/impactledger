@@ -298,7 +298,7 @@ export default function App() {
     }
   }
 
-  async function transition(status: DecisionStatus) {
+  async function transition(status: DecisionStatus, successorDecisionId?: string) {
     if (detailState.state !== 'ready') return;
     setPending(true);
     setMutationError(undefined);
@@ -307,6 +307,7 @@ export default function App() {
         decisionId: detailState.detail.decision.id,
         expectedVersion: detailState.detail.decision.version,
         status,
+        ...(successorDecisionId ? { successorDecisionId } : {}),
         clientRequestId: newRequestId(),
       });
       setNotice(`Decision moved to ${STATUS_LABELS[status]}.`);
@@ -448,7 +449,7 @@ export default function App() {
               onStartEdit={() => { setShowEdit(true); setFieldErrors({}); }}
               onCancelEdit={() => setShowEdit(false)}
               onUpdate={updateDecision}
-              onTransition={(status) => void transition(status)}
+              onTransition={(status, successorDecisionId) => void transition(status, successorDecisionId)}
             />
           )}
         </aside>
@@ -478,9 +479,10 @@ function DecisionDetailPanel({
   onStartEdit: () => void;
   onCancelEdit: () => void;
   onUpdate: (values: DecisionFormValues) => void;
-  onTransition: (status: DecisionStatus) => void;
+  onTransition: (status: DecisionStatus, successorDecisionId?: string) => void;
 }) {
   const decision = detail.decision;
+  const [successorDecisionId, setSuccessorDecisionId] = useState('');
   return (
     <section className="detail-panel">
       <div className="detail-heading">
@@ -512,6 +514,9 @@ function DecisionDetailPanel({
             <div><dt>Project</dt><dd>{decision.projectKey ?? 'Site-wide'}</dd></div>
             <div><dt>Version</dt><dd>{decision.version}</dd></div>
             <div><dt>Updated</dt><dd>{formatDate(decision.updatedAt)}</dd></div>
+            {decision.supersededByDecisionId && (
+              <div><dt>Successor</dt><dd>{decision.supersededByDecisionId}</dd></div>
+            )}
           </dl>
           <div className="prose-section"><h3>Description</h3><p>{decision.description}</p></div>
           <div className="prose-section"><h3>Rationale</h3><p>{decision.rationale}</p></div>
@@ -519,13 +524,27 @@ function DecisionDetailPanel({
             {['draft', 'proposed'].includes(decision.status) && (
               <button className="button button--secondary" type="button" onClick={onStartEdit}>Edit</button>
             )}
+            {decision.status === 'approved' && (
+              <div className="field">
+                <label htmlFor="successor-decision">Approved successor decision ID</label>
+                <input
+                  id="successor-decision"
+                  value={successorDecisionId}
+                  placeholder="decision_…"
+                  onChange={(event) => setSuccessorDecisionId(event.target.value.trim())}
+                />
+              </div>
+            )}
             {NEXT_STATES[decision.status].map((status) => (
               <button
                 className={status === 'archived' ? 'button button--subtle' : 'button button--primary'}
                 type="button"
-                disabled={pending}
+                disabled={pending || (status === 'superseded' && !successorDecisionId)}
                 key={status}
-                onClick={() => onTransition(status)}
+                onClick={() => onTransition(
+                  status,
+                  status === 'superseded' ? successorDecisionId : undefined,
+                )}
               >
                 Move to {STATUS_LABELS[status]}
               </button>

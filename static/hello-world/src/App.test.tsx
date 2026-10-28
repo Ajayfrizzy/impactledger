@@ -176,4 +176,39 @@ describe('Decision register', () => {
       clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     }));
   });
+
+  it('requires and submits an approved successor when superseding', async () => {
+    const approvedDecision = { ...decision, status: 'approved' as const, version: 3 };
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [approvedDecision] }));
+      if (resolver === 'getDecision') {
+        return Promise.resolve(success({ ...detail, decision: approvedDecision }));
+      }
+      if (resolver === 'transitionDecision') {
+        return Promise.resolve(success({
+          decision: { ...approvedDecision, status: 'superseded', version: 4 },
+          duplicate: false,
+        }));
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: approvedDecision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    const supersede = await screen.findByRole('button', { name: 'Move to Superseded' });
+    expect(supersede).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText('Approved successor decision ID'), {
+      target: { value: 'decision_22222222222222222222222222222222' },
+    });
+    fireEvent.click(supersede);
+
+    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('transitionDecision', {
+      decisionId: approvedDecision.id,
+      expectedVersion: 3,
+      status: 'superseded',
+      successorDecisionId: 'decision_22222222222222222222222222222222',
+      clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    }));
+  });
 });

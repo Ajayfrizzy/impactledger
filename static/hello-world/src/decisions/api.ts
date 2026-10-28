@@ -79,6 +79,7 @@ export const decisionApi = {
     decisionId: string;
     expectedVersion: number;
     status: DecisionStatus;
+    successorDecisionId?: string;
     clientRequestId: string;
   }) {
     return call<MutationResult>('transitionDecision', input);

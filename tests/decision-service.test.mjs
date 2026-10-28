@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
 import { InMemoryDecisionRepository } from '../src/decisions/in-memory-repository.mjs';
+import { DecisionError } from '../src/decisions/errors.mjs';
 import { StorageUnavailableRepository } from '../src/decisions/repository.mjs';
+import { AllowProjectAuthorizer } from '../src/decisions/project-authorizer.mjs';
 import { createDecisionService } from '../src/decisions/service.mjs';
 
 const ACTOR = 'account-owner';
@@ -31,6 +33,7 @@ function setup() {
   let time = 0;
   const service = createDecisionService({
     repository,
+    projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => `2026-10-28T12:00:0${time++}.000Z`,
   });
   return { repository, service };
@@ -97,16 +100,38 @@ describe('decision validation and identity', () => {
     const { service } = setup();
     const first = await service.createDecision(request(createPayload()));
     const second = await service.createDecision(request(createPayload()));
+    const conflictingReuse = await service.createDecision(
+      request(createPayload({ title: 'Different request payload' })),
+    );
 
     assert.equal(first.ok, true);
     assert.equal(second.ok, true);
     assert.equal(second.data.duplicate, true);
+    assert.equal(conflictingReuse.error.code, 'IDEMPOTENCY_CONFLICT');
     assert.equal(first.data.decision.id, second.data.decision.id);
 
     const detail = await service.getDecision(
       request({ decisionId: first.data.decision.id }),
     );
     assert.equal(detail.data.auditEvents.length, 1);
+  });
+
+  test('fails closed when the user cannot browse an associated Jira project', async () => {
+    const repository = new InMemoryDecisionRepository();
+    const service = createDecisionService({
+      repository,
+      projectAuthorizer: {
+        async requireBrowsePermission() {
+          throw new DecisionError('FORBIDDEN', 'Project access denied.');
+        },
+      },
+    });
+
+    const result = await service.createDecision(request(createPayload()));
+
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, 'FORBIDDEN');
+    assert.equal(await repository.getDecision(INSTALLATION, 'decision_missing'), undefined);
   });
 });
 
@@ -243,6 +268,9 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
     };
     const first = await service.updateDecision(request(mutation));
     const duplicate = await service.updateDecision(request(mutation));
+    const conflictingReuse = await service.updateDecision(
+      request({ ...mutation, patch: { title: 'Different payload, same request ID' } }),
+    );
     const stale = await service.updateDecision(
       request({
         ...mutation,
@@ -253,6 +281,7 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
 
     assert.equal(first.ok, true);
     assert.equal(duplicate.data.duplicate, true);
+    assert.equal(conflictingReuse.error.code, 'IDEMPOTENCY_CONFLICT');
     assert.equal(stale.error.code, 'CONFLICT');
   });
 
@@ -289,6 +318,59 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
     assert.equal(edit.error.code, 'INVALID_TRANSITION');
   });
 
+  test('requires an approved, authorized successor when superseding', async () => {
+    const { service } = setup();
+    const predecessor = await create(service);
+    const successorResult = await service.createDecision(
+      request(createPayload({
+        title: 'Successor decision',
+        clientRequestId: '12121212-1212-4212-8212-121212121212',
+      })),
+    );
+    const successor = successorResult.data.decision;
+    for (const [record, requestIds] of [
+      [predecessor, [
+        '13131313-1313-4313-8313-131313131313',
+        '15151515-1515-4515-8515-151515151515',
+      ]],
+      [successor, [
+        '14141414-1414-4414-8414-141414141414',
+        '16161616-1616-4616-8616-161616161616',
+      ]],
+    ]) {
+      await service.transitionDecision(request({
+        decisionId: record.id,
+        expectedVersion: 1,
+        status: 'proposed',
+        clientRequestId: requestIds[0],
+      }));
+      await service.transitionDecision(request({
+        decisionId: record.id,
+        expectedVersion: 2,
+        status: 'approved',
+        clientRequestId: requestIds[1],
+      }));
+    }
+
+    const missing = await service.transitionDecision(request({
+      decisionId: predecessor.id,
+      expectedVersion: 3,
+      status: 'superseded',
+      clientRequestId: '17171717-1717-4717-8717-171717171717',
+    }));
+    const superseded = await service.transitionDecision(request({
+      decisionId: predecessor.id,
+      expectedVersion: 3,
+      status: 'superseded',
+      successorDecisionId: successor.id,
+      clientRequestId: '18181818-1818-4818-8818-181818181818',
+    }));
+
+    assert.equal(missing.error.code, 'VALIDATION_ERROR');
+    assert.equal(superseded.ok, true);
+    assert.equal(superseded.data.decision.supersededByDecisionId, successor.id);
+  });
+
   test('maps storage failures without leaking internal details', async () => {
     const { repository, service } = setup();
     repository.failNextOperation = true;
@@ -302,7 +384,10 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
   });
 
   test('returns the explicit billing-gate error from the deployed repository boundary', async () => {
-    const service = createDecisionService({ repository: new StorageUnavailableRepository() });
+    const service = createDecisionService({
+      repository: new StorageUnavailableRepository(),
+      projectAuthorizer: new AllowProjectAuthorizer(),
+    });
     const result = await service.listDecisions(request({}));
 
     assert.equal(result.ok, false);

@@ -5,6 +5,7 @@
 - [M0 completion report](reports/M0-completion.md)
 - [M0.5 smoke-test investigation](reports/M0.5-smoke-test-investigation.md)
 - [M1.1 architecture and security gate](reports/M1.1-architecture-security-gate.md)
+- [M1.1b persistent storage adapter](reports/M1.1b-persistent-storage-adapter.md)
 
 ## Product foundation
 

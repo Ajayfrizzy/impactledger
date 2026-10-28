@@ -113,7 +113,17 @@ export function cursor(value) {
     return undefined;
   }
 
-  if (typeof value !== 'string' || !/^cursor_[0-9]+$/.test(value)) {
+  // Forge cursors are opaque tokens. Validate only their transport shape and
+  // size; interpreting or reconstructing them would make pagination brittle.
+  if (
+    typeof value !== 'string' ||
+    value.length < 1 ||
+    value.length > 2048 ||
+    [...value].some((character) => {
+      const codePoint = character.codePointAt(0);
+      return codePoint < 32 || codePoint === 127;
+    })
+  ) {
     fail({ cursor: 'The pagination cursor is invalid.' });
   }
 
