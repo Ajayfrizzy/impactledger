@@ -6,6 +6,20 @@
 # Node artifact files
 node_modules/
 dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local environment and credential files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
 
 # Compiled Java class files
 *.class
@@ -49,4 +63,5 @@ Thumbs.db
 *.wmv
 
 
-/.forge/
+# Forge CLI local state and temporary output
+.forge/
