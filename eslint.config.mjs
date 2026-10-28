@@ -12,6 +12,7 @@ export default [
       sourceType: 'module',
       globals: {
         console: 'readonly',
+        structuredClone: 'readonly',
       },
     },
   },

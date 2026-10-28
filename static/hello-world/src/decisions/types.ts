@@ -1,0 +1,61 @@
+export type DecisionStatus = 'draft' | 'proposed' | 'approved' | 'superseded' | 'archived';
+
+export interface Decision {
+  id: string;
+  title: string;
+  description: string;
+  rationale: string;
+  projectKey?: string;
+  status: DecisionStatus;
+  ownerAccountId: string;
+  createdByAccountId: string;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+  supersededByDecisionId?: string;
+}
+
+export interface AuditEvent {
+  id: string;
+  decisionId: string;
+  action: 'decision.created' | 'decision.updated' | 'decision.transitioned';
+  actorAccountId: string;
+  occurredAt: string;
+  decisionVersion: number;
+  changes: Record<string, { from: unknown; to: unknown }>;
+}
+
+export interface ResolverError {
+  code: string;
+  message: string;
+  fieldErrors?: Record<string, string>;
+}
+
+export type ResolverResult<T> = { ok: true; data: T } | { ok: false; error: ResolverError };
+
+export interface DecisionPage {
+  values: Decision[];
+  nextCursor?: string;
+}
+
+export interface DecisionDetail {
+  decision: Decision;
+  auditEvents: AuditEvent[];
+  auditNextCursor?: string;
+}
+
+export interface AuditPage {
+  values: AuditEvent[];
+  nextCursor?: string;
+}
+
+export interface MutationResult {
+  decision: Decision;
+  duplicate: boolean;
+}
+
+export interface DecisionFilters {
+  status: '' | DecisionStatus;
+  projectKey: string;
+  ownedByMe: boolean;
+}

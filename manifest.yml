@@ -11,9 +11,96 @@ modules:
 resources:
   - key: main
     path: static/hello-world/build
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
 app:
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f
+  storage:
+    entities:
+      - name: impactledger-decision
+        attributes:
+          title:
+            type: string
+          description:
+            type: string
+          rationale:
+            type: string
+          projectKey:
+            type: string
+          status:
+            type: string
+          ownerAccountId:
+            type: string
+          createdByAccountId:
+            type: string
+          version:
+            type: integer
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          supersededByDecisionId:
+            type: string
+        indexes:
+          - name: by-updated
+            range:
+              - updatedAt
+          - name: by-status-updated
+            partition:
+              - status
+            range:
+              - updatedAt
+          - name: by-project-updated
+            partition:
+              - projectKey
+            range:
+              - updatedAt
+          - name: by-owner-updated
+            partition:
+              - ownerAccountId
+            range:
+              - updatedAt
+      - name: impactledger-audit-event
+        attributes:
+          decisionId:
+            type: string
+          action:
+            type: string
+          actorAccountId:
+            type: string
+          occurredAt:
+            type: string
+          decisionVersion:
+            type: integer
+          changes:
+            type: any
+        indexes:
+          - name: by-decision-time
+            partition:
+              - decisionId
+            range:
+              - occurredAt
+      - name: impactledger-mutation
+        attributes:
+          fingerprint:
+            type: string
+          actorAccountId:
+            type: string
+          operation:
+            type: string
+          decisionId:
+            type: string
+          state:
+            type: string
+          createdAt:
+            type: string
+          completedAt:
+            type: string
+          resultDecision:
+            type: any
