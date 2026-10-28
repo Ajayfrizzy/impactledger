@@ -1,46 +1,179 @@
 import { invoke } from '@forge/bridge';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
+import type { Decision, DecisionDetail } from './decisions/types';
 
-vi.mock('@forge/bridge', () => ({
-  invoke: vi.fn(),
-}));
+vi.mock('@forge/bridge', () => ({ invoke: vi.fn() }));
 
 const mockedInvoke = vi.mocked(invoke);
+const decision: Decision = {
+  id: 'decision_11111111111111111111111111111111',
+  title: 'Adopt a decision register',
+  description: 'Create one durable place for architectural decisions.',
+  rationale: 'A shared record reduces repeated debate.',
+  projectKey: 'IMP',
+  status: 'draft',
+  ownerAccountId: 'account-owner',
+  createdByAccountId: 'account-owner',
+  version: 1,
+  createdAt: '2026-10-28T12:00:00.000Z',
+  updatedAt: '2026-10-28T12:00:00.000Z',
+};
+const detail: DecisionDetail = {
+  decision,
+  auditEvents: [
+    {
+      id: 'audit_11111111111111111111111111111111',
+      decisionId: decision.id,
+      action: 'decision.created',
+      actorAccountId: 'account-owner',
+      occurredAt: decision.createdAt,
+      decisionVersion: 1,
+      changes: { status: { from: '(unset)', to: 'draft' } },
+    },
+  ],
+};
 
-describe('App', () => {
+function success<T>(data: T) {
+  return { ok: true as const, data };
+}
+
+function resolverMock({ list = [decision] }: { list?: Decision[] } = {}) {
+  mockedInvoke.mockImplementation((resolver) => {
+    if (resolver === 'listDecisions') return Promise.resolve(success({ values: list }));
+    if (resolver === 'getDecision') return Promise.resolve(success(detail));
+    if (resolver === 'createDecision') return Promise.resolve(success({ decision, duplicate: false }));
+    if (resolver === 'updateDecision') return Promise.resolve(success({ decision: { ...decision, version: 2 }, duplicate: false }));
+    if (resolver === 'transitionDecision') return Promise.resolve(success({ decision: { ...decision, status: 'proposed', version: 2 }, duplicate: false }));
+    throw new Error(`Unexpected resolver: ${resolver}`);
+  });
+}
+
+describe('Decision register', () => {
   beforeEach(() => {
     mockedInvoke.mockReset();
+    vi.spyOn(globalThis.crypto, 'randomUUID').mockReturnValue('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
   });
 
-  afterEach(() => {
-    cleanup();
-  });
+  afterEach(() => cleanup());
 
-  it('invokes the existing resolver contract and displays its response', async () => {
-    mockedInvoke.mockResolvedValue('Hello world!');
-
+  it('renders an accessible loading state while the register is requested', () => {
+    mockedInvoke.mockReturnValue(new Promise(() => undefined));
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Application smoke test' })).toBeInTheDocument();
-    expect(screen.getByText('Ready')).toBeInTheDocument();
-    expect(screen.getByText('Checking resolver…')).toBeInTheDocument();
-    expect(mockedInvoke).toHaveBeenCalledWith('getText', {
-      example: 'my-invoke-variable',
+    expect(screen.getByRole('heading', { name: 'Decision register' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading decisions…');
+    expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', { limit: 20 });
+  });
+
+  it('renders the empty state and creation entry point', async () => {
+    resolverMock({ list: [] });
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'No decisions yet' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Create decision' })).toHaveLength(2);
+  });
+
+  it('shows the billing-gated storage error with a retry action', async () => {
+    mockedInvoke.mockResolvedValue({
+      ok: false,
+      error: {
+        code: 'STORAGE_UNAVAILABLE',
+        message: 'Decision storage is not enabled while the zero-cost billing gate is unresolved.',
+      },
     });
-    expect(await screen.findByText('Connected — Hello world!')).toBeInTheDocument();
-  });
-
-  it('shows a safe message if the resolver rejects', async () => {
-    mockedInvoke.mockRejectedValue(new Error('resolver unavailable'));
-
     render(<App />);
 
-    expect(screen.getByText('Ready')).toBeInTheDocument();
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Unavailable — the resolver could not be reached.',
-    );
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Decision storage is not enabled');
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+  });
+
+  it('lists decisions and loads an auditable detail view', async () => {
+    resolverMock();
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: decision.title })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+
+    expect(await screen.findByRole('heading', { name: 'Audit history' })).toBeInTheDocument();
+    expect(screen.getByText('account-owner')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Move to Proposed' })).toBeInTheDocument();
+    expect(mockedInvoke).toHaveBeenCalledWith('getDecision', { decisionId: decision.id });
+  });
+
+  it('creates a decision with trusted ownership and prevents duplicate submission', async () => {
+    let resolveCreate: ((value: unknown) => void) | undefined;
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [] }));
+      if (resolver === 'createDecision') {
+        return new Promise((resolve) => { resolveCreate = resolve; });
+      }
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: 'No decisions yet' });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Create decision' })[0]);
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: decision.title } });
+    fireEvent.change(screen.getByLabelText('Description'), { target: { value: decision.description } });
+    fireEvent.change(screen.getByLabelText('Rationale'), { target: { value: decision.rationale } });
+    fireEvent.change(screen.getByLabelText(/Jira project key/), { target: { value: 'imp' } });
+
+    const createPanel = screen.getByRole('heading', { name: 'Create a decision' }).closest('section')!;
+    const submit = within(createPanel).getByRole('button', { name: 'Create decision' });
+    fireEvent.click(submit);
+    await waitFor(() => expect(submit).toBeDisabled());
+    fireEvent.click(submit);
+    expect(mockedInvoke.mock.calls.filter(([resolver]) => resolver === 'createDecision')).toHaveLength(1);
+
+    expect(mockedInvoke).toHaveBeenCalledWith('createDecision', {
+      title: decision.title,
+      description: decision.description,
+      rationale: decision.rationale,
+      projectKey: 'IMP',
+      clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    });
+    resolveCreate?.(success({ decision, duplicate: false }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Decision created.');
+  });
+
+  it('renders backend field validation without exposing internal errors', async () => {
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [] }));
+      return Promise.resolve({
+        ok: false,
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Check the highlighted fields.',
+          fieldErrors: { title: 'Must contain between 1 and 120 characters.' },
+        },
+      });
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: 'No decisions yet' });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Create decision' })[0]);
+    const createPanel = screen.getByRole('heading', { name: 'Create a decision' }).closest('section')!;
+    fireEvent.click(within(createPanel).getByRole('button', { name: 'Create decision' }));
+
+    expect(await screen.findByText('Must contain between 1 and 120 characters.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Title')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('submits an allowed lifecycle transition with optimistic concurrency', async () => {
+    resolverMock();
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Move to Proposed' }));
+
+    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('transitionDecision', {
+      decisionId: decision.id,
+      expectedVersion: 1,
+      status: 'proposed',
+      clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    }));
   });
 });

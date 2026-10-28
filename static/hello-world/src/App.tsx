@@ -1,94 +1,554 @@
-import { invoke } from '@forge/bridge';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
-const GET_TEXT_RESOLVER = 'getText';
+import { decisionApi, DecisionApiError } from './decisions/api';
+import type {
+  Decision,
+  DecisionDetail,
+  DecisionFilters,
+  DecisionStatus,
+} from './decisions/types';
 
-type BackendStatus =
-  | { state: 'checking'; message: string }
-  | { state: 'connected'; message: string }
-  | { state: 'error'; message: string };
+const EMPTY_FILTERS: DecisionFilters = { status: '', projectKey: '', ownedByMe: false };
+const STATUS_LABELS: Record<DecisionStatus, string> = {
+  draft: 'Draft',
+  proposed: 'Proposed',
+  approved: 'Approved',
+  superseded: 'Superseded',
+  archived: 'Archived',
+};
+const NEXT_STATES: Record<DecisionStatus, DecisionStatus[]> = {
+  draft: ['proposed', 'archived'],
+  proposed: ['approved', 'archived'],
+  approved: ['superseded', 'archived'],
+  superseded: ['archived'],
+  archived: [],
+};
+
+type ListState =
+  | { state: 'loading' }
+  | { state: 'error'; message: string; code: string }
+  | { state: 'ready'; decisions: Decision[]; nextCursor?: string };
+
+type DetailState =
+  | { state: 'closed' }
+  | { state: 'loading' }
+  | { state: 'error'; message: string }
+  | { state: 'ready'; detail: DecisionDetail };
+
+function newRequestId() {
+  return globalThis.crypto.randomUUID();
+}
+
+function messageFrom(error: unknown) {
+  return error instanceof Error ? error.message : 'ImpactLedger could not complete the request.';
+}
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(value));
+}
+
+interface DecisionFormValues {
+  title: string;
+  description: string;
+  rationale: string;
+  projectKey: string;
+}
+
+function DecisionForm({
+  initial,
+  submitLabel,
+  pending,
+  fieldErrors,
+  onSubmit,
+  onCancel,
+}: {
+  initial?: DecisionFormValues;
+  submitLabel: string;
+  pending: boolean;
+  fieldErrors: Record<string, string>;
+  onSubmit: (values: DecisionFormValues) => void;
+  onCancel?: () => void;
+}) {
+  const [values, setValues] = useState<DecisionFormValues>(
+    initial ?? { title: '', description: '', rationale: '', projectKey: '' },
+  );
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!pending) onSubmit(values);
+  }
+
+  return (
+    <form className="decision-form" onSubmit={submit} noValidate>
+      <div className="field">
+        <label htmlFor={`${submitLabel}-title`}>Title</label>
+        <input
+          id={`${submitLabel}-title`}
+          value={values.title}
+          maxLength={120}
+          required
+          aria-describedby={fieldErrors.title ? `${submitLabel}-title-error` : undefined}
+          aria-invalid={Boolean(fieldErrors.title)}
+          onChange={(event) => setValues({ ...values, title: event.target.value })}
+        />
+        {fieldErrors.title && (
+          <p className="field-error" id={`${submitLabel}-title-error`}>{fieldErrors.title}</p>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor={`${submitLabel}-description`}>Description</label>
+        <textarea
+          id={`${submitLabel}-description`}
+          value={values.description}
+          maxLength={5000}
+          required
+          rows={5}
+          aria-describedby={fieldErrors.description ? `${submitLabel}-description-error` : undefined}
+          aria-invalid={Boolean(fieldErrors.description)}
+          onChange={(event) => setValues({ ...values, description: event.target.value })}
+        />
+        {fieldErrors.description && (
+          <p className="field-error" id={`${submitLabel}-description-error`}>{fieldErrors.description}</p>
+        )}
+      </div>
+
+      <div className="field">
+        <label htmlFor={`${submitLabel}-rationale`}>Rationale</label>
+        <textarea
+          id={`${submitLabel}-rationale`}
+          value={values.rationale}
+          maxLength={5000}
+          required
+          rows={5}
+          aria-describedby={fieldErrors.rationale ? `${submitLabel}-rationale-error` : undefined}
+          aria-invalid={Boolean(fieldErrors.rationale)}
+          onChange={(event) => setValues({ ...values, rationale: event.target.value })}
+        />
+        {fieldErrors.rationale && (
+          <p className="field-error" id={`${submitLabel}-rationale-error`}>{fieldErrors.rationale}</p>
+        )}
+      </div>
+
+      <div className="form-grid">
+        <div className="field">
+          <label htmlFor={`${submitLabel}-project`}>Jira project key <span>(optional)</span></label>
+          <input
+            id={`${submitLabel}-project`}
+            value={values.projectKey}
+            maxLength={20}
+            placeholder="IMP"
+            aria-describedby={fieldErrors.projectKey ? `${submitLabel}-project-error` : undefined}
+            aria-invalid={Boolean(fieldErrors.projectKey)}
+            onChange={(event) => setValues({ ...values, projectKey: event.target.value.toUpperCase() })}
+          />
+          {fieldErrors.projectKey && (
+            <p className="field-error" id={`${submitLabel}-project-error`}>{fieldErrors.projectKey}</p>
+          )}
+        </div>
+        <div className="field">
+          <label htmlFor={`${submitLabel}-owner`}>Owner</label>
+          <input id={`${submitLabel}-owner`} value="Current signed-in user" readOnly />
+          <p className="field-hint">Ownership is assigned from your trusted Forge identity.</p>
+        </div>
+      </div>
+
+      <div className="button-row">
+        <button className="button button--primary" type="submit" disabled={pending}>
+          {pending ? 'Saving…' : submitLabel}
+        </button>
+        {onCancel && (
+          <button className="button button--subtle" type="button" onClick={onCancel}>Cancel</button>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function DecisionList({ decisions, onSelect }: { decisions: Decision[]; onSelect: (id: string) => void }) {
+  return (
+    <div className="decision-list">
+      {decisions.map((decision) => (
+        <article className="decision-card" key={decision.id}>
+          <div className="decision-card__heading">
+            <span className={`lozenge lozenge--${decision.status}`}>{STATUS_LABELS[decision.status]}</span>
+            {decision.projectKey && <span className="project-key">{decision.projectKey}</span>}
+          </div>
+          <h3>{decision.title}</h3>
+          <p>{decision.description}</p>
+          <div className="decision-card__footer">
+            <span>Updated {formatDate(decision.updatedAt)}</span>
+            <button className="button button--link" type="button" onClick={() => onSelect(decision.id)}>
+              View details
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function App() {
-  const [backendStatus, setBackendStatus] = useState<BackendStatus>({
-    state: 'checking',
-    message: 'Checking resolver…',
-  });
+  const [filters, setFilters] = useState<DecisionFilters>(EMPTY_FILTERS);
+  const [listState, setListState] = useState<ListState>({ state: 'loading' });
+  const [detailState, setDetailState] = useState<DetailState>({ state: 'closed' });
+  const [showCreate, setShowCreate] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [notice, setNotice] = useState<string>();
+  const [mutationError, setMutationError] = useState<string>();
+
+  const loadDecisions = useCallback(async (activeFilters: DecisionFilters, cursor?: string) => {
+    if (!cursor) setListState({ state: 'loading' });
+    try {
+      const page = await decisionApi.list(activeFilters, cursor);
+      setListState((current) => ({
+        state: 'ready',
+        decisions:
+          cursor && current.state === 'ready' ? [...current.decisions, ...page.values] : page.values,
+        nextCursor: page.nextCursor,
+      }));
+    } catch (error) {
+      setListState({
+        state: 'error',
+        message: messageFrom(error),
+        code: error instanceof DecisionApiError ? error.code : 'CONNECTION_ERROR',
+      });
+    }
+  }, []);
 
   useEffect(() => {
-    let isMounted = true;
-
-    // Forge Bridge connects this sandboxed Custom UI document to the resolver
-    // registered in manifest.yml. The guard prevents a late promise result from
-    // updating state after React has unmounted this view.
-    void invoke<string>(GET_TEXT_RESOLVER, { example: 'my-invoke-variable' })
-      .then((response) => {
-        if (isMounted) {
-          // Forge Bridge can wrap a response when optional invocation metadata
-          // is requested. This call does not request metadata, but normalizing
-          // both documented shapes keeps the boundary accurately typed.
-          const responseBody =
-            typeof response === 'object' && response !== null && 'body' in response
-              ? response.body
-              : response;
-
-          if (typeof responseBody !== 'string') {
-            throw new Error('The resolver returned an unexpected response.');
-          }
-
-          setBackendStatus({
-            state: 'connected',
-            message: `Connected — ${responseBody}`,
-          });
+    let active = true;
+    void decisionApi
+      .list(EMPTY_FILTERS)
+      .then((page) => {
+        if (active) {
+          setListState({ state: 'ready', decisions: page.values, nextCursor: page.nextCursor });
         }
       })
-      .catch(() => {
-        if (isMounted) {
-          setBackendStatus({
+      .catch((error: unknown) => {
+        if (active) {
+          setListState({
             state: 'error',
-            message: 'Unavailable — the resolver could not be reached.',
+            message: messageFrom(error),
+            code: error instanceof DecisionApiError ? error.code : 'CONNECTION_ERROR',
           });
         }
       });
 
     return () => {
-      isMounted = false;
+      active = false;
     };
   }, []);
 
+  async function openDetail(id: string) {
+    setDetailState({ state: 'loading' });
+    setShowEdit(false);
+    setMutationError(undefined);
+    try {
+      setDetailState({ state: 'ready', detail: await decisionApi.get(id) });
+    } catch (error) {
+      setDetailState({ state: 'error', message: messageFrom(error) });
+    }
+  }
+
+  async function createDecision(values: DecisionFormValues) {
+    setPending(true);
+    setFieldErrors({});
+    setMutationError(undefined);
+    try {
+      const result = await decisionApi.create({ ...values, clientRequestId: newRequestId() });
+      setShowCreate(false);
+      setNotice(result.duplicate ? 'This request was already saved.' : 'Decision created.');
+      await loadDecisions(filters);
+      await openDetail(result.decision.id);
+    } catch (error) {
+      if (error instanceof DecisionApiError) setFieldErrors(error.fieldErrors ?? {});
+      setMutationError(messageFrom(error));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function updateDecision(values: DecisionFormValues) {
+    if (detailState.state !== 'ready') return;
+    setPending(true);
+    setFieldErrors({});
+    setMutationError(undefined);
+    try {
+      const result = await decisionApi.update({
+        decisionId: detailState.detail.decision.id,
+        expectedVersion: detailState.detail.decision.version,
+        patch: values,
+        clientRequestId: newRequestId(),
+      });
+      setShowEdit(false);
+      setNotice(result.duplicate ? 'This update was already saved.' : 'Decision updated.');
+      await loadDecisions(filters);
+      await openDetail(result.decision.id);
+    } catch (error) {
+      if (error instanceof DecisionApiError) setFieldErrors(error.fieldErrors ?? {});
+      setMutationError(messageFrom(error));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function transition(status: DecisionStatus) {
+    if (detailState.state !== 'ready') return;
+    setPending(true);
+    setMutationError(undefined);
+    try {
+      const result = await decisionApi.transition({
+        decisionId: detailState.detail.decision.id,
+        expectedVersion: detailState.detail.decision.version,
+        status,
+        clientRequestId: newRequestId(),
+      });
+      setNotice(`Decision moved to ${STATUS_LABELS[status]}.`);
+      await loadDecisions(filters);
+      await openDetail(result.decision.id);
+    } catch (error) {
+      setMutationError(messageFrom(error));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  function applyFilters(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void loadDecisions(filters);
+  }
+
   return (
     <main className="app-shell">
-      <section className="status-card" aria-live="polite">
-        <p className="eyebrow">ImpactLedger</p>
-        <h1>Application smoke test</h1>
-        <p className="summary">
-          This panel confirms that the Custom UI frontend loaded inside Jira and can contact
-          its Forge resolver.
-        </p>
+      <header className="page-header">
+        <div>
+          <p className="eyebrow">ImpactLedger</p>
+          <h1>Decision register</h1>
+          <p className="summary">Capture accountable decisions, their rationale, and lifecycle in one auditable register.</p>
+        </div>
+        <button
+          className="button button--primary"
+          type="button"
+          onClick={() => { setShowCreate(true); setMutationError(undefined); }}
+        >
+          Create decision
+        </button>
+      </header>
 
-        <dl className="status-list">
-          <div className="status-row">
-            <dt>Application</dt>
-            <dd>ImpactLedger</dd>
+      {notice && (
+        <div className="banner banner--success" role="status">
+          {notice}
+          <button type="button" aria-label="Dismiss notification" onClick={() => setNotice(undefined)}>×</button>
+        </div>
+      )}
+
+      {showCreate && (
+        <section className="panel" aria-labelledby="create-heading">
+          <div className="section-heading">
+            <div><p className="eyebrow">New record</p><h2 id="create-heading">Create a decision</h2></div>
           </div>
-          <div className="status-row">
-            <dt>Frontend</dt>
-            <dd>
-              <span className="status-indicator status-indicator--ready" aria-hidden="true" />
-              Ready
-            </dd>
-          </div>
-          <div className="status-row">
-            <dt>Backend resolver</dt>
-            <dd role={backendStatus.state === 'error' ? 'alert' : undefined}>
-              <span
-                className={`status-indicator status-indicator--${backendStatus.state}`}
-                aria-hidden="true"
+          {mutationError && <div className="banner banner--error" role="alert">{mutationError}</div>}
+          <DecisionForm
+            submitLabel="Create decision"
+            pending={pending}
+            fieldErrors={fieldErrors}
+            onSubmit={createDecision}
+            onCancel={() => setShowCreate(false)}
+          />
+        </section>
+      )}
+
+      <section className="workspace">
+        <div className="register-column">
+          <form className="filters" onSubmit={applyFilters} aria-label="Decision filters">
+            <div className="field field--compact">
+              <label htmlFor="status-filter">Status</label>
+              <select
+                id="status-filter"
+                value={filters.status}
+                onChange={(event) => setFilters({ ...filters, status: event.target.value as DecisionFilters['status'] })}
+              >
+                <option value="">All statuses</option>
+                {Object.entries(STATUS_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="field field--compact">
+              <label htmlFor="project-filter">Project key</label>
+              <input
+                id="project-filter"
+                value={filters.projectKey}
+                placeholder="All projects"
+                onChange={(event) => setFilters({ ...filters, projectKey: event.target.value.toUpperCase() })}
               />
-              {backendStatus.message}
-            </dd>
-          </div>
-        </dl>
+            </div>
+            <label className="checkbox">
+              <input
+                type="checkbox"
+                checked={filters.ownedByMe}
+                onChange={(event) => setFilters({ ...filters, ownedByMe: event.target.checked })}
+              />
+              Owned by me
+            </label>
+            <button className="button button--secondary" type="submit">Apply filters</button>
+          </form>
+
+          {listState.state === 'loading' && (
+            <div className="state-panel" role="status"><span className="spinner" />Loading decisions…</div>
+          )}
+          {listState.state === 'error' && (
+            <div className="state-panel state-panel--error" role="alert">
+              <h2>{listState.code === 'STORAGE_UNAVAILABLE' ? 'Decision storage is not enabled' : 'Decisions are unavailable'}</h2>
+              <p>{listState.message}</p>
+              <button className="button button--secondary" type="button" onClick={() => void loadDecisions(filters)}>Try again</button>
+            </div>
+          )}
+          {listState.state === 'ready' && listState.decisions.length === 0 && (
+            <div className="state-panel">
+              <h2>No decisions yet</h2>
+              <p>Create the first decision or adjust the active filters.</p>
+              <button className="button button--primary" type="button" onClick={() => setShowCreate(true)}>Create decision</button>
+            </div>
+          )}
+          {listState.state === 'ready' && listState.decisions.length > 0 && (
+            <>
+              <DecisionList decisions={listState.decisions} onSelect={(id) => void openDetail(id)} />
+              {listState.nextCursor && (
+                <button className="button button--secondary load-more" type="button" onClick={() => void loadDecisions(filters, listState.nextCursor)}>Load more</button>
+              )}
+            </>
+          )}
+        </div>
+
+        <aside className="detail-column" aria-label="Decision details">
+          {detailState.state === 'closed' && (
+            <div className="detail-placeholder"><h2>Select a decision</h2><p>Review its rationale, lifecycle, ownership, and audit history.</p></div>
+          )}
+          {detailState.state === 'loading' && (
+            <div className="state-panel" role="status"><span className="spinner" />Loading decision…</div>
+          )}
+          {detailState.state === 'error' && (
+            <div className="state-panel state-panel--error" role="alert"><h2>Decision unavailable</h2><p>{detailState.message}</p></div>
+          )}
+          {detailState.state === 'ready' && (
+            <DecisionDetailPanel
+              detail={detailState.detail}
+              showEdit={showEdit}
+              pending={pending}
+              fieldErrors={fieldErrors}
+              mutationError={mutationError}
+              onClose={() => setDetailState({ state: 'closed' })}
+              onStartEdit={() => { setShowEdit(true); setFieldErrors({}); }}
+              onCancelEdit={() => setShowEdit(false)}
+              onUpdate={updateDecision}
+              onTransition={(status) => void transition(status)}
+            />
+          )}
+        </aside>
       </section>
     </main>
+  );
+}
+
+function DecisionDetailPanel({
+  detail,
+  showEdit,
+  pending,
+  fieldErrors,
+  mutationError,
+  onClose,
+  onStartEdit,
+  onCancelEdit,
+  onUpdate,
+  onTransition,
+}: {
+  detail: DecisionDetail;
+  showEdit: boolean;
+  pending: boolean;
+  fieldErrors: Record<string, string>;
+  mutationError?: string;
+  onClose: () => void;
+  onStartEdit: () => void;
+  onCancelEdit: () => void;
+  onUpdate: (values: DecisionFormValues) => void;
+  onTransition: (status: DecisionStatus) => void;
+}) {
+  const decision = detail.decision;
+  return (
+    <section className="detail-panel">
+      <div className="detail-heading">
+        <div>
+          <span className={`lozenge lozenge--${decision.status}`}>{STATUS_LABELS[decision.status]}</span>
+          <h2>{decision.title}</h2>
+        </div>
+        <button className="icon-button" type="button" aria-label="Close decision details" onClick={onClose}>×</button>
+      </div>
+      {mutationError && <div className="banner banner--error" role="alert">{mutationError}</div>}
+      {showEdit ? (
+        <DecisionForm
+          initial={{
+            title: decision.title,
+            description: decision.description,
+            rationale: decision.rationale,
+            projectKey: decision.projectKey ?? '',
+          }}
+          submitLabel="Save changes"
+          pending={pending}
+          fieldErrors={fieldErrors}
+          onSubmit={onUpdate}
+          onCancel={onCancelEdit}
+        />
+      ) : (
+        <>
+          <dl className="metadata">
+            <div><dt>Owner</dt><dd>{decision.ownerAccountId}</dd></div>
+            <div><dt>Project</dt><dd>{decision.projectKey ?? 'Site-wide'}</dd></div>
+            <div><dt>Version</dt><dd>{decision.version}</dd></div>
+            <div><dt>Updated</dt><dd>{formatDate(decision.updatedAt)}</dd></div>
+          </dl>
+          <div className="prose-section"><h3>Description</h3><p>{decision.description}</p></div>
+          <div className="prose-section"><h3>Rationale</h3><p>{decision.rationale}</p></div>
+          <div className="button-row">
+            {['draft', 'proposed'].includes(decision.status) && (
+              <button className="button button--secondary" type="button" onClick={onStartEdit}>Edit</button>
+            )}
+            {NEXT_STATES[decision.status].map((status) => (
+              <button
+                className={status === 'archived' ? 'button button--subtle' : 'button button--primary'}
+                type="button"
+                disabled={pending}
+                key={status}
+                onClick={() => onTransition(status)}
+              >
+                Move to {STATUS_LABELS[status]}
+              </button>
+            ))}
+          </div>
+          <section className="audit-section" aria-labelledby="audit-heading">
+            <h3 id="audit-heading">Audit history</h3>
+            {detail.auditEvents.length === 0 ? (
+              <p>No audit events available.</p>
+            ) : (
+              <ol>
+                {detail.auditEvents.map((event) => (
+                  <li key={event.id}>
+                    <strong>{event.action.replace('decision.', '')}</strong>
+                    <span>Version {event.decisionVersion} · {formatDate(event.occurredAt)}</span>
+                    <span>Actor {event.actorAccountId}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        </>
+      )}
+    </section>
   );
 }
