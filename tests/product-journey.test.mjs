@@ -16,6 +16,11 @@ const REQUESTS = {
   remove: '10000000-0000-4000-8000-000000000006',
   reactivate: '10000000-0000-4000-8000-000000000007',
   deletion: '10000000-0000-4000-8000-000000000008',
+  releaseFinanceLink: '10000000-0000-4000-8000-000000000009',
+  releaseDeletion: '10000000-0000-4000-8000-000000000010',
+  releaseCancellation: '10000000-0000-4000-8000-000000000011',
+  releaseRemove: '10000000-0000-4000-8000-000000000012',
+  releaseReactivate: '10000000-0000-4000-8000-000000000013',
 };
 
 function data(result) {
@@ -320,5 +325,121 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
     );
     assert.equal(isolatedExport.ok, false);
     assert.equal(isolatedExport.error.code, 'NOT_FOUND');
+  });
+
+  test('runs the release-candidate journey across impact, deletion freeze, export, and recovery', async () => {
+    const harness = createLocalDemoHarness();
+    let decision = await createDecision(harness);
+    decision = data(
+      await harness.invoke('updateDecision', {
+        decisionId: decision.id,
+        expectedVersion: decision.version,
+        patch: { rationale: 'A release candidate needs one traceable operational record.' },
+        clientRequestId: REQUESTS.update,
+      }),
+    ).decision;
+    for (const [status, clientRequestId] of [
+      ['proposed', REQUESTS.propose],
+      ['approved', REQUESTS.approve],
+    ]) {
+      decision = data(
+        await harness.invoke('transitionDecision', {
+          decisionId: decision.id,
+          expectedVersion: decision.version,
+          status,
+          clientRequestId,
+        }),
+      ).decision;
+    }
+
+    const opsLink = data(
+      await harness.invoke('createDecisionWorkLink', {
+        decisionId: decision.id,
+        jiraIssue: 'OPS-101',
+        relationshipIntent: 'implements',
+        clientRequestId: REQUESTS.link,
+      }),
+    ).link;
+    data(
+      await harness.invoke('createDecisionWorkLink', {
+        decisionId: decision.id,
+        jiraIssue: 'FIN-301',
+        relationshipIntent: 'affected-by',
+        clientRequestId: REQUESTS.releaseFinanceLink,
+      }),
+    );
+
+    const impact = data(
+      await harness.invoke('generateDecisionImpactAssessment', { decisionId: decision.id }),
+    );
+    assert.deepEqual(
+      impact.relatedWorkItems.map((finding) => finding.workItem.key),
+      ['DATA-88', 'WEB-204'],
+    );
+    assert.match(JSON.stringify(impact), /does not establish/);
+    assert.doesNotMatch(JSON.stringify(impact), /SEC-9|restricted security|protected-1/i);
+
+    decision = data(
+      await harness.invoke('requestDecisionDeletion', {
+        decisionId: decision.id,
+        expectedVersion: decision.version,
+        clientRequestId: REQUESTS.releaseDeletion,
+      }),
+    ).decision;
+    const frozenRemoval = await harness.invoke('removeDecisionWorkLink', {
+      decisionId: decision.id,
+      workLinkId: opsLink.id,
+      expectedVersion: opsLink.version,
+      clientRequestId: REQUESTS.releaseRemove,
+    });
+    assert.equal(frozenRemoval.ok, false);
+    assert.equal(frozenRemoval.error.code, 'DELETION_PENDING');
+
+    const pendingExport = data(
+      await harness.invoke('exportDecisionData', { decisionId: decision.id }),
+    );
+    assert.equal(pendingExport.deletionReview.state, 'requested');
+    assert.equal(pendingExport.deletionReview.physicalErasurePerformed, false);
+    assert.equal(pendingExport.workLinks.records.length, 2);
+
+    decision = data(
+      await harness.invoke('cancelDecisionDeletion', {
+        decisionId: decision.id,
+        expectedVersion: decision.version,
+        clientRequestId: REQUESTS.releaseCancellation,
+      }),
+    ).decision;
+    const removed = data(
+      await harness.invoke('removeDecisionWorkLink', {
+        decisionId: decision.id,
+        workLinkId: opsLink.id,
+        expectedVersion: opsLink.version,
+        clientRequestId: REQUESTS.releaseRemove,
+      }),
+    );
+    assert.equal(removed.link.status, 'removed');
+    const reactivated = data(
+      await harness.invoke('createDecisionWorkLink', {
+        decisionId: decision.id,
+        jiraIssue: 'OPS-101',
+        relationshipIntent: 'implements',
+        clientRequestId: REQUESTS.releaseReactivate,
+      }),
+    );
+    assert.equal(reactivated.link.status, 'active');
+
+    const detail = data(await harness.invoke('getDecision', { decisionId: decision.id }));
+    const actions = detail.auditEvents.map((event) => event.action);
+    for (const expected of [
+      'decision.created',
+      'decision.updated',
+      'decision.transitioned',
+      'decision.deletion-requested',
+      'decision.deletion-cancelled',
+      'decision.work-link.created',
+      'decision.work-link.removed',
+    ]) {
+      assert.ok(actions.includes(expected), `Expected release journey audit action: ${expected}`);
+    }
   });
 });
