@@ -3,6 +3,7 @@ import { ForgeDecisionRepository } from './decisions/forge-repository.mjs';
 import { JiraProjectAuthorizer } from './decisions/project-authorizer.mjs';
 import { createDecisionService } from './decisions/service.mjs';
 import { getText } from './get-text.mjs';
+import { createImpactAssessmentService } from './impact-assessment/service.mjs';
 import { JiraWorkItemProvider } from './work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from './work-links/service.mjs';
 
@@ -23,6 +24,10 @@ const workLinkService = createWorkLinkService({
   repository,
   workItemProvider: new JiraWorkItemProvider(),
 });
+const impactAssessmentService = createImpactAssessmentService({
+  repository,
+  workItemProvider: new JiraWorkItemProvider(),
+});
 
 resolver.define('createDecision', (request) => decisionService.createDecision(request));
 resolver.define('listDecisions', (request) => decisionService.listDecisions(request));
@@ -37,5 +42,8 @@ resolver.define('listDecisionRelationshipEvidence', (request) =>
   workLinkService.listRelationshipEvidence(request),
 );
 resolver.define('removeDecisionWorkLink', (request) => workLinkService.removeWorkLink(request));
+resolver.define('generateDecisionImpactAssessment', (request) =>
+  impactAssessmentService.generateImpactAssessment(request),
+);
 
 export const handler = resolver.getDefinitions();

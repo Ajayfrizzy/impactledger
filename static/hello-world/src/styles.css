@@ -568,6 +568,86 @@ h3 {
   color: #5d4a00;
   font-size: 0.8rem;
 }
+.impact-assessment {
+  margin-block-start: 1.5rem;
+  border-block-start: 1px solid #dcdfe4;
+  padding-block-start: 1.25rem;
+}
+.impact-assessment > .section-heading p,
+.assessment-timestamp {
+  margin: 0;
+  color: #626f86;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.assessment-result {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+.assessment-result h4 {
+  margin-block-end: 0.6rem;
+}
+.assessment-limitation {
+  border-inline-start: 4px solid #f5cd47;
+  background: #fff7d6;
+  padding: 0.75rem;
+  color: #5d4a00;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.assessment-list,
+.evidence-path-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.assessment-list > li {
+  border: 1px solid #dcdfe4;
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+}
+.assessment-list > li > strong {
+  display: block;
+  margin-block-start: 0.4rem;
+}
+.assessment-list p {
+  margin-block: 0.35rem;
+  color: #44546f;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.evidence-path-list {
+  margin-block-start: 0.65rem;
+}
+.evidence-path-list > li {
+  border-inline-start: 3px solid #579dff;
+  background: #f7f8f9;
+  padding: 0.65rem;
+}
+.project-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+.project-groups > section {
+  border: 1px solid #dcdfe4;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+.project-groups h5 {
+  margin: 0;
+}
+.project-groups ul,
+.assessment-result details ul {
+  padding-inline-start: 1.1rem;
+  color: #44546f;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
 .audit-section {
   margin-block-start: 1.5rem;
   padding-block-start: 1.25rem;

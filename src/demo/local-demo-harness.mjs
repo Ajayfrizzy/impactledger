@@ -1,6 +1,7 @@
 import { InMemoryDecisionRepository } from '../decisions/in-memory-repository.mjs';
 import { AllowProjectAuthorizer } from '../decisions/project-authorizer.mjs';
 import { createDecisionService } from '../decisions/service.mjs';
+import { createImpactAssessmentService } from '../impact-assessment/service.mjs';
 import { JiraWorkItemProvider } from '../work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from '../work-links/service.mjs';
 
@@ -60,6 +61,43 @@ const DEMO_ISSUES = Object.freeze({
     projectKey: 'SEC',
     links: [],
   },
+  10004: {
+    id: '10004',
+    key: 'FIN-301',
+    summary: 'Coordinate billing communications',
+    statusName: 'In Review',
+    projectKey: 'FIN',
+    links: [
+      {
+        id: 'jira-link-overlap-1',
+        type: {
+          id: '10002',
+          name: 'Relates',
+          inward: 'relates to',
+          outward: 'relates to',
+        },
+        outwardIssue: { id: '10002' },
+      },
+      {
+        id: 'jira-link-data-1',
+        type: {
+          id: '10003',
+          name: 'Blocks',
+          inward: 'is blocked by',
+          outward: 'blocks',
+        },
+        outwardIssue: { id: '10005' },
+      },
+    ],
+  },
+  10005: {
+    id: '10005',
+    key: 'DATA-88',
+    summary: 'Update reporting event contracts',
+    statusName: 'To Do',
+    projectKey: 'DATA',
+    links: [],
+  },
 });
 
 function response(status, body) {
@@ -92,7 +130,7 @@ class LocalJiraTransport {
     this.failNextRelationshipRead = false;
     this.requestGates = new Map();
     this.visibility = new Map([
-      [DEMO_ACTORS.owner, new Set(['10001', '10002'])],
+      [DEMO_ACTORS.owner, new Set(['10001', '10002', '10004', '10005'])],
       [DEMO_ACTORS.viewer, new Set(['10001'])],
     ]);
   }
@@ -210,6 +248,14 @@ export class LocalDemoHarness {
       }),
       now: this.now,
     });
+    const impactAssessmentService = createImpactAssessmentService({
+      repository: this.repository,
+      workItemProvider: new JiraWorkItemProvider({
+        apiClient: this.jira.forActor(accountId),
+        routeBuilder: localRoute,
+      }),
+      now: this.now,
+    });
     const handlers = {
       createDecision: () => this.decisionService.createDecision(request),
       listDecisions: () => this.decisionService.listDecisions(request),
@@ -222,6 +268,8 @@ export class LocalDemoHarness {
       getDecisionWorkLink: () => workLinkService.getWorkLink(request),
       listDecisionRelationshipEvidence: () => workLinkService.listRelationshipEvidence(request),
       removeDecisionWorkLink: () => workLinkService.removeWorkLink(request),
+      generateDecisionImpactAssessment: () =>
+        impactAssessmentService.generateImpactAssessment(request),
     };
     if (!handlers[resolver]) throw new Error(`Unknown local demo resolver: ${resolver}`);
     return handlers[resolver]();

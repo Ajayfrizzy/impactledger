@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 
 import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 
@@ -228,5 +229,39 @@ describe('Jira work-item provider', () => {
     assert.ok(first.nextCursor);
     assert.equal(second.values.length, 2);
     assert.equal(second.nextCursor, undefined);
+  });
+
+  test('bounds concurrent target hydration calls', async () => {
+    const links = Array.from({ length: 10 }, (_, index) => ({
+      id: String(92000 + index),
+      type: { id: '10001', name: 'Relates', inward: 'relates to', outward: 'relates to' },
+      outwardIssue: { id: String(12000 + index) },
+    }));
+    let activeTargetReads = 0;
+    let maximumTargetReads = 0;
+    const provider = new JiraWorkItemProvider({
+      apiClient: {
+        asUser() {
+          return {
+            async requestJira(endpoint) {
+              if (String(endpoint).includes('issuelinks')) {
+                return ok(issue('10001', 'IMP-1', 'Source', links));
+              }
+              const targetId = String(endpoint).match(/issue\/([^?]+)/)?.[1];
+              activeTargetReads += 1;
+              maximumTargetReads = Math.max(maximumTargetReads, activeTargetReads);
+              await delay(0);
+              activeTargetReads -= 1;
+              return ok(issue(targetId, `IMP-${targetId}`, 'Visible target'));
+            },
+          };
+        },
+      },
+      routeBuilder,
+    });
+
+    const page = await provider.listVisibleRelationships('10001', { limit: 10 });
+    assert.equal(page.values.length, 10);
+    assert.equal(maximumTargetReads, 3);
   });
 });

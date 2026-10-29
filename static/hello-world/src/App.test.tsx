@@ -184,6 +184,7 @@ describe('Decision register', () => {
     expect(await screen.findByRole('heading', { name: 'Audit history' })).toBeInTheDocument();
     expect(screen.getByText('account-owner')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Move to Proposed' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Generate assessment' })).toBeInTheDocument();
     expect(mockedInvoke).toHaveBeenCalledWith('getDecision', { decisionId: decision.id });
   });
 

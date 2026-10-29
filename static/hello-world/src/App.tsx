@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
+import { ImpactAssessmentPanel } from './impact-assessment/ImpactAssessmentPanel';
 import { WorkLinks } from './work-links/WorkLinks';
 
 const EMPTY_FILTERS: DecisionFilters = { status: '', projectKey: '', ownedByMe: false };
@@ -731,6 +732,7 @@ function DecisionDetailPanel({
             ))}
           </div>
           <WorkLinks decisionId={decision.id} />
+          <ImpactAssessmentPanel decisionId={decision.id} />
           <section className="audit-section" aria-labelledby="audit-heading">
             <h3 id="audit-heading">Audit history</h3>
             {detail.auditEvents.length === 0 ? (
