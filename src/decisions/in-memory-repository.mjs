@@ -108,6 +108,24 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     return mutation ? clone(mutation) : undefined;
   }
 
+  async listMutations(installationKey, filters) {
+    this.#checkFailure();
+    const offset = filters.cursor ? Number(filters.cursor.slice('cursor_'.length)) : 0;
+    const matching = [...this.#store(installationKey).mutations.values()]
+      .filter((mutation) => mutation.decisionId === filters.decisionId)
+      .filter((mutation) => mutation.state === filters.state)
+      .sort(
+        (left, right) =>
+          right.createdAt.localeCompare(left.createdAt) || left.id.localeCompare(right.id),
+      );
+    const values = matching.slice(offset, offset + filters.limit).map(clone);
+    const nextOffset = offset + values.length;
+    return {
+      values,
+      nextCursor: nextOffset < matching.length ? `cursor_${nextOffset}` : undefined,
+    };
+  }
+
   async createDecisionWithAudit(installationKey, decision, auditEvent, mutation) {
     this.#checkFailure();
     const store = this.#store(installationKey);

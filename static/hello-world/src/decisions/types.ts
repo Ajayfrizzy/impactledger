@@ -13,6 +13,9 @@ export interface Decision {
   createdAt: string;
   updatedAt: string;
   supersededByDecisionId?: string;
+  deletionState?: 'requested';
+  deletionRequestedAt?: string;
+  deletionRequestedByAccountId?: string;
 }
 
 export interface AuditEvent {
@@ -22,6 +25,8 @@ export interface AuditEvent {
     | 'decision.created'
     | 'decision.updated'
     | 'decision.transitioned'
+    | 'decision.deletion-requested'
+    | 'decision.deletion-cancelled'
     | 'decision.work-link.created'
     | 'decision.work-link.removed';
   actorAccountId: string;

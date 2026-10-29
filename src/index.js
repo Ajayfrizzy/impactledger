@@ -35,6 +35,12 @@ resolver.define('getDecision', (request) => decisionService.getDecision(request)
 resolver.define('listDecisionAudit', (request) => decisionService.listDecisionAudit(request));
 resolver.define('updateDecision', (request) => decisionService.updateDecision(request));
 resolver.define('transitionDecision', (request) => decisionService.transitionDecision(request));
+resolver.define('requestDecisionDeletion', (request) =>
+  decisionService.requestDecisionDeletion(request),
+);
+resolver.define('cancelDecisionDeletion', (request) =>
+  decisionService.cancelDecisionDeletion(request),
+);
 resolver.define('createDecisionWorkLink', (request) => workLinkService.createWorkLink(request));
 resolver.define('listDecisionWorkLinks', (request) => workLinkService.listWorkLinks(request));
 resolver.define('getDecisionWorkLink', (request) => workLinkService.getWorkLink(request));

@@ -22,6 +22,10 @@ export class DecisionRepository {
     throw new Error('DecisionRepository.getMutation is not implemented.');
   }
 
+  async listMutations() {
+    throw new Error('DecisionRepository.listMutations is not implemented.');
+  }
+
   async updateDecisionWithAudit() {
     throw new Error('DecisionRepository.updateDecisionWithAudit is not implemented.');
   }

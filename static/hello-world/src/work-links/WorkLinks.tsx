@@ -35,7 +35,13 @@ function availabilityMessage(link: WorkLinkView) {
   }
 }
 
-export function WorkLinks({ decisionId }: { decisionId: string }) {
+export function WorkLinks({
+  decisionId,
+  mutationsDisabled = false,
+}: {
+  decisionId: string;
+  mutationsDisabled?: boolean;
+}) {
   const [state, setState] = useState<LinksState>({ state: 'loading' });
   const [showForm, setShowForm] = useState(false);
   const [jiraIssue, setJiraIssue] = useState('');
@@ -152,18 +158,26 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
           <h3 id="work-links-heading">Linked Jira work items</h3>
           <p>Explicit links are confirmed; Jira metadata is permission-checked for each viewer.</p>
         </div>
-        <button
-          className="button button--secondary"
-          type="button"
-          onClick={() => {
-            setShowForm((visible) => !visible);
-            setCreateRequestId(globalThis.crypto.randomUUID());
-            setError(undefined);
-          }}
-        >
-          {showForm ? 'Cancel linking' : 'Add Jira link'}
-        </button>
+        {!mutationsDisabled && (
+          <button
+            className="button button--secondary"
+            type="button"
+            onClick={() => {
+              setShowForm((visible) => !visible);
+              setCreateRequestId(globalThis.crypto.randomUUID());
+              setError(undefined);
+            }}
+          >
+            {showForm ? 'Cancel linking' : 'Add Jira link'}
+          </button>
+        )}
       </div>
+
+      {mutationsDisabled && (
+        <p className="inline-state">
+          Link changes are frozen while the deletion request is under review.
+        </p>
+      )}
 
       {notice && (
         <div className="banner banner--success" role="status">
@@ -268,16 +282,18 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
                       <p>{unavailable}</p>
                     )}
                   </div>
-                  <button
-                    className="button button--subtle"
-                    type="button"
-                    onClick={() => {
-                      setConfirming(link.link.id);
-                      setRemoveRequestId(globalThis.crypto.randomUUID());
-                    }}
-                  >
-                    Remove
-                  </button>
+                  {!mutationsDisabled && (
+                    <button
+                      className="button button--subtle"
+                      type="button"
+                      onClick={() => {
+                        setConfirming(link.link.id);
+                        setRemoveRequestId(globalThis.crypto.randomUUID());
+                      }}
+                    >
+                      Remove
+                    </button>
+                  )}
                 </div>
                 {confirming === link.link.id && (
                   <div

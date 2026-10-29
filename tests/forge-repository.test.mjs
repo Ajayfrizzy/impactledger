@@ -93,6 +93,7 @@ const INDEX_FIELDS = {
   'by-owner-updated': 'ownerAccountId',
   'by-decision-time': 'decisionId',
   'by-decision-status-updated': ['decisionId', 'status'],
+  'by-decision-state-created': ['decisionId', 'state'],
 };
 
 class FakeStorage {
@@ -161,7 +162,12 @@ class FakeStorage {
                   ([, value]) => value[condition.property] === condition.values[0],
                 );
               }
-              const sortField = state.index === 'by-decision-time' ? 'occurredAt' : 'updatedAt';
+              const sortField =
+                state.index === 'by-decision-time'
+                  ? 'occurredAt'
+                  : state.index === 'by-decision-state-created'
+                    ? 'createdAt'
+                    : 'updatedAt';
               entries.sort((left, right) => {
                 const compared = String(left[1][sortField]).localeCompare(
                   String(right[1][sortField]),
@@ -545,5 +551,30 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(first.nextCursor, 'cursor_1');
     assert.equal(second.values.length, 1);
     assert.equal(second.nextCursor, undefined);
+  });
+
+  test('lists bounded decision mutation receipts through the lifecycle index', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const record = decision();
+    for (let index = 1; index <= 3; index += 1) {
+      const receipt = mutation(record, {
+        id: `${index}`.repeat(36),
+        state: index === 2 ? 'reserved' : 'completed',
+        createdAt: `2026-10-29T12:00:0${index}.000Z`,
+      });
+      storage.entities.get(MUTATION_ENTITY).set(receipt.id, receipt);
+    }
+
+    const page = await repository.listMutations('ignored', {
+      decisionId: record.id,
+      state: 'completed',
+      limit: 1,
+    });
+
+    assert.deepEqual(storage.lastQuery.options.partition, [record.id, 'completed']);
+    assert.equal(page.values.length, 1);
+    assert.equal(page.values[0].state, 'completed');
+    assert.equal(page.nextCursor, 'cursor_1');
   });
 });

@@ -104,6 +104,15 @@ export function requireMutationAccess(decision, actorAccountId) {
   }
 }
 
+export function requireActiveDecisionLifecycle(decision) {
+  if (decision.deletionState === 'requested') {
+    throw new DecisionError(
+      'DELETION_PENDING',
+      'This decision is frozen while its deletion request is under review.',
+    );
+  }
+}
+
 export function createDecisionService({
   repository,
   projectAuthorizer,
@@ -250,6 +259,7 @@ export function createDecisionService({
           throw new DecisionError('NOT_FOUND', 'Decision not found.');
         }
         requireMutationAccess(current, actorAccountId);
+        requireActiveDecisionLifecycle(current);
         const normalizedPatch = {
           ...(patch.title !== undefined
             ? { title: boundedText(patch.title, 'title', { max: 120 }) }
@@ -351,6 +361,7 @@ export function createDecisionService({
           throw new DecisionError('NOT_FOUND', 'Decision not found.');
         }
         requireMutationAccess(current, actorAccountId);
+        requireActiveDecisionLifecycle(current);
         const requestedSuccessorId =
           input.successorDecisionId === undefined
             ? undefined
@@ -433,6 +444,120 @@ export function createDecisionService({
                 }
               : {}),
           },
+        });
+        const stored = await repository.updateDecisionWithAudit(
+          installationKey,
+          updated,
+          event,
+          version,
+          mutation,
+        );
+        return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
+      });
+    },
+
+    requestDecisionDeletion(request) {
+      return toResolverResult(async () => {
+        const { actorAccountId, installationKey } = trustedContext(request);
+        const input = payload(request);
+        rejectUnknownFields(input, ['decisionId', 'expectedVersion', 'clientRequestId']);
+        const id = decisionId(input.decisionId);
+        const version = expectedVersion(input.expectedVersion);
+        const clientRequestId = requestId(input.clientRequestId);
+        const current = await repository.getDecision(installationKey, id);
+        if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
+        requireMutationAccess(current, actorAccountId);
+
+        const timestamp = now();
+        const mutation = mutationRecord({
+          id: stableId('mutation', actorAccountId, clientRequestId),
+          fingerprint: mutationFingerprint({
+            operation: 'request-deletion',
+            decisionId: id,
+            expectedVersion: version,
+          }),
+          actorAccountId,
+          operation: 'decision.deletion-request',
+          decisionId: id,
+          createdAt: timestamp,
+        });
+        const replay = await replayCompletedMutation(repository, installationKey, mutation);
+        if (replay) return replay;
+        if (current.deletionState === 'requested') {
+          throw new DecisionError('DELETION_PENDING', 'A deletion request is already pending.');
+        }
+
+        const updated = {
+          ...current,
+          deletionState: 'requested',
+          deletionRequestedAt: timestamp,
+          deletionRequestedByAccountId: actorAccountId,
+          version: current.version + 1,
+          updatedAt: timestamp,
+        };
+        const event = auditEvent({
+          decision: updated,
+          action: 'decision.deletion-requested',
+          actorAccountId,
+          occurredAt: timestamp,
+          changes: { deletionState: { from: '(unset)', to: 'requested' } },
+        });
+        const stored = await repository.updateDecisionWithAudit(
+          installationKey,
+          updated,
+          event,
+          version,
+          mutation,
+        );
+        return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
+      });
+    },
+
+    cancelDecisionDeletion(request) {
+      return toResolverResult(async () => {
+        const { actorAccountId, installationKey } = trustedContext(request);
+        const input = payload(request);
+        rejectUnknownFields(input, ['decisionId', 'expectedVersion', 'clientRequestId']);
+        const id = decisionId(input.decisionId);
+        const version = expectedVersion(input.expectedVersion);
+        const clientRequestId = requestId(input.clientRequestId);
+        const current = await repository.getDecision(installationKey, id);
+        if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
+        requireMutationAccess(current, actorAccountId);
+
+        const timestamp = now();
+        const mutation = mutationRecord({
+          id: stableId('mutation', actorAccountId, clientRequestId),
+          fingerprint: mutationFingerprint({
+            operation: 'cancel-deletion',
+            decisionId: id,
+            expectedVersion: version,
+          }),
+          actorAccountId,
+          operation: 'decision.deletion-cancel',
+          decisionId: id,
+          createdAt: timestamp,
+        });
+        const replay = await replayCompletedMutation(repository, installationKey, mutation);
+        if (replay) return replay;
+        if (current.deletionState !== 'requested') {
+          throw new DecisionError('VALIDATION_ERROR', 'No deletion request is pending.');
+        }
+
+        const updated = {
+          ...current,
+          version: current.version + 1,
+          updatedAt: timestamp,
+        };
+        delete updated.deletionState;
+        delete updated.deletionRequestedAt;
+        delete updated.deletionRequestedByAccountId;
+        const event = auditEvent({
+          decision: updated,
+          action: 'decision.deletion-cancelled',
+          actorAccountId,
+          occurredAt: timestamp,
+          changes: { deletionState: { from: 'requested', to: '(unset)' } },
         });
         const stored = await repository.updateDecisionWithAudit(
           installationKey,

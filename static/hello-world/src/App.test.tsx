@@ -188,6 +188,52 @@ describe('Decision register', () => {
     expect(mockedInvoke).toHaveBeenCalledWith('getDecision', { decisionId: decision.id });
   });
 
+  it('records and cancels a deletion request without implying immediate erasure', async () => {
+    let currentDetail = detail;
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') {
+        return Promise.resolve(success({ values: [currentDetail.decision] }));
+      }
+      if (resolver === 'getDecision') return Promise.resolve(success(currentDetail));
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+      if (resolver === 'requestDecisionDeletion') {
+        currentDetail = {
+          ...detail,
+          decision: {
+            ...decision,
+            version: 2,
+            deletionState: 'requested',
+            deletionRequestedAt: '2026-10-29T20:00:00.000Z',
+            deletionRequestedByAccountId: 'account-owner',
+          },
+        };
+        return Promise.resolve(success({ decision: currentDetail.decision, duplicate: false }));
+      }
+      if (resolver === 'cancelDecisionDeletion') {
+        currentDetail = { ...detail, decision: { ...decision, version: 3 } };
+        return Promise.resolve(success({ decision: currentDetail.decision, duplicate: false }));
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Request deletion review' }));
+
+    expect(screen.getByText(/no data will be erased automatically/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm deletion request' }));
+    expect(await screen.findByText(/Deletion request recorded/)).toBeInTheDocument();
+    expect(await screen.findByText(/Content and links remain stored/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add Jira link' })).not.toBeInTheDocument();
+    expect(screen.getByText(/Link changes are frozen/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel deletion request' }));
+    expect(await screen.findByText('Deletion request cancelled.')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Request deletion review' }),
+    ).toBeInTheDocument();
+  });
+
   it('creates a decision with trusted ownership and prevents duplicate submission', async () => {
     let resolveCreate: ((value: unknown) => void) | undefined;
     mockedInvoke.mockImplementation((resolver) => {

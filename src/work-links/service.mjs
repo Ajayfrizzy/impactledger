@@ -3,6 +3,7 @@ import {
   mutationFingerprint,
   mutationRecord,
   payload,
+  requireActiveDecisionLifecycle,
   requireMutationAccess,
   stableId,
   trustedContext,
@@ -106,6 +107,7 @@ function linkAuditEvent({ link, decisionVersion, action, actorAccountId, occurre
 
 function assertLinkMutationAllowed(decision, actorAccountId) {
   requireMutationAccess(decision, actorAccountId);
+  requireActiveDecisionLifecycle(decision);
   if (decision.status === 'archived') {
     throw new DecisionError('FORBIDDEN', 'Archived decisions cannot change work links.');
   }

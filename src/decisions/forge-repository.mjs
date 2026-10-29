@@ -48,6 +48,23 @@ export class ForgeDecisionRepository extends DecisionRepository {
     return entityValue(await this.storage.entity(MUTATION_ENTITY).get(id));
   }
 
+  async listMutations(_installationKey, filters) {
+    let query = this.storage
+      .entity(MUTATION_ENTITY)
+      .query()
+      .index('by-decision-state-created', {
+        partition: [filters.decisionId, filters.state],
+      })
+      .sort(Sort.DESC)
+      .limit(filters.limit);
+    if (filters.cursor) query = query.cursor(filters.cursor);
+    const page = await query.getMany();
+    return {
+      values: page.results.map((result) => clone(result.value)),
+      nextCursor: page.nextCursor,
+    };
+  }
+
   async createDecisionWithAudit(_installationKey, decision, auditEvent, mutation) {
     const existing = await this.#reserveMutation(mutation);
     if (existing?.state === 'completed') {

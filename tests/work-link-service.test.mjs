@@ -449,6 +449,41 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(audit.values[0].workLinkId, created.data.link.id);
   });
 
+  test('freezes link creation and removal while deletion review is pending', async () => {
+    const { decisionService, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const deletion = await decisionService.requestDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 1,
+        clientRequestId: '68686868-6868-4868-8868-686868686868',
+      }),
+    );
+    const removal = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 1,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    const anotherLink = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          jiraIssue: 'IMP-2',
+          clientRequestId: '69696969-6969-4969-8969-696969696969',
+        }),
+      ),
+    );
+
+    assert.equal(deletion.ok, true);
+    assert.equal(removal.error.code, 'DELETION_PENDING');
+    assert.equal(anotherLink.error.code, 'DELETION_PENDING');
+    const links = await workLinkService.listWorkLinks(request({ decisionId: decision.id }));
+    assert.equal(links.data.values.length, 1);
+    assert.equal(links.data.values[0].link.status, 'active');
+  });
+
   test('paginates filtered active links without returning removed records', async () => {
     const { provider, workLinkService, decision } = await fixture();
     const requestIds = [
