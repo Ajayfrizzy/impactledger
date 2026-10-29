@@ -33,6 +33,9 @@ resolver.define('transitionDecision', (request) => decisionService.transitionDec
 resolver.define('createDecisionWorkLink', (request) => workLinkService.createWorkLink(request));
 resolver.define('listDecisionWorkLinks', (request) => workLinkService.listWorkLinks(request));
 resolver.define('getDecisionWorkLink', (request) => workLinkService.getWorkLink(request));
+resolver.define('listDecisionRelationshipEvidence', (request) =>
+  workLinkService.listRelationshipEvidence(request),
+);
 resolver.define('removeDecisionWorkLink', (request) => workLinkService.removeWorkLink(request));
 
 export const handler = resolver.getDefinitions();

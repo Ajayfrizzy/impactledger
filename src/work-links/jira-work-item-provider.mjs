@@ -1,4 +1,5 @@
 import api, { route } from '@forge/api';
+import { Buffer } from 'node:buffer';
 
 import { DecisionError } from '../decisions/errors.mjs';
 
@@ -12,6 +13,40 @@ function stringField(value, name) {
   return value;
 }
 
+const MAX_RELATIONSHIPS_PER_PAGE = 10;
+const MAX_DISCOVERED_RELATIONSHIPS = 200;
+
+function optionalString(value) {
+  return typeof value === 'string' && value.length > 0 ? value : undefined;
+}
+
+function encodeCursor(offset) {
+  return Buffer.from(JSON.stringify({ version: 1, offset }), 'utf8').toString('base64url');
+}
+
+function decodeCursor(value) {
+  if (!value) return 0;
+  try {
+    const parsed = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+    if (parsed.version !== 1 || !Number.isSafeInteger(parsed.offset) || parsed.offset < 0) {
+      throw new Error('invalid cursor');
+    }
+    return parsed.offset;
+  } catch {
+    throw new DecisionError('VALIDATION_ERROR', 'The Jira relationship cursor is invalid.');
+  }
+}
+
+function availabilityFrom(error) {
+  if (error instanceof DecisionError && error.code === 'WORK_ITEM_FORBIDDEN') {
+    return 'permission-filtered';
+  }
+  if (error instanceof DecisionError && error.code === 'WORK_ITEM_NOT_FOUND_OR_HIDDEN') {
+    return 'missing';
+  }
+  return 'provider-unavailable';
+}
+
 export class JiraWorkItemProvider {
   constructor({ apiClient = api, routeBuilder = route } = {}) {
     this.apiClient = apiClient;
@@ -19,8 +54,72 @@ export class JiraWorkItemProvider {
   }
 
   async getVisibleWorkItem(reference) {
-    const endpoint = this
-      .routeBuilder`/rest/api/3/issue/${reference}?fields=summary,status,project`;
+    const issue = await this.#getIssue(reference, 'summary,status,project');
+    return this.#visibleMetadata(issue);
+  }
+
+  async listVisibleRelationships(reference, { cursor, limit = MAX_RELATIONSHIPS_PER_PAGE } = {}) {
+    const safeLimit = Math.min(Math.max(limit, 1), MAX_RELATIONSHIPS_PER_PAGE);
+    const offset = decodeCursor(cursor);
+    const issue = await this.#getIssue(reference, 'summary,status,project,issuelinks');
+    const source = this.#visibleMetadata(issue);
+    const rawLinks = Array.isArray(issue?.fields?.issuelinks) ? issue.fields.issuelinks : [];
+    const boundedLinks = rawLinks.slice(0, MAX_DISCOVERED_RELATIONSHIPS);
+    const deduplicated = [];
+    const seen = new Set();
+    let malformedCount = 0;
+
+    for (const rawLink of boundedLinks) {
+      const normalized = this.#normalizeRelationship(rawLink);
+      if (!normalized) {
+        malformedCount += 1;
+        continue;
+      }
+      const identity = `${normalized.id}:${normalized.end}:${normalized.targetId}`;
+      if (!seen.has(identity)) {
+        seen.add(identity);
+        deduplicated.push(normalized);
+      }
+    }
+
+    const page = deduplicated.slice(offset, offset + safeLimit);
+    const values = await Promise.all(
+      page.map(async (relationship) => {
+        try {
+          return {
+            ...relationship,
+            target: await this.getVisibleWorkItem(relationship.targetId),
+            availability: 'available',
+          };
+        } catch (error) {
+          return {
+            id: relationship.id,
+            end: relationship.end,
+            typeId: relationship.typeId,
+            typeName: relationship.typeName,
+            label: relationship.label,
+            availability: availabilityFrom(error),
+          };
+        }
+      }),
+    );
+    const nextOffset = offset + page.length;
+    return {
+      source,
+      values,
+      nextCursor: nextOffset < deduplicated.length ? encodeCursor(nextOffset) : undefined,
+      partial: rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS || malformedCount > 0,
+      limitations: [
+        ...(rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS
+          ? ['relationship-discovery-limit-reached']
+          : []),
+        ...(malformedCount > 0 ? ['malformed-relationships-omitted'] : []),
+      ],
+    };
+  }
+
+  async #getIssue(reference, fields) {
+    const endpoint = this.routeBuilder`/rest/api/3/issue/${reference}?fields=${fields}`;
     let response;
     try {
       response = await this.apiClient.asUser().requestJira(endpoint, {
@@ -64,6 +163,10 @@ export class JiraWorkItemProvider {
       );
     }
 
+    return issue;
+  }
+
+  #visibleMetadata(issue) {
     return {
       id: stringField(issue?.id, 'work-item ID'),
       key: stringField(issue?.key, 'work-item key'),
@@ -71,6 +174,23 @@ export class JiraWorkItemProvider {
       statusName: stringField(issue?.fields?.status?.name, 'work-item status'),
       projectKey: stringField(issue?.fields?.project?.key, 'project key'),
     };
+  }
+
+  #normalizeRelationship(rawLink) {
+    if (!rawLink || typeof rawLink !== 'object') return undefined;
+    const id = optionalString(rawLink.id);
+    const typeId = optionalString(rawLink.type?.id);
+    const typeName = optionalString(rawLink.type?.name);
+    const inward = optionalString(rawLink.type?.inward);
+    const outward = optionalString(rawLink.type?.outward);
+    const hasInward = rawLink.inwardIssue && typeof rawLink.inwardIssue === 'object';
+    const hasOutward = rawLink.outwardIssue && typeof rawLink.outwardIssue === 'object';
+    if (!id || !typeName || hasInward === hasOutward) return undefined;
+    const end = hasInward ? 'inward' : 'outward';
+    const targetId = optionalString(hasInward ? rawLink.inwardIssue?.id : rawLink.outwardIssue?.id);
+    const label = hasInward ? inward : outward;
+    if (!targetId || !label) return undefined;
+    return { id, end, targetId, typeId, typeName, label };
   }
 }
 
@@ -89,5 +209,15 @@ export class AllowWorkItemProvider {
         projectKey: 'IMP',
       }
     );
+  }
+
+  async listVisibleRelationships(reference) {
+    return {
+      source: await this.getVisibleWorkItem(reference),
+      values: [],
+      nextCursor: undefined,
+      partial: false,
+      limitations: [],
+    };
   }
 }

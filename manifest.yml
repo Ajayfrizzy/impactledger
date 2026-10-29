@@ -138,6 +138,14 @@ app:
             type: string
           reservationFingerprint:
             type: string
+          reservationActorAccountId:
+            type: string
+          reservationVersion:
+            type: integer
+          creationFingerprint:
+            type: string
+          creationActorAccountId:
+            type: string
         indexes:
           - name: by-decision-status-updated
             partition:
