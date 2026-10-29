@@ -15,6 +15,7 @@ const REQUESTS = {
   link: '10000000-0000-4000-8000-000000000005',
   remove: '10000000-0000-4000-8000-000000000006',
   reactivate: '10000000-0000-4000-8000-000000000007',
+  deletion: '10000000-0000-4000-8000-000000000008',
 };
 
 function data(result) {
@@ -266,5 +267,58 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
       JSON.stringify({ viewerEvidence, ownerEvidence }),
       /SEC-9|restricted security|jira-link-protected-1/i,
     );
+  });
+
+  test('exports only the owner-authorized and currently visible decision records', async () => {
+    const harness = createLocalDemoHarness();
+    const decision = await createDecision(harness);
+    await harness.invoke('createDecisionWorkLink', {
+      decisionId: decision.id,
+      jiraIssue: 'OPS-101',
+      relationshipIntent: 'implements',
+      clientRequestId: REQUESTS.link,
+    });
+
+    const ownerExport = data(
+      await harness.invoke('exportDecisionData', { decisionId: decision.id }),
+    );
+    assert.equal(ownerExport.workLinks.records[0].jiraWorkItem.key, 'OPS-101');
+
+    const viewerExport = await harness.invoke(
+      'exportDecisionData',
+      { decisionId: decision.id },
+      { accountId: DEMO_ACTORS.viewer },
+    );
+    assert.equal(viewerExport.ok, false);
+    assert.equal(viewerExport.error.code, 'FORBIDDEN');
+
+    harness.revokeIssue(DEMO_ACTORS.owner, '10001');
+    const filteredExport = data(
+      await harness.invoke('exportDecisionData', { decisionId: decision.id }),
+    );
+    assert.equal(filteredExport.workLinks.records[0].availability, 'permission-filtered');
+    assert.doesNotMatch(JSON.stringify(filteredExport), /OPS-101|shared incident workflow/i);
+
+    const deletion = data(
+      await harness.invoke('requestDecisionDeletion', {
+        decisionId: decision.id,
+        expectedVersion: decision.version,
+        clientRequestId: REQUESTS.deletion,
+      }),
+    );
+    assert.equal(deletion.decision.deletionState, 'requested');
+    const pendingExport = data(
+      await harness.invoke('exportDecisionData', { decisionId: decision.id }),
+    );
+    assert.equal(pendingExport.deletionReview.state, 'requested');
+    assert.equal(pendingExport.deletionReview.physicalErasurePerformed, false);
+
+    const isolatedExport = await harness.invoke(
+      'exportDecisionData',
+      { decisionId: decision.id },
+      { installationId: DEMO_INSTALLATIONS.isolated },
+    );
+    assert.equal(isolatedExport.ok, false);
+    assert.equal(isolatedExport.error.code, 'NOT_FOUND');
   });
 });

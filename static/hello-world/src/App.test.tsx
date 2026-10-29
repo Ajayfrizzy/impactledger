@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
+import type { DecisionDataExport } from './data-export/types';
 import type { Decision, DecisionDetail } from './decisions/types';
 import type { WorkLinkView } from './work-links/types';
 
@@ -66,16 +67,74 @@ const workLink: WorkLinkView = {
     requiresConfirmation: false,
   },
 };
+const dataExport: DecisionDataExport = {
+  schemaVersion: 'impactledger.decision-export.v1',
+  exportId: 'export_44444444444444444444444444444444',
+  generatedAt: '2026-10-29T14:00:00.000Z',
+  scope: {
+    type: 'single-decision',
+    decisionId: decision.id,
+    requestedByAccountId: 'account-owner',
+    authorization: 'owner-or-creator',
+    excludedCategories: ['mutation-receipts'],
+  },
+  decision: {
+    classification: 'customer-authored-and-lifecycle',
+    id: decision.id,
+    title: decision.title,
+    status: decision.status,
+    version: decision.version,
+  },
+  deletionReview: {
+    classification: 'historical-operational-evidence',
+    state: 'none',
+    physicalErasurePerformed: false,
+  },
+  auditHistory: {
+    classification: 'historical-operational-evidence',
+    order: 'occurredAt-descending-then-id',
+    records: detail.auditEvents,
+  },
+  workLinks: {
+    classification: 'stored-explicit-associations-with-live-jira-hydration',
+    order: 'updatedAt-descending-then-id',
+    records: [{ availability: 'permission-filtered', omitted: true }],
+  },
+  completeness: {
+    complete: false,
+    coverage: 'all-pages-read',
+    snapshotConsistency: 'best-effort-non-transactional',
+    allAvailablePagesRead: true,
+    returned: { auditEvents: 1, workLinks: 1 },
+    omitted: {
+      permissionFilteredWorkLinks: 1,
+      providerUnavailableWorkLinks: 0,
+      internalMutationRecords: 'all',
+    },
+    limitations: ['non-transactional-eventually-consistent-pagination'],
+  },
+  warnings: ['Downloaded copies are outside Forge access controls.'],
+};
 
 function success<T>(data: T) {
   return { ok: true as const, data };
 }
 
-function resolverMock({ list = [decision] }: { list?: Decision[] } = {}) {
+function resolverMock({
+  list = [decision],
+  exportFailure = false,
+}: { list?: Decision[]; exportFailure?: boolean } = {}) {
   mockedInvoke.mockImplementation((resolver) => {
     if (resolver === 'listDecisions') return Promise.resolve(success({ values: list }));
     if (resolver === 'getDecision') return Promise.resolve(success(detail));
     if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+    if (resolver === 'exportDecisionData') {
+      return Promise.resolve(
+        exportFailure
+          ? { ok: false, error: { code: 'EXPORT_FAILED', message: 'Export is unavailable.' } }
+          : success(dataExport),
+      );
+    }
     if (resolver === 'createDecision')
       return Promise.resolve(success({ decision, duplicate: false }));
     if (resolver === 'updateDecision')
@@ -94,6 +153,15 @@ describe('Decision register', () => {
     vi.spyOn(globalThis.crypto, 'randomUUID').mockReturnValue(
       'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     );
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:impactledger-export'),
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      value: vi.fn(),
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
   });
 
   afterEach(() => cleanup());
@@ -226,12 +294,88 @@ describe('Decision register', () => {
     expect(await screen.findByText(/Content and links remain stored/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add Jira link' })).not.toBeInTheDocument();
     expect(screen.getByText(/Link changes are frozen/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Download JSON' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel deletion request' }));
     expect(await screen.findByText('Deletion request cancelled.')).toBeInTheDocument();
     expect(
       await screen.findByRole('button', { name: 'Request deletion review' }),
     ).toBeInTheDocument();
+  });
+
+  it('downloads a permission-minimized JSON export and reports bounded completeness', async () => {
+    resolverMock();
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
+
+    expect(await screen.findByText('JSON export downloaded.')).toBeInTheDocument();
+    expect(screen.getByText(/best-effort, non-transactional snapshot/i)).toBeInTheDocument();
+    expect(screen.getByText(/Some Jira-linked details were omitted/i)).toBeInTheDocument();
+    expect(mockedInvoke).toHaveBeenCalledWith('exportDecisionData', {
+      decisionId: decision.id,
+    });
+    expect(URL.createObjectURL).toHaveBeenCalledOnce();
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:impactledger-export');
+  });
+
+  it('keeps a prepared export available when the browser download fails', async () => {
+    resolverMock();
+    vi.mocked(URL.createObjectURL).mockImplementation(() => {
+      throw new Error('Downloads are blocked');
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/browser could not download/i);
+    expect(screen.getByRole('button', { name: 'Retry download' })).toBeInTheDocument();
+  });
+
+  it('shows a retryable error when export preparation fails', async () => {
+    resolverMock({ exportFailure: true });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Export is unavailable.');
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+  });
+
+  it('ignores a stale export response after another decision is selected', async () => {
+    const second = { ...decision, id: 'decision_22222222222222222222222222222222', title: 'Newer' };
+    let resolveExport: ((value: unknown) => void) | undefined;
+    mockedInvoke.mockImplementation((resolver, payload) => {
+      if (resolver === 'listDecisions')
+        return Promise.resolve(success({ values: [decision, second] }));
+      if (resolver === 'getDecision') {
+        const selected = payload?.decisionId === second.id ? second : decision;
+        return Promise.resolve(success({ ...detail, decision: selected }));
+      }
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+      if (resolver === 'exportDecisionData') {
+        return new Promise((resolve) => {
+          resolveExport = resolve;
+        });
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: second.title });
+    const detailButtons = screen.getAllByRole('button', { name: 'View details' });
+    fireEvent.click(detailButtons[0]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
+    fireEvent.click(detailButtons[1]);
+    resolveExport?.(success(dataExport));
+
+    await waitFor(() =>
+      expect(screen.getByLabelText('Decision details')).toHaveTextContent('Newer'),
+    );
+    expect(screen.queryByText('JSON export downloaded.')).not.toBeInTheDocument();
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
   });
 
   it('creates a decision with trusted ownership and prevents duplicate submission', async () => {

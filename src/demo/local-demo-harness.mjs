@@ -1,6 +1,7 @@
 import { InMemoryDecisionRepository } from '../decisions/in-memory-repository.mjs';
 import { AllowProjectAuthorizer } from '../decisions/project-authorizer.mjs';
 import { createDecisionService } from '../decisions/service.mjs';
+import { createDecisionExportService } from '../export/service.mjs';
 import { createImpactAssessmentService } from '../impact-assessment/service.mjs';
 import { JiraWorkItemProvider } from '../work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from '../work-links/service.mjs';
@@ -256,6 +257,14 @@ export class LocalDemoHarness {
       }),
       now: this.now,
     });
+    const decisionExportService = createDecisionExportService({
+      repository: this.repository,
+      workItemProvider: new JiraWorkItemProvider({
+        apiClient: this.jira.forActor(accountId),
+        routeBuilder: localRoute,
+      }),
+      now: this.now,
+    });
     const handlers = {
       createDecision: () => this.decisionService.createDecision(request),
       listDecisions: () => this.decisionService.listDecisions(request),
@@ -263,6 +272,8 @@ export class LocalDemoHarness {
       listDecisionAudit: () => this.decisionService.listDecisionAudit(request),
       updateDecision: () => this.decisionService.updateDecision(request),
       transitionDecision: () => this.decisionService.transitionDecision(request),
+      requestDecisionDeletion: () => this.decisionService.requestDecisionDeletion(request),
+      cancelDecisionDeletion: () => this.decisionService.cancelDecisionDeletion(request),
       createDecisionWorkLink: () => workLinkService.createWorkLink(request),
       listDecisionWorkLinks: () => workLinkService.listWorkLinks(request),
       getDecisionWorkLink: () => workLinkService.getWorkLink(request),
@@ -270,6 +281,7 @@ export class LocalDemoHarness {
       removeDecisionWorkLink: () => workLinkService.removeWorkLink(request),
       generateDecisionImpactAssessment: () =>
         impactAssessmentService.generateImpactAssessment(request),
+      exportDecisionData: () => decisionExportService.exportDecision(request),
     };
     if (!handlers[resolver]) throw new Error(`Unknown local demo resolver: ${resolver}`);
     return handlers[resolver]();

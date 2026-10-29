@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
+import { DecisionExport } from './data-export/DecisionExport';
 import { ImpactAssessmentPanel } from './impact-assessment/ImpactAssessmentPanel';
 import { WorkLinks } from './work-links/WorkLinks';
 
@@ -824,6 +825,7 @@ function DecisionDetailPanel({
               </button>
             )}
           </section>
+          <DecisionExport key={decision.id} decisionId={decision.id} />
           <WorkLinks decisionId={decision.id} mutationsDisabled={deletionPending} />
           <ImpactAssessmentPanel decisionId={decision.id} />
           <section className="audit-section" aria-labelledby="audit-heading">
