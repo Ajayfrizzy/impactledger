@@ -115,6 +115,50 @@ describe('Decision register', () => {
     expect(screen.getAllByRole('button', { name: 'Create decision' })).toHaveLength(2);
   });
 
+  it('moves focus into creation and link forms', async () => {
+    resolverMock();
+    render(<App />);
+
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'Create decision' }));
+    expect(screen.getByLabelText('Title')).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Add Jira link' }));
+    expect(screen.getByLabelText('Jira work-item key or ID')).toHaveFocus();
+  });
+
+  it('does not let an older detail response replace the latest selection', async () => {
+    const second = { ...decision, id: 'decision_22222222222222222222222222222222', title: 'Newer' };
+    let resolveFirst: ((value: unknown) => void) | undefined;
+    mockedInvoke.mockImplementation((resolver, payload) => {
+      if (resolver === 'listDecisions') {
+        return Promise.resolve(success({ values: [decision, second] }));
+      }
+      if (resolver === 'getDecision' && payload?.decisionId === decision.id) {
+        return new Promise((resolve) => {
+          resolveFirst = resolve;
+        });
+      }
+      if (resolver === 'getDecision') {
+        return Promise.resolve(success({ ...detail, decision: second }));
+      }
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: second.title });
+    const detailButtons = screen.getAllByRole('button', { name: 'View details' });
+    fireEvent.click(detailButtons[0]);
+    fireEvent.click(detailButtons[1]);
+    const details = screen.getByLabelText('Decision details');
+    expect(await within(details).findByRole('heading', { name: second.title })).toBeInTheDocument();
+    resolveFirst?.(success(detail));
+    await waitFor(() =>
+      expect(within(details).getByRole('heading', { name: second.title })).toBeInTheDocument(),
+    );
+  });
+
   it('shows the billing-gated storage error with a retry action', async () => {
     mockedInvoke.mockResolvedValue({
       ok: false,

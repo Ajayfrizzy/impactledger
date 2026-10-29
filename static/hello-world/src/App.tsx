@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
@@ -68,9 +68,14 @@ function DecisionForm({
   onSubmit: (values: DecisionFormValues) => void;
   onCancel?: () => void;
 }) {
+  const titleRef = useRef<HTMLInputElement>(null);
   const [values, setValues] = useState<DecisionFormValues>(
     initial ?? { title: '', description: '', rationale: '', projectKey: '' },
   );
+
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,6 +87,7 @@ function DecisionForm({
       <div className="field">
         <label htmlFor={`${submitLabel}-title`}>Title</label>
         <input
+          ref={titleRef}
           id={`${submitLabel}-title`}
           value={values.title}
           maxLength={120}
@@ -225,11 +231,15 @@ export default function App() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<string>();
   const [mutationError, setMutationError] = useState<string>();
+  const listRequest = useRef(0);
+  const detailRequest = useRef(0);
 
   const loadDecisions = useCallback(async (activeFilters: DecisionFilters, cursor?: string) => {
+    const request = ++listRequest.current;
     if (!cursor) setListState({ state: 'loading' });
     try {
       const page = await decisionApi.list(activeFilters, cursor);
+      if (request !== listRequest.current) return;
       setListState((current) => ({
         state: 'ready',
         decisions:
@@ -239,6 +249,7 @@ export default function App() {
         nextCursor: page.nextCursor,
       }));
     } catch (error) {
+      if (request !== listRequest.current) return;
       setListState({
         state: 'error',
         message: messageFrom(error),
@@ -249,15 +260,16 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    const request = ++listRequest.current;
     void decisionApi
       .list(EMPTY_FILTERS)
       .then((page) => {
-        if (active) {
+        if (active && request === listRequest.current) {
           setListState({ state: 'ready', decisions: page.values, nextCursor: page.nextCursor });
         }
       })
       .catch((error: unknown) => {
-        if (active) {
+        if (active && request === listRequest.current) {
           setListState({
             state: 'error',
             message: messageFrom(error),
@@ -272,13 +284,17 @@ export default function App() {
   }, []);
 
   async function openDetail(id: string) {
+    const request = ++detailRequest.current;
     setDetailState({ state: 'loading' });
     setShowEdit(false);
     setMutationError(undefined);
     try {
-      setDetailState({ state: 'ready', detail: await decisionApi.get(id) });
+      const detail = await decisionApi.get(id);
+      if (request === detailRequest.current) setDetailState({ state: 'ready', detail });
     } catch (error) {
-      setDetailState({ state: 'error', message: messageFrom(error) });
+      if (request === detailRequest.current) {
+        setDetailState({ state: 'error', message: messageFrom(error) });
+      }
     }
   }
 
@@ -561,7 +577,10 @@ export default function App() {
               pending={pending}
               fieldErrors={fieldErrors}
               mutationError={mutationError}
-              onClose={() => setDetailState({ state: 'closed' })}
+              onClose={() => {
+                detailRequest.current += 1;
+                setDetailState({ state: 'closed' });
+              }}
               onStartEdit={() => {
                 setShowEdit(true);
                 setFieldErrors({});

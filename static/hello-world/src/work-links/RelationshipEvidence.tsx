@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { workLinkApi } from './api';
 import type { ObservedRelationshipView } from './types';
@@ -25,12 +25,17 @@ export function RelationshipEvidence({
   workLinkId: string;
 }) {
   const [state, setState] = useState<EvidenceState>({ state: 'loading' });
+  const [loadingMore, setLoadingMore] = useState(false);
+  const requestSequence = useRef(0);
 
   const load = useCallback(
     async (cursor?: string) => {
+      const request = ++requestSequence.current;
       if (!cursor) setState({ state: 'loading' });
+      else setLoadingMore(true);
       try {
         const page = await workLinkApi.listEvidence(decisionId, workLinkId, cursor);
+        if (request !== requestSequence.current) return;
         setState((current) => ({
           state: 'ready',
           values:
@@ -39,7 +44,11 @@ export function RelationshipEvidence({
           partial: page.partial || (current.state === 'ready' && current.partial),
         }));
       } catch (error) {
-        setState({ state: 'error', message: messageFrom(error) });
+        if (request === requestSequence.current) {
+          setState({ state: 'error', message: messageFrom(error) });
+        }
+      } finally {
+        if (request === requestSequence.current) setLoadingMore(false);
       }
     },
     [decisionId, workLinkId],
@@ -47,10 +56,11 @@ export function RelationshipEvidence({
 
   useEffect(() => {
     let active = true;
+    const request = ++requestSequence.current;
     void workLinkApi
       .listEvidence(decisionId, workLinkId)
       .then((page) => {
-        if (active) {
+        if (active && request === requestSequence.current) {
           setState({
             state: 'ready',
             values: page.values,
@@ -60,7 +70,9 @@ export function RelationshipEvidence({
         }
       })
       .catch((error: unknown) => {
-        if (active) setState({ state: 'error', message: messageFrom(error) });
+        if (active && request === requestSequence.current) {
+          setState({ state: 'error', message: messageFrom(error) });
+        }
       });
     return () => {
       active = false;
@@ -124,9 +136,10 @@ export function RelationshipEvidence({
         <button
           className="button button--secondary"
           type="button"
+          disabled={loadingMore}
           onClick={() => void load(state.nextCursor)}
         >
-          Load more relationships
+          {loadingMore ? 'Loading relationships…' : 'Load more relationships'}
         </button>
       )}
     </div>
