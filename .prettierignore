@@ -12,10 +12,12 @@ static/hello-world/package-lock.json
 # Historical milestone documents are records, not maintained source files.
 docs/architecture/*
 !docs/architecture/M1.2-decision-intelligence-architecture.md
+!docs/architecture/M1.3-decision-work-links.md
 docs/plans/*
 !docs/plans/M1.2-integration-validation-plan.md
 docs/security/*
 !docs/security/M1.2-integration-security-cost.md
+!docs/security/M1.3-work-link-security.md
 docs/testing/
 docs/reports/M0*
 docs/reports/M1.1-*

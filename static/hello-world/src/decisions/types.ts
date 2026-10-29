@@ -18,10 +18,17 @@ export interface Decision {
 export interface AuditEvent {
   id: string;
   decisionId: string;
-  action: 'decision.created' | 'decision.updated' | 'decision.transitioned';
+  action:
+    | 'decision.created'
+    | 'decision.updated'
+    | 'decision.transitioned'
+    | 'decision.work-link.created'
+    | 'decision.work-link.removed';
   actorAccountId: string;
   occurredAt: string;
   decisionVersion: number;
+  workLinkId?: string;
+  workLinkVersion?: number;
   changes: Record<string, { from: unknown; to: unknown }>;
 }
 

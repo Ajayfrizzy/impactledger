@@ -80,6 +80,10 @@ app:
             type: integer
           changes:
             type: any
+          workLinkId:
+            type: string
+          workLinkVersion:
+            type: integer
         indexes:
           - name: by-decision-time
             partition:
@@ -104,3 +108,40 @@ app:
             type: string
           resultDecision:
             type: any
+          resultWorkLink:
+            type: any
+      - name: impactledger-work-link
+        attributes:
+          decisionId:
+            type: string
+          jiraIssueId:
+            type: string
+          jiraIssueKey:
+            type: string
+          relationshipIntent:
+            type: string
+          creatorAccountId:
+            type: string
+          status:
+            type: string
+          version:
+            type: integer
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          removedAt:
+            type: string
+          removedByAccountId:
+            type: string
+          reservationMutationId:
+            type: string
+          reservationFingerprint:
+            type: string
+        indexes:
+          - name: by-decision-status-updated
+            partition:
+              - decisionId
+              - status
+            range:
+              - updatedAt

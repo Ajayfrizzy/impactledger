@@ -29,6 +29,22 @@ export class StorageUnavailableRepository extends DecisionRepository {
     this.#unavailable();
   }
 
+  async createWorkLinkWithAudit() {
+    this.#unavailable();
+  }
+
+  async getWorkLink() {
+    this.#unavailable();
+  }
+
+  async listWorkLinks() {
+    this.#unavailable();
+  }
+
+  async updateWorkLinkWithAudit() {
+    this.#unavailable();
+  }
+
   #unavailable() {
     throw new DecisionError(
       'STORAGE_UNAVAILABLE',

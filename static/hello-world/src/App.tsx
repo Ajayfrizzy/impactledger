@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
+import { WorkLinks } from './work-links/WorkLinks';
 
 const EMPTY_FILTERS: DecisionFilters = { status: '', projectKey: '', ownedByMe: false };
 const STATUS_LABELS: Record<DecisionStatus, string> = {
@@ -710,6 +711,7 @@ function DecisionDetailPanel({
               </button>
             ))}
           </div>
+          <WorkLinks decisionId={decision.id} />
           <section className="audit-section" aria-labelledby="audit-heading">
             <h3 id="audit-heading">Audit history</h3>
             {detail.auditEvents.length === 0 ? (
@@ -720,7 +722,10 @@ function DecisionDetailPanel({
                   <li key={event.id}>
                     <strong>{event.action.replace('decision.', '')}</strong>
                     <span>
-                      Version {event.decisionVersion} · {formatDate(event.occurredAt)}
+                      {event.workLinkVersion
+                        ? `Link version ${event.workLinkVersion} · Decision version ${event.decisionVersion}`
+                        : `Version ${event.decisionVersion}`}{' '}
+                      · {formatDate(event.occurredAt)}
                     </span>
                     <span>Actor {event.actorAccountId}</span>
                   </li>

@@ -234,6 +234,13 @@ h3 {
   background: transparent;
   color: #44546f;
 }
+.button--danger {
+  background: #c9372c;
+  color: #fff;
+}
+.button--danger:hover {
+  background: #ae2a19;
+}
 .button--link {
   min-height: auto;
   padding: 0;
@@ -411,6 +418,95 @@ h3 {
   line-height: 1.6;
   white-space: pre-wrap;
 }
+.work-links {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid #dcdfe4;
+}
+.work-links > .section-heading {
+  align-items: flex-start;
+  gap: 1rem;
+}
+.work-links > .section-heading p {
+  margin: 0;
+  color: #626f86;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.link-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 0.75fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-block: 1rem;
+  border-radius: 0.5rem;
+  background: #f7f8f9;
+  padding: 1rem;
+}
+.inline-state {
+  margin-block: 1rem 0;
+  border-radius: 0.35rem;
+  background: #f7f8f9;
+  padding: 0.85rem;
+  color: #44546f;
+  font-size: 0.85rem;
+}
+.inline-state--error {
+  border: 1px solid #fd9891;
+  background: #ffeceb;
+  color: #ae2a19;
+}
+.work-link-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.work-link-list > li {
+  border: 1px solid #dcdfe4;
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+}
+.work-link-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.work-link-heading strong {
+  display: block;
+  margin-block: 0.35rem 0.2rem;
+}
+.work-link-heading p {
+  margin-block-end: 0.25rem;
+  color: #44546f;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.work-link-heading span:not(.relationship-label) {
+  color: #626f86;
+  font-size: 0.75rem;
+}
+.relationship-label {
+  display: inline-block;
+  border-radius: 999px;
+  background: #deebff;
+  padding: 0.15rem 0.45rem;
+  color: #0747a6;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.remove-confirmation {
+  margin-block-start: 0.75rem;
+  border-block-start: 1px solid #dcdfe4;
+  padding-block-start: 0.75rem;
+}
+.remove-confirmation p {
+  margin-block-end: 0.5rem;
+  font-size: 0.82rem;
+}
 .audit-section {
   margin-block-start: 1.5rem;
   padding-block-start: 1.25rem;
@@ -480,7 +576,8 @@ h3 {
   }
   .filters,
   .form-grid,
-  .metadata {
+  .metadata,
+  .link-form {
     grid-template-columns: 1fr;
   }
   .decision-card__footer {
