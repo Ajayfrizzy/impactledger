@@ -87,6 +87,15 @@ function linkAudit(link, overrides = {}) {
   });
 }
 
+function parentGuard(record = decision()) {
+  return { decisionId: record.id, expectedVersion: record.version };
+}
+
+function seedParent(storage, record = decision()) {
+  storage.entities.get(DECISION_ENTITY).set(record.id, structuredClone(record));
+  return record;
+}
+
 const INDEX_FIELDS = {
   'by-status-updated': 'status',
   'by-project-updated': 'projectKey',
@@ -108,6 +117,7 @@ class FakeStorage {
     this.lastQuery = undefined;
     this.transactionBarrierSize = 0;
     this.transactionWaiters = [];
+    this.beforeTransactionExecute = undefined;
   }
 
   entity(name) {
@@ -213,6 +223,11 @@ class FakeStorage {
             }
           });
         }
+        if (this.beforeTransactionExecute) {
+          const hook = this.beforeTransactionExecute;
+          this.beforeTransactionExecute = undefined;
+          await hook();
+        }
         if (this.failTransaction) {
           this.failTransaction = false;
           throw new Error('transaction failed');
@@ -220,7 +235,11 @@ class FakeStorage {
         for (const operation of operations) {
           const current = this.entities.get(operation.entity.entityName).get(operation.key);
           for (const condition of operation.entity.conditions?.filters?.() ?? []) {
-            if (current?.[condition.property] !== condition.values[0]) {
+            const matches =
+              condition.condition === 'NOT_EXISTS'
+                ? current?.[condition.property] === undefined
+                : current?.[condition.property] === condition.values[0];
+            if (!matches) {
               throw new Error('condition failed');
             }
           }
@@ -427,12 +446,14 @@ describe('Forge decision repository (simulated SDK)', () => {
     const repository = new ForgeDecisionRepository({ storage });
     const link = workLink();
     const request = linkMutation(link);
+    const parent = seedParent(storage);
 
     const result = await repository.createWorkLinkWithAudit(
       'ignored',
       link,
       linkAudit(link),
       request,
+      parentGuard(parent),
     );
 
     assert.equal(result.duplicate, false);
@@ -441,16 +462,91 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'completed');
   });
 
+  test('fails a work-link create atomically when the parent freezes before commit', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const request = linkMutation(link);
+    const parent = seedParent(storage);
+    storage.beforeTransactionExecute = () => {
+      storage.entities
+        .get(DECISION_ENTITY)
+        .set(parent.id, decision({ version: 2, deletionState: 'requested' }));
+    };
+
+    await assert.rejects(
+      repository.createWorkLinkWithAudit(
+        'ignored',
+        link,
+        linkAudit(link),
+        request,
+        parentGuard(parent),
+      ),
+      (error) => error.code === 'DELETION_PENDING',
+    );
+
+    assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'reserved');
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).has(linkAudit(link).id), false);
+  });
+
+  test('fails a work-link update atomically when the parent freezes before commit', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const parent = seedParent(storage);
+    const active = workLink();
+    const removed = workLink({ status: 'removed', version: 2 });
+    const request = linkMutation(removed, {
+      id: 'abababab-abab-4bab-8bab-abababababab',
+      operation: 'decision.work-link.remove',
+    });
+    storage.entities.get(WORK_LINK_ENTITY).set(active.id, active);
+    storage.beforeTransactionExecute = () => {
+      storage.entities
+        .get(DECISION_ENTITY)
+        .set(parent.id, decision({ version: 2, deletionState: 'requested' }));
+    };
+
+    await assert.rejects(
+      repository.updateWorkLinkWithAudit(
+        'ignored',
+        removed,
+        linkAudit(removed, { action: 'decision.work-link.removed' }),
+        1,
+        request,
+        parentGuard(parent),
+      ),
+      (error) => error.code === 'DELETION_PENDING',
+    );
+
+    assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(active.id).status, 'active');
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
+  });
+
   test('allows only one concurrent transaction for the same reserved work link', async () => {
     const storage = new FakeStorage();
     const repository = new ForgeDecisionRepository({ storage });
     const link = workLink();
     const request = linkMutation(link);
+    const parent = seedParent(storage);
     storage.transactionBarrierSize = 2;
 
     const results = await Promise.all([
-      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), request),
-      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), request),
+      repository.createWorkLinkWithAudit(
+        'ignored',
+        link,
+        linkAudit(link),
+        request,
+        parentGuard(parent),
+      ),
+      repository.createWorkLinkWithAudit(
+        'ignored',
+        link,
+        linkAudit(link),
+        request,
+        parentGuard(parent),
+      ),
     ]);
 
     assert.equal(results.filter((result) => !result.duplicate).length, 1);
@@ -463,10 +559,17 @@ describe('Forge decision repository (simulated SDK)', () => {
     const repository = new ForgeDecisionRepository({ storage });
     const link = workLink();
     const request = linkMutation(link);
+    const parent = seedParent(storage);
     storage.failTransaction = true;
 
     await assert.rejects(
-      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), request),
+      repository.createWorkLinkWithAudit(
+        'ignored',
+        link,
+        linkAudit(link),
+        request,
+        parentGuard(parent),
+      ),
       /transaction failed/,
     );
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'reserved');
@@ -477,6 +580,7 @@ describe('Forge decision repository (simulated SDK)', () => {
       link,
       linkAudit(link),
       request,
+      parentGuard(parent),
     );
     assert.equal(retry.duplicate, false);
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
@@ -487,9 +591,16 @@ describe('Forge decision repository (simulated SDK)', () => {
     const repository = new ForgeDecisionRepository({ storage });
     const link = workLink();
     const first = linkMutation(link);
+    const parent = seedParent(storage);
     storage.failTransaction = true;
     await assert.rejects(
-      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), first),
+      repository.createWorkLinkWithAudit(
+        'ignored',
+        link,
+        linkAudit(link),
+        first,
+        parentGuard(parent),
+      ),
       /transaction failed/,
     );
 
@@ -499,6 +610,7 @@ describe('Forge decision repository (simulated SDK)', () => {
       link,
       linkAudit(link),
       recovery,
+      parentGuard(parent),
     );
     assert.equal(result.duplicate, true);
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
@@ -512,12 +624,87 @@ describe('Forge decision repository (simulated SDK)', () => {
     const repository = new ForgeDecisionRepository({ storage });
     const link = workLink();
     const first = linkMutation(link);
-    await repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), first);
+    const parent = seedParent(storage);
+    await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      first,
+      parentGuard(parent),
+    );
 
     const late = linkMutation(link, { id: '99999999-9999-4999-8999-999999999999' });
-    const replay = await repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), late);
+    const replay = await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      late,
+      parentGuard(parent),
+    );
     assert.equal(replay.duplicate, true);
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(late.id).state, 'completed');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
+  });
+
+  test('replays a completed historical link receipt after the parent freezes', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const request = linkMutation(link);
+    const parent = seedParent(storage);
+    await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      request,
+      parentGuard(parent),
+    );
+    storage.entities
+      .get(DECISION_ENTITY)
+      .set(parent.id, decision({ version: 2, deletionState: 'requested' }));
+
+    const replay = await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      request,
+      parentGuard(parent),
+    );
+
+    assert.equal(replay.duplicate, true);
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
+  });
+
+  test('does not complete a new equivalent receipt after the parent freezes', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const first = linkMutation(link);
+    const parent = seedParent(storage);
+    await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      first,
+      parentGuard(parent),
+    );
+    storage.entities
+      .get(DECISION_ENTITY)
+      .set(parent.id, decision({ version: 2, deletionState: 'requested' }));
+    const late = linkMutation(link, { id: 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd' });
+
+    await assert.rejects(
+      repository.createWorkLinkWithAudit(
+        'ignored',
+        link,
+        linkAudit(link),
+        late,
+        parentGuard(parent),
+      ),
+      (error) => error.code === 'DELETION_PENDING',
+    );
+
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(late.id).state, 'reserved');
     assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
   });
 

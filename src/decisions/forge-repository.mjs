@@ -189,7 +189,13 @@ export class ForgeDecisionRepository extends DecisionRepository {
     };
   }
 
-  async createWorkLinkWithAudit(_installationKey, workLink, auditEvent, mutation) {
+  async createWorkLinkWithAudit(
+    _installationKey,
+    workLink,
+    auditEvent,
+    mutation,
+    parentDecisionGuard,
+  ) {
     const existingMutation = await this.#reserveMutation(mutation);
     if (existingMutation?.state === 'completed') {
       return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
@@ -201,6 +207,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
         reservation,
         mutation,
         auditEvent.occurredAt,
+        parentDecisionGuard,
       );
       return { workLink: clone(recovered.resultWorkLink), duplicate: true };
     }
@@ -216,6 +223,10 @@ export class ForgeDecisionRepository extends DecisionRepository {
     try {
       let transaction = this.storage
         .transact()
+        .check(parentDecisionGuard.decisionId, {
+          entityName: DECISION_ENTITY,
+          conditions: this.#activeDecisionCondition(parentDecisionGuard),
+        })
         .set(workLink.id, committedLink, {
           entityName: WORK_LINK_ENTITY,
           conditions: this.#workLinkReservationCondition(mutation),
@@ -244,12 +255,14 @@ export class ForgeDecisionRepository extends DecisionRepository {
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);
       if (completed) return { workLink: clone(completed.resultWorkLink), duplicate: true };
+      await this.#assertCurrentDecisionGuard(parentDecisionGuard);
       const current = await this.getWorkLink(undefined, workLink.id);
       if (this.#isEquivalentCommittedLink(current, mutation)) {
         const recovered = await this.#completeEquivalentWorkLinkMutation(
           current,
           mutation,
           auditEvent.occurredAt,
+          parentDecisionGuard,
         );
         return { workLink: clone(recovered.resultWorkLink), duplicate: true };
       }
@@ -284,7 +297,14 @@ export class ForgeDecisionRepository extends DecisionRepository {
     };
   }
 
-  async updateWorkLinkWithAudit(_installationKey, workLink, auditEvent, expectedVersion, mutation) {
+  async updateWorkLinkWithAudit(
+    _installationKey,
+    workLink,
+    auditEvent,
+    expectedVersion,
+    mutation,
+    parentDecisionGuard,
+  ) {
     const existingMutation = await this.#reserveMutation(mutation);
     if (existingMutation?.state === 'completed') {
       return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
@@ -297,6 +317,10 @@ export class ForgeDecisionRepository extends DecisionRepository {
     try {
       await this.storage
         .transact()
+        .check(parentDecisionGuard.decisionId, {
+          entityName: DECISION_ENTITY,
+          conditions: this.#activeDecisionCondition(parentDecisionGuard),
+        })
         .set(workLink.id, clone(workLink), {
           entityName: WORK_LINK_ENTITY,
           conditions: linkCondition,
@@ -315,6 +339,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);
       if (completed) return { workLink: clone(completed.resultWorkLink), duplicate: true };
+      await this.#assertCurrentDecisionGuard(parentDecisionGuard);
       const current = await this.getWorkLink(undefined, workLink.id);
       if (!current || current.status === 'reserved') {
         throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
@@ -413,7 +438,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     );
   }
 
-  async #completeEquivalentWorkLinkMutation(workLink, mutation, completedAt) {
+  async #completeEquivalentWorkLinkMutation(workLink, mutation, completedAt, parentDecisionGuard) {
     const condition = new this.FilterClass()
       .and('status', this.conditions.equalTo('active'))
       .and('version', this.conditions.equalTo(workLink.version))
@@ -422,6 +447,10 @@ export class ForgeDecisionRepository extends DecisionRepository {
     try {
       await this.storage
         .transact()
+        .check(parentDecisionGuard.decisionId, {
+          entityName: DECISION_ENTITY,
+          conditions: this.#activeDecisionCondition(parentDecisionGuard),
+        })
         .check(workLink.id, { entityName: WORK_LINK_ENTITY, conditions: condition })
         .set(mutation.id, this.#completedWorkLinkMutation(mutation, workLink, completedAt), {
           entityName: MUTATION_ENTITY,
@@ -431,6 +460,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);
       if (completed) return completed;
+      await this.#assertCurrentDecisionGuard(parentDecisionGuard);
       throw error;
     }
     return this.getMutation(undefined, mutation.id);
@@ -447,6 +477,29 @@ export class ForgeDecisionRepository extends DecisionRepository {
       .and('status', this.conditions.equalTo('reserved'))
       .and('reservationFingerprint', this.conditions.equalTo(mutation.fingerprint))
       .and('reservationActorAccountId', this.conditions.equalTo(mutation.actorAccountId));
+  }
+
+  #activeDecisionCondition({ expectedVersion }) {
+    // `check` makes the parent an atomic participant without rewriting it.
+    // The version orders this mutation against every decision mutation, while
+    // notExists supports both legacy records and cancelled deletion requests.
+    return new this.FilterClass()
+      .and('version', this.conditions.equalTo(expectedVersion))
+      .and('deletionState', this.conditions.notExists());
+  }
+
+  async #assertCurrentDecisionGuard({ decisionId, expectedVersion }) {
+    const current = await this.getDecision(undefined, decisionId);
+    if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
+    if (current.deletionState === 'requested') {
+      throw new DecisionError(
+        'DELETION_PENDING',
+        'This decision is frozen while its deletion request is under review.',
+      );
+    }
+    if (current.version !== expectedVersion) {
+      throw new DecisionError('CONFLICT', 'This decision changed. Reload it before trying again.');
+    }
   }
 
   #completedMutation(mutation, decision, completedAt) {

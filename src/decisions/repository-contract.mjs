@@ -4,6 +4,9 @@
  * Forge and local tests use the same contract. Implementations must isolate
  * installations, atomically persist each decision mutation with its audit
  * event, and enforce optimistic concurrency in updateDecisionWithAudit.
+ * Work-link writes must also evaluate their parentDecisionGuard in the same
+ * transaction as link, audit, and receipt writes so a deletion freeze cannot
+ * race the earlier service-level authorization read.
  */
 export class DecisionRepository {
   async createDecisionWithAudit() {
