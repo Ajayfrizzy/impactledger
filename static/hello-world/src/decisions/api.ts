@@ -89,4 +89,12 @@ export const decisionApi = {
   }) {
     return call<MutationResult>('transitionDecision', input);
   },
+
+  requestDeletion(input: { decisionId: string; expectedVersion: number; clientRequestId: string }) {
+    return call<MutationResult>('requestDecisionDeletion', input);
+  },
+
+  cancelDeletion(input: { decisionId: string; expectedVersion: number; clientRequestId: string }) {
+    return call<MutationResult>('cancelDecisionDeletion', input);
+  },
 };

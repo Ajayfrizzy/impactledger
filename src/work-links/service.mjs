@@ -3,6 +3,7 @@ import {
   mutationFingerprint,
   mutationRecord,
   payload,
+  requireActiveDecisionLifecycle,
   requireMutationAccess,
   stableId,
   trustedContext,
@@ -106,6 +107,7 @@ function linkAuditEvent({ link, decisionVersion, action, actorAccountId, occurre
 
 function assertLinkMutationAllowed(decision, actorAccountId) {
   requireMutationAccess(decision, actorAccountId);
+  requireActiveDecisionLifecycle(decision);
   if (decision.status === 'archived') {
     throw new DecisionError('FORBIDDEN', 'Archived decisions cannot change work links.');
   }
@@ -140,7 +142,7 @@ export function createWorkLinkService({
         const intent = relationshipIntent(input.relationshipIntent);
         const clientRequestId = requestId(input.clientRequestId);
         const decision = await requireDecision(repository, installationKey, id);
-        assertLinkMutationAllowed(decision, actorAccountId);
+        requireMutationAccess(decision, actorAccountId);
 
         const timestamp = now();
         const mutation = workLinkMutation({
@@ -158,6 +160,7 @@ export function createWorkLinkService({
             duplicate: true,
           };
         }
+        assertLinkMutationAllowed(decision, actorAccountId);
 
         const visibleWorkItem = await workItemProvider.getVisibleWorkItem(issueReference);
         const linkId = stableId('worklink', id, visibleWorkItem.id);
@@ -200,8 +203,12 @@ export function createWorkLinkService({
                 event,
                 existing.version,
                 mutation,
+                { decisionId: decision.id, expectedVersion: decision.version },
               )
-            : await repository.createWorkLinkWithAudit(installationKey, link, event, mutation);
+            : await repository.createWorkLinkWithAudit(installationKey, link, event, mutation, {
+                decisionId: decision.id,
+                expectedVersion: decision.version,
+              });
         return {
           ...(await visibleLink(stored.workLink, workItemProvider, visibleWorkItem)),
           duplicate: stored.duplicate,
@@ -316,11 +323,7 @@ export function createWorkLinkService({
         const version = expectedVersion(input.expectedVersion);
         const clientRequestId = requestId(input.clientRequestId);
         const decision = await requireDecision(repository, installationKey, id);
-        assertLinkMutationAllowed(decision, actorAccountId);
-        const current = await repository.getWorkLink(installationKey, linkId);
-        if (!current || current.decisionId !== id || current.status === 'reserved') {
-          throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
-        }
+        requireMutationAccess(decision, actorAccountId);
 
         const timestamp = now();
         const mutation = workLinkMutation({
@@ -337,6 +340,11 @@ export function createWorkLinkService({
             ...(await visibleLink(replay, workItemProvider)),
             duplicate: true,
           };
+        }
+        assertLinkMutationAllowed(decision, actorAccountId);
+        const current = await repository.getWorkLink(installationKey, linkId);
+        if (!current || current.decisionId !== id || current.status === 'reserved') {
+          throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
         }
         if (current.status === 'removed') {
           throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link is already removed.');
@@ -362,6 +370,7 @@ export function createWorkLinkService({
           event,
           version,
           mutation,
+          { decisionId: decision.id, expectedVersion: decision.version },
         );
         return {
           ...(await visibleLink(stored.workLink, workItemProvider)),

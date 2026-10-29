@@ -15,6 +15,20 @@ function stringField(value, name) {
 
 const MAX_RELATIONSHIPS_PER_PAGE = 10;
 const MAX_DISCOVERED_RELATIONSHIPS = 200;
+export const MAX_CONCURRENT_TARGET_READS = 3;
+
+async function mapConcurrent(values, concurrency, operation) {
+  const results = new Array(values.length);
+  let nextIndex = 0;
+  async function worker() {
+    while (nextIndex < values.length) {
+      const index = nextIndex++;
+      results[index] = await operation(values[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, values.length) }, () => worker()));
+  return results;
+}
 
 function optionalString(value) {
   return typeof value === 'string' && value.length > 0 ? value : undefined;
@@ -83,24 +97,22 @@ export class JiraWorkItemProvider {
     }
 
     const page = deduplicated.slice(offset, offset + safeLimit);
-    const values = await Promise.all(
-      page.map(async (relationship) => {
-        try {
-          return {
-            ...relationship,
-            target: await this.getVisibleWorkItem(relationship.targetId),
-            availability: 'available',
-          };
-        } catch (error) {
-          // The source issue response may describe a relationship whose target
-          // the current viewer cannot independently retrieve. In that case the
-          // relationship itself is treated as protected: no link identifier,
-          // type, label, direction, target reference, or copied metadata crosses
-          // the provider boundary.
-          return { availability: availabilityFrom(error) };
-        }
-      }),
-    );
+    const values = await mapConcurrent(page, MAX_CONCURRENT_TARGET_READS, async (relationship) => {
+      try {
+        return {
+          ...relationship,
+          target: await this.getVisibleWorkItem(relationship.targetId),
+          availability: 'available',
+        };
+      } catch (error) {
+        // The source issue response may describe a relationship whose target
+        // the current viewer cannot independently retrieve. In that case the
+        // relationship itself is treated as protected: no link identifier,
+        // type, label, direction, target reference, or copied metadata crosses
+        // the provider boundary.
+        return { availability: availabilityFrom(error) };
+      }
+    });
     const nextOffset = offset + page.length;
     return {
       source,

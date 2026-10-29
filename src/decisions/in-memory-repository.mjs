@@ -22,6 +22,7 @@ export class InMemoryDecisionRepository extends DecisionRepository {
   failNextTransaction = false;
   interruptAfterMutationReservation = false;
   interruptAfterWorkLinkReservation = false;
+  beforeWorkLinkTransaction = undefined;
 
   constructor() {
     super();
@@ -81,14 +82,18 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     return completed;
   }
 
-  #completeWorkLink(store, workLink, auditEvent, mutation) {
+  async #completeWorkLink(store, workLink, auditEvent, mutation, parentDecisionGuard) {
     if (this.failNextTransaction) {
       this.failNextTransaction = false;
       throw new Error('Simulated transaction failure');
     }
+    const pendingHook = this.#runWorkLinkTransactionHook();
+    if (pendingHook) await pendingHook;
     const reservation = store.mutations.get(mutation.id);
     assertMatchingMutation(reservation, mutation);
     if (reservation.state !== 'reserved') return reservation;
+
+    this.#assertActiveParentDecision(store, parentDecisionGuard);
 
     store.workLinks.set(workLink.id, clone(workLink));
     store.auditEvents.set(auditEvent.id, clone(auditEvent));
@@ -102,10 +107,49 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     return completed;
   }
 
+  #runWorkLinkTransactionHook() {
+    if (!this.beforeWorkLinkTransaction) return;
+    const hook = this.beforeWorkLinkTransaction;
+    this.beforeWorkLinkTransaction = undefined;
+    return hook();
+  }
+
+  #assertActiveParentDecision(store, parentDecisionGuard) {
+    const parentDecision = store.decisions.get(parentDecisionGuard.decisionId);
+    if (!parentDecision) throw new DecisionError('NOT_FOUND', 'Decision not found.');
+    if (parentDecision.deletionState === 'requested') {
+      throw new DecisionError(
+        'DELETION_PENDING',
+        'This decision is frozen while its deletion request is under review.',
+      );
+    }
+    if (parentDecision.version !== parentDecisionGuard.expectedVersion) {
+      throw new DecisionError('CONFLICT', 'This decision changed. Reload it before trying again.');
+    }
+  }
+
   async getMutation(installationKey, id) {
     this.#checkFailure();
     const mutation = this.#store(installationKey).mutations.get(id);
     return mutation ? clone(mutation) : undefined;
+  }
+
+  async listMutations(installationKey, filters) {
+    this.#checkFailure();
+    const offset = filters.cursor ? Number(filters.cursor.slice('cursor_'.length)) : 0;
+    const matching = [...this.#store(installationKey).mutations.values()]
+      .filter((mutation) => mutation.decisionId === filters.decisionId)
+      .filter((mutation) => mutation.state === filters.state)
+      .sort(
+        (left, right) =>
+          right.createdAt.localeCompare(left.createdAt) || left.id.localeCompare(right.id),
+      );
+    const values = matching.slice(offset, offset + filters.limit).map(clone);
+    const nextOffset = offset + values.length;
+    return {
+      values,
+      nextCursor: nextOffset < matching.length ? `cursor_${nextOffset}` : undefined,
+    };
   }
 
   async createDecisionWithAudit(installationKey, decision, auditEvent, mutation) {
@@ -176,7 +220,13 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     };
   }
 
-  async createWorkLinkWithAudit(installationKey, workLink, auditEvent, mutation) {
+  async createWorkLinkWithAudit(
+    installationKey,
+    workLink,
+    auditEvent,
+    mutation,
+    parentDecisionGuard,
+  ) {
     this.#checkFailure();
     const store = this.#store(installationKey);
     const existingMutation = this.#reserve(store, mutation);
@@ -190,6 +240,9 @@ export class InMemoryDecisionRepository extends DecisionRepository {
         existingLink.creationFingerprint === mutation.fingerprint &&
         existingLink.creationActorAccountId === mutation.actorAccountId
       ) {
+        const pendingHook = this.#runWorkLinkTransactionHook();
+        if (pendingHook) await pendingHook;
+        this.#assertActiveParentDecision(store, parentDecisionGuard);
         const completed = {
           ...clone(mutation),
           state: 'completed',
@@ -247,7 +300,13 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     }
     assertMatchingMutation(ownerMutation, { ...mutation, id: ownerMutation.id });
 
-    const completed = this.#completeWorkLink(store, committedLink, auditEvent, mutation);
+    const completed = await this.#completeWorkLink(
+      store,
+      committedLink,
+      auditEvent,
+      mutation,
+      parentDecisionGuard,
+    );
     if (ownerMutationId !== mutation.id) {
       store.mutations.set(ownerMutationId, {
         ...clone(ownerMutation),
@@ -286,7 +345,14 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     };
   }
 
-  async updateWorkLinkWithAudit(installationKey, workLink, auditEvent, expectedVersion, mutation) {
+  async updateWorkLinkWithAudit(
+    installationKey,
+    workLink,
+    auditEvent,
+    expectedVersion,
+    mutation,
+    parentDecisionGuard,
+  ) {
     this.#checkFailure();
     const store = this.#store(installationKey);
     const existingMutation = this.#reserve(store, mutation);
@@ -300,7 +366,13 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     if (current.version !== expectedVersion) {
       throw new DecisionError('CONFLICT', 'This work link changed. Reload it before trying again.');
     }
-    const completed = this.#completeWorkLink(store, workLink, auditEvent, mutation);
+    const completed = await this.#completeWorkLink(
+      store,
+      workLink,
+      auditEvent,
+      mutation,
+      parentDecisionGuard,
+    );
     return { workLink: clone(completed.resultWorkLink), duplicate: false };
   }
 }

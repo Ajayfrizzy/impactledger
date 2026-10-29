@@ -590,3 +590,129 @@ describe('decision list pagination and filtering', () => {
     assert.equal(failed.error.code, 'INTERNAL_ERROR');
   });
 });
+
+describe('decision deletion-request lifecycle', () => {
+  test('records, freezes, and cancels an owner-authorized request transactionally', async () => {
+    const { service } = setup();
+    const decision = await create(service);
+    const deletionRequest = {
+      decisionId: decision.id,
+      expectedVersion: 1,
+      clientRequestId: '30303030-3030-4030-8030-303030303030',
+    };
+    const requested = await service.requestDecisionDeletion(request(deletionRequest));
+    const replay = await service.requestDecisionDeletion(request(deletionRequest));
+    const frozenUpdate = await service.updateDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 2,
+        patch: { title: 'Mutation while deletion is pending' },
+        clientRequestId: '31313131-3131-4131-8131-313131313131',
+      }),
+    );
+    const cancellationRequest = {
+      decisionId: decision.id,
+      expectedVersion: 2,
+      clientRequestId: '32323232-3232-4232-8232-323232323232',
+    };
+    const cancelled = await service.cancelDecisionDeletion(request(cancellationRequest));
+    const cancellationReplay = await service.cancelDecisionDeletion(request(cancellationRequest));
+    const historicalReplay = await service.requestDecisionDeletion(request(deletionRequest));
+
+    assert.equal(requested.ok, true);
+    assert.equal(requested.data.decision.deletionState, 'requested');
+    assert.equal(requested.data.decision.deletionRequestedByAccountId, ACTOR);
+    assert.equal(replay.data.duplicate, true);
+    assert.equal(frozenUpdate.error.code, 'DELETION_PENDING');
+    assert.equal(cancelled.ok, true);
+    assert.equal(cancelled.data.decision.deletionState, undefined);
+    assert.equal(cancellationReplay.data.duplicate, true);
+    assert.equal(historicalReplay.data.duplicate, true);
+    assert.equal(historicalReplay.data.decision.deletionState, 'requested');
+
+    const current = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(current.data.decision.deletionState, undefined);
+    assert.deepEqual(
+      current.data.auditEvents.slice(0, 3).map((event) => event.action),
+      ['decision.deletion-cancelled', 'decision.deletion-requested', 'decision.created'],
+    );
+  });
+
+  test('rejects unauthorized, cross-installation, malformed, and stale requests', async () => {
+    const { service } = setup();
+    const decision = await create(service);
+    const base = {
+      decisionId: decision.id,
+      expectedVersion: 1,
+      clientRequestId: '33333333-3030-4333-8333-333333333333',
+    };
+    const unauthorized = await service.requestDecisionDeletion(request(base, OTHER_ACTOR));
+    const isolated = await service.requestDecisionDeletion(
+      request(base, ACTOR, OTHER_INSTALLATION),
+    );
+    const malformed = await service.requestDecisionDeletion(
+      request({ ...base, isInstallationAdmin: true }),
+    );
+    const stale = await service.requestDecisionDeletion(request({ ...base, expectedVersion: 2 }));
+
+    assert.equal(unauthorized.error.code, 'FORBIDDEN');
+    assert.equal(isolated.error.code, 'NOT_FOUND');
+    assert.equal(malformed.error.code, 'VALIDATION_ERROR');
+    assert.equal(stale.error.code, 'CONFLICT');
+  });
+
+  test('keeps an interrupted request resumable without a partial audit', async () => {
+    const { repository, service } = setup();
+    const decision = await create(service);
+    const deletionRequest = {
+      decisionId: decision.id,
+      expectedVersion: 1,
+      clientRequestId: '34343434-3434-4434-8434-343434343434',
+    };
+    repository.failNextTransaction = true;
+    const failed = await service.requestDecisionDeletion(request(deletionRequest));
+    const afterFailure = await service.getDecision(request({ decisionId: decision.id }));
+    const recovered = await service.requestDecisionDeletion(request(deletionRequest));
+
+    assert.equal(failed.error.code, 'INTERNAL_ERROR');
+    assert.equal(afterFailure.data.decision.deletionState, undefined);
+    assert.equal(afterFailure.data.auditEvents.length, 1);
+    assert.equal(recovered.ok, true);
+    assert.equal(recovered.data.decision.deletionState, 'requested');
+    const afterRecovery = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(afterRecovery.data.auditEvents.length, 2);
+  });
+
+  test('allows only one concurrent deletion request to freeze the decision', async () => {
+    const { service } = setup();
+    const decision = await create(service);
+    const [first, second] = await Promise.all([
+      service.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '35353535-3535-4535-8535-353535353535',
+        }),
+      ),
+      service.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '36363636-3636-4636-8636-363636363636',
+        }),
+      ),
+    ]);
+
+    assert.equal([first, second].filter((result) => result.ok).length, 1);
+    assert.equal(
+      [first, second].filter((result) => !result.ok && result.error.code === 'CONFLICT').length,
+      1,
+    );
+    const detail = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(
+      detail.data.auditEvents.filter((event) => event.action === 'decision.deletion-requested')
+        .length,
+      1,
+    );
+  });
+});

@@ -53,6 +53,9 @@ jobs:
           npm test
           npm run build
 
+      - name: Verify manifest, schema, resolver, and asset invariants
+        run: npm run verify:release-config
+
       # Forge CLI 15 requires an Atlassian login even for `forge lint`.
       # Keep that check in the local review gate rather than placing Forge
       # credentials in this otherwise credential-free pull-request workflow.

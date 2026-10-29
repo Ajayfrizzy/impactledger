@@ -5,6 +5,7 @@ import { DecisionError } from '../src/decisions/errors.mjs';
 import { InMemoryDecisionRepository } from '../src/decisions/in-memory-repository.mjs';
 import { AllowProjectAuthorizer } from '../src/decisions/project-authorizer.mjs';
 import { createDecisionService } from '../src/decisions/service.mjs';
+import { createLifecyclePlanner } from '../src/lifecycle/planner.mjs';
 import { createWorkLinkService } from '../src/work-links/service.mjs';
 
 const ACTOR = 'account-owner';
@@ -447,6 +448,283 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
       ['decision.work-link.removed', 'decision.work-link.created', 'decision.created'],
     );
     assert.equal(audit.values[0].workLinkId, created.data.link.id);
+  });
+
+  test('freezes link creation and removal while deletion review is pending', async () => {
+    const { decisionService, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const deletion = await decisionService.requestDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 1,
+        clientRequestId: '68686868-6868-4868-8868-686868686868',
+      }),
+    );
+    const removal = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 1,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    const anotherLink = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          jiraIssue: 'IMP-2',
+          clientRequestId: '69696969-6969-4969-8969-696969696969',
+        }),
+      ),
+    );
+
+    assert.equal(deletion.ok, true);
+    assert.equal(removal.error.code, 'DELETION_PENDING');
+    assert.equal(anotherLink.error.code, 'DELETION_PENDING');
+    const links = await workLinkService.listWorkLinks(request({ decisionId: decision.id }));
+    assert.equal(links.data.values.length, 1);
+    assert.equal(links.data.values[0].link.status, 'active');
+  });
+
+  test('orders a concurrent create after deletion and leaves no partial commit', async () => {
+    const { repository, decisionService, workLinkService, decision } = await fixture();
+    let deletion;
+    repository.beforeWorkLinkTransaction = async () => {
+      deletion = await decisionService.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '70707070-7070-4070-8070-707070707070',
+        }),
+      );
+    };
+
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+
+    assert.equal(deletion.ok, true);
+    assert.equal(created.ok, false);
+    assert.equal(created.error.code, 'DELETION_PENDING');
+    const audit = await repository.listAuditEvents(INSTALLATION, decision.id, { limit: 50 });
+    assert.equal(
+      audit.values.filter((event) => event.action === 'decision.work-link.created').length,
+      0,
+    );
+    const reserved = await repository.listMutations(INSTALLATION, {
+      decisionId: decision.id,
+      state: 'reserved',
+      limit: 50,
+    });
+    assert.equal(reserved.values.length, 1);
+
+    const planner = createLifecyclePlanner({
+      repository,
+      installationAuthorizer: { requireInstallationAdmin: async () => undefined },
+    });
+    const plan = await planner.planDecisionDeletion({
+      installationKey: INSTALLATION,
+      actorAccountId: 'trusted-admin',
+      targetDecisionId: decision.id,
+    });
+    assert.equal(plan.safeToDelete, false);
+    assert.ok(plan.blockers.includes('reserved-mutations'));
+  });
+
+  test('allows a create ordered before deletion and reports the active-link blocker', async () => {
+    const { repository, decisionService, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const deletion = await decisionService.requestDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 1,
+        clientRequestId: '71717171-7171-4171-8171-717171717171',
+      }),
+    );
+    assert.equal(created.ok, true);
+    assert.equal(deletion.ok, true);
+
+    const planner = createLifecyclePlanner({
+      repository,
+      installationAuthorizer: { requireInstallationAdmin: async () => undefined },
+    });
+    const plan = await planner.planDecisionDeletion({
+      installationKey: INSTALLATION,
+      actorAccountId: 'trusted-admin',
+      targetDecisionId: decision.id,
+    });
+    assert.equal(plan.safeToDelete, false);
+    assert.ok(plan.blockers.includes('active-work-links'));
+  });
+
+  test('orders concurrent removal after deletion without audit or receipt completion', async () => {
+    const { repository, decisionService, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    repository.beforeWorkLinkTransaction = () =>
+      decisionService.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '72727272-7272-4272-8272-727272727272',
+        }),
+      );
+
+    const removal = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 1,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+
+    assert.equal(removal.error.code, 'DELETION_PENDING');
+    const active = await repository.getWorkLink(INSTALLATION, created.data.link.id);
+    assert.equal(active.status, 'active');
+    const audit = await repository.listAuditEvents(INSTALLATION, decision.id, { limit: 50 });
+    assert.equal(
+      audit.values.filter((event) => event.action === 'decision.work-link.removed').length,
+      0,
+    );
+  });
+
+  test('orders concurrent reactivation after deletion without changing the removed link', async () => {
+    const { repository, decisionService, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const removed = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 1,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    assert.equal(removed.ok, true);
+    repository.beforeWorkLinkTransaction = () =>
+      decisionService.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '73737373-7373-4373-8373-737373737373',
+        }),
+      );
+
+    const reactivated = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          clientRequestId: '74747474-7474-4474-8474-747474747474',
+        }),
+      ),
+    );
+
+    assert.equal(reactivated.error.code, 'DELETION_PENDING');
+    const current = await repository.getWorkLink(INSTALLATION, created.data.link.id);
+    assert.equal(current.status, 'removed');
+    assert.equal(current.version, 2);
+  });
+
+  test('fails equivalent reservation recovery closed when deletion wins the commit order', async () => {
+    const { repository, decisionService, workLinkService, decision } = await fixture();
+    repository.interruptAfterWorkLinkReservation = true;
+    const interrupted = await workLinkService.createWorkLink(
+      request(createLinkPayload(decision.id)),
+    );
+    assert.equal(interrupted.ok, false);
+    repository.beforeWorkLinkTransaction = () =>
+      decisionService.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '75757575-7575-4575-8575-757575757575',
+        }),
+      );
+
+    const recovery = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          clientRequestId: '76767676-7676-4676-8676-767676767676',
+        }),
+      ),
+    );
+
+    assert.equal(recovery.error.code, 'DELETION_PENDING');
+    const audit = await repository.listAuditEvents(INSTALLATION, decision.id, { limit: 50 });
+    assert.equal(
+      audit.values.filter((event) => event.action === 'decision.work-link.created').length,
+      0,
+    );
+    const reserved = await repository.listMutations(INSTALLATION, {
+      decisionId: decision.id,
+      state: 'reserved',
+      limit: 50,
+    });
+    assert.equal(reserved.values.length, 2);
+  });
+
+  test('does not complete a new equivalent receipt after deletion wins', async () => {
+    const { repository, decisionService, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    repository.beforeWorkLinkTransaction = () =>
+      decisionService.requestDecisionDeletion(
+        request({
+          decisionId: decision.id,
+          expectedVersion: 1,
+          clientRequestId: '77777777-7777-4777-8777-777777777771',
+        }),
+      );
+
+    const equivalent = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          clientRequestId: '77777777-7777-4777-8777-777777777772',
+        }),
+      ),
+    );
+
+    assert.equal(equivalent.error.code, 'DELETION_PENDING');
+    const reserved = await repository.listMutations(INSTALLATION, {
+      decisionId: decision.id,
+      state: 'reserved',
+      limit: 50,
+    });
+    assert.equal(reserved.values.length, 1);
+    const audit = await repository.listAuditEvents(INSTALLATION, decision.id, { limit: 50 });
+    assert.equal(
+      audit.values.filter((event) => event.action === 'decision.work-link.created').length,
+      1,
+    );
+  });
+
+  test('replays completed history while frozen and resumes mutations after cancellation', async () => {
+    const { decisionService, workLinkService, decision } = await fixture();
+    const input = createLinkPayload(decision.id);
+    const created = await workLinkService.createWorkLink(request(input));
+    const deletion = await decisionService.requestDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 1,
+        clientRequestId: '77777777-7777-4777-8777-777777777770',
+      }),
+    );
+
+    const replay = await workLinkService.createWorkLink(request(input));
+    assert.equal(replay.ok, true);
+    assert.equal(replay.data.duplicate, true);
+    const cancelled = await decisionService.cancelDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: deletion.data.decision.version,
+        clientRequestId: '78787878-7878-4878-8878-787878787878',
+      }),
+    );
+    assert.equal(cancelled.ok, true);
+    const removed = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: created.data.link.version,
+        clientRequestId: '79797979-7979-4979-8979-797979797979',
+      }),
+    );
+    assert.equal(removed.ok, true);
   });
 
   test('paginates filtered active links without returning removed records', async () => {
