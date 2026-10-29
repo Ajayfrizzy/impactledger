@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { DecisionApiError } from '../decisions/api';
 import { workLinkApi } from './api';
@@ -48,12 +48,16 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
   const [notice, setNotice] = useState<string>();
   const [error, setError] = useState<string>();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const loadRequest = useRef(0);
+  const jiraIssueInput = useRef<HTMLInputElement>(null);
 
   const load = useCallback(
     async (cursor?: string) => {
+      const request = ++loadRequest.current;
       if (!cursor) setState({ state: 'loading' });
       try {
         const page = await workLinkApi.list(decisionId, cursor);
+        if (request !== loadRequest.current) return;
         setState((current) => ({
           state: 'ready',
           values:
@@ -61,7 +65,9 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
           nextCursor: page.nextCursor,
         }));
       } catch (caught) {
-        setState({ state: 'error', message: messageFrom(caught) });
+        if (request === loadRequest.current) {
+          setState({ state: 'error', message: messageFrom(caught) });
+        }
       }
     },
     [decisionId],
@@ -69,20 +75,27 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
 
   useEffect(() => {
     let active = true;
+    const request = ++loadRequest.current;
     void workLinkApi
       .list(decisionId)
       .then((page) => {
-        if (active) {
+        if (active && request === loadRequest.current) {
           setState({ state: 'ready', values: page.values, nextCursor: page.nextCursor });
         }
       })
       .catch((caught: unknown) => {
-        if (active) setState({ state: 'error', message: messageFrom(caught) });
+        if (active && request === loadRequest.current) {
+          setState({ state: 'error', message: messageFrom(caught) });
+        }
       });
     return () => {
       active = false;
     };
   }, [decisionId]);
+
+  useEffect(() => {
+    if (showForm) jiraIssueInput.current?.focus();
+  }, [showForm]);
 
   async function addLink(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -175,6 +188,7 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
           <div className="field">
             <label htmlFor="jira-work-item">Jira work-item key or ID</label>
             <input
+              ref={jiraIssueInput}
               id="jira-work-item"
               value={jiraIssue}
               placeholder="IMP-123"
