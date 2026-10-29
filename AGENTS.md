@@ -21,6 +21,17 @@
 - Never install dependencies with `--force` or `--legacy-peer-deps`. Resolve peer dependency conflicts deliberately.
 - Add or update tests for changed behavior. Before handing work over, run the relevant formatting check, build, typecheck, lint, tests, and dependency audits.
 
+## Git and release workflow
+
+- Use `develop` as the active development and integration branch unless the user explicitly requests
+  a different short-lived branch.
+- Promote releases only through reviewed pull requests using `develop -> staging -> main`.
+- Keep Git promotion separate from Forge deployment. A branch update never authorizes a Forge deploy,
+  install, upgrade, or Marketplace submission.
+- Never force-push, rewrite, or directly reset `staging` or `main`. Do not update either branch unless
+  the user explicitly authorizes that promotion.
+- Require the repository CI checks and an independent review before promotion to `staging` or `main`.
+
 ## Cost and external services
 
 - All development and runtime choices must require zero out-of-pocket spending unless the user explicitly approves a budget and the exact paid service.
