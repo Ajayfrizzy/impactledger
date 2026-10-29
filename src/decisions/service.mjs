@@ -15,7 +15,7 @@ import {
   requestId,
 } from './validation.mjs';
 
-function trustedContext(request) {
+export function trustedContext(request) {
   const context = request?.context;
   if (!context || typeof context.accountId !== 'string' || context.accountId.length < 1) {
     throw new DecisionError('UNAUTHENTICATED', 'Sign in to use ImpactLedger.');
@@ -32,15 +32,15 @@ function trustedContext(request) {
   return { actorAccountId: context.accountId, installationKey };
 }
 
-function payload(request) {
+export function payload(request) {
   return expectObject(request?.payload ?? {});
 }
 
-function stableId(prefix, ...parts) {
+export function stableId(prefix, ...parts) {
   return `${prefix}_${createHash('sha256').update(parts.join('\u001f')).digest('hex').slice(0, 32)}`;
 }
 
-function mutationFingerprint(value) {
+export function mutationFingerprint(value) {
   return createHash('sha256').update(JSON.stringify(value)).digest('hex');
 }
 
@@ -48,7 +48,14 @@ function publicDecision(decision) {
   return { ...decision };
 }
 
-function mutationRecord({ id, fingerprint, actorAccountId, operation, decisionId, createdAt }) {
+export function mutationRecord({
+  id,
+  fingerprint,
+  actorAccountId,
+  operation,
+  decisionId,
+  createdAt,
+}) {
   return {
     id,
     fingerprint,
@@ -88,7 +95,7 @@ function auditEvent({ decision, action, actorAccountId, occurredAt, changes }) {
   };
 }
 
-function requireMutationAccess(decision, actorAccountId) {
+export function requireMutationAccess(decision, actorAccountId) {
   if (
     decision.ownerAccountId !== actorAccountId &&
     decision.createdByAccountId !== actorAccountId

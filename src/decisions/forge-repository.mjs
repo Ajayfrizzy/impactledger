@@ -6,6 +6,7 @@ import { DecisionRepository } from './repository-contract.mjs';
 export const DECISION_ENTITY = 'impactledger-decision';
 export const AUDIT_ENTITY = 'impactledger-audit-event';
 export const MUTATION_ENTITY = 'impactledger-mutation';
+export const WORK_LINK_ENTITY = 'impactledger-work-link';
 
 function clone(value) {
   return structuredClone(value);
@@ -171,6 +172,111 @@ export class ForgeDecisionRepository extends DecisionRepository {
     };
   }
 
+  async createWorkLinkWithAudit(_installationKey, workLink, auditEvent, mutation) {
+    const existingMutation = await this.#reserveMutation(mutation);
+    if (existingMutation?.state === 'completed') {
+      return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
+    }
+
+    await this.#reserveWorkLink(workLink, mutation);
+    try {
+      await this.storage
+        .transact()
+        .set(workLink.id, clone(workLink), {
+          entityName: WORK_LINK_ENTITY,
+          conditions: this.#workLinkReservationCondition(mutation),
+        })
+        .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(
+          mutation.id,
+          this.#completedWorkLinkMutation(mutation, workLink, auditEvent.occurredAt),
+          {
+            entityName: MUTATION_ENTITY,
+            conditions: this.#reservationCondition(mutation),
+          },
+        )
+        .execute();
+      return { workLink: clone(workLink), duplicate: false };
+    } catch (error) {
+      const completed = await this.#recoverCompletedMutation(mutation);
+      if (completed) return { workLink: clone(completed.resultWorkLink), duplicate: true };
+      const current = await this.getWorkLink(undefined, workLink.id);
+      if (current?.status === 'active') {
+        throw new DecisionError(
+          'WORK_LINK_ALREADY_EXISTS',
+          'This Jira work item is already linked to the decision.',
+        );
+      }
+      throw error;
+    }
+  }
+
+  async getWorkLink(_installationKey, id) {
+    return entityValue(await this.storage.entity(WORK_LINK_ENTITY).get(id));
+  }
+
+  async listWorkLinks(_installationKey, filters) {
+    let query = this.storage
+      .entity(WORK_LINK_ENTITY)
+      .query()
+      .index('by-decision-status-updated', {
+        partition: [filters.decisionId, filters.status],
+      })
+      .sort(Sort.DESC)
+      .limit(filters.limit);
+    if (filters.cursor) query = query.cursor(filters.cursor);
+    const page = await query.getMany();
+    return {
+      values: page.results.map((result) => clone(result.value)),
+      nextCursor: page.nextCursor,
+    };
+  }
+
+  async updateWorkLinkWithAudit(_installationKey, workLink, auditEvent, expectedVersion, mutation) {
+    const existingMutation = await this.#reserveMutation(mutation);
+    if (existingMutation?.state === 'completed') {
+      return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
+    }
+
+    const expectedStatus = workLink.status === 'removed' ? 'active' : 'removed';
+    const linkCondition = new this.FilterClass()
+      .and('version', this.conditions.equalTo(expectedVersion))
+      .and('status', this.conditions.equalTo(expectedStatus));
+    try {
+      await this.storage
+        .transact()
+        .set(workLink.id, clone(workLink), {
+          entityName: WORK_LINK_ENTITY,
+          conditions: linkCondition,
+        })
+        .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(
+          mutation.id,
+          this.#completedWorkLinkMutation(mutation, workLink, auditEvent.occurredAt),
+          {
+            entityName: MUTATION_ENTITY,
+            conditions: this.#reservationCondition(mutation),
+          },
+        )
+        .execute();
+      return { workLink: clone(workLink), duplicate: false };
+    } catch (error) {
+      const completed = await this.#recoverCompletedMutation(mutation);
+      if (completed) return { workLink: clone(completed.resultWorkLink), duplicate: true };
+      const current = await this.getWorkLink(undefined, workLink.id);
+      if (!current || current.status === 'reserved') {
+        throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
+      }
+      if (current.version !== expectedVersion || current.status !== expectedStatus) {
+        throw new DecisionError(
+          'CONFLICT',
+          'This work link changed. Reload it before trying again.',
+        );
+      }
+      throw error;
+    }
+  }
+
   async #reserveMutation(mutation) {
     try {
       await this.storage.entity(MUTATION_ENTITY).set(mutation.id, clone(mutation), {
@@ -192,10 +298,50 @@ export class ForgeDecisionRepository extends DecisionRepository {
     return existing.state === 'completed' ? existing : undefined;
   }
 
+  async #reserveWorkLink(workLink, mutation) {
+    const reservation = {
+      ...clone(workLink),
+      status: 'reserved',
+      reservationMutationId: mutation.id,
+      reservationFingerprint: mutation.fingerprint,
+    };
+    try {
+      await this.storage.entity(WORK_LINK_ENTITY).set(workLink.id, reservation, {
+        keyPolicy: 'FAIL_IF_EXISTS',
+      });
+    } catch (error) {
+      const existing = await this.getWorkLink(undefined, workLink.id);
+      if (!existing) throw error;
+      if (existing.status === 'active') {
+        throw new DecisionError(
+          'WORK_LINK_ALREADY_EXISTS',
+          'This Jira work item is already linked to the decision.',
+        );
+      }
+      if (
+        existing.status !== 'reserved' ||
+        existing.reservationMutationId !== mutation.id ||
+        existing.reservationFingerprint !== mutation.fingerprint
+      ) {
+        throw new DecisionError(
+          'WORK_LINK_CREATION_IN_PROGRESS',
+          'This Jira work item is currently being linked. Reload and try again.',
+        );
+      }
+    }
+  }
+
   #reservationCondition(mutation) {
     return new this.FilterClass()
       .and('state', this.conditions.equalTo('reserved'))
       .and('fingerprint', this.conditions.equalTo(mutation.fingerprint));
+  }
+
+  #workLinkReservationCondition(mutation) {
+    return new this.FilterClass()
+      .and('status', this.conditions.equalTo('reserved'))
+      .and('reservationMutationId', this.conditions.equalTo(mutation.id))
+      .and('reservationFingerprint', this.conditions.equalTo(mutation.fingerprint));
   }
 
   #completedMutation(mutation, decision, completedAt) {
@@ -204,6 +350,15 @@ export class ForgeDecisionRepository extends DecisionRepository {
       state: 'completed',
       completedAt,
       resultDecision: clone(decision),
+    };
+  }
+
+  #completedWorkLinkMutation(mutation, workLink, completedAt) {
+    return {
+      ...clone(mutation),
+      state: 'completed',
+      completedAt,
+      resultWorkLink: clone(workLink),
     };
   }
 }

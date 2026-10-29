@@ -29,4 +29,20 @@ export class DecisionRepository {
   async listAuditEvents() {
     throw new Error('DecisionRepository.listAuditEvents is not implemented.');
   }
+
+  async createWorkLinkWithAudit() {
+    throw new Error('DecisionRepository.createWorkLinkWithAudit is not implemented.');
+  }
+
+  async getWorkLink() {
+    throw new Error('DecisionRepository.getWorkLink is not implemented.');
+  }
+
+  async listWorkLinks() {
+    throw new Error('DecisionRepository.listWorkLinks is not implemented.');
+  }
+
+  async updateWorkLinkWithAudit() {
+    throw new Error('DecisionRepository.updateWorkLinkWithAudit is not implemented.');
+  }
 }

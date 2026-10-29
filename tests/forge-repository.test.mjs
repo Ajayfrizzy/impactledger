@@ -6,6 +6,7 @@ import {
   DECISION_ENTITY,
   ForgeDecisionRepository,
   MUTATION_ENTITY,
+  WORK_LINK_ENTITY,
 } from '../src/decisions/forge-repository.mjs';
 
 function decision(overrides = {}) {
@@ -50,11 +51,48 @@ function mutation(record, overrides = {}) {
   };
 }
 
+function workLink(overrides = {}) {
+  return {
+    id: 'worklink_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+    decisionId: 'decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    jiraIssueId: '10001',
+    jiraIssueKey: 'IMP-1',
+    relationshipIntent: 'implements',
+    creatorAccountId: 'owner',
+    status: 'active',
+    version: 1,
+    createdAt: '2026-10-29T12:00:00.000Z',
+    updatedAt: '2026-10-29T12:00:00.000Z',
+    ...overrides,
+  };
+}
+
+function linkMutation(link, overrides = {}) {
+  return mutation(link, {
+    id: '77777777-7777-4777-8777-777777777777',
+    operation: 'decision.work-link.create',
+    decisionId: link.decisionId,
+    ...overrides,
+  });
+}
+
+function linkAudit(link, overrides = {}) {
+  return audit(link, {
+    id: `audit_link_${link.version}`,
+    decisionId: link.decisionId,
+    workLinkId: link.id,
+    workLinkVersion: link.version,
+    action: 'decision.work-link.created',
+    ...overrides,
+  });
+}
+
 const INDEX_FIELDS = {
   'by-status-updated': 'status',
   'by-project-updated': 'projectKey',
   'by-owner-updated': 'ownerAccountId',
   'by-decision-time': 'decisionId',
+  'by-decision-status-updated': ['decisionId', 'status'],
 };
 
 class FakeStorage {
@@ -63,6 +101,7 @@ class FakeStorage {
       [DECISION_ENTITY, new Map()],
       [AUDIT_ENTITY, new Map()],
       [MUTATION_ENTITY, new Map()],
+      [WORK_LINK_ENTITY, new Map()],
     ]);
     this.failTransaction = false;
     this.lastQuery = undefined;
@@ -110,10 +149,11 @@ class FakeStorage {
             },
             getMany: async () => {
               let entries = [...values.entries()];
-              const partitionField = INDEX_FIELDS[state.index];
-              if (partitionField && state.options?.partition) {
-                entries = entries.filter(
-                  ([, value]) => value[partitionField] === state.options.partition[0],
+              const partitionFields = INDEX_FIELDS[state.index];
+              if (partitionFields && state.options?.partition) {
+                const fields = Array.isArray(partitionFields) ? partitionFields : [partitionFields];
+                entries = entries.filter(([, value]) =>
+                  fields.every((field, index) => value[field] === state.options.partition[index]),
                 );
               }
               for (const condition of state.filters?.filters?.() ?? []) {
@@ -368,5 +408,97 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(third.values.length, 5);
     assert.equal(third.nextCursor, undefined);
     assert.equal(storage.lastQuery.cursor, 'cursor_100');
+  });
+
+  test('atomically commits a reserved work link, audit event, and durable receipt', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const request = linkMutation(link);
+
+    const result = await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      request,
+    );
+
+    assert.equal(result.duplicate, false);
+    assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).has(linkAudit(link).id), true);
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'completed');
+  });
+
+  test('allows only one concurrent transaction for the same reserved work link', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const request = linkMutation(link);
+    storage.transactionBarrierSize = 2;
+
+    const results = await Promise.all([
+      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), request),
+      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), request),
+    ]);
+
+    assert.equal(results.filter((result) => !result.duplicate).length, 1);
+    assert.equal(results.filter((result) => result.duplicate).length, 1);
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
+  });
+
+  test('leaves a failed link transaction resumable without a partial audit', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const request = linkMutation(link);
+    storage.failTransaction = true;
+
+    await assert.rejects(
+      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), request),
+      /transaction failed/,
+    );
+    assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'reserved');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
+
+    const retry = await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      request,
+    );
+    assert.equal(retry.duplicate, false);
+    assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
+  });
+
+  test('filters and paginates work links through the compound index', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    for (let index = 1; index <= 3; index += 1) {
+      const link = workLink({
+        id: `worklink_${String(index).repeat(32)}`,
+        jiraIssueId: String(10000 + index),
+        status: index === 2 ? 'removed' : 'active',
+        updatedAt: `2026-10-29T12:00:0${index}.000Z`,
+      });
+      storage.entities.get(WORK_LINK_ENTITY).set(link.id, link);
+    }
+
+    const first = await repository.listWorkLinks('ignored', {
+      decisionId: workLink().decisionId,
+      status: 'active',
+      limit: 1,
+    });
+    const second = await repository.listWorkLinks('ignored', {
+      decisionId: workLink().decisionId,
+      status: 'active',
+      cursor: first.nextCursor,
+      limit: 1,
+    });
+
+    assert.deepEqual(storage.lastQuery.options.partition, [workLink().decisionId, 'active']);
+    assert.equal(first.values.length, 1);
+    assert.equal(first.nextCursor, 'cursor_1');
+    assert.equal(second.values.length, 1);
+    assert.equal(second.nextCursor, undefined);
   });
 });

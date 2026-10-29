@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
 import type { Decision, DecisionDetail } from './decisions/types';
+import type { WorkLinkView } from './work-links/types';
 
 vi.mock('@forge/bridge', () => ({ invoke: vi.fn() }));
 
@@ -35,6 +36,36 @@ const detail: DecisionDetail = {
     },
   ],
 };
+const workLink: WorkLinkView = {
+  link: {
+    id: 'worklink_22222222222222222222222222222222',
+    decisionId: decision.id,
+    relationshipIntent: 'implements',
+    creatorAccountId: 'account-owner',
+    status: 'active',
+    version: 1,
+    createdAt: decision.createdAt,
+    updatedAt: decision.updatedAt,
+  },
+  workItem: {
+    availability: 'available',
+    id: '10001',
+    key: 'IMP-1',
+    summary: 'Build decision work links',
+    statusName: 'In Progress',
+    projectKey: 'IMP',
+  },
+  evidence: {
+    id: 'evidence_33333333333333333333333333333333',
+    decisionId: decision.id,
+    predicate: 'implements',
+    evidenceClass: 'explicit-link',
+    source: 'impactledger',
+    observedAt: decision.updatedAt,
+    availability: 'available',
+    requiresConfirmation: false,
+  },
+};
 
 function success<T>(data: T) {
   return { ok: true as const, data };
@@ -44,6 +75,7 @@ function resolverMock({ list = [decision] }: { list?: Decision[] } = {}) {
   mockedInvoke.mockImplementation((resolver) => {
     if (resolver === 'listDecisions') return Promise.resolve(success({ values: list }));
     if (resolver === 'getDecision') return Promise.resolve(success(detail));
+    if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
     if (resolver === 'createDecision')
       return Promise.resolve(success({ decision, duplicate: false }));
     if (resolver === 'updateDecision')
@@ -121,6 +153,7 @@ describe('Decision register', () => {
         });
       }
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -206,6 +239,7 @@ describe('Decision register', () => {
       if (resolver === 'getDecision') {
         return Promise.resolve(success({ ...detail, decision: approvedDecision }));
       }
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
       if (resolver === 'transitionDecision') {
         return Promise.resolve(
           success({
@@ -245,6 +279,7 @@ describe('Decision register', () => {
       if (resolver === 'getDecision') {
         return Promise.resolve(success({ ...detail, auditNextCursor: 'audit-page-2' }));
       }
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisionAudit') {
         auditCalls += 1;
         if (auditCalls === 1) {
@@ -286,5 +321,197 @@ describe('Decision register', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Audit history is temporarily unavailable.',
     );
+  });
+
+  it('creates a Jira work link and refreshes the visible link list', async () => {
+    let linkListCalls = 0;
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        linkListCalls += 1;
+        return Promise.resolve(success({ values: linkListCalls > 1 ? [workLink] : [] }));
+      }
+      if (resolver === 'createDecisionWorkLink') {
+        return Promise.resolve(success({ ...workLink, duplicate: false }));
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Add Jira link' }));
+    fireEvent.change(screen.getByLabelText('Jira work-item key or ID'), {
+      target: { value: 'imp-1' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Link work item' }));
+
+    await waitFor(() =>
+      expect(mockedInvoke).toHaveBeenCalledWith('createDecisionWorkLink', {
+        decisionId: decision.id,
+        jiraIssue: 'IMP-1',
+        relationshipIntent: 'implements',
+        clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      }),
+    );
+    expect(await screen.findByText('Build decision work links')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Jira work item linked.');
+  });
+
+  it('renders permission loss without protected Jira metadata', async () => {
+    const restricted = {
+      ...workLink,
+      workItem: { availability: 'permission-filtered' as const },
+      evidence: { ...workLink.evidence, availability: 'permission-filtered' as const },
+    };
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: [restricted] }));
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+
+    expect(await screen.findByText(/metadata is hidden/)).toBeInTheDocument();
+    expect(screen.queryByText('Build decision work links')).not.toBeInTheDocument();
+    expect(screen.queryByText('IMP-1')).not.toBeInTheDocument();
+  });
+
+  it('distinguishes missing Jira items from provider failures', async () => {
+    const unavailableLinks: WorkLinkView[] = [
+      {
+        ...workLink,
+        workItem: { availability: 'missing' },
+        evidence: { ...workLink.evidence, availability: 'missing' },
+      },
+      {
+        ...workLink,
+        link: { ...workLink.link, id: 'worklink_44444444444444444444444444444444' },
+        workItem: { availability: 'provider-unavailable' },
+        evidence: {
+          ...workLink.evidence,
+          id: 'evidence_55555555555555555555555555555555',
+          availability: 'provider-unavailable',
+        },
+      },
+    ];
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: unavailableLinks }));
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+
+    expect(await screen.findByText(/missing or no longer visible/)).toBeInTheDocument();
+    expect(screen.getByText(/temporarily unavailable/)).toBeInTheDocument();
+  });
+
+  it('renders link-specific validation errors from the resolver', async () => {
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+      if (resolver === 'createDecisionWorkLink') {
+        return Promise.resolve({
+          ok: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Check the highlighted fields.',
+            fieldErrors: { jiraIssue: 'Enter a Jira work-item key or numeric ID.' },
+          },
+        });
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Add Jira link' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Link work item' }));
+
+    expect(
+      await screen.findByText('Enter a Jira work-item key or numeric ID.'),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Jira work-item key or ID')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+  });
+
+  it('requires confirmation and sends the current link version before removal', async () => {
+    let removed = false;
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: removed ? [] : [workLink] }));
+      }
+      if (resolver === 'removeDecisionWorkLink') {
+        removed = true;
+        return Promise.resolve(
+          success({
+            ...workLink,
+            link: { ...workLink.link, status: 'removed', version: 2 },
+            duplicate: false,
+          }),
+        );
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
+    expect(screen.getByText(/Remove this durable link/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm removal' }));
+
+    await waitFor(() =>
+      expect(mockedInvoke).toHaveBeenCalledWith('removeDecisionWorkLink', {
+        decisionId: decision.id,
+        workLinkId: workLink.link.id,
+        expectedVersion: 1,
+        clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      }),
+    );
+    expect(await screen.findByText(/No Jira work items are linked/)).toBeInTheDocument();
+  });
+
+  it('keeps a stale link visible when optimistic removal conflicts', async () => {
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: [workLink] }));
+      }
+      if (resolver === 'removeDecisionWorkLink') {
+        return Promise.resolve({
+          ok: false,
+          error: {
+            code: 'CONFLICT',
+            message: 'This work link changed. Reload it before trying again.',
+          },
+        });
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm removal' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This work link changed. Reload it before trying again.',
+    );
+    expect(screen.getByText('Build decision work links')).toBeInTheDocument();
   });
 });

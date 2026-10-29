@@ -29,6 +29,7 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     if (!this.#installations.has(installationKey)) {
       this.#installations.set(installationKey, {
         decisions: new Map(),
+        workLinks: new Map(),
         auditEvents: new Map(),
         mutations: new Map(),
       });
@@ -69,6 +70,27 @@ export class InMemoryDecisionRepository extends DecisionRepository {
       state: 'completed',
       completedAt: auditEvent.occurredAt,
       resultDecision: clone(decision),
+    };
+    store.mutations.set(mutation.id, completed);
+    return completed;
+  }
+
+  #completeWorkLink(store, workLink, auditEvent, mutation) {
+    if (this.failNextTransaction) {
+      this.failNextTransaction = false;
+      throw new Error('Simulated transaction failure');
+    }
+    const reservation = store.mutations.get(mutation.id);
+    assertMatchingMutation(reservation, mutation);
+    if (reservation.state !== 'reserved') return reservation;
+
+    store.workLinks.set(workLink.id, clone(workLink));
+    store.auditEvents.set(auditEvent.id, clone(auditEvent));
+    const completed = {
+      ...clone(mutation),
+      state: 'completed',
+      completedAt: auditEvent.occurredAt,
+      resultWorkLink: clone(workLink),
     };
     store.mutations.set(mutation.id, completed);
     return completed;
@@ -146,5 +168,87 @@ export class InMemoryDecisionRepository extends DecisionRepository {
       values,
       nextCursor: nextOffset < matching.length ? `cursor_${nextOffset}` : undefined,
     };
+  }
+
+  async createWorkLinkWithAudit(installationKey, workLink, auditEvent, mutation) {
+    this.#checkFailure();
+    const store = this.#store(installationKey);
+    const existingMutation = this.#reserve(store, mutation);
+    if (existingMutation?.state === 'completed') {
+      return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
+    }
+
+    const existingLink = store.workLinks.get(workLink.id);
+    if (existingLink?.status === 'active') {
+      throw new DecisionError(
+        'WORK_LINK_ALREADY_EXISTS',
+        'This Jira work item is already linked to the decision.',
+      );
+    }
+    if (existingLink?.status === 'reserved') {
+      if (
+        existingLink.reservationMutationId !== mutation.id ||
+        existingLink.reservationFingerprint !== mutation.fingerprint
+      ) {
+        throw new DecisionError(
+          'WORK_LINK_CREATION_IN_PROGRESS',
+          'This Jira work item is currently being linked. Reload and try again.',
+        );
+      }
+    } else if (existingLink) {
+      throw new DecisionError('CONFLICT', 'This work link changed. Reload it before trying again.');
+    } else {
+      store.workLinks.set(workLink.id, {
+        ...clone(workLink),
+        status: 'reserved',
+        reservationMutationId: mutation.id,
+        reservationFingerprint: mutation.fingerprint,
+      });
+    }
+
+    const completed = this.#completeWorkLink(store, workLink, auditEvent, mutation);
+    return { workLink: clone(completed.resultWorkLink), duplicate: false };
+  }
+
+  async getWorkLink(installationKey, id) {
+    this.#checkFailure();
+    const link = this.#store(installationKey).workLinks.get(id);
+    return link ? clone(link) : undefined;
+  }
+
+  async listWorkLinks(installationKey, filters) {
+    this.#checkFailure();
+    const offset = filters.cursor ? Number(filters.cursor.slice('cursor_'.length)) : 0;
+    const matching = [...this.#store(installationKey).workLinks.values()]
+      .filter((link) => link.decisionId === filters.decisionId)
+      .filter((link) => link.status === filters.status)
+      .sort(
+        (left, right) =>
+          right.updatedAt.localeCompare(left.updatedAt) || left.id.localeCompare(right.id),
+      );
+    const values = matching.slice(offset, offset + filters.limit).map(clone);
+    const nextOffset = offset + values.length;
+    return {
+      values,
+      nextCursor: nextOffset < matching.length ? `cursor_${nextOffset}` : undefined,
+    };
+  }
+
+  async updateWorkLinkWithAudit(installationKey, workLink, auditEvent, expectedVersion, mutation) {
+    this.#checkFailure();
+    const store = this.#store(installationKey);
+    const existingMutation = this.#reserve(store, mutation);
+    if (existingMutation?.state === 'completed') {
+      return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
+    }
+    const current = store.workLinks.get(workLink.id);
+    if (!current || current.status === 'reserved') {
+      throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
+    }
+    if (current.version !== expectedVersion) {
+      throw new DecisionError('CONFLICT', 'This work link changed. Reload it before trying again.');
+    }
+    const completed = this.#completeWorkLink(store, workLink, auditEvent, mutation);
+    return { workLink: clone(completed.resultWorkLink), duplicate: false };
   }
 }

@@ -1,0 +1,371 @@
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+
+import { DecisionError } from '../src/decisions/errors.mjs';
+import { InMemoryDecisionRepository } from '../src/decisions/in-memory-repository.mjs';
+import { AllowProjectAuthorizer } from '../src/decisions/project-authorizer.mjs';
+import { createDecisionService } from '../src/decisions/service.mjs';
+import { createWorkLinkService } from '../src/work-links/service.mjs';
+
+const ACTOR = 'account-owner';
+const OTHER_ACTOR = 'account-other';
+const INSTALLATION = 'installation-one';
+const OTHER_INSTALLATION = 'installation-two';
+const CREATE_DECISION_REQUEST = '11111111-1111-4111-8111-111111111111';
+const CREATE_LINK_REQUEST = '22222222-2222-4222-8222-222222222222';
+const REMOVE_LINK_REQUEST = '33333333-3333-4333-8333-333333333333';
+
+function request(payload, accountId = ACTOR, installationId = INSTALLATION) {
+  return { payload, context: { accountId, installationId } };
+}
+
+class StubWorkItemProvider {
+  constructor() {
+    this.error = undefined;
+    this.calls = [];
+  }
+
+  async getVisibleWorkItem(reference) {
+    this.calls.push(reference);
+    if (this.error) throw this.error;
+    return {
+      id: '10001',
+      key: 'IMP-1',
+      summary: 'Ship the decision register',
+      statusName: 'In Progress',
+      projectKey: 'IMP',
+    };
+  }
+}
+
+async function fixture() {
+  const repository = new InMemoryDecisionRepository();
+  const provider = new StubWorkItemProvider();
+  let tick = 0;
+  const now = () => `2026-10-29T12:00:${String(tick++).padStart(2, '0')}.000Z`;
+  const decisionService = createDecisionService({
+    repository,
+    projectAuthorizer: new AllowProjectAuthorizer(),
+    now,
+  });
+  const workLinkService = createWorkLinkService({ repository, workItemProvider: provider, now });
+  const created = await decisionService.createDecision(
+    request({
+      title: 'Adopt durable work links',
+      description: 'Associate decisions with Jira work items.',
+      rationale: 'Evidence needs stable, permission-safe seeds.',
+      clientRequestId: CREATE_DECISION_REQUEST,
+    }),
+  );
+  assert.equal(created.ok, true);
+  return {
+    repository,
+    provider,
+    decisionService,
+    workLinkService,
+    decision: created.data.decision,
+  };
+}
+
+function createLinkPayload(decisionId, overrides = {}) {
+  return {
+    decisionId,
+    jiraIssue: 'IMP-1',
+    relationshipIntent: 'implements',
+    clientRequestId: CREATE_LINK_REQUEST,
+    ...overrides,
+  };
+}
+
+describe('Decision work-link service (simulated Forge behavior)', () => {
+  test('creates a permission-checked explicit link with deterministic evidence', async () => {
+    const { workLinkService, decision } = await fixture();
+
+    const result = await workLinkService.createWorkLink(
+      request(createLinkPayload(decision.id, { actorAccountId: 'untrusted' })),
+    );
+
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, 'VALIDATION_ERROR');
+
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    assert.equal(created.data.link.creatorAccountId, ACTOR);
+    assert.equal(created.data.link.relationshipIntent, 'implements');
+    assert.equal(created.data.link.status, 'active');
+    assert.equal(created.data.workItem.summary, 'Ship the decision register');
+    assert.equal(created.data.evidence.evidenceClass, 'explicit-link');
+    assert.equal(created.data.evidence.requiresConfirmation, false);
+  });
+
+  test('rejects owner-only mutations by a non-owner', async () => {
+    const { workLinkService, decision } = await fixture();
+    const createDenied = await workLinkService.createWorkLink(
+      request(createLinkPayload(decision.id), OTHER_ACTOR),
+    );
+
+    assert.equal(createDenied.ok, false);
+    assert.equal(createDenied.error.code, 'FORBIDDEN');
+
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    const removeDenied = await workLinkService.removeWorkLink(
+      request(
+        {
+          decisionId: decision.id,
+          workLinkId: created.data.link.id,
+          expectedVersion: 1,
+          clientRequestId: REMOVE_LINK_REQUEST,
+        },
+        OTHER_ACTOR,
+      ),
+    );
+    assert.equal(removeDenied.ok, false);
+    assert.equal(removeDenied.error.code, 'FORBIDDEN');
+  });
+
+  test('preserves installation isolation for decision and link reads', async () => {
+    const { workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+
+    const list = await workLinkService.listWorkLinks(
+      request({ decisionId: decision.id }, ACTOR, OTHER_INSTALLATION),
+    );
+    assert.equal(list.ok, false);
+    assert.equal(list.error.code, 'NOT_FOUND');
+  });
+
+  test('fails closed when Jira denies or cannot resolve the item', async () => {
+    const { provider, workLinkService, decision } = await fixture();
+    provider.error = new DecisionError(
+      'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
+      'The Jira work item does not exist or is not visible to you.',
+    );
+
+    const result = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, 'WORK_ITEM_NOT_FOUND_OR_HIDDEN');
+  });
+
+  test('suppresses stored identifiers and protected metadata after permission loss', async () => {
+    const { provider, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    provider.error = new DecisionError(
+      'WORK_ITEM_FORBIDDEN',
+      'You do not have permission to view this Jira work item.',
+    );
+
+    const page = await workLinkService.listWorkLinks(request({ decisionId: decision.id }));
+    assert.equal(page.ok, true);
+    assert.equal(page.data.values[0].workItem.availability, 'permission-filtered');
+    assert.equal(page.data.values[0].workItem.key, undefined);
+    assert.equal(page.data.values[0].workItem.summary, undefined);
+    assert.equal(page.data.values[0].link.jiraIssueId, undefined);
+    assert.equal(page.data.values[0].evidence.objectRef.id, undefined);
+  });
+
+  test('rejects duplicate active links even when references normalize to the same issue', async () => {
+    const { workLinkService, decision } = await fixture();
+    const first = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const second = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          jiraIssue: '10001',
+          relationshipIntent: 'affected-by',
+          clientRequestId: '44444444-4444-4444-8444-444444444444',
+        }),
+      ),
+    );
+
+    assert.equal(first.ok, true);
+    assert.equal(second.ok, false);
+    assert.equal(second.error.code, 'WORK_LINK_ALREADY_EXISTS');
+  });
+
+  test('returns the original durable result for historical idempotent retries', async () => {
+    const { workLinkService, decision } = await fixture();
+    const input = createLinkPayload(decision.id);
+    const created = await workLinkService.createWorkLink(request(input));
+    assert.equal(created.ok, true);
+    const removed = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: created.data.link.version,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    assert.equal(removed.ok, true);
+
+    const replay = await workLinkService.createWorkLink(request(input));
+    assert.equal(replay.ok, true);
+    assert.equal(replay.data.duplicate, true);
+    assert.equal(replay.data.link.status, 'active');
+    assert.equal(replay.data.link.version, 1);
+  });
+
+  test('retrieves link detail and reactivates a removed deterministic link', async () => {
+    const { workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    const detail = await workLinkService.getWorkLink(
+      request({ decisionId: decision.id, workLinkId: created.data.link.id }),
+    );
+    assert.equal(detail.ok, true);
+    assert.equal(detail.data.workItem.key, 'IMP-1');
+
+    const removed = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 1,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    assert.equal(removed.ok, true);
+    const reactivated = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          relationshipIntent: 'depends-on',
+          clientRequestId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+        }),
+      ),
+    );
+    assert.equal(reactivated.ok, true);
+    assert.equal(reactivated.data.link.id, created.data.link.id);
+    assert.equal(reactivated.data.link.version, 3);
+    assert.equal(reactivated.data.link.relationshipIntent, 'depends-on');
+  });
+
+  test('rejects request ID reuse with changed content', async () => {
+    const { workLinkService, decision } = await fixture();
+    await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const conflict = await workLinkService.createWorkLink(
+      request(createLinkPayload(decision.id, { relationshipIntent: 'depends-on' })),
+    );
+
+    assert.equal(conflict.ok, false);
+    assert.equal(conflict.error.code, 'IDEMPOTENCY_CONFLICT');
+  });
+
+  test('resumes a reserved creation after a simulated transaction failure', async () => {
+    const { repository, workLinkService, decision } = await fixture();
+    repository.failNextTransaction = true;
+    const input = createLinkPayload(decision.id);
+    const failed = await workLinkService.createWorkLink(request(input));
+    assert.equal(failed.ok, false);
+    assert.equal(failed.error.code, 'INTERNAL_ERROR');
+
+    const retry = await workLinkService.createWorkLink(request(input));
+    assert.equal(retry.ok, true);
+    assert.equal(retry.data.link.status, 'active');
+  });
+
+  test('allows only one simulated concurrent create for a Jira item', async () => {
+    const { workLinkService, decision } = await fixture();
+    const [first, second] = await Promise.all([
+      workLinkService.createWorkLink(request(createLinkPayload(decision.id))),
+      workLinkService.createWorkLink(
+        request(
+          createLinkPayload(decision.id, {
+            clientRequestId: '55555555-5555-4555-8555-555555555555',
+          }),
+        ),
+      ),
+    ]);
+
+    assert.equal([first, second].filter((result) => result.ok).length, 1);
+    assert.equal(
+      [first, second].find((result) => !result.ok).error.code,
+      'WORK_LINK_ALREADY_EXISTS',
+    );
+  });
+
+  test('enforces optimistic concurrency on removal', async () => {
+    const { workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+
+    const result = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 99,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, 'CONFLICT');
+  });
+
+  test('commits link lifecycle audit events with the link mutation', async () => {
+    const { repository, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: 1,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+
+    const audit = await repository.listAuditEvents(INSTALLATION, decision.id, { limit: 50 });
+    assert.deepEqual(
+      audit.values.map((event) => event.action),
+      ['decision.work-link.removed', 'decision.work-link.created', 'decision.created'],
+    );
+    assert.equal(audit.values[0].workLinkId, created.data.link.id);
+  });
+
+  test('paginates filtered active links without returning removed records', async () => {
+    const { provider, workLinkService, decision } = await fixture();
+    const requestIds = [
+      '77777777-7777-4777-8777-777777777777',
+      '88888888-8888-4888-8888-888888888888',
+      '99999999-9999-4999-8999-999999999999',
+    ];
+    for (let index = 1; index <= 3; index += 1) {
+      provider.getVisibleWorkItem = async () => ({
+        id: String(10000 + index),
+        key: `IMP-${index}`,
+        summary: `Work item ${index}`,
+        statusName: 'To Do',
+        projectKey: 'IMP',
+      });
+      const created = await workLinkService.createWorkLink(
+        request(
+          createLinkPayload(decision.id, {
+            jiraIssue: `IMP-${index}`,
+            clientRequestId: requestIds[index - 1],
+          }),
+        ),
+      );
+      assert.equal(created.ok, true);
+      if (index === 2) {
+        await workLinkService.removeWorkLink(
+          request({
+            decisionId: decision.id,
+            workLinkId: created.data.link.id,
+            expectedVersion: 1,
+            clientRequestId: '66666666-6666-4666-8666-666666666666',
+          }),
+        );
+      }
+    }
+
+    const first = await workLinkService.listWorkLinks(
+      request({ decisionId: decision.id, limit: 1 }),
+    );
+    const second = await workLinkService.listWorkLinks(
+      request({ decisionId: decision.id, limit: 1, cursor: first.data.nextCursor }),
+    );
+    assert.equal(first.ok, true);
+    assert.equal(first.data.values.length, 1);
+    assert.equal(second.data.values.length, 1);
+    assert.equal(second.data.nextCursor, undefined);
+  });
+});

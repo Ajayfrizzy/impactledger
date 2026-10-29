@@ -3,6 +3,8 @@ import { ForgeDecisionRepository } from './decisions/forge-repository.mjs';
 import { JiraProjectAuthorizer } from './decisions/project-authorizer.mjs';
 import { createDecisionService } from './decisions/service.mjs';
 import { getText } from './get-text.mjs';
+import { JiraWorkItemProvider } from './work-links/jira-work-item-provider.mjs';
+import { createWorkLinkService } from './work-links/service.mjs';
 
 const resolver = new Resolver();
 
@@ -11,9 +13,15 @@ const resolver = new Resolver();
 // contract can be verified locally without emulating the Forge runtime.
 resolver.define('getText', getText);
 
+const repository = new ForgeDecisionRepository();
 const decisionService = createDecisionService({
-  repository: new ForgeDecisionRepository(),
+  repository,
   projectAuthorizer: new JiraProjectAuthorizer(),
+});
+
+const workLinkService = createWorkLinkService({
+  repository,
+  workItemProvider: new JiraWorkItemProvider(),
 });
 
 resolver.define('createDecision', (request) => decisionService.createDecision(request));
@@ -22,5 +30,9 @@ resolver.define('getDecision', (request) => decisionService.getDecision(request)
 resolver.define('listDecisionAudit', (request) => decisionService.listDecisionAudit(request));
 resolver.define('updateDecision', (request) => decisionService.updateDecision(request));
 resolver.define('transitionDecision', (request) => decisionService.transitionDecision(request));
+resolver.define('createDecisionWorkLink', (request) => workLinkService.createWorkLink(request));
+resolver.define('listDecisionWorkLinks', (request) => workLinkService.listWorkLinks(request));
+resolver.define('getDecisionWorkLink', (request) => workLinkService.getWorkLink(request));
+resolver.define('removeDecisionWorkLink', (request) => workLinkService.removeWorkLink(request));
 
 export const handler = resolver.getDefinitions();
