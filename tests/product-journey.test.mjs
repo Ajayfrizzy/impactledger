@@ -149,6 +149,49 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
     assert.deepEqual(viewerEvidence.values, []);
     assert.doesNotMatch(JSON.stringify(viewerEvidence), /WEB-204|customer status/i);
 
+    const viewerGate = harness.holdNextJiraRequest(DEMO_ACTORS.viewer);
+    const interleavedViewerRequest = harness.invoke(
+      'listDecisionRelationshipEvidence',
+      {
+        decisionId: decision.id,
+        workLinkId: first.data.link.id,
+        limit: 10,
+      },
+      { accountId: DEMO_ACTORS.viewer },
+    );
+    await viewerGate.started;
+
+    // Complete a more privileged request while the viewer's Jira call is
+    // suspended. The viewer's original asUser client must remain viewer-bound.
+    const interleavedOwnerEvidence = data(
+      await harness.invoke('listDecisionRelationshipEvidence', {
+        decisionId: decision.id,
+        workLinkId: first.data.link.id,
+        limit: 10,
+      }),
+    );
+    assert.equal(interleavedOwnerEvidence.values[0].relationship.target.key, 'WEB-204');
+    viewerGate.release();
+    const interleavedViewerEvidence = data(await interleavedViewerRequest);
+    assert.equal(interleavedViewerEvidence.partial, true);
+    assert.deepEqual(interleavedViewerEvidence.values, []);
+    assert.doesNotMatch(
+      JSON.stringify(interleavedViewerEvidence),
+      /WEB-204|customer status|jira-link-visible-1/i,
+    );
+
+    const payloadIdentityClaim = await harness.invoke(
+      'listDecisionRelationshipEvidence',
+      {
+        decisionId: decision.id,
+        workLinkId: first.data.link.id,
+        accountId: DEMO_ACTORS.owner,
+      },
+      { accountId: DEMO_ACTORS.viewer },
+    );
+    assert.equal(payloadIdentityClaim.ok, false);
+    assert.equal(payloadIdentityClaim.error.code, 'VALIDATION_ERROR');
+
     const isolated = data(
       await harness.invoke(
         'listDecisions',
@@ -186,5 +229,42 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
     harness.reset();
     const resetList = data(await harness.invoke('listDecisions', { limit: 20 }));
     assert.deepEqual(resetList.values, []);
+  });
+
+  test('keeps an owner-bound Jira client stable while a viewer request completes', async () => {
+    const harness = createLocalDemoHarness();
+    const decision = await createDecision(harness);
+    const link = data(
+      await harness.invoke('createDecisionWorkLink', {
+        decisionId: decision.id,
+        jiraIssue: 'OPS-101',
+        relationshipIntent: 'implements',
+        clientRequestId: REQUESTS.link,
+      }),
+    );
+
+    const ownerGate = harness.holdNextJiraRequest(DEMO_ACTORS.owner);
+    const interleavedOwnerRequest = harness.invoke('listDecisionRelationshipEvidence', {
+      decisionId: decision.id,
+      workLinkId: link.link.id,
+      limit: 10,
+    });
+    await ownerGate.started;
+    const viewerEvidence = data(
+      await harness.invoke(
+        'listDecisionRelationshipEvidence',
+        { decisionId: decision.id, workLinkId: link.link.id, limit: 10 },
+        { accountId: DEMO_ACTORS.viewer },
+      ),
+    );
+    assert.deepEqual(viewerEvidence.values, []);
+
+    ownerGate.release();
+    const ownerEvidence = data(await interleavedOwnerRequest);
+    assert.equal(ownerEvidence.values[0].relationship.target.key, 'WEB-204');
+    assert.doesNotMatch(
+      JSON.stringify({ viewerEvidence, ownerEvidence }),
+      /SEC-9|restricted security|jira-link-protected-1/i,
+    );
   });
 });

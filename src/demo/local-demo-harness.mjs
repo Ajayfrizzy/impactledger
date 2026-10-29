@@ -77,27 +77,61 @@ function resolverRequest(payload, accountId, installationId) {
 }
 
 class LocalJiraTransport {
-  actorAccountId = DEMO_ACTORS.owner;
   failNextRelationshipRead = false;
   visibility = new Map();
+  requestGates = new Map();
 
   constructor() {
     this.reset();
   }
 
   reset() {
+    for (const gates of this.requestGates.values()) {
+      for (const gate of gates) gate.release();
+    }
     this.failNextRelationshipRead = false;
+    this.requestGates = new Map();
     this.visibility = new Map([
       [DEMO_ACTORS.owner, new Set(['10001', '10002'])],
       [DEMO_ACTORS.viewer, new Set(['10001'])],
     ]);
   }
 
-  asUser() {
-    return this;
+  forActor(accountId) {
+    const requestJira = (endpoint) => this.#requestJira(accountId, endpoint);
+    return {
+      // This closure is immutable for the lifetime of the simulated request.
+      // A concurrent request cannot replace the account used by asUser().
+      asUser() {
+        return { requestJira };
+      },
+    };
   }
 
-  async requestJira(endpoint) {
+  holdNextRequest(accountId) {
+    let markStarted;
+    let release;
+    const started = new Promise((resolve) => {
+      markStarted = resolve;
+    });
+    const waiting = new Promise((resolve) => {
+      release = resolve;
+    });
+    const gates = this.requestGates.get(accountId) ?? [];
+    gates.push({ markStarted, release, waiting });
+    this.requestGates.set(accountId, gates);
+    return { started, release };
+  }
+
+  async #requestJira(accountId, endpoint) {
+    const gates = this.requestGates.get(accountId);
+    const gate = gates?.shift();
+    if (gates?.length === 0) this.requestGates.delete(accountId);
+    if (gate) {
+      gate.markStarted();
+      await gate.waiting;
+    }
+
     const value = String(endpoint);
     const match = value.match(/\/rest\/api\/3\/issue\/([^?]+)/);
     const reference = decodeURIComponent(match?.[1] ?? '');
@@ -109,7 +143,7 @@ class LocalJiraTransport {
       this.failNextRelationshipRead = false;
       return response(503, {});
     }
-    if (!issue || !this.visibility.get(this.actorAccountId)?.has(issue.id)) {
+    if (!issue || !this.visibility.get(accountId)?.has(issue.id)) {
       // This deliberately mirrors Jira's ambiguous hidden-or-missing response.
       return response(404, {});
     }
@@ -140,19 +174,11 @@ export class LocalDemoHarness {
     this.jira.reset();
     this.repository = new InMemoryDecisionRepository();
     let tick = 0;
-    const now = () => `2026-10-29T12:00:${String(tick++).padStart(2, '0')}.000Z`;
+    this.now = () => `2026-10-29T12:00:${String(tick++).padStart(2, '0')}.000Z`;
     this.decisionService = createDecisionService({
       repository: this.repository,
       projectAuthorizer: new AllowProjectAuthorizer(),
-      now,
-    });
-    this.workLinkService = createWorkLinkService({
-      repository: this.repository,
-      workItemProvider: new JiraWorkItemProvider({
-        apiClient: this.jira,
-        routeBuilder: localRoute,
-      }),
-      now,
+      now: this.now,
     });
   }
 
@@ -164,13 +190,26 @@ export class LocalDemoHarness {
     this.jira.failNextRelationshipRead = true;
   }
 
+  holdNextJiraRequest(accountId) {
+    return this.jira.holdNextRequest(accountId);
+  }
+
   async invoke(
     resolver,
     payload,
     { accountId = DEMO_ACTORS.owner, installationId = DEMO_INSTALLATIONS.primary } = {},
   ) {
-    this.jira.actorAccountId = accountId;
     const request = resolverRequest(payload, accountId, installationId);
+    // Constructing the provider at the request boundary mirrors Forge's
+    // request-scoped identity: every asUser() call closes over this account.
+    const workLinkService = createWorkLinkService({
+      repository: this.repository,
+      workItemProvider: new JiraWorkItemProvider({
+        apiClient: this.jira.forActor(accountId),
+        routeBuilder: localRoute,
+      }),
+      now: this.now,
+    });
     const handlers = {
       createDecision: () => this.decisionService.createDecision(request),
       listDecisions: () => this.decisionService.listDecisions(request),
@@ -178,12 +217,11 @@ export class LocalDemoHarness {
       listDecisionAudit: () => this.decisionService.listDecisionAudit(request),
       updateDecision: () => this.decisionService.updateDecision(request),
       transitionDecision: () => this.decisionService.transitionDecision(request),
-      createDecisionWorkLink: () => this.workLinkService.createWorkLink(request),
-      listDecisionWorkLinks: () => this.workLinkService.listWorkLinks(request),
-      getDecisionWorkLink: () => this.workLinkService.getWorkLink(request),
-      listDecisionRelationshipEvidence: () =>
-        this.workLinkService.listRelationshipEvidence(request),
-      removeDecisionWorkLink: () => this.workLinkService.removeWorkLink(request),
+      createDecisionWorkLink: () => workLinkService.createWorkLink(request),
+      listDecisionWorkLinks: () => workLinkService.listWorkLinks(request),
+      getDecisionWorkLink: () => workLinkService.getWorkLink(request),
+      listDecisionRelationshipEvidence: () => workLinkService.listRelationshipEvidence(request),
+      removeDecisionWorkLink: () => workLinkService.removeWorkLink(request),
     };
     if (!handlers[resolver]) throw new Error(`Unknown local demo resolver: ${resolver}`);
     return handlers[resolver]();
