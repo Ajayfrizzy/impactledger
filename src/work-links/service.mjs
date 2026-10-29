@@ -15,7 +15,7 @@ import {
   rejectUnknownFields,
   requestId,
 } from '../decisions/validation.mjs';
-import { explicitLinkEvidence } from './evidence.mjs';
+import { explicitLinkEvidence, observedJiraRelationshipEvidence } from './evidence.mjs';
 import { jiraIssueReference, relationshipIntent, workLinkId } from './validation.mjs';
 
 function publicLink(link) {
@@ -24,6 +24,10 @@ function publicLink(link) {
   delete safe.jiraIssueKey;
   delete safe.reservationFingerprint;
   delete safe.reservationMutationId;
+  delete safe.reservationActorAccountId;
+  delete safe.reservationVersion;
+  delete safe.creationFingerprint;
+  delete safe.creationActorAccountId;
   return safe;
 }
 
@@ -158,7 +162,11 @@ export function createWorkLinkService({
         const visibleWorkItem = await workItemProvider.getVisibleWorkItem(issueReference);
         const linkId = stableId('worklink', id, visibleWorkItem.id);
         const existing = await repository.getWorkLink(installationKey, linkId);
-        if (existing?.status === 'active') {
+        const equivalentCommittedCreate =
+          existing?.status === 'active' &&
+          existing.creationFingerprint === mutation.fingerprint &&
+          existing.creationActorAccountId === actorAccountId;
+        if (existing?.status === 'active' && !equivalentCommittedCreate) {
           throw new DecisionError(
             'WORK_LINK_ALREADY_EXISTS',
             'This Jira work item is already linked to the decision.',
@@ -240,6 +248,56 @@ export function createWorkLinkService({
           throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
         }
         return visibleLink(link, workItemProvider);
+      });
+    },
+
+    listRelationshipEvidence(request) {
+      return toResolverResult(async () => {
+        const { installationKey } = trustedContext(request);
+        const input = payload(request);
+        rejectUnknownFields(input, ['decisionId', 'workLinkId', 'cursor', 'limit']);
+        const id = decisionId(input.decisionId);
+        const linkId = workLinkId(input.workLinkId);
+        await requireDecision(repository, installationKey, id);
+        const link = await repository.getWorkLink(installationKey, linkId);
+        if (!link || link.decisionId !== id || link.status !== 'active') {
+          throw new DecisionError('WORK_LINK_NOT_FOUND', 'Decision work link not found.');
+        }
+
+        const observedAt = now();
+        const page = await workItemProvider.listVisibleRelationships(link.jiraIssueId, {
+          cursor: cursor(input.cursor),
+          limit: Math.min(pageLimit(input.limit), 10),
+        });
+        const authorizedRelationships = page.values.filter(
+          (relationship) => relationship.availability === 'available',
+        );
+        const hasUnavailableRelationships = authorizedRelationships.length !== page.values.length;
+        return {
+          source: page.source,
+          values: authorizedRelationships.map((relationship) => ({
+            evidence: observedJiraRelationshipEvidence({
+              decisionId: id,
+              workLink: link,
+              sourceWorkItem: page.source,
+              relationship,
+              observedAt,
+            }),
+            relationship: {
+              direction: relationship.end,
+              label: relationship.label,
+              typeName: relationship.typeName,
+              availability: 'available',
+              target: relationship.target,
+            },
+          })),
+          nextCursor: page.nextCursor,
+          partial: page.partial || hasUnavailableRelationships,
+          limitations: [
+            ...page.limitations,
+            ...(hasUnavailableRelationships ? ['one-or-more-related-items-unavailable'] : []),
+          ],
+        };
       });
     },
 

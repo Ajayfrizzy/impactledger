@@ -34,6 +34,9 @@ export interface ImpactEvidence {
   observedAt: string;
   availability: EvidenceAvailability;
   requiresConfirmation: boolean;
+  direction?: 'inward' | 'outward';
+  sourceRelationshipType?: string;
+  explanation?: string;
 }
 
 export interface WorkLinkView {
@@ -49,4 +52,23 @@ export interface WorkLinkPage {
 
 export interface WorkLinkMutationResult extends WorkLinkView {
   duplicate: boolean;
+}
+
+export interface ObservedRelationshipView {
+  evidence: ImpactEvidence;
+  relationship: {
+    direction: 'inward' | 'outward';
+    label: string;
+    typeName: string;
+    availability: 'available';
+    target: Omit<VisibleWorkItem, 'availability'>;
+  };
+}
+
+export interface RelationshipEvidencePage {
+  source: Omit<VisibleWorkItem, 'availability'>;
+  values: ObservedRelationshipView[];
+  nextCursor?: string;
+  partial: boolean;
+  limitations: string[];
 }

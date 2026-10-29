@@ -23,6 +23,8 @@ function evidence({
   evidenceClass,
   source,
   sourceRelationshipType,
+  direction,
+  explanation,
   observedAt,
   availability,
   requiresConfirmation,
@@ -57,6 +59,8 @@ function evidence({
     evidenceClass,
     source,
     ...(sourceRelationshipType ? { sourceRelationshipType } : {}),
+    ...(direction ? { direction } : {}),
+    ...(explanation ? { explanation } : {}),
     observedAt,
     availability,
     requiresConfirmation,
@@ -88,6 +92,49 @@ export function observedJiraEvidence(input) {
     evidenceClass: 'observed-product-relationship',
     source: 'jira-rest',
     requiresConfirmation: false,
+  });
+}
+
+export function observedJiraRelationshipEvidence({
+  decisionId,
+  workLink,
+  sourceWorkItem,
+  relationship,
+  observedAt,
+}) {
+  if (relationship.availability !== 'available' || !relationship.target) {
+    throw new DecisionError(
+      'INVALID_EVIDENCE',
+      'Jira relationship evidence requires a viewer-authorized target.',
+    );
+  }
+  const sourceReference = {
+    type: 'jira-work-item',
+    id: sourceWorkItem.id,
+    key: sourceWorkItem.key,
+  };
+  const targetReference = {
+    type: 'jira-work-item',
+    id: relationship.target.id,
+    key: relationship.target.key,
+  };
+  const explanation = `This decision is explicitly linked to ${sourceWorkItem.key}. Jira labels the relationship as “${sourceWorkItem.key} ${relationship.label} ${relationship.target.key}”. This relationship may warrant review. The available evidence does not establish that the decision caused the observed work.`;
+
+  return observedJiraEvidence({
+    decisionId,
+    subjectRef: sourceReference,
+    predicate: relationship.label,
+    objectRef: targetReference,
+    sourceRelationshipType: relationship.typeName,
+    direction: relationship.end,
+    observedAt,
+    availability: 'available',
+    provenance: {
+      reference: stableId('jira-relationship', workLink.id, relationship.id),
+      explicitWorkLinkId: workLink.id,
+      provider: 'jira-rest-v3-issue-links',
+    },
+    explanation,
   });
 }
 

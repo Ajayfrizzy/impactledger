@@ -20,6 +20,8 @@ export class InMemoryDecisionRepository extends DecisionRepository {
   #installations = new Map();
   failNextOperation = false;
   failNextTransaction = false;
+  interruptAfterMutationReservation = false;
+  interruptAfterWorkLinkReservation = false;
 
   constructor() {
     super();
@@ -51,6 +53,10 @@ export class InMemoryDecisionRepository extends DecisionRepository {
       return existing;
     }
     store.mutations.set(mutation.id, clone(mutation));
+    if (this.interruptAfterMutationReservation) {
+      this.interruptAfterMutationReservation = false;
+      throw new Error('Simulated interruption after mutation reservation');
+    }
     return undefined;
   }
 
@@ -180,6 +186,19 @@ export class InMemoryDecisionRepository extends DecisionRepository {
 
     const existingLink = store.workLinks.get(workLink.id);
     if (existingLink?.status === 'active') {
+      if (
+        existingLink.creationFingerprint === mutation.fingerprint &&
+        existingLink.creationActorAccountId === mutation.actorAccountId
+      ) {
+        const completed = {
+          ...clone(mutation),
+          state: 'completed',
+          completedAt: auditEvent.occurredAt,
+          resultWorkLink: clone(existingLink),
+        };
+        store.mutations.set(mutation.id, completed);
+        return { workLink: clone(existingLink), duplicate: true };
+      }
       throw new DecisionError(
         'WORK_LINK_ALREADY_EXISTS',
         'This Jira work item is already linked to the decision.',
@@ -187,8 +206,8 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     }
     if (existingLink?.status === 'reserved') {
       if (
-        existingLink.reservationMutationId !== mutation.id ||
-        existingLink.reservationFingerprint !== mutation.fingerprint
+        existingLink.reservationFingerprint !== mutation.fingerprint ||
+        existingLink.reservationActorAccountId !== mutation.actorAccountId
       ) {
         throw new DecisionError(
           'WORK_LINK_CREATION_IN_PROGRESS',
@@ -203,11 +222,44 @@ export class InMemoryDecisionRepository extends DecisionRepository {
         status: 'reserved',
         reservationMutationId: mutation.id,
         reservationFingerprint: mutation.fingerprint,
+        reservationActorAccountId: mutation.actorAccountId,
+        reservationVersion: 1,
       });
     }
 
-    const completed = this.#completeWorkLink(store, workLink, auditEvent, mutation);
-    return { workLink: clone(completed.resultWorkLink), duplicate: false };
+    if (this.interruptAfterWorkLinkReservation) {
+      this.interruptAfterWorkLinkReservation = false;
+      throw new Error('Simulated interruption after work-link reservation');
+    }
+
+    const committedLink = {
+      ...clone(workLink),
+      creationFingerprint: mutation.fingerprint,
+      creationActorAccountId: mutation.actorAccountId,
+    };
+    const ownerMutationId = existingLink?.reservationMutationId ?? mutation.id;
+    const ownerMutation = store.mutations.get(ownerMutationId);
+    if (!ownerMutation || ownerMutation.state !== 'reserved') {
+      throw new DecisionError(
+        'WORK_LINK_CREATION_IN_PROGRESS',
+        'This Jira work item is currently being linked. Reload and try again.',
+      );
+    }
+    assertMatchingMutation(ownerMutation, { ...mutation, id: ownerMutation.id });
+
+    const completed = this.#completeWorkLink(store, committedLink, auditEvent, mutation);
+    if (ownerMutationId !== mutation.id) {
+      store.mutations.set(ownerMutationId, {
+        ...clone(ownerMutation),
+        state: 'completed',
+        completedAt: auditEvent.occurredAt,
+        resultWorkLink: clone(committedLink),
+      });
+    }
+    return {
+      workLink: clone(completed.resultWorkLink),
+      duplicate: ownerMutationId !== mutation.id,
+    };
   }
 
   async getWorkLink(installationKey, id) {

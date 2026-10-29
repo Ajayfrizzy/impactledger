@@ -23,6 +23,7 @@ class StubWorkItemProvider {
   constructor() {
     this.error = undefined;
     this.calls = [];
+    this.relationshipValues = undefined;
   }
 
   async getVisibleWorkItem(reference) {
@@ -34,6 +35,33 @@ class StubWorkItemProvider {
       summary: 'Ship the decision register',
       statusName: 'In Progress',
       projectKey: 'IMP',
+    };
+  }
+
+  async listVisibleRelationships(reference) {
+    const source = await this.getVisibleWorkItem(reference);
+    return {
+      source,
+      values: this.relationshipValues ?? [
+        {
+          id: '90001',
+          end: 'outward',
+          typeId: '10000',
+          typeName: 'Blocks',
+          label: 'blocks',
+          availability: 'available',
+          target: {
+            id: '10002',
+            key: 'IMP-2',
+            summary: 'Dependent work',
+            statusName: 'To Do',
+            projectKey: 'IMP',
+          },
+        },
+      ],
+      nextCursor: undefined,
+      partial: false,
+      limitations: [],
     };
   }
 }
@@ -263,7 +291,109 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(retry.data.link.status, 'active');
   });
 
-  test('allows only one simulated concurrent create for a Jira item', async () => {
+  test('recovers an equivalent request after interruption at the work-link reservation boundary', async () => {
+    const { repository, workLinkService, decision } = await fixture();
+    repository.interruptAfterWorkLinkReservation = true;
+    const failed = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(failed.ok, false);
+
+    const recovered = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          clientRequestId: '12121212-1212-4212-8212-121212121212',
+        }),
+      ),
+    );
+    assert.equal(recovered.ok, true);
+    assert.equal(recovered.data.duplicate, true);
+    const audit = await repository.listAuditEvents(INSTALLATION, decision.id, { limit: 50 });
+    assert.equal(
+      audit.values.filter((event) => event.action === 'decision.work-link.created').length,
+      1,
+    );
+  });
+
+  test('recovers both receipts when interruption occurs before link reservation', async () => {
+    const { repository, workLinkService, decision } = await fixture();
+    repository.interruptAfterMutationReservation = true;
+    const original = createLinkPayload(decision.id);
+    const failed = await workLinkService.createWorkLink(request(original));
+    assert.equal(failed.ok, false);
+
+    const replacement = await workLinkService.createWorkLink(
+      request({
+        ...original,
+        clientRequestId: '13131313-1313-4313-8313-131313131313',
+      }),
+    );
+    assert.equal(replacement.ok, true);
+    const replay = await workLinkService.createWorkLink(request(original));
+    assert.equal(replay.ok, true);
+    assert.equal(replay.data.duplicate, true);
+  });
+
+  test('returns observed Jira evidence with provenance and no causation claim', async () => {
+    const { workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const page = await workLinkService.listRelationshipEvidence(
+      request({ decisionId: decision.id, workLinkId: created.data.link.id, limit: 10 }),
+    );
+
+    assert.equal(page.ok, true);
+    assert.equal(page.data.values[0].relationship.direction, 'outward');
+    assert.equal(page.data.values[0].evidence.source, 'jira-rest');
+    assert.match(page.data.values[0].evidence.explanation, /does not establish/);
+    assert.equal(page.data.values[0].evidence.provenance.explicitWorkLinkId, created.data.link.id);
+  });
+
+  for (const availability of ['permission-filtered', 'missing', 'provider-unavailable']) {
+    test(`serializes only a neutral partial state for ${availability} relationship targets`, async () => {
+      const { provider, workLinkService, decision } = await fixture();
+      const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+      provider.relationshipValues = [
+        {
+          id: 'protected-relationship-90001',
+          end: 'outward',
+          typeId: 'protected-type-10000',
+          typeName: 'Privileged dependency',
+          label: 'privately blocks',
+          targetId: '10099',
+          target: { id: '10099', key: 'SECRET-99', summary: 'Restricted initiative' },
+          availability,
+        },
+      ];
+
+      const result = await workLinkService.listRelationshipEvidence(
+        request({ decisionId: decision.id, workLinkId: created.data.link.id }),
+      );
+      assert.equal(result.ok, true);
+      assert.deepEqual(result.data.values, []);
+      assert.equal(result.data.partial, true);
+      assert.deepEqual(result.data.limitations, ['one-or-more-related-items-unavailable']);
+      assert.doesNotMatch(
+        JSON.stringify(result),
+        /protected|Privileged|privately|outward|10099|SECRET-99|Restricted initiative/,
+      );
+    });
+  }
+
+  test('reflects source permission revocation on every evidence read', async () => {
+    const { provider, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    provider.error = new DecisionError(
+      'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
+      'The Jira work item does not exist or is not visible to you.',
+    );
+
+    const result = await workLinkService.listRelationshipEvidence(
+      request({ decisionId: decision.id, workLinkId: created.data.link.id }),
+    );
+    assert.equal(result.ok, false);
+    assert.equal(result.error.code, 'WORK_ITEM_NOT_FOUND_OR_HIDDEN');
+    assert.doesNotMatch(JSON.stringify(result), /IMP-1|10001|Ship the decision register/);
+  });
+
+  test('coalesces equivalent concurrent creates into one link and one duplicate replay', async () => {
     const { workLinkService, decision } = await fixture();
     const [first, second] = await Promise.all([
       workLinkService.createWorkLink(request(createLinkPayload(decision.id))),
@@ -276,11 +406,9 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
       ),
     ]);
 
-    assert.equal([first, second].filter((result) => result.ok).length, 1);
-    assert.equal(
-      [first, second].find((result) => !result.ok).error.code,
-      'WORK_LINK_ALREADY_EXISTS',
-    );
+    assert.equal([first, second].filter((result) => result.ok).length, 2);
+    assert.equal([first, second].filter((result) => result.data.duplicate).length, 1);
+    assert.equal(first.data.link.id, second.data.link.id);
   });
 
   test('enforces optimistic concurrency on removal', async () => {

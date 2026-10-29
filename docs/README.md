@@ -9,12 +9,14 @@
 - [M1.1d PR review corrections](reports/M1.1d-pr-review-corrections.md)
 - [M1.2 integration feasibility report](reports/M1.2-integration-feasibility.md)
 - [M1.3 decision work links report](reports/M1.3-decision-work-links.md)
+- [M1.4 implementation report](reports/M1.4-implementation-report.md)
 
 ## Product foundation
 
 - [M1 architecture specification](architecture/M1-product-foundation.md)
 - [M1.2 decision intelligence architecture](architecture/M1.2-decision-intelligence-architecture.md)
 - [M1.3 decision work links architecture](architecture/M1.3-decision-work-links.md)
+- [M1.4 storage reliability and Jira evidence](architecture/M1.4-storage-reliability-jira-evidence.md)
 - [M1 scoped implementation plan](plans/M1-implementation-plan.md)
 - [M1.2 integration validation plan](plans/M1.2-integration-validation-plan.md)
 - [M1 test strategy](testing/M1-test-strategy.md)
@@ -25,3 +27,4 @@
 - [M0.3 dependency audit](security/M0.3-dependency-audit.md)
 - [M1.2 integration security and cost assessment](security/M1.2-integration-security-cost.md)
 - [M1.3 work-link security and cost assessment](security/M1.3-work-link-security.md)
+- [M1.4 security and cost assessment](security/M1.4-security-and-cost.md)

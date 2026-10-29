@@ -192,6 +192,10 @@ class FakeStorage {
         operations.push({ key, value: structuredClone(value), entity });
         return builder;
       },
+      check: (key, entity) => {
+        operations.push({ key, entity, checkOnly: true });
+        return builder;
+      },
       execute: async () => {
         if (this.transactionBarrierSize > 0) {
           await new Promise((resolve) => {
@@ -216,7 +220,9 @@ class FakeStorage {
           }
         }
         for (const operation of operations) {
-          this.entities.get(operation.entity.entityName).set(operation.key, operation.value);
+          if (!operation.checkOnly) {
+            this.entities.get(operation.entity.entityName).set(operation.key, operation.value);
+          }
         }
       },
     };
@@ -468,6 +474,45 @@ describe('Forge decision repository (simulated SDK)', () => {
     );
     assert.equal(retry.duplicate, false);
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
+  });
+
+  test('allows a logically equivalent request to recover an abandoned link reservation', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const first = linkMutation(link);
+    storage.failTransaction = true;
+    await assert.rejects(
+      repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), first),
+      /transaction failed/,
+    );
+
+    const recovery = linkMutation(link, { id: '88888888-8888-4888-8888-888888888888' });
+    const result = await repository.createWorkLinkWithAudit(
+      'ignored',
+      link,
+      linkAudit(link),
+      recovery,
+    );
+    assert.equal(result.duplicate, true);
+    assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(first.id).state, 'completed');
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(recovery.id).state, 'completed');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
+  });
+
+  test('completes an equivalent late receipt without duplicating link audit history', async () => {
+    const storage = new FakeStorage();
+    const repository = new ForgeDecisionRepository({ storage });
+    const link = workLink();
+    const first = linkMutation(link);
+    await repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), first);
+
+    const late = linkMutation(link, { id: '99999999-9999-4999-8999-999999999999' });
+    const replay = await repository.createWorkLinkWithAudit('ignored', link, linkAudit(link), late);
+    assert.equal(replay.duplicate, true);
+    assert.equal(storage.entities.get(MUTATION_ENTITY).get(late.id).state, 'completed');
+    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
   });
 
   test('filters and paginates work links through the compound index', async () => {

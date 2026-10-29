@@ -381,6 +381,104 @@ describe('Decision register', () => {
     expect(screen.queryByText('IMP-1')).not.toBeInTheDocument();
   });
 
+  it('renders deterministic Jira relationship evidence and partial-result guidance', async () => {
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: [workLink] }));
+      }
+      if (resolver === 'listDecisionRelationshipEvidence') {
+        return Promise.resolve(
+          success({
+            source: workLink.workItem,
+            values: [
+              {
+                evidence: {
+                  id: 'evidence_66666666666666666666666666666666',
+                  decisionId: decision.id,
+                  predicate: 'blocks',
+                  evidenceClass: 'observed-product-relationship',
+                  source: 'jira-rest',
+                  observedAt: decision.updatedAt,
+                  availability: 'available',
+                  requiresConfirmation: false,
+                  direction: 'outward',
+                  sourceRelationshipType: 'Blocks',
+                  explanation:
+                    'This relationship may warrant review. The available evidence does not establish that the decision caused the observed work.',
+                },
+                relationship: {
+                  direction: 'outward',
+                  label: 'blocks',
+                  typeName: 'Blocks',
+                  availability: 'available',
+                  target: {
+                    id: '10002',
+                    key: 'IMP-2',
+                    summary: 'Dependent delivery',
+                    statusName: 'To Do',
+                    projectKey: 'IMP',
+                  },
+                },
+              },
+            ],
+            partial: true,
+            limitations: ['one-or-more-related-items-unavailable'],
+          }),
+        );
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Show Jira relationships' }));
+
+    expect(await screen.findByText(/Dependent delivery/)).toBeInTheDocument();
+    expect(screen.getByText(/does not establish/)).toBeInTheDocument();
+    expect(screen.getByText(/Partial results/)).toBeInTheDocument();
+    expect(mockedInvoke).toHaveBeenCalledWith('listDecisionRelationshipEvidence', {
+      decisionId: decision.id,
+      workLinkId: workLink.link.id,
+      limit: 10,
+    });
+  });
+
+  it.each(['permission denial', 'ambiguous 404', 'provider failure'])(
+    'renders a neutral partial state after relationship target %s',
+    async () => {
+      mockedInvoke.mockImplementation((resolver) => {
+        if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+        if (resolver === 'getDecision') return Promise.resolve(success(detail));
+        if (resolver === 'listDecisionWorkLinks') {
+          return Promise.resolve(success({ values: [workLink] }));
+        }
+        if (resolver === 'listDecisionRelationshipEvidence') {
+          return Promise.resolve(
+            success({
+              source: workLink.workItem,
+              values: [],
+              partial: true,
+              limitations: ['one-or-more-related-items-unavailable'],
+            }),
+          );
+        }
+        throw new Error(`Unexpected resolver: ${resolver}`);
+      });
+      render(<App />);
+      await screen.findByRole('heading', { name: decision.title });
+      fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Show Jira relationships' }));
+
+      expect(await screen.findByText(/Partial results/)).toBeInTheDocument();
+      expect(screen.getByText(/no visible issue-link relationships/)).toBeInTheDocument();
+      expect(
+        screen.queryByText(/Privileged dependency|privately blocks|SECRET-99/),
+      ).not.toBeInTheDocument();
+    },
+  );
+
   it('distinguishes missing Jira items from provider failures', async () => {
     const unavailableLinks: WorkLinkView[] = [
       {

@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { inferredCandidateEvidence, observedJiraEvidence } from '../src/work-links/evidence.mjs';
+import {
+  inferredCandidateEvidence,
+  observedJiraEvidence,
+  observedJiraRelationshipEvidence,
+} from '../src/work-links/evidence.mjs';
 
 const base = {
   decisionId: 'decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -27,5 +31,25 @@ describe('Impact evidence contract', () => {
     const evidence = inferredCandidateEvidence({ ...base, source: 'impactledger' });
     assert.equal(evidence.evidenceClass, 'derived-candidate');
     assert.equal(evidence.requiresConfirmation, true);
+  });
+
+  test('refuses to create observed evidence for an unavailable relationship target', () => {
+    assert.throws(
+      () =>
+        observedJiraRelationshipEvidence({
+          decisionId: base.decisionId,
+          workLink: { id: 'worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
+          sourceWorkItem: { id: '10001', key: 'IMP-1' },
+          relationship: {
+            availability: 'permission-filtered',
+            id: 'protected-relationship',
+            typeName: 'Privileged dependency',
+            label: 'privately blocks',
+            end: 'outward',
+          },
+          observedAt: base.observedAt,
+        }),
+      (error) => error.code === 'INVALID_EVIDENCE',
+    );
   });
 });

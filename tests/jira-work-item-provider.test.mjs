@@ -11,6 +11,36 @@ function apiWith(response) {
   };
 }
 
+function apiSequence(responses, calls = []) {
+  return {
+    asUser() {
+      return {
+        requestJira: async (endpoint) => {
+          calls.push(String(endpoint));
+          return responses.shift();
+        },
+      };
+    },
+  };
+}
+
+function issue(id, key, summary, issueLinks = []) {
+  return {
+    id,
+    key,
+    fields: {
+      summary,
+      status: { name: 'In Progress' },
+      project: { key: 'IMP' },
+      issuelinks: issueLinks,
+    },
+  };
+}
+
+function ok(body) {
+  return { ok: true, status: 200, json: async () => body };
+}
+
 function routeBuilder(strings, ...values) {
   return strings.reduce((result, part, index) => result + part + (values[index] ?? ''), '');
 }
@@ -84,5 +114,119 @@ describe('Jira work-item provider', () => {
       malformed.getVisibleWorkItem('IMP-1'),
       (error) => error.code === 'WORK_ITEM_PROVIDER_ERROR',
     );
+  });
+
+  test('preserves Jira end labels, deduplicates observations, and rechecks target visibility', async () => {
+    const calls = [];
+    const relationship = {
+      id: '90001',
+      type: { id: '10000', name: 'Blocks', inward: 'is blocked by', outward: 'blocks' },
+      inwardIssue: { id: '10002', key: 'IMP-2', fields: { summary: 'Untrusted copy' } },
+    };
+    const provider = new JiraWorkItemProvider({
+      apiClient: apiSequence(
+        [
+          ok(issue('10001', 'IMP-1', 'Source', [relationship, relationship])),
+          ok(issue('10002', 'IMP-2', 'Permission-checked target')),
+        ],
+        calls,
+      ),
+      routeBuilder,
+    });
+
+    const page = await provider.listVisibleRelationships('10001', { limit: 10 });
+    assert.equal(page.values.length, 1);
+    assert.equal(page.values[0].end, 'inward');
+    assert.equal(page.values[0].label, 'is blocked by');
+    assert.equal(page.values[0].target.summary, 'Permission-checked target');
+    assert.equal(calls.length, 2);
+    assert.match(calls[0], /issuelinks/);
+    assert.equal(page.values[0].target.description, undefined);
+  });
+
+  for (const [status, availability, scenario] of [
+    [403, 'permission-filtered', 'permission denial'],
+    [404, 'missing', 'ambiguous not-found response'],
+    [503, 'provider-unavailable', 'provider failure'],
+  ]) {
+    test(`removes all protected relationship data after ${scenario}`, async () => {
+      const relationship = {
+        id: 'protected-relationship-90002',
+        type: {
+          id: 'protected-type-10000',
+          name: 'Privileged dependency',
+          inward: 'is privately blocked by',
+          outward: 'privately blocks',
+        },
+        outwardIssue: { id: '10003', key: 'SECRET-1' },
+      };
+      const provider = new JiraWorkItemProvider({
+        apiClient: apiSequence([
+          ok(issue('10001', 'IMP-1', 'Source', [relationship])),
+          { ok: false, status },
+        ]),
+        routeBuilder,
+      });
+
+      const page = await provider.listVisibleRelationships('10001');
+      assert.deepEqual(page.values, [{ availability }]);
+      assert.doesNotMatch(
+        JSON.stringify(page.values),
+        /protected|Privileged|privately|outward|10003|SECRET-1/,
+      );
+    });
+  }
+
+  test('omits malformed relationship records and reports a safe partial result', async () => {
+    const provider = new JiraWorkItemProvider({
+      apiClient: apiSequence([
+        ok(
+          issue('10001', 'IMP-1', 'Source', [
+            { id: 'bad-link', type: { name: 'Blocks' }, outwardIssue: { key: 'SECRET-1' } },
+          ]),
+        ),
+      ]),
+      routeBuilder,
+    });
+
+    const page = await provider.listVisibleRelationships('10001');
+    assert.deepEqual(page.values, []);
+    assert.equal(page.partial, true);
+    assert.deepEqual(page.limitations, ['malformed-relationships-omitted']);
+  });
+
+  test('uses bounded cursor pagination for relationship observations', async () => {
+    const links = Array.from({ length: 12 }, (_, index) => ({
+      id: String(91000 + index),
+      type: { id: '10001', name: 'Relates', inward: 'relates to', outward: 'relates to' },
+      outwardIssue: { id: String(11000 + index) },
+    }));
+    const responses = [
+      ok(issue('10001', 'IMP-1', 'Source', links)),
+      ...links
+        .slice(0, 10)
+        .map((_, index) =>
+          ok(issue(String(11000 + index), `IMP-${index + 2}`, `Target ${index + 1}`)),
+        ),
+      ok(issue('10001', 'IMP-1', 'Source', links)),
+      ...links
+        .slice(10)
+        .map((_, index) =>
+          ok(issue(String(11010 + index), `IMP-${index + 12}`, `Target ${index + 11}`)),
+        ),
+    ];
+    const provider = new JiraWorkItemProvider({
+      apiClient: apiSequence(responses),
+      routeBuilder,
+    });
+    const first = await provider.listVisibleRelationships('10001', { limit: 10 });
+    const second = await provider.listVisibleRelationships('10001', {
+      cursor: first.nextCursor,
+      limit: 10,
+    });
+    assert.equal(first.values.length, 10);
+    assert.ok(first.nextCursor);
+    assert.equal(second.values.length, 2);
+    assert.equal(second.nextCursor, undefined);
   });
 });

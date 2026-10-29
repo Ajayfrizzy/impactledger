@@ -4,6 +4,7 @@ import { DecisionApiError } from '../decisions/api';
 import type { ResolverResult } from '../decisions/types';
 import type {
   RelationshipIntent,
+  RelationshipEvidencePage,
   WorkLinkMutationResult,
   WorkLinkPage,
   WorkLinkView,
@@ -50,5 +51,14 @@ export const workLinkApi = {
     clientRequestId: string;
   }) {
     return call<WorkLinkMutationResult>('removeDecisionWorkLink', input);
+  },
+
+  listEvidence(decisionId: string, workLinkId: string, cursor?: string) {
+    return call<RelationshipEvidencePage>('listDecisionRelationshipEvidence', {
+      decisionId,
+      workLinkId,
+      ...(cursor ? { cursor } : {}),
+      limit: 10,
+    });
   },
 };

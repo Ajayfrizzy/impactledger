@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
 import { DecisionApiError } from '../decisions/api';
 import { workLinkApi } from './api';
+import { RelationshipEvidence } from './RelationshipEvidence';
 import type { RelationshipIntent, WorkLinkView } from './types';
 
 const INTENT_LABELS: Record<RelationshipIntent, string> = {
@@ -43,6 +44,7 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
   const [confirming, setConfirming] = useState<string>();
   const [removeRequestId, setRemoveRequestId] = useState<string>();
   const [pending, setPending] = useState(false);
+  const [expandedEvidence, setExpandedEvidence] = useState<string>();
   const [notice, setNotice] = useState<string>();
   const [error, setError] = useState<string>();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -290,6 +292,27 @@ export function WorkLinks({ decisionId }: { decisionId: string }) {
                         Keep link
                       </button>
                     </div>
+                  </div>
+                )}
+                {link.workItem.availability === 'available' && (
+                  <div className="evidence-controls">
+                    <button
+                      className="button button--subtle"
+                      type="button"
+                      aria-expanded={expandedEvidence === link.link.id}
+                      onClick={() =>
+                        setExpandedEvidence((current) =>
+                          current === link.link.id ? undefined : link.link.id,
+                        )
+                      }
+                    >
+                      {expandedEvidence === link.link.id
+                        ? 'Hide Jira relationships'
+                        : 'Show Jira relationships'}
+                    </button>
+                    {expandedEvidence === link.link.id && (
+                      <RelationshipEvidence decisionId={decisionId} workLinkId={link.link.id} />
+                    )}
                   </div>
                 )}
               </li>
