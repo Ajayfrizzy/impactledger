@@ -269,9 +269,13 @@ export function createWorkLinkService({
           cursor: cursor(input.cursor),
           limit: Math.min(pageLimit(input.limit), 10),
         });
+        const authorizedRelationships = page.values.filter(
+          (relationship) => relationship.availability === 'available',
+        );
+        const hasUnavailableRelationships = authorizedRelationships.length !== page.values.length;
         return {
           source: page.source,
-          values: page.values.map((relationship) => ({
+          values: authorizedRelationships.map((relationship) => ({
             evidence: observedJiraRelationshipEvidence({
               decisionId: id,
               workLink: link,
@@ -283,17 +287,15 @@ export function createWorkLinkService({
               direction: relationship.end,
               label: relationship.label,
               typeName: relationship.typeName,
-              availability: relationship.availability,
-              ...(relationship.availability === 'available' ? { target: relationship.target } : {}),
+              availability: 'available',
+              target: relationship.target,
             },
           })),
           nextCursor: page.nextCursor,
-          partial: page.partial || page.values.some((value) => value.availability !== 'available'),
+          partial: page.partial || hasUnavailableRelationships,
           limitations: [
             ...page.limitations,
-            ...(page.values.some((value) => value.availability !== 'available')
-              ? ['one-or-more-related-items-unavailable']
-              : []),
+            ...(hasUnavailableRelationships ? ['one-or-more-related-items-unavailable'] : []),
           ],
         };
       });

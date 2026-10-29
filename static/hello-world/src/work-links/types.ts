@@ -60,8 +60,8 @@ export interface ObservedRelationshipView {
     direction: 'inward' | 'outward';
     label: string;
     typeName: string;
-    availability: EvidenceAvailability;
-    target?: Omit<VisibleWorkItem, 'availability'>;
+    availability: 'available';
+    target: Omit<VisibleWorkItem, 'availability'>;
   };
 }
 

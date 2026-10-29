@@ -17,16 +17,6 @@ function messageFrom(error: unknown) {
   return error instanceof Error ? error.message : 'Jira relationship evidence is unavailable.';
 }
 
-function unavailableMessage(availability: string) {
-  if (availability === 'permission-filtered') {
-    return 'A related Jira item is hidden by your current permissions.';
-  }
-  if (availability === 'missing') {
-    return 'A related Jira item is missing or no longer visible.';
-  }
-  return 'A related Jira item could not be verified. Retry before relying on this evidence.';
-}
-
 export function RelationshipEvidence({
   decisionId,
   workLinkId,
@@ -118,14 +108,10 @@ export function RelationshipEvidence({
                 <strong>{relationship.typeName}</strong>
                 <span>{relationship.direction} label</span>
               </div>
-              {relationship.availability === 'available' && relationship.target ? (
-                <p>
-                  {relationship.label} <strong>{relationship.target.key}</strong> —{' '}
-                  {relationship.target.summary}
-                </p>
-              ) : (
-                <p>{unavailableMessage(relationship.availability)}</p>
-              )}
+              <p>
+                {relationship.label} <strong>{relationship.target.key}</strong> —{' '}
+                {relationship.target.summary}
+              </p>
               <p className="evidence-provenance">Source: Jira REST issue-link observation</p>
               {evidence.explanation && (
                 <p className="evidence-explanation">{evidence.explanation}</p>

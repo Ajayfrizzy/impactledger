@@ -23,6 +23,7 @@ class StubWorkItemProvider {
   constructor() {
     this.error = undefined;
     this.calls = [];
+    this.relationshipValues = undefined;
   }
 
   async getVisibleWorkItem(reference) {
@@ -41,7 +42,7 @@ class StubWorkItemProvider {
     const source = await this.getVisibleWorkItem(reference);
     return {
       source,
-      values: [
+      values: this.relationshipValues ?? [
         {
           id: '90001',
           end: 'outward',
@@ -344,6 +345,37 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.match(page.data.values[0].evidence.explanation, /does not establish/);
     assert.equal(page.data.values[0].evidence.provenance.explicitWorkLinkId, created.data.link.id);
   });
+
+  for (const availability of ['permission-filtered', 'missing', 'provider-unavailable']) {
+    test(`serializes only a neutral partial state for ${availability} relationship targets`, async () => {
+      const { provider, workLinkService, decision } = await fixture();
+      const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+      provider.relationshipValues = [
+        {
+          id: 'protected-relationship-90001',
+          end: 'outward',
+          typeId: 'protected-type-10000',
+          typeName: 'Privileged dependency',
+          label: 'privately blocks',
+          targetId: '10099',
+          target: { id: '10099', key: 'SECRET-99', summary: 'Restricted initiative' },
+          availability,
+        },
+      ];
+
+      const result = await workLinkService.listRelationshipEvidence(
+        request({ decisionId: decision.id, workLinkId: created.data.link.id }),
+      );
+      assert.equal(result.ok, true);
+      assert.deepEqual(result.data.values, []);
+      assert.equal(result.data.partial, true);
+      assert.deepEqual(result.data.limitations, ['one-or-more-related-items-unavailable']);
+      assert.doesNotMatch(
+        JSON.stringify(result),
+        /protected|Privileged|privately|outward|10099|SECRET-99|Restricted initiative/,
+      );
+    });
+  }
 
   test('reflects source permission revocation on every evidence read', async () => {
     const { provider, workLinkService, decision } = await fixture();

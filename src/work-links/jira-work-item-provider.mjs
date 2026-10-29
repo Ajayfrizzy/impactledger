@@ -92,14 +92,12 @@ export class JiraWorkItemProvider {
             availability: 'available',
           };
         } catch (error) {
-          return {
-            id: relationship.id,
-            end: relationship.end,
-            typeId: relationship.typeId,
-            typeName: relationship.typeName,
-            label: relationship.label,
-            availability: availabilityFrom(error),
-          };
+          // The source issue response may describe a relationship whose target
+          // the current viewer cannot independently retrieve. In that case the
+          // relationship itself is treated as protected: no link identifier,
+          // type, label, direction, target reference, or copied metadata crosses
+          // the provider boundary.
+          return { availability: availabilityFrom(error) };
         }
       }),
     );

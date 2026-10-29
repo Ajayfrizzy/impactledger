@@ -445,6 +445,40 @@ describe('Decision register', () => {
     });
   });
 
+  it.each(['permission denial', 'ambiguous 404', 'provider failure'])(
+    'renders a neutral partial state after relationship target %s',
+    async () => {
+      mockedInvoke.mockImplementation((resolver) => {
+        if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+        if (resolver === 'getDecision') return Promise.resolve(success(detail));
+        if (resolver === 'listDecisionWorkLinks') {
+          return Promise.resolve(success({ values: [workLink] }));
+        }
+        if (resolver === 'listDecisionRelationshipEvidence') {
+          return Promise.resolve(
+            success({
+              source: workLink.workItem,
+              values: [],
+              partial: true,
+              limitations: ['one-or-more-related-items-unavailable'],
+            }),
+          );
+        }
+        throw new Error(`Unexpected resolver: ${resolver}`);
+      });
+      render(<App />);
+      await screen.findByRole('heading', { name: decision.title });
+      fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Show Jira relationships' }));
+
+      expect(await screen.findByText(/Partial results/)).toBeInTheDocument();
+      expect(screen.getByText(/no visible issue-link relationships/)).toBeInTheDocument();
+      expect(
+        screen.queryByText(/Privileged dependency|privately blocks|SECRET-99/),
+      ).not.toBeInTheDocument();
+    },
+  );
+
   it('distinguishes missing Jira items from provider failures', async () => {
     const unavailableLinks: WorkLinkView[] = [
       {

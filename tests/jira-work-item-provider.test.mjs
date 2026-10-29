@@ -144,25 +144,38 @@ describe('Jira work-item provider', () => {
     assert.equal(page.values[0].target.description, undefined);
   });
 
-  test('redacts target identifiers after permission loss and marks partial availability', async () => {
-    const relationship = {
-      id: '90002',
-      type: { id: '10000', name: 'Blocks', inward: 'is blocked by', outward: 'blocks' },
-      outwardIssue: { id: '10003', key: 'SECRET-1' },
-    };
-    const provider = new JiraWorkItemProvider({
-      apiClient: apiSequence([
-        ok(issue('10001', 'IMP-1', 'Source', [relationship])),
-        { ok: false, status: 404 },
-      ]),
-      routeBuilder,
-    });
+  for (const [status, availability, scenario] of [
+    [403, 'permission-filtered', 'permission denial'],
+    [404, 'missing', 'ambiguous not-found response'],
+    [503, 'provider-unavailable', 'provider failure'],
+  ]) {
+    test(`removes all protected relationship data after ${scenario}`, async () => {
+      const relationship = {
+        id: 'protected-relationship-90002',
+        type: {
+          id: 'protected-type-10000',
+          name: 'Privileged dependency',
+          inward: 'is privately blocked by',
+          outward: 'privately blocks',
+        },
+        outwardIssue: { id: '10003', key: 'SECRET-1' },
+      };
+      const provider = new JiraWorkItemProvider({
+        apiClient: apiSequence([
+          ok(issue('10001', 'IMP-1', 'Source', [relationship])),
+          { ok: false, status },
+        ]),
+        routeBuilder,
+      });
 
-    const page = await provider.listVisibleRelationships('10001');
-    assert.equal(page.values[0].availability, 'missing');
-    assert.equal(page.values[0].targetId, undefined);
-    assert.equal(page.values[0].target, undefined);
-  });
+      const page = await provider.listVisibleRelationships('10001');
+      assert.deepEqual(page.values, [{ availability }]);
+      assert.doesNotMatch(
+        JSON.stringify(page.values),
+        /protected|Privileged|privately|outward|10003|SECRET-1/,
+      );
+    });
+  }
 
   test('omits malformed relationship records and reports a safe partial result', async () => {
     const provider = new JiraWorkItemProvider({

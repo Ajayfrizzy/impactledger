@@ -102,22 +102,23 @@ export function observedJiraRelationshipEvidence({
   relationship,
   observedAt,
 }) {
-  const targetAvailable = relationship.availability === 'available';
+  if (relationship.availability !== 'available' || !relationship.target) {
+    throw new DecisionError(
+      'INVALID_EVIDENCE',
+      'Jira relationship evidence requires a viewer-authorized target.',
+    );
+  }
   const sourceReference = {
     type: 'jira-work-item',
     id: sourceWorkItem.id,
     key: sourceWorkItem.key,
   };
-  const targetReference = targetAvailable
-    ? {
-        type: 'jira-work-item',
-        id: relationship.target.id,
-        key: relationship.target.key,
-      }
-    : { type: 'jira-work-item' };
-  const explanation = targetAvailable
-    ? `This decision is explicitly linked to ${sourceWorkItem.key}. Jira labels the relationship as “${sourceWorkItem.key} ${relationship.label} ${relationship.target.key}”. This relationship may warrant review. The available evidence does not establish that the decision caused the observed work.`
-    : 'This decision has an explicit Jira link, but a related item is unavailable to the current viewer. No hidden Jira identifiers or metadata are included. The available evidence does not establish causation.';
+  const targetReference = {
+    type: 'jira-work-item',
+    id: relationship.target.id,
+    key: relationship.target.key,
+  };
+  const explanation = `This decision is explicitly linked to ${sourceWorkItem.key}. Jira labels the relationship as “${sourceWorkItem.key} ${relationship.label} ${relationship.target.key}”. This relationship may warrant review. The available evidence does not establish that the decision caused the observed work.`;
 
   return observedJiraEvidence({
     decisionId,
@@ -127,7 +128,7 @@ export function observedJiraRelationshipEvidence({
     sourceRelationshipType: relationship.typeName,
     direction: relationship.end,
     observedAt,
-    availability: relationship.availability,
+    availability: 'available',
     provenance: {
       reference: stableId('jira-relationship', workLink.id, relationship.id),
       explicitWorkLinkId: workLink.id,
