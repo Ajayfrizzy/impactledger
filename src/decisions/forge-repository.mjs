@@ -1,6 +1,6 @@
 import { Filter, FilterConditions, Sort, kvs } from '@forge/kvs';
 
-import { DecisionError } from './errors.mjs';
+import { DecisionError, withInternalStage } from './errors.mjs';
 import { DecisionRepository } from './repository-contract.mjs';
 
 export const DECISION_ENTITY = 'impactledger-decision';
@@ -12,13 +12,27 @@ function clone(value) {
   return structuredClone(value);
 }
 
-function entityValue(result) {
+function entityValue(result, key) {
   if (result === undefined) return undefined;
-  return clone(
+  const value = clone(
     typeof result === 'object' && result !== null && Object.hasOwn(result, 'value')
       ? result.value
       : result,
   );
+  return { ...value, id: key };
+}
+
+function queryEntityValue(result) {
+  return entityValue(result, result.key);
+}
+
+function storedEntityValue(record) {
+  const value = clone(record);
+  // The Custom Entity key is the record identifier. `id` is intentionally not
+  // declared as a duplicated schema attribute, so it must not be written in
+  // the entity value. Reads reconstruct it from the trusted storage key.
+  delete value.id;
+  return value;
 }
 
 function assertMatchingMutation(existing, mutation) {
@@ -45,7 +59,9 @@ export class ForgeDecisionRepository extends DecisionRepository {
   }
 
   async getMutation(_installationKey, id) {
-    return entityValue(await this.storage.entity(MUTATION_ENTITY).get(id));
+    return withInternalStage('storage.receipt.read', async () =>
+      entityValue(await this.storage.entity(MUTATION_ENTITY).get(id), id),
+    );
   }
 
   async listMutations(_installationKey, filters) {
@@ -60,7 +76,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     if (filters.cursor) query = query.cursor(filters.cursor);
     const page = await query.getMany();
     return {
-      values: page.results.map((result) => clone(result.value)),
+      values: page.results.map(queryEntityValue),
       nextCursor: page.nextCursor,
     };
   }
@@ -74,23 +90,29 @@ export class ForgeDecisionRepository extends DecisionRepository {
     try {
       await this.storage
         .transact()
-        .set(decision.id, clone(decision), { entityName: DECISION_ENTITY })
-        .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
-        .set(mutation.id, this.#completedMutation(mutation, decision, auditEvent.occurredAt), {
-          entityName: MUTATION_ENTITY,
-          conditions: this.#reservationCondition(mutation),
-        })
+        .set(decision.id, storedEntityValue(decision), { entityName: DECISION_ENTITY })
+        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(
+          mutation.id,
+          storedEntityValue(this.#completedMutation(mutation, decision, auditEvent.occurredAt)),
+          {
+            entityName: MUTATION_ENTITY,
+            conditions: this.#reservationCondition(mutation),
+          },
+        )
         .execute();
       return { decision: clone(decision), duplicate: false };
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);
       if (completed) return { decision: clone(completed.resultDecision), duplicate: true };
-      throw error;
+      throw await withInternalStage('storage.decision.create.transaction', async () => {
+        throw error;
+      });
     }
   }
 
   async getDecision(_installationKey, id) {
-    return entityValue(await this.storage.entity(DECISION_ENTITY).get(id));
+    return entityValue(await this.storage.entity(DECISION_ENTITY).get(id), id);
   }
 
   async listDecisions(_installationKey, filters) {
@@ -130,7 +152,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
 
     const page = await query.getMany();
     return {
-      values: page.results.map((result) => clone(result.value)),
+      values: page.results.map(queryEntityValue),
       nextCursor: page.nextCursor,
     };
   }
@@ -148,15 +170,19 @@ export class ForgeDecisionRepository extends DecisionRepository {
     try {
       await this.storage
         .transact()
-        .set(decision.id, clone(decision), {
+        .set(decision.id, storedEntityValue(decision), {
           entityName: DECISION_ENTITY,
           conditions: versionCondition,
         })
-        .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
-        .set(mutation.id, this.#completedMutation(mutation, decision, auditEvent.occurredAt), {
-          entityName: MUTATION_ENTITY,
-          conditions: this.#reservationCondition(mutation),
-        })
+        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(
+          mutation.id,
+          storedEntityValue(this.#completedMutation(mutation, decision, auditEvent.occurredAt)),
+          {
+            entityName: MUTATION_ENTITY,
+            conditions: this.#reservationCondition(mutation),
+          },
+        )
         .execute();
       return { decision: clone(decision), duplicate: false };
     } catch (error) {
@@ -184,7 +210,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     if (cursor) query = query.cursor(cursor);
     const page = await query.getMany();
     return {
-      values: page.results.map((result) => clone(result.value)),
+      values: page.results.map(queryEntityValue),
       nextCursor: page.nextCursor,
     };
   }
@@ -227,14 +253,16 @@ export class ForgeDecisionRepository extends DecisionRepository {
           entityName: DECISION_ENTITY,
           conditions: this.#activeDecisionCondition(parentDecisionGuard),
         })
-        .set(workLink.id, committedLink, {
+        .set(workLink.id, storedEntityValue(committedLink), {
           entityName: WORK_LINK_ENTITY,
           conditions: this.#workLinkReservationCondition(mutation),
         })
-        .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
         .set(
           owningMutation.id,
-          this.#completedWorkLinkMutation(owningMutation, committedLink, auditEvent.occurredAt),
+          storedEntityValue(
+            this.#completedWorkLinkMutation(owningMutation, committedLink, auditEvent.occurredAt),
+          ),
           {
             entityName: MUTATION_ENTITY,
             conditions: this.#reservationCondition(owningMutation),
@@ -243,7 +271,9 @@ export class ForgeDecisionRepository extends DecisionRepository {
       if (owningMutation.id !== mutation.id) {
         transaction = transaction.set(
           mutation.id,
-          this.#completedWorkLinkMutation(mutation, committedLink, auditEvent.occurredAt),
+          storedEntityValue(
+            this.#completedWorkLinkMutation(mutation, committedLink, auditEvent.occurredAt),
+          ),
           {
             entityName: MUTATION_ENTITY,
             conditions: this.#reservationCondition(mutation),
@@ -277,7 +307,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
   }
 
   async getWorkLink(_installationKey, id) {
-    return entityValue(await this.storage.entity(WORK_LINK_ENTITY).get(id));
+    return entityValue(await this.storage.entity(WORK_LINK_ENTITY).get(id), id);
   }
 
   async listWorkLinks(_installationKey, filters) {
@@ -292,7 +322,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     if (filters.cursor) query = query.cursor(filters.cursor);
     const page = await query.getMany();
     return {
-      values: page.results.map((result) => clone(result.value)),
+      values: page.results.map(queryEntityValue),
       nextCursor: page.nextCursor,
     };
   }
@@ -321,14 +351,16 @@ export class ForgeDecisionRepository extends DecisionRepository {
           entityName: DECISION_ENTITY,
           conditions: this.#activeDecisionCondition(parentDecisionGuard),
         })
-        .set(workLink.id, clone(workLink), {
+        .set(workLink.id, storedEntityValue(workLink), {
           entityName: WORK_LINK_ENTITY,
           conditions: linkCondition,
         })
-        .set(auditEvent.id, clone(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
         .set(
           mutation.id,
-          this.#completedWorkLinkMutation(mutation, workLink, auditEvent.occurredAt),
+          storedEntityValue(
+            this.#completedWorkLinkMutation(mutation, workLink, auditEvent.occurredAt),
+          ),
           {
             entityName: MUTATION_ENTITY,
             conditions: this.#reservationCondition(mutation),
@@ -356,13 +388,17 @@ export class ForgeDecisionRepository extends DecisionRepository {
 
   async #reserveMutation(mutation) {
     try {
-      await this.storage.entity(MUTATION_ENTITY).set(mutation.id, clone(mutation), {
-        keyPolicy: 'FAIL_IF_EXISTS',
-      });
+      await this.storage
+        .entity(MUTATION_ENTITY)
+        .set(mutation.id, storedEntityValue(mutation), { keyPolicy: 'FAIL_IF_EXISTS' });
       return undefined;
     } catch (error) {
       const existing = await this.getMutation(undefined, mutation.id);
-      if (!existing) throw error;
+      if (!existing) {
+        return withInternalStage('storage.mutation.reserve', async () => {
+          throw error;
+        });
+      }
       assertMatchingMutation(existing, mutation);
       return existing;
     }
@@ -385,7 +421,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
       reservationVersion: 1,
     };
     try {
-      await this.storage.entity(WORK_LINK_ENTITY).set(workLink.id, reservation, {
+      await this.storage.entity(WORK_LINK_ENTITY).set(workLink.id, storedEntityValue(reservation), {
         keyPolicy: 'FAIL_IF_EXISTS',
       });
       return reservation;
@@ -452,10 +488,14 @@ export class ForgeDecisionRepository extends DecisionRepository {
           conditions: this.#activeDecisionCondition(parentDecisionGuard),
         })
         .check(workLink.id, { entityName: WORK_LINK_ENTITY, conditions: condition })
-        .set(mutation.id, this.#completedWorkLinkMutation(mutation, workLink, completedAt), {
-          entityName: MUTATION_ENTITY,
-          conditions: this.#reservationCondition(mutation),
-        })
+        .set(
+          mutation.id,
+          storedEntityValue(this.#completedWorkLinkMutation(mutation, workLink, completedAt)),
+          {
+            entityName: MUTATION_ENTITY,
+            conditions: this.#reservationCondition(mutation),
+          },
+        )
         .execute();
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);

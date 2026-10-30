@@ -106,7 +106,7 @@ const INDEX_FIELDS = {
 };
 
 class FakeStorage {
-  constructor() {
+  constructor({ rejectUndeclaredId = false } = {}) {
     this.entities = new Map([
       [DECISION_ENTITY, new Map()],
       [AUDIT_ENTITY, new Map()],
@@ -118,6 +118,15 @@ class FakeStorage {
     this.transactionBarrierSize = 0;
     this.transactionWaiters = [];
     this.beforeTransactionExecute = undefined;
+    this.rejectUndeclaredId = rejectUndeclaredId;
+  }
+
+  validateEntityValue(value) {
+    if (this.rejectUndeclaredId && Object.hasOwn(value, 'id')) {
+      const error = new Error('schema validation rejected sensitive fixture content');
+      error.code = 'INVALID_ENTITY_VALUE';
+      throw error;
+    }
   }
 
   entity(name) {
@@ -125,6 +134,7 @@ class FakeStorage {
     return {
       get: async (key) => structuredClone(values.get(key)),
       set: async (key, value, options = {}) => {
+        this.validateEntityValue(value);
         if (options.keyPolicy === 'FAIL_IF_EXISTS' && values.has(key)) {
           throw new Error('key exists');
         }
@@ -233,6 +243,9 @@ class FakeStorage {
           throw new Error('transaction failed');
         }
         for (const operation of operations) {
+          if (!operation.checkOnly) this.validateEntityValue(operation.value);
+        }
+        for (const operation of operations) {
           const current = this.entities.get(operation.entity.entityName).get(operation.key);
           for (const condition of operation.entity.conditions?.filters?.() ?? []) {
             const matches =
@@ -273,6 +286,28 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(storage.entities.get(DECISION_ENTITY).size, 1);
     assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(mutation(record).id).state, 'completed');
+    assert.equal(Object.hasOwn(storage.entities.get(DECISION_ENTITY).get(record.id), 'id'), false);
+    assert.equal(Object.hasOwn(storage.entities.get(AUDIT_ENTITY).get(event.id), 'id'), false);
+    assert.equal(
+      Object.hasOwn(storage.entities.get(MUTATION_ENTITY).get(mutation(record).id), 'id'),
+      false,
+    );
+    assert.equal((await repository.getDecision('ignored', record.id)).id, record.id);
+  });
+
+  test('stores schema-declared values while reconstructing domain ids from entity keys', async () => {
+    const storage = new FakeStorage({ rejectUndeclaredId: true });
+    const repository = new ForgeDecisionRepository({ storage });
+    const record = decision();
+    const event = audit(record, { action: 'decision.created' });
+    const request = mutation(record);
+
+    const created = await repository.createDecisionWithAudit('ignored', record, event, request);
+
+    assert.equal(created.decision.id, record.id);
+    assert.equal((await repository.getDecision('ignored', record.id)).id, record.id);
+    assert.equal((await repository.getMutation('ignored', request.id)).id, request.id);
+    assert.equal((await repository.listAuditEvents('ignored', record.id)).values[0].id, event.id);
   });
 
   test('allows only one concurrent first-create transaction to win', async () => {
@@ -301,7 +336,10 @@ describe('Forge decision repository (simulated SDK)', () => {
 
     await assert.rejects(
       repository.createDecisionWithAudit('ignored', record, audit(record), request),
-      /transaction failed/,
+      {
+        name: 'InternalOperationError',
+        stage: 'storage.decision.create.transaction',
+      },
     );
     assert.equal(storage.entities.get(DECISION_ENTITY).size, 0);
     assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);

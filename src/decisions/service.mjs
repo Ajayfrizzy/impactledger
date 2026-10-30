@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { DecisionError, toResolverResult } from './errors.mjs';
+import { DecisionError, toResolverResult, withInternalStage } from './errors.mjs';
 import {
   ALLOWED_TRANSITIONS,
   boundedText,
@@ -117,14 +117,18 @@ export function createDecisionService({
   repository,
   projectAuthorizer,
   now = () => new Date().toISOString(),
+  diagnosticLogger = console.error,
 }) {
   if (!projectAuthorizer) {
     throw new Error('A server-side Jira project authorizer is required.');
   }
 
+  const resolve = (operationId, operation) =>
+    toResolverResult(operation, { operationId, diagnosticLogger });
+
   return {
     createDecision(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.create', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, [
@@ -163,7 +167,9 @@ export function createDecisionService({
         });
         const replay = await replayCompletedMutation(repository, installationKey, mutation);
         if (replay) return replay;
-        await projectAuthorizer.requireBrowsePermission(projectKey);
+        await withInternalStage('jira.project.authorize', () =>
+          projectAuthorizer.requireBrowsePermission(projectKey),
+        );
         const event = auditEvent({
           decision,
           action: 'decision.created',
@@ -182,7 +188,7 @@ export function createDecisionService({
     },
 
     listDecisions(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.list', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['status', 'projectKey', 'ownedByMe', 'cursor', 'limit']);
@@ -205,7 +211,7 @@ export function createDecisionService({
     },
 
     getDecision(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.get', async () => {
         const { installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['decisionId']);
@@ -224,7 +230,7 @@ export function createDecisionService({
     },
 
     listDecisionAudit(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.audit.list', async () => {
         const { installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['decisionId', 'cursor', 'limit']);
@@ -240,7 +246,7 @@ export function createDecisionService({
     },
 
     updateDecision(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.update', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['decisionId', 'expectedVersion', 'patch', 'clientRequestId']);
@@ -297,7 +303,9 @@ export function createDecisionService({
           );
         }
         if (normalizedPatch.projectKey && normalizedPatch.projectKey !== current.projectKey) {
-          await projectAuthorizer.requireBrowsePermission(normalizedPatch.projectKey);
+          await withInternalStage('jira.project.authorize', () =>
+            projectAuthorizer.requireBrowsePermission(normalizedPatch.projectKey),
+          );
         }
         const changes = Object.fromEntries(
           Object.entries(normalizedPatch)
@@ -342,7 +350,7 @@ export function createDecisionService({
     },
 
     transitionDecision(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.transition', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, [
@@ -457,7 +465,7 @@ export function createDecisionService({
     },
 
     requestDecisionDeletion(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.deletion.request', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['decisionId', 'expectedVersion', 'clientRequestId']);
@@ -514,7 +522,7 @@ export function createDecisionService({
     },
 
     cancelDecisionDeletion(request) {
-      return toResolverResult(async () => {
+      return resolve('decision.deletion.cancel', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['decisionId', 'expectedVersion', 'clientRequestId']);
