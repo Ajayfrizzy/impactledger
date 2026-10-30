@@ -7,7 +7,22 @@ export class DecisionError extends Error {
   }
 }
 
-const SAFE_PLATFORM_CODE = /^[A-Z][A-Z0-9_]{1,63}$/;
+// Only codes published by Forge storage documentation or emitted by the
+// installed Forge KVS SDK are safe to repeat. Shape validation alone is not
+// enough because an upstream error could copy customer-controlled text into a
+// syntactically code-like value.
+const SAFE_PLATFORM_CODES = new Set([
+  'BAD_REQUEST',
+  'INTERNAL_SERVER_ERROR',
+  'INVALID_ENTITY_ATTRIBUTE',
+  'INVALID_ENTITY_VALUE',
+  'KEY_NOT_FOUND',
+  'NOT_FOUND',
+  'RATE_LIMIT_EXCEEDED',
+  'STORAGE_LIMIT_EXCEEDED',
+  'TOO_MANY_REQUESTS',
+  'UNKNOWN_ERROR',
+]);
 
 export class InternalOperationError extends Error {
   constructor(stage, platformCode) {
@@ -19,7 +34,7 @@ export class InternalOperationError extends Error {
 }
 
 function sanitizePlatformCode(code) {
-  return typeof code === 'string' && SAFE_PLATFORM_CODE.test(code) ? code : 'UNCLASSIFIED';
+  return typeof code === 'string' && SAFE_PLATFORM_CODES.has(code) ? code : 'UNCLASSIFIED';
 }
 
 function errorCategory(stage) {

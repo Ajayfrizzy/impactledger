@@ -62,13 +62,13 @@ describe('privacy-safe internal diagnostics', () => {
       await toResolverResult(
         () =>
           withInternalStage(stage, async () => {
-            throw unexpectedError('KVS_API_ERROR');
+            throw unexpectedError('RATE_LIMIT_EXCEEDED');
           }),
         { operationId: 'decision.create', diagnosticLogger: (record) => records.push(record) },
       );
       assert.equal(records[0].category, category);
       assert.equal(records[0].stage, stage);
-      assert.equal(records[0].platformCode, 'KVS_API_ERROR');
+      assert.equal(records[0].platformCode, 'RATE_LIMIT_EXCEEDED');
     }
 
     const serializationRecords = [];
@@ -79,6 +79,29 @@ describe('privacy-safe internal diagnostics', () => {
     assert.equal(serializationResult.error.code, 'INTERNAL_ERROR');
     assert.equal(serializationRecords[0].category, 'serialization');
     assert.equal(serializationRecords[0].stage, 'resolver.response.serialize');
+  });
+
+  test('never logs uppercase customer-controlled values that resemble platform codes', async () => {
+    const lookalikeCodes = [
+      'CUSTOMER_SECRET_42',
+      'ACCOUNT_SECRET_123',
+      'INVALID_ENTITY_VALUE_CUSTOMER',
+      'RATE_LIMIT_EXCEEDED_FOR_SECRET_TENANT',
+    ];
+
+    for (const code of lookalikeCodes) {
+      const records = [];
+      const result = await toResolverResult(
+        async () => {
+          throw unexpectedError(code);
+        },
+        { operationId: 'decision.create', diagnosticLogger: (record) => records.push(record) },
+      );
+
+      assert.equal(result.error.code, 'INTERNAL_ERROR');
+      assert.equal(records[0].platformCode, 'UNCLASSIFIED');
+      assert.equal(JSON.stringify(records).includes(code), false);
+    }
   });
 
   test('does not report expected validation or authorization failures as server errors', async () => {
