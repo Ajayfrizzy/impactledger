@@ -16,6 +16,7 @@
 - [M1.8 implementation report](reports/M1.8-implementation-report.md)
 - [M1.9 implementation report](reports/M1.9-implementation-report.md)
 - [M2.0 staging release-candidate report](reports/M2.0-implementation-report.md)
+- [M2.1 staging activation readiness](reports/M2.1-staging-activation-readiness.md)
 
 ## Product foundation
 
