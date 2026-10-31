@@ -41,7 +41,7 @@ describe('Impact evidence contract', () => {
           workLink: { id: 'worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
           sourceWorkItem: { id: '10001', key: 'IMP-1' },
           relationship: {
-            availability: 'permission-filtered',
+            availability: 'unavailable',
             id: 'protected-relationship',
             typeName: 'Privileged dependency',
             label: 'privately blocks',

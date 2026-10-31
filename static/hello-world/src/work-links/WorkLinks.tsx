@@ -22,10 +22,8 @@ function messageFrom(error: unknown) {
 
 function availabilityMessage(link: WorkLinkView) {
   switch (link.workItem.availability) {
-    case 'permission-filtered':
-      return 'Jira metadata is hidden because you do not have permission to view this item.';
-    case 'missing':
-      return 'This Jira item is missing or no longer visible.';
+    case 'unavailable':
+      return 'Jira work-item details are unavailable or not visible to you.';
     case 'provider-unavailable':
       return 'Jira metadata is temporarily unavailable. The durable link is unchanged.';
     case 'stale':

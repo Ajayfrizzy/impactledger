@@ -144,9 +144,10 @@ export function DecisionExport({ decisionId }: { decisionId: string }) {
             Coverage: {state.value.completeness.coverage.replace('-', ' ')}. This is a best-effort,
             non-transactional snapshot.
           </span>
-          {state.value.completeness.omitted.permissionFilteredWorkLinks > 0 && (
+          {state.value.completeness.omitted.unavailableWorkLinks > 0 && (
             <span>
-              Some Jira-linked details were omitted because they were not visible to your account.
+              Some Jira-linked details were omitted because they were unavailable or not visible to
+              your account.
             </span>
           )}
           {state.value.completeness.omitted.providerUnavailableWorkLinks > 0 && (

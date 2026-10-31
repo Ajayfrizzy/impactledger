@@ -1,7 +1,6 @@
 export type RelationshipIntent = 'implements' | 'depends-on' | 'affected-by';
 export type WorkLinkStatus = 'active' | 'removed';
-export type EvidenceAvailability =
-  'available' | 'permission-filtered' | 'missing' | 'provider-unavailable' | 'stale';
+export type EvidenceAvailability = 'available' | 'unavailable' | 'provider-unavailable' | 'stale';
 
 export interface WorkLink {
   id: string;

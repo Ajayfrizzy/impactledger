@@ -4,7 +4,7 @@ import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
 import { payload, stableId, trustedContext } from '../decisions/service.mjs';
 import { decisionId, rejectUnknownFields } from '../decisions/validation.mjs';
 
-export const EXPORT_SCHEMA_VERSION = 'impactledger.decision-export.v1';
+export const EXPORT_SCHEMA_VERSION = 'impactledger.decision-export.v2';
 export const EXPORT_LIMITS = Object.freeze({
   auditPageSize: 50,
   auditPages: 5,
@@ -27,11 +27,8 @@ function requireExportAccess(decision, actorAccountId) {
 }
 
 function availabilityFrom(error) {
-  if (
-    error instanceof DecisionError &&
-    ['WORK_ITEM_FORBIDDEN', 'WORK_ITEM_NOT_FOUND_OR_HIDDEN'].includes(error.code)
-  ) {
-    return 'permission-filtered';
+  if (error instanceof DecisionError && error.code === 'WORK_ITEM_UNAVAILABLE') {
+    return 'unavailable';
   }
   return 'provider-unavailable';
 }
@@ -140,7 +137,7 @@ function unavailableWorkLink(availability) {
     availability,
     omitted: true,
     reason:
-      availability === 'permission-filtered'
+      availability === 'unavailable'
         ? 'Stored link and Jira details were omitted because the Jira item is not currently visible.'
         : 'Stored link and Jira details were omitted because Jira permission could not be verified.',
   };
@@ -150,7 +147,7 @@ function auditRecord(event, authorizedWorkLinkIds) {
   if (event.workLinkId && !authorizedWorkLinkIds.has(event.workLinkId)) {
     return {
       classification: 'historical-operational-evidence',
-      availability: 'permission-filtered',
+      availability: 'unavailable',
       action: 'decision.work-link.activity',
       occurredAt: event.occurredAt,
       decisionVersion: event.decisionVersion,
@@ -296,8 +293,8 @@ export function createDecisionExportService({
           auditPage.truncated || activeLinksPage.truncated || removedLinksPage.truncated;
         const cursorLoop =
           auditPage.cursorLoop || activeLinksPage.cursorLoop || removedLinksPage.cursorLoop;
-        const permissionFiltered = exportedLinks.filter(
-          (link) => link.availability === 'permission-filtered',
+        const unavailable = exportedLinks.filter(
+          (link) => link.availability === 'unavailable',
         ).length;
         const providerUnavailable = exportedLinks.filter(
           (link) => link.availability === 'provider-unavailable',
@@ -308,7 +305,7 @@ export function createDecisionExportService({
         if (initialDecision.version !== finalDecision.version) {
           addWarning(limitations, 'decision-changed-during-export');
         }
-        if (permissionFiltered > 0) addWarning(limitations, 'jira-items-permission-filtered');
+        if (unavailable > 0) addWarning(limitations, 'jira-items-unavailable');
         if (providerUnavailable > 0) addWarning(limitations, 'jira-permission-check-unavailable');
 
         const result = {
@@ -367,7 +364,7 @@ export function createDecisionExportService({
               workLinks: exportedLinks.length,
             },
             omitted: {
-              permissionFilteredWorkLinks: permissionFiltered,
+              unavailableWorkLinks: unavailable,
               providerUnavailableWorkLinks: providerUnavailable,
               internalMutationRecords: 'all',
             },

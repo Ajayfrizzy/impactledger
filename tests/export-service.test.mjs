@@ -11,7 +11,10 @@ import {
   EXPORT_SCHEMA_VERSION,
   createDecisionExportService,
 } from '../src/export/service.mjs';
-import { AllowWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
+import {
+  AllowWorkItemProvider,
+  JiraWorkItemProvider,
+} from '../src/work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from '../src/work-links/service.mjs';
 
 const OWNER = 'account-owner';
@@ -21,6 +24,19 @@ const OTHER_INSTALLATION = 'installation-two';
 
 function request(payload, accountId = OWNER, installationId = INSTALLATION) {
   return { payload, context: { accountId, installationId } };
+}
+
+function jiraProviderForStatus(status) {
+  return new JiraWorkItemProvider({
+    apiClient: {
+      asUser() {
+        return { requestJira: async () => ({ ok: false, status }) };
+      },
+    },
+    routeBuilder(strings, ...values) {
+      return strings.reduce((result, part, index) => result + part + (values[index] ?? ''), '');
+    },
+  });
 }
 
 function decision(overrides = {}) {
@@ -299,8 +315,8 @@ describe('decision data export service (local simulation)', () => {
     const provider = {
       async getVisibleWorkItem() {
         throw new DecisionError(
-          'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
-          'The Jira work item does not exist or is not visible to you.',
+          'WORK_ITEM_UNAVAILABLE',
+          'The Jira work item is unavailable or not visible to you.',
         );
       },
     };
@@ -314,12 +330,33 @@ describe('decision data export service (local simulation)', () => {
     const serialized = JSON.stringify(result);
 
     assert.equal(result.ok, true);
-    assert.equal(result.data.workLinks.records[0].availability, 'permission-filtered');
-    assert.equal(result.data.auditHistory.records[0].availability, 'permission-filtered');
+    assert.equal(result.data.workLinks.records[0].availability, 'unavailable');
+    assert.equal(result.data.auditHistory.records[0].availability, 'unavailable');
     assert.doesNotMatch(
       serialized,
       /SECRET-1|secret-issue-id-10001|worklink_b+|audit-derived|secret-reservation-fingerprint|secret-creation-fingerprint/i,
     );
+  });
+
+  test('emits identical export records, counts, and warnings for Jira 403 and 404', async () => {
+    const results = [];
+    for (const status of [403, 404]) {
+      const service = createDecisionExportService({
+        repository: new ExportRepositoryStub({ active: [workLink()] }),
+        workItemProvider: jiraProviderForStatus(status),
+        now: () => '2026-10-29T14:00:00.000Z',
+      });
+      results.push(await service.exportDecision(request({ decisionId: decision().id })));
+    }
+
+    assert.deepEqual(results[0], results[1]);
+    assert.equal(results[0].data.workLinks.records[0].availability, 'unavailable');
+    assert.equal(results[0].data.completeness.omitted.unavailableWorkLinks, 1);
+    assert.deepEqual(results[0].data.completeness.limitations, [
+      'non-transactional-eventually-consistent-pagination',
+      'jira-items-unavailable',
+    ]);
+    assert.doesNotMatch(JSON.stringify(results), /403|404|SECRET-1|secret-issue-id-10001/);
   });
 
   test('reflects permission changes and provider failures on every export request', async () => {
@@ -328,7 +365,10 @@ describe('decision data export service (local simulation)', () => {
     const provider = {
       async getVisibleWorkItem() {
         if (mode === 'hidden') {
-          throw new DecisionError('WORK_ITEM_FORBIDDEN', 'Forbidden');
+          throw new DecisionError(
+            'WORK_ITEM_UNAVAILABLE',
+            'The Jira work item is unavailable or not visible to you.',
+          );
         }
         if (mode === 'failed') throw new Error('provider transport detail');
         return {

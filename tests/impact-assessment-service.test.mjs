@@ -10,6 +10,7 @@ import {
   createImpactAssessmentService,
   IMPACT_ASSESSMENT_LIMITS,
 } from '../src/impact-assessment/service.mjs';
+import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 
 const REQUESTS = {
   decision: '20000000-0000-4000-8000-000000000001',
@@ -124,6 +125,71 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
     );
     assert.equal(forgedIdentity.ok, false);
     assert.equal(forgedIdentity.error.code, 'VALIDATION_ERROR');
+  });
+
+  test('emits identical project-free assessments when Jira returns 403 or 404', async () => {
+    const results = [];
+    for (const status of [403, 404]) {
+      const service = createImpactAssessmentService({
+        repository: {
+          async getDecision() {
+            return {
+              id: BOUNDED_DECISION_ID,
+              title: 'Protected assessment source',
+              status: 'draft',
+              version: 1,
+            };
+          },
+          async listWorkLinks() {
+            return {
+              values: [
+                {
+                  id: 'worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+                  decisionId: BOUNDED_DECISION_ID,
+                  jiraIssueId: 'protected-source-id',
+                  jiraIssueKey: 'SECRET-1',
+                  relationshipIntent: 'implements',
+                  creatorAccountId: 'account-owner',
+                  status: 'active',
+                  version: 1,
+                  createdAt: '2026-10-29T12:00:00.000Z',
+                  updatedAt: '2026-10-29T12:00:00.000Z',
+                },
+              ],
+            };
+          },
+        },
+        workItemProvider: new JiraWorkItemProvider({
+          apiClient: {
+            asUser() {
+              return { requestJira: async () => ({ ok: false, status }) };
+            },
+          },
+          routeBuilder(strings, ...values) {
+            return strings.reduce(
+              (result, part, index) => result + part + (values[index] ?? ''),
+              '',
+            );
+          },
+        }),
+        now: () => '2026-10-29T13:00:00.000Z',
+      });
+      results.push(
+        await service.generateImpactAssessment({
+          payload: { decisionId: BOUNDED_DECISION_ID },
+          context: { accountId: 'account-viewer', installationId: 'installation-one' },
+        }),
+      );
+    }
+
+    assert.deepEqual(results[0], results[1]);
+    assert.equal(results[0].data.explicitAssociations[0].workItem.availability, 'unavailable');
+    assert.deepEqual(results[0].data.relatedWorkItems, []);
+    assert.deepEqual(results[0].data.projects, []);
+    assert.doesNotMatch(
+      JSON.stringify(results),
+      /403|404|protected-source-id|SECRET-1|projectKey/i,
+    );
   });
 
   test('returns a bounded partial assessment on provider failure and processing limits', async () => {
