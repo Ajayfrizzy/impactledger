@@ -52,11 +52,8 @@ function decodeCursor(value) {
 }
 
 function availabilityFrom(error) {
-  if (error instanceof DecisionError && error.code === 'WORK_ITEM_FORBIDDEN') {
-    return 'permission-filtered';
-  }
-  if (error instanceof DecisionError && error.code === 'WORK_ITEM_NOT_FOUND_OR_HIDDEN') {
-    return 'missing';
+  if (error instanceof DecisionError && error.code === 'WORK_ITEM_UNAVAILABLE') {
+    return 'unavailable';
   }
   return 'provider-unavailable';
 }
@@ -142,18 +139,13 @@ export class JiraWorkItemProvider {
       );
     }
 
-    if (response.status === 403) {
+    if (response.status === 403 || response.status === 404) {
+      // Jira can use either status for authorization-sensitive issue reads.
+      // Collapse both outcomes before they cross the provider boundary so a
+      // caller cannot compare responses to determine whether an issue exists.
       throw new DecisionError(
-        'WORK_ITEM_FORBIDDEN',
-        'You do not have permission to view this Jira work item.',
-      );
-    }
-    if (response.status === 404) {
-      // Jira may deliberately use 404 for an item hidden by project or issue
-      // security. Do not disclose whether a record exists behind that result.
-      throw new DecisionError(
-        'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
-        'The Jira work item does not exist or is not visible to you.',
+        'WORK_ITEM_UNAVAILABLE',
+        'The Jira work item is unavailable or not visible to you.',
       );
     }
     if (!response.ok) {

@@ -165,16 +165,26 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(list.error.code, 'NOT_FOUND');
   });
 
-  test('fails closed when Jira denies or cannot resolve the item', async () => {
-    const { provider, workLinkService, decision } = await fixture();
-    provider.error = new DecisionError(
-      'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
-      'The Jira work item does not exist or is not visible to you.',
-    );
+  test('returns one neutral create response for forbidden and missing Jira items', async () => {
+    const results = [];
+    for (const simulatedStatus of [403, 404]) {
+      const { provider, workLinkService, decision } = await fixture();
+      provider.error = new DecisionError(
+        'WORK_ITEM_UNAVAILABLE',
+        'The Jira work item is unavailable or not visible to you.',
+      );
+      const result = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+      results.push({ simulatedStatus, publicResult: result });
+    }
 
-    const result = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
-    assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'WORK_ITEM_NOT_FOUND_OR_HIDDEN');
+    assert.deepEqual(results[0].publicResult, results[1].publicResult);
+    assert.deepEqual(results[0].publicResult, {
+      ok: false,
+      error: {
+        code: 'WORK_ITEM_UNAVAILABLE',
+        message: 'The Jira work item is unavailable or not visible to you.',
+      },
+    });
   });
 
   test('suppresses stored identifiers and protected metadata after permission loss', async () => {
@@ -182,13 +192,13 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
     assert.equal(created.ok, true);
     provider.error = new DecisionError(
-      'WORK_ITEM_FORBIDDEN',
-      'You do not have permission to view this Jira work item.',
+      'WORK_ITEM_UNAVAILABLE',
+      'The Jira work item is unavailable or not visible to you.',
     );
 
     const page = await workLinkService.listWorkLinks(request({ decisionId: decision.id }));
     assert.equal(page.ok, true);
-    assert.equal(page.data.values[0].workItem.availability, 'permission-filtered');
+    assert.equal(page.data.values[0].workItem.availability, 'unavailable');
     assert.equal(page.data.values[0].workItem.key, undefined);
     assert.equal(page.data.values[0].workItem.summary, undefined);
     assert.equal(page.data.values[0].link.jiraIssueId, undefined);
@@ -347,7 +357,7 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(page.data.values[0].evidence.provenance.explicitWorkLinkId, created.data.link.id);
   });
 
-  for (const availability of ['permission-filtered', 'missing', 'provider-unavailable']) {
+  for (const availability of ['unavailable', 'provider-unavailable']) {
     test(`serializes only a neutral partial state for ${availability} relationship targets`, async () => {
       const { provider, workLinkService, decision } = await fixture();
       const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
@@ -382,15 +392,15 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     const { provider, workLinkService, decision } = await fixture();
     const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
     provider.error = new DecisionError(
-      'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
-      'The Jira work item does not exist or is not visible to you.',
+      'WORK_ITEM_UNAVAILABLE',
+      'The Jira work item is unavailable or not visible to you.',
     );
 
     const result = await workLinkService.listRelationshipEvidence(
       request({ decisionId: decision.id, workLinkId: created.data.link.id }),
     );
     assert.equal(result.ok, false);
-    assert.equal(result.error.code, 'WORK_ITEM_NOT_FOUND_OR_HIDDEN');
+    assert.equal(result.error.code, 'WORK_ITEM_UNAVAILABLE');
     assert.doesNotMatch(JSON.stringify(result), /IMP-1|10001|Ship the decision register/);
   });
 

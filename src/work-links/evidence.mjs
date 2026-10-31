@@ -9,8 +9,7 @@ export const EVIDENCE_CLASSES = Object.freeze([
 
 export const EVIDENCE_AVAILABILITY = Object.freeze([
   'available',
-  'permission-filtered',
-  'missing',
+  'unavailable',
   'provider-unavailable',
   'stale',
 ]);

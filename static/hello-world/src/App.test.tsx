@@ -68,7 +68,7 @@ const workLink: WorkLinkView = {
   },
 };
 const dataExport: DecisionDataExport = {
-  schemaVersion: 'impactledger.decision-export.v1',
+  schemaVersion: 'impactledger.decision-export.v2',
   exportId: 'export_44444444444444444444444444444444',
   generatedAt: '2026-10-29T14:00:00.000Z',
   scope: {
@@ -98,7 +98,7 @@ const dataExport: DecisionDataExport = {
   workLinks: {
     classification: 'stored-explicit-associations-with-live-jira-hydration',
     order: 'updatedAt-descending-then-id',
-    records: [{ availability: 'permission-filtered', omitted: true }],
+    records: [{ availability: 'unavailable', omitted: true }],
   },
   completeness: {
     complete: false,
@@ -107,7 +107,7 @@ const dataExport: DecisionDataExport = {
     allAvailablePagesRead: true,
     returned: { auditEvents: 1, workLinks: 1 },
     omitted: {
-      permissionFilteredWorkLinks: 1,
+      unavailableWorkLinks: 1,
       providerUnavailableWorkLinks: 0,
       internalMutationRecords: 'all',
     },
@@ -593,11 +593,11 @@ describe('Decision register', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Jira work item linked.');
   });
 
-  it('renders permission loss without protected Jira metadata', async () => {
+  it('renders one neutral unavailable state without protected Jira metadata', async () => {
     const restricted = {
       ...workLink,
-      workItem: { availability: 'permission-filtered' as const },
-      evidence: { ...workLink.evidence, availability: 'permission-filtered' as const },
+      workItem: { availability: 'unavailable' as const },
+      evidence: { ...workLink.evidence, availability: 'unavailable' as const },
     };
     mockedInvoke.mockImplementation((resolver) => {
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
@@ -611,7 +611,7 @@ describe('Decision register', () => {
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
 
-    expect(await screen.findByText(/metadata is hidden/)).toBeInTheDocument();
+    expect(await screen.findByText(/details are unavailable or not visible/)).toBeInTheDocument();
     expect(screen.queryByText('Build decision work links')).not.toBeInTheDocument();
     expect(screen.queryByText('IMP-1')).not.toBeInTheDocument();
   });
@@ -714,12 +714,12 @@ describe('Decision register', () => {
     },
   );
 
-  it('distinguishes missing Jira items from provider failures', async () => {
+  it('distinguishes neutral item unavailability from provider failures', async () => {
     const unavailableLinks: WorkLinkView[] = [
       {
         ...workLink,
-        workItem: { availability: 'missing' },
-        evidence: { ...workLink.evidence, availability: 'missing' },
+        workItem: { availability: 'unavailable' },
+        evidence: { ...workLink.evidence, availability: 'unavailable' },
       },
       {
         ...workLink,
@@ -744,7 +744,7 @@ describe('Decision register', () => {
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
 
-    expect(await screen.findByText(/missing or no longer visible/)).toBeInTheDocument();
+    expect(await screen.findByText(/details are unavailable or not visible/)).toBeInTheDocument();
     expect(screen.getByText(/temporarily unavailable/)).toBeInTheDocument();
   });
 

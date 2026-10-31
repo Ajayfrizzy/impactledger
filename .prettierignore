@@ -18,6 +18,7 @@ docs/plans/*
 docs/security/*
 !docs/security/M1.2-integration-security-cost.md
 !docs/security/M1.3-work-link-security.md
+!docs/security/M2.3B.1-jira-existence-disclosure.md
 docs/testing/
 docs/reports/M0*
 docs/reports/M1.1-*

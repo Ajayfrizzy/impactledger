@@ -77,7 +77,7 @@ describe('Jira work-item provider', () => {
     assert.equal(result.description, undefined);
   });
 
-  test('distinguishes explicit permission denial from hidden or missing items', async () => {
+  test('makes forbidden and missing Jira items publicly indistinguishable', async () => {
     const forbidden = new JiraWorkItemProvider({
       apiClient: apiWith({ ok: false, status: 403 }),
       routeBuilder,
@@ -87,19 +87,35 @@ describe('Jira work-item provider', () => {
       routeBuilder,
     });
 
-    await assert.rejects(
-      forbidden.getVisibleWorkItem('IMP-1'),
-      (error) => error.code === 'WORK_ITEM_FORBIDDEN',
-    );
-    await assert.rejects(
-      hidden.getVisibleWorkItem('IMP-1'),
-      (error) => error.code === 'WORK_ITEM_NOT_FOUND_OR_HIDDEN',
-    );
+    const errors = [];
+    for (const provider of [forbidden, hidden]) {
+      try {
+        await provider.getVisibleWorkItem('IMP-1');
+        assert.fail('Expected the Jira item to be unavailable.');
+      } catch (error) {
+        errors.push({ code: error.code, message: error.message });
+      }
+    }
+
+    assert.deepEqual(errors, [
+      {
+        code: 'WORK_ITEM_UNAVAILABLE',
+        message: 'The Jira work item is unavailable or not visible to you.',
+      },
+      {
+        code: 'WORK_ITEM_UNAVAILABLE',
+        message: 'The Jira work item is unavailable or not visible to you.',
+      },
+    ]);
   });
 
   test('maps provider and malformed-response failures to safe errors', async () => {
     const unavailable = new JiraWorkItemProvider({
       apiClient: apiWith({ ok: false, status: 503 }),
+      routeBuilder,
+    });
+    const rateLimited = new JiraWorkItemProvider({
+      apiClient: apiWith({ ok: false, status: 429 }),
       routeBuilder,
     });
     const malformed = new JiraWorkItemProvider({
@@ -110,6 +126,10 @@ describe('Jira work-item provider', () => {
     await assert.rejects(
       unavailable.getVisibleWorkItem('IMP-1'),
       (error) => error.code === 'WORK_ITEM_PROVIDER_ERROR',
+    );
+    await assert.rejects(
+      rateLimited.getVisibleWorkItem('IMP-1'),
+      (error) => error.code === 'WORK_ITEM_PROVIDER_ERROR' && !error.message.includes('429'),
     );
     await assert.rejects(
       malformed.getVisibleWorkItem('IMP-1'),
@@ -146,8 +166,8 @@ describe('Jira work-item provider', () => {
   });
 
   for (const [status, availability, scenario] of [
-    [403, 'permission-filtered', 'permission denial'],
-    [404, 'missing', 'ambiguous not-found response'],
+    [403, 'unavailable', 'permission denial'],
+    [404, 'unavailable', 'ambiguous not-found response'],
     [503, 'provider-unavailable', 'provider failure'],
   ]) {
     test(`removes all protected relationship data after ${scenario}`, async () => {

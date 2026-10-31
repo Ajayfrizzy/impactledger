@@ -19,11 +19,8 @@ const CAUSATION_LIMITATION =
   'Jira relationships provide context for review. They do not establish that this decision caused a change to related work.';
 
 function availabilityFrom(error) {
-  if (error instanceof DecisionError && error.code === 'WORK_ITEM_FORBIDDEN') {
-    return 'permission-filtered';
-  }
-  if (error instanceof DecisionError && error.code === 'WORK_ITEM_NOT_FOUND_OR_HIDDEN') {
-    return 'missing';
+  if (error instanceof DecisionError && error.code === 'WORK_ITEM_UNAVAILABLE') {
+    return 'unavailable';
   }
   return 'provider-unavailable';
 }

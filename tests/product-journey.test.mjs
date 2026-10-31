@@ -211,7 +211,7 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
     const afterRevocation = data(
       await harness.invoke('listDecisionWorkLinks', { decisionId: decision.id, limit: 20 }),
     );
-    assert.deepEqual(afterRevocation.values[0].workItem, { availability: 'missing' });
+    assert.deepEqual(afterRevocation.values[0].workItem, { availability: 'unavailable' });
     assert.doesNotMatch(JSON.stringify(afterRevocation), /OPS-101|shared incident/i);
 
     harness.reset();
@@ -301,7 +301,7 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
     const filteredExport = data(
       await harness.invoke('exportDecisionData', { decisionId: decision.id }),
     );
-    assert.equal(filteredExport.workLinks.records[0].availability, 'permission-filtered');
+    assert.equal(filteredExport.workLinks.records[0].availability, 'unavailable');
     assert.doesNotMatch(JSON.stringify(filteredExport), /OPS-101|shared incident workflow/i);
 
     const deletion = data(

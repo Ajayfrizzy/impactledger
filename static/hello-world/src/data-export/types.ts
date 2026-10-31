@@ -1,7 +1,7 @@
-export type ExportAvailability = 'available' | 'permission-filtered' | 'provider-unavailable';
+export type ExportAvailability = 'available' | 'unavailable' | 'provider-unavailable';
 
 export interface DecisionDataExport {
-  schemaVersion: 'impactledger.decision-export.v1';
+  schemaVersion: 'impactledger.decision-export.v2';
   exportId: string;
   generatedAt: string;
   scope: {
@@ -43,7 +43,7 @@ export interface DecisionDataExport {
     payloadTruncated?: boolean;
     returned: { auditEvents: number; workLinks: number };
     omitted: {
-      permissionFilteredWorkLinks: number;
+      unavailableWorkLinks: number;
       providerUnavailableWorkLinks: number;
       internalMutationRecords: 'all';
       payloadTruncatedAuditEvents?: number;
