@@ -53,4 +53,5 @@
 - [M1.8 privacy and Marketplace security assessment](security/M1.8-privacy-security.md)
 - [M1.9 export security and cost assessment](security/M1.9-export-security-and-cost.md)
 - [M2.0 release security, privacy, and cost gate](security/M2.0-release-gate-review.md)
+- [M2.2.3 root dependency security remediation](security/M2.2.3-root-dependency-remediation.md)
 - [M1.5 local integration testing](testing/M1.5-local-integration-testing.md)
