@@ -14,14 +14,6 @@ const STATUS_LABELS: Record<DecisionStatus, string> = {
   superseded: 'Superseded',
   archived: 'Archived',
 };
-const NEXT_STATES: Record<DecisionStatus, DecisionStatus[]> = {
-  draft: ['proposed', 'archived'],
-  proposed: ['approved', 'archived'],
-  approved: ['superseded', 'archived'],
-  superseded: ['archived'],
-  archived: [],
-};
-
 type ListState =
   | { state: 'loading' }
   | { state: 'error'; message: string; code: string }
@@ -659,6 +651,7 @@ function DecisionDetailPanel({
   onLoadMoreAudit: () => void;
 }) {
   const decision = detail.decision;
+  const capabilities = detail.capabilities;
   const [successorDecisionId, setSuccessorDecisionId] = useState('');
   const [confirmDeletionRequest, setConfirmDeletionRequest] = useState(false);
   const deletionPending = decision.deletionState === 'requested';
@@ -741,12 +734,12 @@ function DecisionDetailPanel({
             <p>{decision.rationale}</p>
           </div>
           <div className="button-row">
-            {!deletionPending && ['draft', 'proposed'].includes(decision.status) && (
+            {capabilities.canEditDecision && (
               <button className="button button--secondary" type="button" onClick={onStartEdit}>
                 Edit
               </button>
             )}
-            {!deletionPending && decision.status === 'approved' && (
+            {capabilities.allowedTransitions.includes('superseded') && (
               <div className="field">
                 <label htmlFor="successor-decision">Approved successor decision ID</label>
                 <input
@@ -757,22 +750,21 @@ function DecisionDetailPanel({
                 />
               </div>
             )}
-            {!deletionPending &&
-              NEXT_STATES[decision.status].map((status) => (
-                <button
-                  className={
-                    status === 'archived' ? 'button button--subtle' : 'button button--primary'
-                  }
-                  type="button"
-                  disabled={pending || (status === 'superseded' && !successorDecisionId)}
-                  key={status}
-                  onClick={() =>
-                    onTransition(status, status === 'superseded' ? successorDecisionId : undefined)
-                  }
-                >
-                  Move to {STATUS_LABELS[status]}
-                </button>
-              ))}
+            {capabilities.allowedTransitions.map((status) => (
+              <button
+                className={
+                  status === 'archived' ? 'button button--subtle' : 'button button--primary'
+                }
+                type="button"
+                disabled={pending || (status === 'superseded' && !successorDecisionId)}
+                key={status}
+                onClick={() =>
+                  onTransition(status, status === 'superseded' ? successorDecisionId : undefined)
+                }
+              >
+                Move to {STATUS_LABELS[status]}
+              </button>
+            ))}
           </div>
           <section className="prose-section" aria-labelledby="privacy-controls-heading">
             <h3 id="privacy-controls-heading">Data lifecycle</h3>
@@ -782,16 +774,18 @@ function DecisionDetailPanel({
                   This is a review request, not immediate deletion. Audit and replay-protection
                   records remain intact until an authorized retention decision is available.
                 </p>
-                <button
-                  className="button button--secondary"
-                  type="button"
-                  disabled={pending}
-                  onClick={() => onChangeDeletionRequest('cancel')}
-                >
-                  {pending ? 'Cancelling…' : 'Cancel deletion request'}
-                </button>
+                {capabilities.canCancelDeletionReview && (
+                  <button
+                    className="button button--secondary"
+                    type="button"
+                    disabled={pending}
+                    onClick={() => onChangeDeletionRequest('cancel')}
+                  >
+                    {pending ? 'Cancelling…' : 'Cancel deletion request'}
+                  </button>
+                )}
               </>
-            ) : confirmDeletionRequest ? (
+            ) : capabilities.canRequestDeletionReview && confirmDeletionRequest ? (
               <div role="group" aria-label="Confirm decision deletion request">
                 <p>
                   Request review of this decision for deletion? The record and links will be frozen,
@@ -815,7 +809,7 @@ function DecisionDetailPanel({
                   </button>
                 </div>
               </div>
-            ) : (
+            ) : capabilities.canRequestDeletionReview ? (
               <button
                 className="button button--subtle"
                 type="button"
@@ -823,10 +817,17 @@ function DecisionDetailPanel({
               >
                 Request deletion review
               </button>
+            ) : (
+              <p className="inline-state">No data-lifecycle changes are available to you.</p>
             )}
           </section>
           <DecisionExport key={decision.id} decisionId={decision.id} />
-          <WorkLinks decisionId={decision.id} mutationsDisabled={deletionPending} />
+          <WorkLinks
+            decisionId={decision.id}
+            canCreate={capabilities.canCreateWorkLink}
+            canRemove={capabilities.canRemoveWorkLink}
+            mutationsFrozen={deletionPending}
+          />
           <ImpactAssessmentPanel decisionId={decision.id} />
           <section className="audit-section" aria-labelledby="audit-heading">
             <h3 id="audit-heading">Audit history</h3>

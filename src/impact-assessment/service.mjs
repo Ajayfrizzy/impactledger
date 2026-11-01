@@ -17,6 +17,8 @@ export const IMPACT_ASSESSMENT_LIMITS = Object.freeze({
 
 const CAUSATION_LIMITATION =
   'Jira relationships provide context for review. They do not establish that this decision caused a change to related work.';
+const INCOMPLETE_RELATIONSHIPS_LIMITATION =
+  'One or more Jira relationships were unavailable or omitted by a safety limit.';
 
 function availabilityFrom(error) {
   if (error instanceof DecisionError && error.code === 'WORK_ITEM_UNAVAILABLE') {
@@ -151,9 +153,7 @@ export function createImpactAssessmentService({
                 );
               }
               if (page.partial) {
-                limitations.add(
-                  'One or more Jira relationships were unavailable or omitted by a safety limit.',
-                );
+                limitations.add(INCOMPLETE_RELATIONSHIPS_LIMITATION);
               }
               return { link, source: page.source, page };
             } catch (error) {
@@ -188,7 +188,10 @@ export function createImpactAssessmentService({
 
           for (const relationship of discovery.page.values) {
             if (relationship.availability !== 'available' || !relationship.target) {
-              limitations.add('One or more Jira relationships are unavailable to this viewer.');
+              // Keep the limitation viewer-neutral. The response must not say
+              // whether Jira denied the target, could not find it, or failed
+              // while reading it.
+              limitations.add(INCOMPLETE_RELATIONSHIPS_LIMITATION);
               continue;
             }
             const evidence = observedJiraRelationshipEvidence({
