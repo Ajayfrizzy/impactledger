@@ -298,8 +298,10 @@ export function createWorkLinkService({
           nextCursor: page.nextCursor,
           partial: page.partial || hasUnavailableRelationships,
           limitations: [
-            ...page.limitations,
-            ...(hasUnavailableRelationships ? ['one-or-more-related-items-unavailable'] : []),
+            ...new Set([
+              ...page.limitations,
+              ...(hasUnavailableRelationships ? ['one-or-more-related-items-unavailable'] : []),
+            ]),
           ],
         };
       });

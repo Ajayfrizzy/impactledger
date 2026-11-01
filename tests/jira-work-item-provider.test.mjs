@@ -160,6 +160,8 @@ describe('Jira work-item provider', () => {
     assert.equal(page.values[0].end, 'inward');
     assert.equal(page.values[0].label, 'is blocked by');
     assert.equal(page.values[0].target.summary, 'Permission-checked target');
+    assert.equal(page.partial, false);
+    assert.deepEqual(page.limitations, []);
     assert.equal(calls.length, 2);
     assert.match(calls[0], /issuelinks/);
     assert.equal(page.values[0].target.description, undefined);
@@ -191,12 +193,45 @@ describe('Jira work-item provider', () => {
 
       const page = await provider.listVisibleRelationships('10001');
       assert.deepEqual(page.values, [{ availability }]);
+      assert.equal(page.partial, true);
+      assert.deepEqual(page.limitations, ['one-or-more-related-items-unavailable']);
       assert.doesNotMatch(
         JSON.stringify(page.values),
         /protected|Privileged|privately|outward|10003|SECRET-1/,
       );
     });
   }
+
+  test('makes forbidden and missing relationship targets publicly indistinguishable and partial', async () => {
+    const relationship = {
+      id: 'protected-relationship-90002',
+      type: {
+        id: 'protected-type-10000',
+        name: 'Privileged dependency',
+        inward: 'is privately blocked by',
+        outward: 'privately blocks',
+      },
+      outwardIssue: { id: '10003', key: 'SECRET-1' },
+    };
+    const results = [];
+    for (const status of [403, 404]) {
+      const provider = new JiraWorkItemProvider({
+        apiClient: apiSequence([
+          ok(issue('10001', 'IMP-1', 'Source', [relationship])),
+          { ok: false, status },
+        ]),
+        routeBuilder,
+      });
+      results.push(await provider.listVisibleRelationships('10001'));
+    }
+
+    assert.deepEqual(results[0], results[1]);
+    assert.equal(results[0].partial, true);
+    assert.doesNotMatch(
+      JSON.stringify(results),
+      /403|404|protected|Privileged|privately|outward|10003|SECRET-1/,
+    );
+  });
 
   test('omits malformed relationship records and reports a safe partial result', async () => {
     const provider = new JiraWorkItemProvider({

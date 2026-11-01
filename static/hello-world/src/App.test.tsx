@@ -25,6 +25,15 @@ const decision: Decision = {
 };
 const detail: DecisionDetail = {
   decision,
+  capabilities: {
+    canEditDecision: true,
+    allowedTransitions: ['proposed', 'archived'],
+    canCreateWorkLink: true,
+    canRemoveWorkLink: true,
+    canReactivateWorkLink: true,
+    canRequestDeletionReview: true,
+    canCancelDeletionReview: false,
+  },
   auditEvents: [
     {
       id: 'audit_11111111111111111111111111111111',
@@ -256,6 +265,45 @@ describe('Decision register', () => {
     expect(mockedInvoke).toHaveBeenCalledWith('getDecision', { decisionId: decision.id });
   });
 
+  it('uses server-derived capabilities to keep a non-owner detail view read-only', async () => {
+    const viewerDetail: DecisionDetail = {
+      ...detail,
+      capabilities: {
+        canEditDecision: false,
+        allowedTransitions: [],
+        canCreateWorkLink: false,
+        canRemoveWorkLink: false,
+        canReactivateWorkLink: false,
+        canRequestDeletionReview: false,
+        canCancelDeletionReview: false,
+      },
+    };
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(viewerDetail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: [workLink] }));
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+
+    expect(await screen.findByText('Build decision work links')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show Jira relationships' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Generate assessment' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Move to/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add Jira link' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Remove' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Request deletion review' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText('No data-lifecycle changes are available to you.')).toBeInTheDocument();
+  });
+
   it('records and cancels a deletion request without implying immediate erasure', async () => {
     let currentDetail = detail;
     mockedInvoke.mockImplementation((resolver) => {
@@ -273,6 +321,15 @@ describe('Decision register', () => {
             deletionState: 'requested',
             deletionRequestedAt: '2026-10-29T20:00:00.000Z',
             deletionRequestedByAccountId: 'account-owner',
+          },
+          capabilities: {
+            canEditDecision: false,
+            allowedTransitions: [],
+            canCreateWorkLink: false,
+            canRemoveWorkLink: false,
+            canReactivateWorkLink: false,
+            canRequestDeletionReview: false,
+            canCancelDeletionReview: true,
           },
         };
         return Promise.resolve(success({ decision: currentDetail.decision, duplicate: false }));
@@ -472,7 +529,17 @@ describe('Decision register', () => {
       if (resolver === 'listDecisions')
         return Promise.resolve(success({ values: [approvedDecision] }));
       if (resolver === 'getDecision') {
-        return Promise.resolve(success({ ...detail, decision: approvedDecision }));
+        return Promise.resolve(
+          success({
+            ...detail,
+            decision: approvedDecision,
+            capabilities: {
+              ...detail.capabilities,
+              canEditDecision: false,
+              allowedTransitions: ['superseded', 'archived'],
+            },
+          }),
+        );
       }
       if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
       if (resolver === 'transitionDecision') {

@@ -52,8 +52,19 @@ export interface DecisionPage {
 
 export interface DecisionDetail {
   decision: Decision;
+  capabilities: DecisionCapabilities;
   auditEvents: AuditEvent[];
   auditNextCursor?: string;
+}
+
+export interface DecisionCapabilities {
+  canEditDecision: boolean;
+  allowedTransitions: DecisionStatus[];
+  canCreateWorkLink: boolean;
+  canRemoveWorkLink: boolean;
+  canReactivateWorkLink: boolean;
+  canRequestDeletionReview: boolean;
+  canCancelDeletionReview: boolean;
 }
 
 export interface AuditPage {

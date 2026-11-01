@@ -192,6 +192,102 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
     );
   });
 
+  test('marks suppressed relationship targets partial without exposing protected details', async () => {
+    const results = [];
+    for (const status of [403, 404]) {
+      const responses = [
+        {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            id: '10001',
+            key: 'IMP-1',
+            fields: {
+              summary: 'Visible source',
+              status: { name: 'In Progress' },
+              project: { key: 'IMP' },
+              issuelinks: [
+                {
+                  id: 'protected-relationship',
+                  type: {
+                    id: 'protected-type',
+                    name: 'Privileged dependency',
+                    inward: 'is privately blocked by',
+                    outward: 'privately blocks',
+                  },
+                  outwardIssue: { id: '10002', key: 'SECRET-1' },
+                },
+              ],
+            },
+          }),
+        },
+        { ok: false, status },
+      ];
+      const service = createImpactAssessmentService({
+        repository: {
+          async getDecision() {
+            return {
+              id: BOUNDED_DECISION_ID,
+              title: 'Permission-filtered assessment',
+              status: 'draft',
+              version: 1,
+            };
+          },
+          async listWorkLinks() {
+            return {
+              values: [
+                {
+                  id: 'worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+                  decisionId: BOUNDED_DECISION_ID,
+                  jiraIssueId: '10001',
+                  relationshipIntent: 'implements',
+                  creatorAccountId: 'account-owner',
+                  status: 'active',
+                  version: 1,
+                  createdAt: '2026-11-01T12:00:00.000Z',
+                  updatedAt: '2026-11-01T12:00:00.000Z',
+                },
+              ],
+            };
+          },
+        },
+        workItemProvider: new JiraWorkItemProvider({
+          apiClient: {
+            asUser() {
+              return { requestJira: async () => responses.shift() };
+            },
+          },
+          routeBuilder(strings, ...values) {
+            return strings.reduce(
+              (result, part, index) => result + part + (values[index] ?? ''),
+              '',
+            );
+          },
+        }),
+        now: () => '2026-11-01T13:00:00.000Z',
+      });
+      results.push(
+        await service.generateImpactAssessment({
+          payload: { decisionId: BOUNDED_DECISION_ID },
+          context: { accountId: 'account-viewer', installationId: 'installation-one' },
+        }),
+      );
+    }
+
+    assert.deepEqual(results[0], results[1]);
+    assert.equal(results[0].data.completeness.state, 'partial');
+    assert.deepEqual(results[0].data.relatedWorkItems, []);
+    assert.deepEqual(
+      results[0].data.projects.map((project) => project.key),
+      ['IMP'],
+    );
+    assert.equal(results[0].data.completeness.limitations.length, 2);
+    assert.doesNotMatch(
+      JSON.stringify(results),
+      /403|404|protected|Privileged|privately|outward|10002|SECRET-1/,
+    );
+  });
+
   test('returns a bounded partial assessment on provider failure and processing limits', async () => {
     let providerCalls = 0;
     let activeProviderCalls = 0;

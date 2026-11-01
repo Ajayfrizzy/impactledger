@@ -35,10 +35,14 @@ function availabilityMessage(link: WorkLinkView) {
 
 export function WorkLinks({
   decisionId,
-  mutationsDisabled = false,
+  canCreate,
+  canRemove,
+  mutationsFrozen = false,
 }: {
   decisionId: string;
-  mutationsDisabled?: boolean;
+  canCreate: boolean;
+  canRemove: boolean;
+  mutationsFrozen?: boolean;
 }) {
   const [state, setState] = useState<LinksState>({ state: 'loading' });
   const [showForm, setShowForm] = useState(false);
@@ -156,7 +160,7 @@ export function WorkLinks({
           <h3 id="work-links-heading">Linked Jira work items</h3>
           <p>Explicit links are confirmed; Jira metadata is permission-checked for each viewer.</p>
         </div>
-        {!mutationsDisabled && (
+        {canCreate && (
           <button
             className="button button--secondary"
             type="button"
@@ -171,7 +175,7 @@ export function WorkLinks({
         )}
       </div>
 
-      {mutationsDisabled && (
+      {mutationsFrozen && (
         <p className="inline-state">
           Link changes are frozen while the deletion request is under review.
         </p>
@@ -280,7 +284,7 @@ export function WorkLinks({
                       <p>{unavailable}</p>
                     )}
                   </div>
-                  {!mutationsDisabled && (
+                  {canRemove && (
                     <button
                       className="button button--subtle"
                       type="button"

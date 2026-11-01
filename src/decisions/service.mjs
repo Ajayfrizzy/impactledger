@@ -113,6 +113,27 @@ export function requireActiveDecisionLifecycle(decision) {
   }
 }
 
+export function decisionCapabilities(decision, actorAccountId) {
+  const canMutate =
+    decision.ownerAccountId === actorAccountId || decision.createdByAccountId === actorAccountId;
+  const deletionPending = decision.deletionState === 'requested';
+  const activeMutationAccess = canMutate && !deletionPending;
+  const canChangeLinks = activeMutationAccess && decision.status !== 'archived';
+
+  // These flags mirror, but never replace, the checks in each mutation
+  // resolver. They are derived only from the trusted Forge actor and the
+  // current stored decision so React can avoid presenting unusable controls.
+  return {
+    canEditDecision: activeMutationAccess && ['draft', 'proposed'].includes(decision.status),
+    allowedTransitions: activeMutationAccess ? [...ALLOWED_TRANSITIONS[decision.status]] : [],
+    canCreateWorkLink: canChangeLinks,
+    canRemoveWorkLink: canChangeLinks,
+    canReactivateWorkLink: canChangeLinks,
+    canRequestDeletionReview: canMutate && !deletionPending,
+    canCancelDeletionReview: canMutate && deletionPending,
+  };
+}
+
 export function createDecisionService({
   repository,
   projectAuthorizer,
@@ -212,7 +233,7 @@ export function createDecisionService({
 
     getDecision(request) {
       return resolve('decision.get', async () => {
-        const { installationKey } = trustedContext(request);
+        const { actorAccountId, installationKey } = trustedContext(request);
         const input = payload(request);
         rejectUnknownFields(input, ['decisionId']);
         const id = decisionId(input.decisionId);
@@ -223,6 +244,7 @@ export function createDecisionService({
         const auditPage = await repository.listAuditEvents(installationKey, id, { limit: 50 });
         return {
           decision: publicDecision(decision),
+          capabilities: decisionCapabilities(decision, actorAccountId),
           auditEvents: auditPage.values,
           auditNextCursor: auditPage.nextCursor,
         };

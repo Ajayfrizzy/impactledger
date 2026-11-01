@@ -139,6 +139,95 @@ describe('decision authorization and installation isolation', () => {
     assert.equal(result.data.decision.id, decision.id);
   });
 
+  test('derives viewer capabilities from trusted identity and current lifecycle state', async () => {
+    const { service } = setup();
+    const decision = await create(service);
+
+    const viewer = await service.getDecision(request({ decisionId: decision.id }, OTHER_ACTOR));
+    assert.deepEqual(viewer.data.capabilities, {
+      canEditDecision: false,
+      allowedTransitions: [],
+      canCreateWorkLink: false,
+      canRemoveWorkLink: false,
+      canReactivateWorkLink: false,
+      canRequestDeletionReview: false,
+      canCancelDeletionReview: false,
+    });
+
+    const ownerDraft = await service.getDecision(request({ decisionId: decision.id }));
+    assert.deepEqual(ownerDraft.data.capabilities, {
+      canEditDecision: true,
+      allowedTransitions: ['proposed', 'archived'],
+      canCreateWorkLink: true,
+      canRemoveWorkLink: true,
+      canReactivateWorkLink: true,
+      canRequestDeletionReview: true,
+      canCancelDeletionReview: false,
+    });
+
+    await service.transitionDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 1,
+        status: 'proposed',
+        clientRequestId: '12121212-1212-4212-8212-121212121212',
+      }),
+    );
+    await service.transitionDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 2,
+        status: 'approved',
+        clientRequestId: '13131313-1313-4313-8313-131313131313',
+      }),
+    );
+    const approved = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(approved.data.capabilities.canEditDecision, false);
+    assert.deepEqual(approved.data.capabilities.allowedTransitions, ['superseded', 'archived']);
+    assert.equal(approved.data.capabilities.canCreateWorkLink, true);
+
+    await service.requestDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 3,
+        clientRequestId: '14141414-1414-4414-8414-141414141414',
+      }),
+    );
+    const pending = await service.getDecision(request({ decisionId: decision.id }));
+    assert.deepEqual(pending.data.capabilities, {
+      canEditDecision: false,
+      allowedTransitions: [],
+      canCreateWorkLink: false,
+      canRemoveWorkLink: false,
+      canReactivateWorkLink: false,
+      canRequestDeletionReview: false,
+      canCancelDeletionReview: true,
+    });
+
+    await service.cancelDecisionDeletion(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 4,
+        clientRequestId: '15151515-1515-4515-8515-151515151515',
+      }),
+    );
+    await service.transitionDecision(
+      request({
+        decisionId: decision.id,
+        expectedVersion: 5,
+        status: 'archived',
+        clientRequestId: '16161616-1616-4616-8616-161616161616',
+      }),
+    );
+    const archived = await service.getDecision(request({ decisionId: decision.id }));
+    assert.equal(archived.data.capabilities.canEditDecision, false);
+    assert.deepEqual(archived.data.capabilities.allowedTransitions, []);
+    assert.equal(archived.data.capabilities.canCreateWorkLink, false);
+    assert.equal(archived.data.capabilities.canRemoveWorkLink, false);
+    assert.equal(archived.data.capabilities.canReactivateWorkLink, false);
+    assert.equal(archived.data.capabilities.canRequestDeletionReview, true);
+  });
+
   test('prevents unrelated users from editing or transitioning a decision', async () => {
     const { service } = setup();
     const decision = await create(service);

@@ -110,17 +110,24 @@ export class JiraWorkItemProvider {
         return { availability: availabilityFrom(error) };
       }
     });
+    const hasUnavailableTargets = values.some(
+      (relationship) => relationship.availability !== 'available',
+    );
     const nextOffset = offset + page.length;
     return {
       source,
       values,
       nextCursor: nextOffset < deduplicated.length ? encodeCursor(nextOffset) : undefined,
-      partial: rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS || malformedCount > 0,
+      partial:
+        rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS ||
+        malformedCount > 0 ||
+        hasUnavailableTargets,
       limitations: [
         ...(rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS
           ? ['relationship-discovery-limit-reached']
           : []),
         ...(malformedCount > 0 ? ['malformed-relationships-omitted'] : []),
+        ...(hasUnavailableTargets ? ['one-or-more-related-items-unavailable'] : []),
       ],
     };
   }
