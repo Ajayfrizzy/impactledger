@@ -115,6 +115,9 @@ function assessment(decisionId: string, targetKey = 'WEB-204'): ImpactAssessment
       },
     ],
     completeness: {
+      processingState: 'partial',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
       state: 'partial',
       limitations: [
         'Jira relationships provide context for review. They do not establish causation.',
@@ -148,11 +151,31 @@ describe('Impact assessment panel', () => {
     expect(screen.getByText(/OPS-101 blocks WEB-204/)).toBeInTheDocument();
     expect(screen.getByText(/does not establish that the decision caused/)).toBeInTheDocument();
     expect(screen.getByText(/Partial assessment/)).toBeInTheDocument();
+    expect(screen.getByText(/available to your current account/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'OPS' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'WEB' })).toBeInTheDocument();
     expect(mockedInvoke).toHaveBeenCalledWith('generateDecisionImpactAssessment', {
       decisionId: 'decision_one',
     });
+  });
+
+  it('shows viewer-scoped coverage without a processing warning for complete returned evidence', async () => {
+    const complete = assessment('decision_one');
+    complete.completeness = {
+      ...complete.completeness,
+      processingState: 'complete',
+      state: 'complete',
+      limitations: [
+        'Jira relationships provide context for review. They do not establish causation.',
+      ],
+    };
+    mockedInvoke.mockResolvedValue({ ok: true, data: complete });
+    render(<ImpactAssessmentPanel decisionId="decision_one" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Generate assessment' }));
+
+    expect(await screen.findByText(/available to your current account/)).toBeInTheDocument();
+    expect(screen.queryByText(/Partial assessment/)).not.toBeInTheDocument();
+    expect(screen.getByText(/do not establish that this decision caused/)).toBeInTheDocument();
   });
 
   it('surfaces resolver errors and supports retry', async () => {

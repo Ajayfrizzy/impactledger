@@ -2,6 +2,7 @@ import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
 import { payload, trustedContext } from '../decisions/service.mjs';
 import { decisionId, rejectUnknownFields } from '../decisions/validation.mjs';
 import { explicitLinkEvidence, observedJiraRelationshipEvidence } from '../work-links/evidence.mjs';
+import { evidenceCoverage } from '../work-links/evidence-coverage.mjs';
 import { MAX_CONCURRENT_TARGET_READS } from '../work-links/jira-work-item-provider.mjs';
 
 export const IMPACT_ASSESSMENT_LIMITS = Object.freeze({
@@ -238,6 +239,7 @@ export function createImpactAssessmentService({
             .sort((left, right) => left.localeCompare(right)),
         ];
         const partial = explanatoryLimitations.length > 1;
+        const coverage = evidenceCoverage(partial);
 
         return {
           decision: publicDecision(decision),
@@ -246,6 +248,8 @@ export function createImpactAssessmentService({
           relatedWorkItems,
           projects: groupProjects(explicitAssociations, relatedWorkItems),
           completeness: {
+            ...coverage,
+            // Backward-compatible alias: state continues to describe processing completeness.
             state: partial ? 'partial' : 'complete',
             limitations: explanatoryLimitations,
             processedExplicitLinks: links.length,

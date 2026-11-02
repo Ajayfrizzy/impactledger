@@ -2,6 +2,12 @@ export type RelationshipIntent = 'implements' | 'depends-on' | 'affected-by';
 export type WorkLinkStatus = 'active' | 'removed';
 export type EvidenceAvailability = 'available' | 'unavailable' | 'provider-unavailable' | 'stale';
 
+export interface EvidenceCoverage {
+  processingState: 'complete' | 'partial';
+  visibilityCoverage: 'current-viewer';
+  globalCoverage: 'not-verifiable';
+}
+
 export interface WorkLink {
   id: string;
   decisionId: string;
@@ -68,6 +74,8 @@ export interface RelationshipEvidencePage {
   source: Omit<VisibleWorkItem, 'availability'>;
   values: ObservedRelationshipView[];
   nextCursor?: string;
+  coverage: EvidenceCoverage;
+  /** Backward-compatible alias for coverage.processingState === 'partial'. */
   partial: boolean;
   limitations: string[];
 }

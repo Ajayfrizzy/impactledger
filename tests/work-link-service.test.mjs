@@ -6,6 +6,7 @@ import { InMemoryDecisionRepository } from '../src/decisions/in-memory-repositor
 import { AllowProjectAuthorizer } from '../src/decisions/project-authorizer.mjs';
 import { createDecisionService } from '../src/decisions/service.mjs';
 import { createLifecyclePlanner } from '../src/lifecycle/planner.mjs';
+import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from '../src/work-links/service.mjs';
 
 const ACTOR = 'account-owner';
@@ -353,8 +354,73 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(page.ok, true);
     assert.equal(page.data.values[0].relationship.direction, 'outward');
     assert.equal(page.data.values[0].evidence.source, 'jira-rest');
+    assert.deepEqual(page.data.coverage, {
+      processingState: 'complete',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
+    });
     assert.match(page.data.values[0].evidence.explanation, /does not establish/);
     assert.equal(page.data.values[0].evidence.provenance.explicitWorkLinkId, created.data.link.id);
+  });
+
+  test('preserves viewer-scoped coverage across the provider and resolver boundary', async () => {
+    const { repository, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    const responses = [
+      {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          id: '10001',
+          key: 'IMP-1',
+          fields: {
+            summary: 'Visible source',
+            status: { name: 'In Progress' },
+            project: { key: 'IMP' },
+            // This is the complete collection returned for this viewer. The provider cannot infer
+            // whether Jira omitted a relationship that this viewer is not allowed to discover.
+            issuelinks: [],
+          },
+        }),
+      },
+    ];
+    const provider = new JiraWorkItemProvider({
+      apiClient: {
+        asUser() {
+          return { requestJira: async () => responses.shift() };
+        },
+      },
+      routeBuilder(strings, ...values) {
+        return strings.reduce((result, part, index) => result + part + (values[index] ?? ''), '');
+      },
+    });
+    const service = createWorkLinkService({
+      repository,
+      workItemProvider: provider,
+      now: () => '2026-11-02T09:00:00.000Z',
+    });
+
+    const page = await service.listRelationshipEvidence(
+      request({ decisionId: decision.id, workLinkId: created.data.link.id }),
+    );
+    assert.equal(page.ok, true);
+    assert.deepEqual(page.data.values, []);
+    assert.equal(page.data.partial, false);
+    assert.deepEqual(page.data.coverage, {
+      processingState: 'complete',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
+    });
+
+    const forgedCoverage = await service.listRelationshipEvidence(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        coverage: { processingState: 'complete', globalCoverage: 'complete' },
+      }),
+    );
+    assert.equal(forgedCoverage.ok, false);
+    assert.equal(forgedCoverage.error.code, 'VALIDATION_ERROR');
   });
 
   for (const availability of ['unavailable', 'provider-unavailable']) {
@@ -380,6 +446,11 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
       assert.equal(result.ok, true);
       assert.deepEqual(result.data.values, []);
       assert.equal(result.data.partial, true);
+      assert.deepEqual(result.data.coverage, {
+        processingState: 'partial',
+        visibilityCoverage: 'current-viewer',
+        globalCoverage: 'not-verifiable',
+      });
       assert.deepEqual(result.data.limitations, ['one-or-more-related-items-unavailable']);
       assert.doesNotMatch(
         JSON.stringify(result),

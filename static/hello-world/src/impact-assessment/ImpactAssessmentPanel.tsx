@@ -99,10 +99,15 @@ function AssessmentResult({ assessment }: { assessment: ImpactAssessment }) {
   return (
     <div className="assessment-result">
       <p className="assessment-timestamp">Generated {formatDate(assessment.generatedAt)}</p>
-      {assessment.completeness.state === 'partial' && (
+      <div className="assessment-limitation" role="note">
+        Results reflect the Jira relationships available to your current account. Jira permissions
+        may limit what appears, so the absence of a relationship does not guarantee that none
+        exists.
+      </div>
+      {assessment.completeness.processingState === 'partial' && (
         <div className="banner banner--warning" role="status">
-          <strong>Partial assessment.</strong> Some evidence is unavailable or outside the bounded
-          discovery limits. Do not treat missing findings as proof that no other work is relevant.
+          <strong>Partial assessment.</strong> Some available relationship evidence could not be
+          fully processed. Results may be incomplete.
         </div>
       )}
 

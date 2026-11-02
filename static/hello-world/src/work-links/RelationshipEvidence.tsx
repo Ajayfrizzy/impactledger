@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { workLinkApi } from './api';
-import type { ObservedRelationshipView } from './types';
+import type { EvidenceCoverage, ObservedRelationshipView } from './types';
 
 type EvidenceState =
   | { state: 'loading' }
@@ -10,7 +10,7 @@ type EvidenceState =
       state: 'ready';
       values: ObservedRelationshipView[];
       nextCursor?: string;
-      partial: boolean;
+      coverage: EvidenceCoverage;
     };
 
 function messageFrom(error: unknown) {
@@ -41,7 +41,14 @@ export function RelationshipEvidence({
           values:
             cursor && current.state === 'ready' ? [...current.values, ...page.values] : page.values,
           nextCursor: page.nextCursor,
-          partial: page.partial || (current.state === 'ready' && current.partial),
+          coverage: {
+            ...page.coverage,
+            processingState:
+              page.coverage.processingState === 'partial' ||
+              (current.state === 'ready' && current.coverage.processingState === 'partial')
+                ? 'partial'
+                : 'complete',
+          },
         }));
       } catch (error) {
         if (request === requestSequence.current) {
@@ -65,7 +72,7 @@ export function RelationshipEvidence({
             state: 'ready',
             values: page.values,
             nextCursor: page.nextCursor,
-            partial: page.partial,
+            coverage: page.coverage,
           });
         }
       })
@@ -104,10 +111,15 @@ export function RelationshipEvidence({
         These labels come from Jira. They may warrant review but do not prove that this decision
         caused the related work.
       </p>
-      {state.partial && (
+      <div className="assessment-limitation" role="note">
+        Results reflect the Jira relationships available to your current account. Jira permissions
+        may limit what appears, so the absence of a relationship does not guarantee that none
+        exists.
+      </div>
+      {state.coverage.processingState === 'partial' && (
         <div className="banner banner--warning" role="status">
-          Partial results: one or more relationships could not be displayed or the safety limit was
-          reached.
+          Some available relationship evidence could not be fully processed. Results may be
+          incomplete.
         </div>
       )}
       {state.values.length === 0 ? (
