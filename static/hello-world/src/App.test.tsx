@@ -725,6 +725,11 @@ describe('Decision register', () => {
                 },
               },
             ],
+            coverage: {
+              processingState: 'partial',
+              visibilityCoverage: 'current-viewer',
+              globalCoverage: 'not-verifiable',
+            },
             partial: true,
             limitations: ['one-or-more-related-items-unavailable'],
           }),
@@ -739,12 +744,47 @@ describe('Decision register', () => {
 
     expect(await screen.findByText(/Dependent delivery/)).toBeInTheDocument();
     expect(screen.getByText(/does not establish/)).toBeInTheDocument();
-    expect(screen.getByText(/Partial results/)).toBeInTheDocument();
+    expect(screen.getByText(/could not be fully processed/)).toBeInTheDocument();
+    expect(screen.getByText(/available to your current account/)).toBeInTheDocument();
     expect(mockedInvoke).toHaveBeenCalledWith('listDecisionRelationshipEvidence', {
       decisionId: decision.id,
       workLinkId: workLink.link.id,
       limit: 10,
     });
+  });
+
+  it('shows viewer-scoped coverage without a warning when returned relationships are complete', async () => {
+    mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+      if (resolver === 'getDecision') return Promise.resolve(success(detail));
+      if (resolver === 'listDecisionWorkLinks') {
+        return Promise.resolve(success({ values: [workLink] }));
+      }
+      if (resolver === 'listDecisionRelationshipEvidence') {
+        return Promise.resolve(
+          success({
+            source: workLink.workItem,
+            values: [],
+            coverage: {
+              processingState: 'complete',
+              visibilityCoverage: 'current-viewer',
+              globalCoverage: 'not-verifiable',
+            },
+            partial: false,
+            limitations: [],
+          }),
+        );
+      }
+      throw new Error(`Unexpected resolver: ${resolver}`);
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Show Jira relationships' }));
+
+    expect(await screen.findByText(/available to your current account/)).toBeInTheDocument();
+    expect(screen.getByText(/no visible issue-link relationships/)).toBeInTheDocument();
+    expect(screen.queryByText(/could not be fully processed/)).not.toBeInTheDocument();
   });
 
   it.each(['permission denial', 'ambiguous 404', 'provider failure'])(
@@ -761,6 +801,11 @@ describe('Decision register', () => {
             success({
               source: workLink.workItem,
               values: [],
+              coverage: {
+                processingState: 'partial',
+                visibilityCoverage: 'current-viewer',
+                globalCoverage: 'not-verifiable',
+              },
               partial: true,
               limitations: ['one-or-more-related-items-unavailable'],
             }),
@@ -773,7 +818,8 @@ describe('Decision register', () => {
       fireEvent.click(screen.getByRole('button', { name: 'View details' }));
       fireEvent.click(await screen.findByRole('button', { name: 'Show Jira relationships' }));
 
-      expect(await screen.findByText(/Partial results/)).toBeInTheDocument();
+      expect(await screen.findByText(/could not be fully processed/)).toBeInTheDocument();
+      expect(screen.getByText(/available to your current account/)).toBeInTheDocument();
       expect(screen.getByText(/no visible issue-link relationships/)).toBeInTheDocument();
       expect(
         screen.queryByText(/Privileged dependency|privately blocks|SECRET-99/),

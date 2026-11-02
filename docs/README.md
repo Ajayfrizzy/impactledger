@@ -17,6 +17,7 @@
 - [M1.9 implementation report](reports/M1.9-implementation-report.md)
 - [M2.0 staging release-candidate report](reports/M2.0-implementation-report.md)
 - [M2.1 staging activation readiness](reports/M2.1-staging-activation-readiness.md)
+- [M2.3B.11 visibility-scoped evidence implementation](reports/M2.3B.11-implementation-report.md)
 
 ## Product foundation
 
@@ -35,6 +36,7 @@
 - [M1.7 staging validation matrix](releases/M1.7-staging-validation-matrix.md)
 - [M2.0 staging release candidate](releases/M2.0-release-candidate.md)
 - [M2.0 staging execution checklist](releases/M2.0-staging-execution-checklist.md)
+- [M2.3B.11 bounded live retest](releases/M2.3B.11-live-retest-plan.md)
 - [M1.7 Marketplace readiness](marketplace/M1.7-marketplace-readiness.md)
 - [M1.8 data handling and privacy drafts](marketplace/M1.8-data-handling-and-privacy.md)
 - [M1.9 customer data portability draft](marketplace/M1.9-customer-data-portability.md)
@@ -54,4 +56,5 @@
 - [M1.9 export security and cost assessment](security/M1.9-export-security-and-cost.md)
 - [M2.0 release security, privacy, and cost gate](security/M2.0-release-gate-review.md)
 - [M2.2.3 root dependency security remediation](security/M2.2.3-root-dependency-remediation.md)
+- [M2.3B.11 visibility-scoped Jira evidence](security/M2.3B.11-visibility-scoped-jira-evidence.md)
 - [M1.5 local integration testing](testing/M1.5-local-integration-testing.md)

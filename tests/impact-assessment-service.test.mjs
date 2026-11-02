@@ -52,6 +52,67 @@ async function assessmentFixture() {
 }
 
 describe('Cross-team impact assessment (simulated Forge and fictional Jira data)', () => {
+  test('reports complete processing without claiming global Jira coverage', async () => {
+    const service = createImpactAssessmentService({
+      repository: {
+        async getDecision() {
+          return {
+            id: BOUNDED_DECISION_ID,
+            title: 'Viewer-scoped assessment',
+            status: 'draft',
+            version: 1,
+          };
+        },
+        async listWorkLinks() {
+          return {
+            values: [
+              {
+                id: 'worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+                decisionId: BOUNDED_DECISION_ID,
+                jiraIssueId: '10001',
+                relationshipIntent: 'implements',
+                creatorAccountId: 'account-owner',
+                status: 'active',
+                version: 1,
+                createdAt: '2026-11-02T08:00:00.000Z',
+                updatedAt: '2026-11-02T08:00:00.000Z',
+              },
+            ],
+          };
+        },
+      },
+      workItemProvider: {
+        async listVisibleRelationships() {
+          return {
+            source: {
+              id: '10001',
+              key: 'OPS-1',
+              summary: 'Visible source',
+              statusName: 'To Do',
+              projectKey: 'OPS',
+            },
+            values: [],
+            nextCursor: undefined,
+            partial: false,
+            limitations: [],
+          };
+        },
+      },
+      now: () => '2026-11-02T08:30:00.000Z',
+    });
+
+    const result = data(
+      await service.generateImpactAssessment({
+        payload: { decisionId: BOUNDED_DECISION_ID },
+        context: { accountId: 'account-viewer', installationId: 'installation-one' },
+      }),
+    );
+    assert.equal(result.completeness.state, 'complete');
+    assert.equal(result.completeness.processingState, 'complete');
+    assert.equal(result.completeness.visibilityCoverage, 'current-viewer');
+    assert.equal(result.completeness.globalCoverage, 'not-verifiable');
+  });
+
   test('deduplicates visible targets while preserving every authorized evidence path', async () => {
     const { harness, decision } = await assessmentFixture();
     const assessment = data(
@@ -78,6 +139,9 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
       ['DATA', 'FIN', 'OPS', 'WEB'],
     );
     assert.equal(assessment.completeness.state, 'partial');
+    assert.equal(assessment.completeness.processingState, 'partial');
+    assert.equal(assessment.completeness.visibilityCoverage, 'current-viewer');
+    assert.equal(assessment.completeness.globalCoverage, 'not-verifiable');
     assert.match(webFinding.evidencePaths[0].explanation, /may warrant review/);
     assert.match(webFinding.evidencePaths[0].explanation, /does not establish/);
     assert.doesNotMatch(JSON.stringify(assessment), /SEC-9|restricted security|protected-1/i);
@@ -125,6 +189,13 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
     );
     assert.equal(forgedIdentity.ok, false);
     assert.equal(forgedIdentity.error.code, 'VALIDATION_ERROR');
+
+    const forgedCoverage = await harness.invoke('generateDecisionImpactAssessment', {
+      decisionId: decision.id,
+      globalCoverage: 'complete',
+    });
+    assert.equal(forgedCoverage.ok, false);
+    assert.equal(forgedCoverage.error.code, 'VALIDATION_ERROR');
   });
 
   test('emits identical project-free assessments when Jira returns 403 or 404', async () => {
@@ -276,6 +347,8 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
 
     assert.deepEqual(results[0], results[1]);
     assert.equal(results[0].data.completeness.state, 'partial');
+    assert.equal(results[0].data.completeness.processingState, 'partial');
+    assert.equal(results[0].data.completeness.globalCoverage, 'not-verifiable');
     assert.deepEqual(results[0].data.relatedWorkItems, []);
     assert.deepEqual(
       results[0].data.projects.map((project) => project.key),
@@ -381,6 +454,9 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
     assert.equal(result.explicitAssociations.length, IMPACT_ASSESSMENT_LIMITS.explicitWorkLinks);
     assert.equal(result.relatedWorkItems.length, IMPACT_ASSESSMENT_LIMITS.relatedWorkItems);
     assert.equal(result.completeness.state, 'partial');
+    assert.equal(result.completeness.processingState, 'partial');
+    assert.equal(result.completeness.visibilityCoverage, 'current-viewer');
+    assert.equal(result.completeness.globalCoverage, 'not-verifiable');
     assert.equal(result.completeness.limits.maximumJiraCalls, 55);
     assert.equal(result.completeness.limits.maximumConcurrentJiraRequests, 6);
     assert.ok(

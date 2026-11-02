@@ -17,6 +17,7 @@ import {
   requestId,
 } from '../decisions/validation.mjs';
 import { explicitLinkEvidence, observedJiraRelationshipEvidence } from './evidence.mjs';
+import { evidenceCoverage } from './evidence-coverage.mjs';
 import { jiraIssueReference, relationshipIntent, workLinkId } from './validation.mjs';
 
 function publicLink(link) {
@@ -277,6 +278,7 @@ export function createWorkLinkService({
           (relationship) => relationship.availability === 'available',
         );
         const hasUnavailableRelationships = authorizedRelationships.length !== page.values.length;
+        const partial = page.partial || hasUnavailableRelationships;
         return {
           source: page.source,
           values: authorizedRelationships.map((relationship) => ({
@@ -296,7 +298,9 @@ export function createWorkLinkService({
             },
           })),
           nextCursor: page.nextCursor,
-          partial: page.partial || hasUnavailableRelationships,
+          coverage: evidenceCoverage(partial),
+          // Backward-compatible alias for coverage.processingState === 'partial'.
+          partial,
           limitations: [
             ...new Set([
               ...page.limitations,

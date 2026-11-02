@@ -161,6 +161,11 @@ describe('Jira work-item provider', () => {
     assert.equal(page.values[0].label, 'is blocked by');
     assert.equal(page.values[0].target.summary, 'Permission-checked target');
     assert.equal(page.partial, false);
+    assert.deepEqual(page.coverage, {
+      processingState: 'complete',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
+    });
     assert.deepEqual(page.limitations, []);
     assert.equal(calls.length, 2);
     assert.match(calls[0], /issuelinks/);
@@ -194,6 +199,8 @@ describe('Jira work-item provider', () => {
       const page = await provider.listVisibleRelationships('10001');
       assert.deepEqual(page.values, [{ availability }]);
       assert.equal(page.partial, true);
+      assert.equal(page.coverage.processingState, 'partial');
+      assert.equal(page.coverage.globalCoverage, 'not-verifiable');
       assert.deepEqual(page.limitations, ['one-or-more-related-items-unavailable']);
       assert.doesNotMatch(
         JSON.stringify(page.values),
@@ -227,6 +234,11 @@ describe('Jira work-item provider', () => {
 
     assert.deepEqual(results[0], results[1]);
     assert.equal(results[0].partial, true);
+    assert.deepEqual(results[0].coverage, {
+      processingState: 'partial',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
+    });
     assert.doesNotMatch(
       JSON.stringify(results),
       /403|404|protected|Privileged|privately|outward|10003|SECRET-1/,
@@ -248,7 +260,67 @@ describe('Jira work-item provider', () => {
     const page = await provider.listVisibleRelationships('10001');
     assert.deepEqual(page.values, []);
     assert.equal(page.partial, true);
+    assert.equal(page.coverage.processingState, 'partial');
     assert.deepEqual(page.limitations, ['malformed-relationships-omitted']);
+  });
+
+  test('treats a genuinely empty returned collection as processed but globally unverifiable', async () => {
+    const provider = new JiraWorkItemProvider({
+      apiClient: apiSequence([ok(issue('10001', 'IMP-1', 'Source', []))]),
+      routeBuilder,
+    });
+
+    const page = await provider.listVisibleRelationships('10001');
+    assert.deepEqual(page.values, []);
+    assert.equal(page.partial, false);
+    assert.deepEqual(page.coverage, {
+      processingState: 'complete',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
+    });
+  });
+
+  test('does not claim global coverage when Jira returns only a viewer-visible subset', async () => {
+    const visibleRelationship = {
+      id: 'visible-relationship',
+      type: { id: '10000', name: 'Blocks', inward: 'is blocked by', outward: 'blocks' },
+      outwardIssue: { id: '10002' },
+    };
+    const provider = new JiraWorkItemProvider({
+      apiClient: apiSequence([
+        ok(issue('10001', 'IMP-1', 'Source', [visibleRelationship])),
+        ok(issue('10002', 'WEB-1', 'Visible target')),
+      ]),
+      routeBuilder,
+    });
+
+    const page = await provider.listVisibleRelationships('10001');
+    assert.equal(page.values.length, 1);
+    assert.equal(page.coverage.processingState, 'complete');
+    assert.equal(page.coverage.visibilityCoverage, 'current-viewer');
+    assert.equal(page.coverage.globalCoverage, 'not-verifiable');
+  });
+
+  test('marks missing and non-array requested relationship fields incomplete', async () => {
+    const results = [];
+    for (const issuelinks of [undefined, { unexpected: 'shape' }]) {
+      const response = issue('10001', 'IMP-1', 'Source');
+      if (issuelinks === undefined) delete response.fields.issuelinks;
+      else response.fields.issuelinks = issuelinks;
+      const provider = new JiraWorkItemProvider({
+        apiClient: apiSequence([ok(response)]),
+        routeBuilder,
+      });
+      results.push(await provider.listVisibleRelationships('10001'));
+    }
+
+    for (const page of results) {
+      assert.deepEqual(page.values, []);
+      assert.equal(page.partial, true);
+      assert.equal(page.coverage.processingState, 'partial');
+      assert.equal(page.coverage.globalCoverage, 'not-verifiable');
+      assert.deepEqual(page.limitations, ['relationship-collection-unavailable']);
+    }
   });
 
   test('uses bounded cursor pagination for relationship observations', async () => {
@@ -282,8 +354,35 @@ describe('Jira work-item provider', () => {
     });
     assert.equal(first.values.length, 10);
     assert.ok(first.nextCursor);
+    assert.equal(first.coverage.globalCoverage, 'not-verifiable');
     assert.equal(second.values.length, 2);
     assert.equal(second.nextCursor, undefined);
+  });
+
+  test('marks collections beyond the discovery bound processing-partial', async () => {
+    const links = Array.from({ length: 201 }, (_, index) => ({
+      id: String(93000 + index),
+      type: { id: '10001', name: 'Relates', inward: 'relates to', outward: 'relates to' },
+      outwardIssue: { id: String(13000 + index) },
+    }));
+    const provider = new JiraWorkItemProvider({
+      apiClient: apiSequence([
+        ok(issue('10001', 'IMP-1', 'Source', links)),
+        ...links
+          .slice(0, 10)
+          .map((_, index) =>
+            ok(issue(String(13000 + index), `IMP-${index + 2}`, `Target ${index + 1}`)),
+          ),
+      ]),
+      routeBuilder,
+    });
+
+    const page = await provider.listVisibleRelationships('10001', { limit: 10 });
+    assert.equal(page.values.length, 10);
+    assert.equal(page.partial, true);
+    assert.equal(page.coverage.processingState, 'partial');
+    assert.equal(page.coverage.globalCoverage, 'not-verifiable');
+    assert.ok(page.limitations.includes('relationship-discovery-limit-reached'));
   });
 
   test('bounds concurrent target hydration calls', async () => {

@@ -2,6 +2,7 @@ import api, { route } from '@forge/api';
 import { Buffer } from 'node:buffer';
 
 import { DecisionError } from '../decisions/errors.mjs';
+import { evidenceCoverage } from './evidence-coverage.mjs';
 
 function stringField(value, name) {
   if (typeof value !== 'string' || value.length === 0) {
@@ -74,7 +75,10 @@ export class JiraWorkItemProvider {
     const offset = decodeCursor(cursor);
     const issue = await this.#getIssue(reference, 'summary,status,project,issuelinks');
     const source = this.#visibleMetadata(issue);
-    const rawLinks = Array.isArray(issue?.fields?.issuelinks) ? issue.fields.issuelinks : [];
+    const relationshipFieldAvailable = Array.isArray(issue?.fields?.issuelinks);
+    // Jira was explicitly asked for issuelinks. A missing or non-array value is therefore an
+    // incomplete provider response, not evidence that the issue has no relationships.
+    const rawLinks = relationshipFieldAvailable ? issue.fields.issuelinks : [];
     const boundedLinks = rawLinks.slice(0, MAX_DISCOVERED_RELATIONSHIPS);
     const deduplicated = [];
     const seen = new Set();
@@ -114,15 +118,20 @@ export class JiraWorkItemProvider {
       (relationship) => relationship.availability !== 'available',
     );
     const nextOffset = offset + page.length;
+    const partial =
+      !relationshipFieldAvailable ||
+      rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS ||
+      malformedCount > 0 ||
+      hasUnavailableTargets;
     return {
       source,
       values,
       nextCursor: nextOffset < deduplicated.length ? encodeCursor(nextOffset) : undefined,
-      partial:
-        rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS ||
-        malformedCount > 0 ||
-        hasUnavailableTargets,
+      coverage: evidenceCoverage(partial),
+      // Backward-compatible alias: partial has always described known processing incompleteness.
+      partial,
       limitations: [
+        ...(!relationshipFieldAvailable ? ['relationship-collection-unavailable'] : []),
         ...(rawLinks.length > MAX_DISCOVERED_RELATIONSHIPS
           ? ['relationship-discovery-limit-reached']
           : []),
@@ -221,10 +230,12 @@ export class AllowWorkItemProvider {
   }
 
   async listVisibleRelationships(reference) {
+    const coverage = evidenceCoverage(false);
     return {
       source: await this.getVisibleWorkItem(reference),
       values: [],
       nextCursor: undefined,
+      coverage,
       partial: false,
       limitations: [],
     };

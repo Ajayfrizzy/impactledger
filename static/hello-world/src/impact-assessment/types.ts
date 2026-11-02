@@ -57,6 +57,10 @@ export interface ImpactAssessment {
   relatedWorkItems: ImpactFinding[];
   projects: ProjectFindingGroup[];
   completeness: {
+    processingState: 'complete' | 'partial';
+    visibilityCoverage: 'current-viewer';
+    globalCoverage: 'not-verifiable';
+    /** Backward-compatible alias for processingState. */
     state: 'complete' | 'partial';
     limitations: string[];
     processedExplicitLinks: number;
