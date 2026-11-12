@@ -60,6 +60,7 @@ export interface DecisionDetail {
 export interface DecisionCapabilities {
   canEditDecision: boolean;
   allowedTransitions: DecisionStatus[];
+  canExportDecision: boolean;
   canCreateWorkLink: boolean;
   canRemoveWorkLink: boolean;
   canReactivateWorkLink: boolean;

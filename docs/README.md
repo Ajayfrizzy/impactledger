@@ -37,6 +37,7 @@
 - [M2.0 staging release candidate](releases/M2.0-release-candidate.md)
 - [M2.0 staging execution checklist](releases/M2.0-staging-execution-checklist.md)
 - [M2.3B.11 bounded live retest](releases/M2.3B.11-live-retest-plan.md)
+- [M2.3B.15 bounded Owner export live retest](releases/M2.3B.15-owner-export-live-retest-plan.md)
 - [M1.7 Marketplace readiness](marketplace/M1.7-marketplace-readiness.md)
 - [M1.8 data handling and privacy drafts](marketplace/M1.8-data-handling-and-privacy.md)
 - [M1.9 customer data portability draft](marketplace/M1.9-customer-data-portability.md)
@@ -57,4 +58,5 @@
 - [M2.0 release security, privacy, and cost gate](security/M2.0-release-gate-review.md)
 - [M2.2.3 root dependency security remediation](security/M2.2.3-root-dependency-remediation.md)
 - [M2.3B.11 visibility-scoped Jira evidence](security/M2.3B.11-visibility-scoped-jira-evidence.md)
+- [M2.3B.15 export capability and authorization](security/M2.3B.15-export-capability-authorization.md)
 - [M1.5 local integration testing](testing/M1.5-local-integration-testing.md)

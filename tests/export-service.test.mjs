@@ -134,7 +134,7 @@ class ExportRepositoryStub {
   }
 }
 
-async function inMemoryFixture() {
+async function inMemoryFixture(provider = new AllowWorkItemProvider()) {
   const repository = new InMemoryDecisionRepository();
   let tick = 0;
   const now = () => `2026-10-29T13:00:${String(tick++).padStart(2, '0')}.000Z`;
@@ -143,7 +143,6 @@ async function inMemoryFixture() {
     projectAuthorizer: new AllowProjectAuthorizer(),
     now,
   });
-  const provider = new AllowWorkItemProvider();
   const links = createWorkLinkService({ repository, workItemProvider: provider, now });
   const created = await decisions.createDecision(
     request({
@@ -155,6 +154,29 @@ async function inMemoryFixture() {
   );
   const service = createDecisionExportService({ repository, workItemProvider: provider, now });
   return { repository, decisions, links, service, decision: created.data.decision };
+}
+
+async function exportPersistenceState(repository, decisionId) {
+  const [decision, auditEvents, reservedMutations, completedMutations] = await Promise.all([
+    repository.getDecision(INSTALLATION, decisionId),
+    repository.listAuditEvents(INSTALLATION, decisionId, { limit: 50 }),
+    repository.listMutations(INSTALLATION, {
+      decisionId,
+      state: 'reserved',
+      limit: 50,
+    }),
+    repository.listMutations(INSTALLATION, {
+      decisionId,
+      state: 'completed',
+      limit: 50,
+    }),
+  ]);
+  return {
+    decision,
+    auditEvents: auditEvents.values,
+    reservedMutations: reservedMutations.values,
+    completedMutations: completedMutations.values,
+  };
 }
 
 describe('decision data export service (local simulation)', () => {
@@ -204,6 +226,32 @@ describe('decision data export service (local simulation)', () => {
     assert.equal(forged.error.code, 'VALIDATION_ERROR');
     assert.equal(isolated.error.code, 'NOT_FOUND');
     assert.equal(oversized.error.code, 'VALIDATION_ERROR');
+  });
+
+  test('rejects a non-owner before Jira hydration or any persistent export side effect', async () => {
+    const jiraCalls = [];
+    const provider = {
+      async getVisibleWorkItem(reference) {
+        jiraCalls.push(reference);
+        throw new Error('A denied export must not hydrate Jira.');
+      },
+    };
+    const { repository, service, decision: record } = await inMemoryFixture(provider);
+    const before = await exportPersistenceState(repository, record.id);
+
+    const result = await service.exportDecision(request({ decisionId: record.id }, VIEWER));
+
+    assert.deepEqual(result, {
+      ok: false,
+      error: {
+        code: 'FORBIDDEN',
+        message:
+          'Only the decision owner or original creator can export this decision and its history.',
+      },
+    });
+    assert.equal(result.data, undefined);
+    assert.deepEqual(jiraCalls, []);
+    assert.deepEqual(await exportPersistenceState(repository, record.id), before);
   });
 
   test('allows export while deletion review is pending without claiming erasure', async () => {
@@ -357,6 +405,156 @@ describe('decision data export service (local simulation)', () => {
       'jira-items-unavailable',
     ]);
     assert.doesNotMatch(JSON.stringify(results), /403|404|SECRET-1|secret-issue-id-10001/);
+  });
+
+  test('filters mixed active and removed links with user-scoped Jira authorization', async () => {
+    const activeVisible = workLink({
+      id: 'worklink_11111111111111111111111111111111',
+      jiraIssueId: '10001',
+      jiraIssueKey: 'OPS-1',
+      updatedAt: '2026-10-29T12:04:00.000Z',
+    });
+    const activeHidden = workLink({
+      id: 'worklink_22222222222222222222222222222222',
+      jiraIssueId: '10003',
+      jiraIssueKey: 'SEC-1',
+      relationshipIntent: 'affected-by',
+      updatedAt: '2026-10-29T12:03:00.000Z',
+    });
+    const removedVisible = workLink({
+      id: 'worklink_33333333333333333333333333333333',
+      jiraIssueId: '10002',
+      jiraIssueKey: 'WEB-1',
+      status: 'removed',
+      version: 2,
+      updatedAt: '2026-10-29T12:02:00.000Z',
+      removedAt: '2026-10-29T12:02:00.000Z',
+      removedByAccountId: OWNER,
+    });
+    const removedHidden = workLink({
+      id: 'worklink_44444444444444444444444444444444',
+      jiraIssueId: '10004',
+      jiraIssueKey: 'SEC-2',
+      relationshipIntent: 'depends-on',
+      status: 'removed',
+      version: 2,
+      updatedAt: '2026-10-29T12:01:00.000Z',
+      removedAt: '2026-10-29T12:01:00.000Z',
+      removedByAccountId: OWNER,
+    });
+    const links = [activeVisible, activeHidden, removedVisible, removedHidden];
+    const audits = links.map((link, index) =>
+      audit(index + 1, {
+        id: `protected-audit-${index + 1}`,
+        action:
+          link.status === 'active' ? 'decision.work-link.created' : 'decision.work-link.removed',
+        workLinkId: link.id,
+        workLinkVersion: link.version,
+        changes: {
+          relationshipIntent: link.relationshipIntent,
+          status: link.status,
+          protectedReference: link.jiraIssueKey,
+        },
+      }),
+    );
+
+    const results = [];
+    for (const hiddenStatus of [403, 404]) {
+      const asUserCalls = [];
+      const provider = new JiraWorkItemProvider({
+        apiClient: {
+          asUser() {
+            return {
+              requestJira: async (endpoint) => {
+                asUserCalls.push(endpoint);
+                const visible = String(endpoint).includes('/10001?')
+                  ? {
+                      id: '10001',
+                      key: 'OPS-1',
+                      summary: 'Visible active work',
+                      statusName: 'In Progress',
+                      projectKey: 'OPS',
+                    }
+                  : String(endpoint).includes('/10002?')
+                    ? {
+                        id: '10002',
+                        key: 'WEB-1',
+                        summary: 'Visible removed work',
+                        statusName: 'Done',
+                        projectKey: 'WEB',
+                      }
+                    : undefined;
+                if (!visible) return { ok: false, status: hiddenStatus };
+                return {
+                  ok: true,
+                  status: 200,
+                  json: async () => ({
+                    id: visible.id,
+                    key: visible.key,
+                    fields: {
+                      summary: visible.summary,
+                      status: { name: visible.statusName },
+                      project: { key: visible.projectKey },
+                    },
+                  }),
+                };
+              },
+            };
+          },
+        },
+        routeBuilder(strings, ...values) {
+          return strings.reduce((result, part, index) => result + part + (values[index] ?? ''), '');
+        },
+      });
+      const service = createDecisionExportService({
+        repository: new ExportRepositoryStub({
+          audits,
+          active: [activeVisible, activeHidden],
+          removed: [removedVisible, removedHidden],
+        }),
+        workItemProvider: provider,
+        now: () => '2026-10-29T14:00:00.000Z',
+      });
+
+      const result = await service.exportDecision(request({ decisionId: decision().id }));
+      assert.equal(asUserCalls.length, 4);
+      results.push(result);
+    }
+
+    assert.deepEqual(results[0], results[1]);
+    const exported = results[0];
+    assert.equal(exported.ok, true);
+    assert.equal(exported.data.schemaVersion, 'impactledger.decision-export.v2');
+    assert.equal(
+      exported.data.workLinks.records.filter((link) => link.availability === 'available').length,
+      2,
+    );
+    assert.equal(
+      exported.data.workLinks.records.filter((link) => link.availability === 'unavailable').length,
+      2,
+    );
+    assert.deepEqual(
+      exported.data.workLinks.records
+        .filter((link) => link.availability === 'available')
+        .map((link) => link.jiraWorkItem.key)
+        .sort(),
+      ['OPS-1', 'WEB-1'],
+    );
+    assert.equal(
+      exported.data.auditHistory.records.filter((event) => event.availability === 'available')
+        .length,
+      2,
+    );
+    assert.equal(
+      exported.data.auditHistory.records.filter((event) => event.availability === 'unavailable')
+        .length,
+      2,
+    );
+    assert.ok(exported.data.scope.excludedCategories.includes('jira-relationship-evidence'));
+    assert.doesNotMatch(
+      JSON.stringify(exported),
+      /SEC-1|SEC-2|10003|10004|worklink_2222|worklink_4444|protected-audit-2|protected-audit-4|403|404/,
+    );
   });
 
   test('reflects permission changes and provider failures on every export request', async () => {
