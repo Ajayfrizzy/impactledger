@@ -38,6 +38,7 @@
 - [M2.0 staging execution checklist](releases/M2.0-staging-execution-checklist.md)
 - [M2.3B.11 bounded live retest](releases/M2.3B.11-live-retest-plan.md)
 - [M2.3B.15 bounded Owner export live retest](releases/M2.3B.15-owner-export-live-retest-plan.md)
+- [M2.3B.15C closure and deployment provenance limitation](releases/M2.3B.15C-closure-record.md)
 - [M1.7 Marketplace readiness](marketplace/M1.7-marketplace-readiness.md)
 - [M1.8 data handling and privacy drafts](marketplace/M1.8-data-handling-and-privacy.md)
 - [M1.9 customer data portability draft](marketplace/M1.9-customer-data-portability.md)
