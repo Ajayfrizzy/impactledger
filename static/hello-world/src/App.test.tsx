@@ -28,6 +28,7 @@ const detail: DecisionDetail = {
   capabilities: {
     canEditDecision: true,
     allowedTransitions: ['proposed', 'archived'],
+    canExportDecision: true,
     canCreateWorkLink: true,
     canRemoveWorkLink: true,
     canReactivateWorkLink: true,
@@ -271,6 +272,7 @@ describe('Decision register', () => {
       capabilities: {
         canEditDecision: false,
         allowedTransitions: [],
+        canExportDecision: false,
         canCreateWorkLink: false,
         canRemoveWorkLink: false,
         canReactivateWorkLink: false,
@@ -298,6 +300,8 @@ describe('Decision register', () => {
     expect(screen.queryByRole('button', { name: /Move to/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add Jira link' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remove' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Download JSON' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Export decision data' })).not.toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Request deletion review' }),
     ).not.toBeInTheDocument();
@@ -325,6 +329,7 @@ describe('Decision register', () => {
           capabilities: {
             canEditDecision: false,
             allowedTransitions: [],
+            canExportDecision: true,
             canCreateWorkLink: false,
             canRemoveWorkLink: false,
             canReactivateWorkLink: false,

@@ -126,6 +126,7 @@ export function decisionCapabilities(decision, actorAccountId) {
   return {
     canEditDecision: activeMutationAccess && ['draft', 'proposed'].includes(decision.status),
     allowedTransitions: activeMutationAccess ? [...ALLOWED_TRANSITIONS[decision.status]] : [],
+    canExportDecision: canMutate,
     canCreateWorkLink: canChangeLinks,
     canRemoveWorkLink: canChangeLinks,
     canReactivateWorkLink: canChangeLinks,

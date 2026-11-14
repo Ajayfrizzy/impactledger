@@ -107,6 +107,42 @@ function createLinkPayload(decisionId, overrides = {}) {
   };
 }
 
+async function workLinkPersistenceState(repository, decisionId) {
+  const [decision, auditEvents, activeLinks, removedLinks, reservedMutations, completedMutations] =
+    await Promise.all([
+      repository.getDecision(INSTALLATION, decisionId),
+      repository.listAuditEvents(INSTALLATION, decisionId, { limit: 50 }),
+      repository.listWorkLinks(INSTALLATION, {
+        decisionId,
+        status: 'active',
+        limit: 50,
+      }),
+      repository.listWorkLinks(INSTALLATION, {
+        decisionId,
+        status: 'removed',
+        limit: 50,
+      }),
+      repository.listMutations(INSTALLATION, {
+        decisionId,
+        state: 'reserved',
+        limit: 50,
+      }),
+      repository.listMutations(INSTALLATION, {
+        decisionId,
+        state: 'completed',
+        limit: 50,
+      }),
+    ]);
+  return {
+    decision,
+    auditEvents: auditEvents.values,
+    activeLinks: activeLinks.values,
+    removedLinks: removedLinks.values,
+    reservedMutations: reservedMutations.values,
+    completedMutations: completedMutations.values,
+  };
+}
+
 describe('Decision work-link service (simulated Forge behavior)', () => {
   test('creates a permission-checked explicit link with deterministic evidence', async () => {
     const { workLinkService, decision } = await fixture();
@@ -129,16 +165,21 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
   });
 
   test('rejects owner-only mutations by a non-owner', async () => {
-    const { workLinkService, decision } = await fixture();
+    const { repository, provider, workLinkService, decision } = await fixture();
+    const beforeCreate = await workLinkPersistenceState(repository, decision.id);
     const createDenied = await workLinkService.createWorkLink(
       request(createLinkPayload(decision.id), OTHER_ACTOR),
     );
 
     assert.equal(createDenied.ok, false);
     assert.equal(createDenied.error.code, 'FORBIDDEN');
+    assert.deepEqual(await workLinkPersistenceState(repository, decision.id), beforeCreate);
+    assert.deepEqual(provider.calls, []);
 
     const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
     assert.equal(created.ok, true);
+    const beforeRemove = await workLinkPersistenceState(repository, decision.id);
+    const jiraReadsBeforeRemove = provider.calls.length;
     const removeDenied = await workLinkService.removeWorkLink(
       request(
         {
@@ -152,6 +193,40 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     );
     assert.equal(removeDenied.ok, false);
     assert.equal(removeDenied.error.code, 'FORBIDDEN');
+    assert.deepEqual(await workLinkPersistenceState(repository, decision.id), beforeRemove);
+    assert.equal(provider.calls.length, jiraReadsBeforeRemove);
+  });
+
+  test('rejects removed-link reactivation by a non-owner without creating state', async () => {
+    const { repository, provider, workLinkService, decision } = await fixture();
+    const created = await workLinkService.createWorkLink(request(createLinkPayload(decision.id)));
+    assert.equal(created.ok, true);
+    const removed = await workLinkService.removeWorkLink(
+      request({
+        decisionId: decision.id,
+        workLinkId: created.data.link.id,
+        expectedVersion: created.data.link.version,
+        clientRequestId: REMOVE_LINK_REQUEST,
+      }),
+    );
+    assert.equal(removed.ok, true);
+
+    const before = await workLinkPersistenceState(repository, decision.id);
+    const jiraReadsBefore = provider.calls.length;
+    const denied = await workLinkService.createWorkLink(
+      request(
+        createLinkPayload(decision.id, {
+          relationshipIntent: 'depends-on',
+          clientRequestId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+        }),
+        OTHER_ACTOR,
+      ),
+    );
+
+    assert.equal(denied.ok, false);
+    assert.equal(denied.error.code, 'FORBIDDEN');
+    assert.deepEqual(await workLinkPersistenceState(repository, decision.id), before);
+    assert.equal(provider.calls.length, jiraReadsBefore);
   });
 
   test('preserves installation isolation for decision and link reads', async () => {

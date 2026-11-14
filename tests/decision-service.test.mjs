@@ -5,7 +5,7 @@ import { InMemoryDecisionRepository } from '../src/decisions/in-memory-repositor
 import { DecisionError } from '../src/decisions/errors.mjs';
 import { StorageUnavailableRepository } from '../src/decisions/repository.mjs';
 import { AllowProjectAuthorizer } from '../src/decisions/project-authorizer.mjs';
-import { createDecisionService } from '../src/decisions/service.mjs';
+import { createDecisionService, decisionCapabilities } from '../src/decisions/service.mjs';
 
 const ACTOR = 'account-owner';
 const OTHER_ACTOR = 'account-other';
@@ -45,7 +45,42 @@ async function create(service, overrides = {}) {
   return result.data.decision;
 }
 
+async function decisionPersistenceState(repository, decisionId) {
+  const [decision, auditEvents, reservedMutations, completedMutations] = await Promise.all([
+    repository.getDecision(INSTALLATION, decisionId),
+    repository.listAuditEvents(INSTALLATION, decisionId, { limit: 50 }),
+    repository.listMutations(INSTALLATION, {
+      decisionId,
+      state: 'reserved',
+      limit: 50,
+    }),
+    repository.listMutations(INSTALLATION, {
+      decisionId,
+      state: 'completed',
+      limit: 50,
+    }),
+  ]);
+  return {
+    decision,
+    auditEvents: auditEvents.values,
+    reservedMutations: reservedMutations.values,
+    completedMutations: completedMutations.values,
+  };
+}
+
 describe('decision validation and identity', () => {
+  test('derives export capability from stored owner or creator identity', () => {
+    const record = {
+      ownerAccountId: 'account-current-owner',
+      createdByAccountId: 'account-original-creator',
+      status: 'draft',
+    };
+
+    assert.equal(decisionCapabilities(record, 'account-current-owner').canExportDecision, true);
+    assert.equal(decisionCapabilities(record, 'account-original-creator').canExportDecision, true);
+    assert.equal(decisionCapabilities(record, OTHER_ACTOR).canExportDecision, false);
+  });
+
   test('creates a draft owned by the trusted resolver actor and appends an audit event', async () => {
     const { service } = setup();
     const created = await service.createDecision(
@@ -147,6 +182,7 @@ describe('decision authorization and installation isolation', () => {
     assert.deepEqual(viewer.data.capabilities, {
       canEditDecision: false,
       allowedTransitions: [],
+      canExportDecision: false,
       canCreateWorkLink: false,
       canRemoveWorkLink: false,
       canReactivateWorkLink: false,
@@ -158,6 +194,7 @@ describe('decision authorization and installation isolation', () => {
     assert.deepEqual(ownerDraft.data.capabilities, {
       canEditDecision: true,
       allowedTransitions: ['proposed', 'archived'],
+      canExportDecision: true,
       canCreateWorkLink: true,
       canRemoveWorkLink: true,
       canReactivateWorkLink: true,
@@ -184,6 +221,7 @@ describe('decision authorization and installation isolation', () => {
     const approved = await service.getDecision(request({ decisionId: decision.id }));
     assert.equal(approved.data.capabilities.canEditDecision, false);
     assert.deepEqual(approved.data.capabilities.allowedTransitions, ['superseded', 'archived']);
+    assert.equal(approved.data.capabilities.canExportDecision, true);
     assert.equal(approved.data.capabilities.canCreateWorkLink, true);
 
     await service.requestDecisionDeletion(
@@ -197,6 +235,7 @@ describe('decision authorization and installation isolation', () => {
     assert.deepEqual(pending.data.capabilities, {
       canEditDecision: false,
       allowedTransitions: [],
+      canExportDecision: true,
       canCreateWorkLink: false,
       canRemoveWorkLink: false,
       canReactivateWorkLink: false,
@@ -229,8 +268,9 @@ describe('decision authorization and installation isolation', () => {
   });
 
   test('prevents unrelated users from editing or transitioning a decision', async () => {
-    const { service } = setup();
+    const { repository, service } = setup();
     const decision = await create(service);
+    const before = await decisionPersistenceState(repository, decision.id);
     const update = await service.updateDecision(
       request(
         {
@@ -256,6 +296,7 @@ describe('decision authorization and installation isolation', () => {
 
     assert.equal(update.error.code, 'FORBIDDEN');
     assert.equal(transition.error.code, 'FORBIDDEN');
+    assert.deepEqual(await decisionPersistenceState(repository, decision.id), before);
   });
 
   test('does not accept a payload tenant selector and isolates installations', async () => {
@@ -728,14 +769,28 @@ describe('decision deletion-request lifecycle', () => {
   });
 
   test('rejects unauthorized, cross-installation, malformed, and stale requests', async () => {
-    const { service } = setup();
+    const { repository, service } = setup();
     const decision = await create(service);
     const base = {
       decisionId: decision.id,
       expectedVersion: 1,
       clientRequestId: '33333333-3030-4333-8333-333333333333',
     };
+    const before = await decisionPersistenceState(repository, decision.id);
     const unauthorized = await service.requestDecisionDeletion(request(base, OTHER_ACTOR));
+    const unauthorizedCancellation = await service.cancelDecisionDeletion(
+      request(
+        {
+          ...base,
+          clientRequestId: '37373737-3737-4737-8737-373737373737',
+        },
+        OTHER_ACTOR,
+      ),
+    );
+    assert.equal(unauthorized.error.code, 'FORBIDDEN');
+    assert.equal(unauthorizedCancellation.error.code, 'FORBIDDEN');
+    assert.deepEqual(await decisionPersistenceState(repository, decision.id), before);
+
     const isolated = await service.requestDecisionDeletion(
       request(base, ACTOR, OTHER_INSTALLATION),
     );
@@ -744,7 +799,6 @@ describe('decision deletion-request lifecycle', () => {
     );
     const stale = await service.requestDecisionDeletion(request({ ...base, expectedVersion: 2 }));
 
-    assert.equal(unauthorized.error.code, 'FORBIDDEN');
     assert.equal(isolated.error.code, 'NOT_FOUND');
     assert.equal(malformed.error.code, 'VALIDATION_ERROR');
     assert.equal(stale.error.code, 'CONFLICT');

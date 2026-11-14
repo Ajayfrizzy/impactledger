@@ -821,7 +821,9 @@ function DecisionDetailPanel({
               <p className="inline-state">No data-lifecycle changes are available to you.</p>
             )}
           </section>
-          <DecisionExport key={decision.id} decisionId={decision.id} />
+          {capabilities.canExportDecision && (
+            <DecisionExport key={decision.id} decisionId={decision.id} />
+          )}
           <WorkLinks
             decisionId={decision.id}
             canCreate={capabilities.canCreateWorkLink}
