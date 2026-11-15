@@ -1,0 +1,132 @@
+{
+  "hashes": {
+    "manifest.yml": "a110aaefb22bc7da66e3e7a38e65d5e086aa1121f2657b2d3df993d935229be5",
+    "src/index.js": "5eded6e351085bacb20ff52cc95051ebc727d706ffdd36ecf40c67dd34da9b98",
+    "src/get-text.mjs": "5e3c407904d9f689ccae4c2e2b5260bc41a413e603a10e2f0b39d25dd95d248d",
+    "src/decisions/errors.mjs": "4a5d6bff6d15b69403aaa3ab94b72b5fb020368ad5937f95a05ca1904f45754a",
+    "static/hello-world/src/decisions/types.ts": "35c03cc09fc1152c8c3f1df8c653e2979c220a129bd6890dc58444a5df18b465",
+    "static/hello-world/src/work-links/types.ts": "680143ff2af31809ab7978f5af15f4ebfef8677c5d8e1b384e14ac3b7c42214f",
+    "static/hello-world/src/impact-assessment/types.ts": "798d8264e562f1f018912276b0cdcb8898b2e07af8c73c23d301da6a2bf0db4b",
+    "static/hello-world/src/data-export/types.ts": "82d643409ce88546af39ef884321365328b924d79a9658b335ad811a99f8a0c1"
+  },
+  "resolvers": [
+    "cancelDecisionDeletion",
+    "createDecision",
+    "createDecisionWorkLink",
+    "exportDecisionData",
+    "generateDecisionImpactAssessment",
+    "getDecision",
+    "getDecisionWorkLink",
+    "getText",
+    "listDecisionAudit",
+    "listDecisionRelationshipEvidence",
+    "listDecisionWorkLinks",
+    "listDecisions",
+    "removeDecisionWorkLink",
+    "requestDecisionDeletion",
+    "transitionDecision",
+    "updateDecision"
+  ],
+  "requestFields": {
+    "src/decisions/service.mjs": [
+      {
+        "argument": "input",
+        "fields": ["title", "description", "rationale", "projectKey", "clientRequestId"]
+      },
+      {
+        "argument": "input",
+        "fields": ["status", "projectKey", "ownedByMe", "cursor", "limit"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "cursor", "limit"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "expectedVersion", "patch", "clientRequestId"]
+      },
+      {
+        "argument": "patch",
+        "fields": ["title", "description", "rationale", "projectKey"]
+      },
+      {
+        "argument": "input",
+        "fields": [
+          "decisionId",
+          "expectedVersion",
+          "status",
+          "successorDecisionId",
+          "clientRequestId"
+        ]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "expectedVersion", "clientRequestId"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "expectedVersion", "clientRequestId"]
+      }
+    ],
+    "src/work-links/service.mjs": [
+      {
+        "argument": "input",
+        "fields": ["decisionId", "jiraIssue", "relationshipIntent", "clientRequestId"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "status", "cursor", "limit"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "workLinkId"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "workLinkId", "cursor", "limit"]
+      },
+      {
+        "argument": "input",
+        "fields": ["decisionId", "workLinkId", "expectedVersion", "clientRequestId"]
+      }
+    ],
+    "src/impact-assessment/service.mjs": [
+      {
+        "argument": "input",
+        "fields": ["decisionId"]
+      }
+    ],
+    "src/export/service.mjs": [
+      {
+        "argument": "input",
+        "fields": ["decisionId"]
+      }
+    ]
+  },
+  "publicErrorCodes": [
+    "CONFLICT",
+    "DELETION_PENDING",
+    "EXPORT_TOO_LARGE",
+    "FORBIDDEN",
+    "IDEMPOTENCY_CONFLICT",
+    "INTERNAL_ERROR",
+    "INVALID_EVIDENCE",
+    "INVALID_TRANSITION",
+    "NOT_FOUND",
+    "PROJECT_VALIDATION_UNAVAILABLE",
+    "STORAGE_UNAVAILABLE",
+    "UNAUTHENTICATED",
+    "VALIDATION_ERROR",
+    "WORK_ITEM_PROVIDER_ERROR",
+    "WORK_ITEM_UNAVAILABLE",
+    "WORK_LINK_ALREADY_EXISTS",
+    "WORK_LINK_CREATION_IN_PROGRESS",
+    "WORK_LINK_NOT_FOUND"
+  ],
+  "relationshipPage": 10,
+  "relationshipDiscovery": 200
+}

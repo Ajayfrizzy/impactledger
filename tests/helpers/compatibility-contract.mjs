@@ -1,0 +1,64 @@
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const root = new URL('../../', import.meta.url);
+const read = (path) => readFile(new URL(path, root), 'utf8');
+
+// These deliberately conservative fingerprints require review if public contract declarations move.
+// They are baseline drift alarms, not permission to freeze private implementation in later checkpoints.
+export async function contractDeclarations() {
+  const files = [
+    'manifest.yml',
+    'src/index.js',
+    'src/get-text.mjs',
+    'src/decisions/errors.mjs',
+    'static/hello-world/src/decisions/types.ts',
+    'static/hello-world/src/work-links/types.ts',
+    'static/hello-world/src/impact-assessment/types.ts',
+    'static/hello-world/src/data-export/types.ts',
+  ];
+  const hashes = {};
+  for (const file of files)
+    hashes[file] = createHash('sha256')
+      .update(await read(file))
+      .digest('hex');
+  const index = await read('src/index.js');
+  const services = [
+    'src/decisions/service.mjs',
+    'src/work-links/service.mjs',
+    'src/impact-assessment/service.mjs',
+    'src/export/service.mjs',
+  ];
+  const requestFields = {};
+  const codes = new Set(['INTERNAL_ERROR']);
+  for (const file of [
+    ...services,
+    'src/decisions/validation.mjs',
+    'src/work-links/validation.mjs',
+    'src/decisions/forge-repository.mjs',
+    'src/decisions/repository.mjs',
+    'src/decisions/in-memory-repository.mjs',
+    'src/decisions/project-authorizer.mjs',
+    'src/work-links/evidence.mjs',
+    'src/work-links/jira-work-item-provider.mjs',
+  ]) {
+    const source = await read(file);
+    for (const match of source.matchAll(/new DecisionError\(\s*'([A-Z_]+)'/g)) codes.add(match[1]);
+    if (services.includes(file))
+      requestFields[file] = [
+        ...source.matchAll(/rejectUnknownFields\((input|patch),\s*\[([\s\S]*?)\]\)/g),
+      ].map(([, argument, fields]) => ({
+        argument,
+        fields: [...fields.matchAll(/'([^']+)'/g)].map(([, field]) => field),
+      }));
+  }
+  const provider = await read('src/work-links/jira-work-item-provider.mjs');
+  return {
+    hashes,
+    resolvers: [...index.matchAll(/resolver.define\('([^']+)'/g)].map(([, name]) => name).sort(),
+    requestFields,
+    publicErrorCodes: [...codes].sort(),
+    relationshipPage: Number(provider.match(/MAX_RELATIONSHIPS_PER_PAGE = (\d+)/)[1]),
+    relationshipDiscovery: Number(provider.match(/MAX_DISCOVERED_RELATIONSHIPS = (\d+)/)[1]),
+  };
+}
