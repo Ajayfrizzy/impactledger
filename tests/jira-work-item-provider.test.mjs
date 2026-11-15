@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { setTimeout as delay } from 'node:timers/promises';
+import { deferred } from './helpers/fault-plan.mjs';
+import { jiraSequence } from './helpers/jira-faults.mjs';
 
 import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 
@@ -391,31 +392,23 @@ describe('Jira work-item provider', () => {
       type: { id: '10001', name: 'Relates', inward: 'relates to', outward: 'relates to' },
       outwardIssue: { id: String(12000 + index) },
     }));
-    let activeTargetReads = 0;
-    let maximumTargetReads = 0;
-    const provider = new JiraWorkItemProvider({
-      apiClient: {
-        asUser() {
-          return {
-            async requestJira(endpoint) {
-              if (String(endpoint).includes('issuelinks')) {
-                return ok(issue('10001', 'IMP-1', 'Source', links));
-              }
-              const targetId = String(endpoint).match(/issue\/([^?]+)/)?.[1];
-              activeTargetReads += 1;
-              maximumTargetReads = Math.max(maximumTargetReads, activeTargetReads);
-              await delay(0);
-              activeTargetReads -= 1;
-              return ok(issue(targetId, `IMP-${targetId}`, 'Visible target'));
-            },
-          };
-        },
-      },
-      routeBuilder,
-    });
-
-    const page = await provider.listVisibleRelationships('10001', { limit: 10 });
+    const gates = Array.from({ length: 10 }, () => deferred());
+    const fixture = jiraSequence([
+      ok(issue('10001', 'IMP-1', 'Source', links)),
+      ...gates.map((gate, index) => async () => {
+        await gate.promise;
+        return ok(issue(String(12000 + index), `IMP-${index}`, 'Visible target'));
+      }),
+    ]);
+    const provider = new JiraWorkItemProvider({ apiClient: fixture.apiClient, routeBuilder });
+    const pending = provider.listVisibleRelationships('10001', { limit: 10 });
+    for (let start = 0; start < 10; start += 3) {
+      await fixture.waitForCalls(1 + Math.min(start + 3, 10));
+      for (const gate of gates.slice(start, start + 3)) gate.resolve();
+    }
+    const page = await pending;
     assert.equal(page.values.length, 10);
-    assert.equal(maximumTargetReads, 3);
+    assert.equal(fixture.maximum, 3);
+    assert.equal(fixture.calls.length, 11);
   });
 });

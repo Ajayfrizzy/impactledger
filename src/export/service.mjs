@@ -182,10 +182,12 @@ function addWarning(warnings, warning) {
 }
 
 function enforceResponseBudget(result) {
+  // Forge serializes the resolver envelope too; budget its bytes with the export document.
   const originalAuditCount = result.auditHistory.records.length;
   const originalWorkLinkCount = result.workLinks.records.length;
   const requiresTruncation =
-    Buffer.byteLength(JSON.stringify(result), 'utf8') > EXPORT_LIMITS.responseBytes;
+    Buffer.byteLength(JSON.stringify({ ok: true, data: result }), 'utf8') >
+    EXPORT_LIMITS.responseBytes;
   if (requiresTruncation) {
     result.completeness.coverage = 'bounded-partial';
     result.completeness.allAvailablePagesRead = false;
@@ -194,7 +196,10 @@ function enforceResponseBudget(result) {
     result.completeness.omitted.payloadTruncatedWorkLinks = 0;
     addWarning(result.completeness.limitations, 'response-size-limit-reached');
   }
-  while (Buffer.byteLength(JSON.stringify(result), 'utf8') > EXPORT_LIMITS.responseBytes) {
+  while (
+    Buffer.byteLength(JSON.stringify({ ok: true, data: result }), 'utf8') >
+    EXPORT_LIMITS.responseBytes
+  ) {
     if (result.auditHistory.records.length > 0) {
       result.auditHistory.records.pop();
     } else if (result.workLinks.records.length > 0) {
