@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "data": {
+    "schemaVersion": "impactledger.decision-export.v2",
+    "exportId": "export_6ef51ef4d06562e6aa3402a84ea3f218",
+    "generatedAt": "2026-11-15T00:00:00.000Z",
+    "scope": {
+      "type": "single-decision",
+      "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "requestedByAccountId": "owner",
+      "authorization": "owner-or-creator",
+      "excludedCategories": [
+        "mutation-receipts",
+        "request-fingerprints",
+        "reservation-internals",
+        "jira-relationship-evidence",
+        "installation-wide-data"
+      ]
+    },
+    "decision": {
+      "classification": "customer-authored-and-lifecycle",
+      "id": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Fixture",
+      "description": "Description",
+      "rationale": "Rationale",
+      "status": "draft",
+      "ownerAccountId": "owner",
+      "createdByAccountId": "owner",
+      "version": 1,
+      "createdAt": "2026-11-15T00:00:00.000Z",
+      "updatedAt": "2026-11-15T00:00:00.000Z"
+    },
+    "deletionReview": {
+      "classification": "historical-operational-evidence",
+      "state": "none",
+      "physicalErasurePerformed": false
+    },
+    "auditHistory": {
+      "classification": "historical-operational-evidence",
+      "order": "occurredAt-descending-then-id",
+      "records": []
+    },
+    "workLinks": {
+      "classification": "stored-explicit-associations-with-live-jira-hydration",
+      "order": "updatedAt-descending-then-id",
+      "records": []
+    },
+    "completeness": {
+      "complete": false,
+      "coverage": "all-pages-read",
+      "snapshotConsistency": "best-effort-non-transactional",
+      "allAvailablePagesRead": true,
+      "decisionVersionAtStart": 1,
+      "decisionVersionAtEnd": 1,
+      "pagesRead": {
+        "auditEvents": 1,
+        "activeWorkLinks": 1,
+        "removedWorkLinks": 1
+      },
+      "returned": {
+        "auditEvents": 0,
+        "workLinks": 0
+      },
+      "omitted": {
+        "unavailableWorkLinks": 0,
+        "providerUnavailableWorkLinks": 0,
+        "internalMutationRecords": "all"
+      },
+      "limits": {
+        "auditPageSize": 50,
+        "auditPages": 5,
+        "workLinkPageSize": 10,
+        "workLinkPagesPerStatus": 3,
+        "jiraConcurrency": 3,
+        "responseBytes": 524288
+      },
+      "limitations": ["non-transactional-eventually-consistent-pagination"]
+    },
+    "warnings": [
+      "This is a decision-scoped export, not an organization-wide data export.",
+      "Downloaded copies are outside Forge access controls and must be protected by the recipient.",
+      "A deletion-review request does not perform physical erasure.",
+      "Jira-derived fields reflect only what the requesting user could access at generation time."
+    ]
+  }
+}

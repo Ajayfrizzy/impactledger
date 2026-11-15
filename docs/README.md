@@ -19,6 +19,8 @@
 - [M2.1 staging activation readiness](reports/M2.1-staging-activation-readiness.md)
 - [M2.3B.11 visibility-scoped evidence implementation](reports/M2.3B.11-implementation-report.md)
 
+- [M2.3B.16A failure resilience inventory and fault fixtures](reports/M2.3B.16A-implementation-report.md)
+
 ## Product foundation
 
 - [M1 architecture specification](architecture/M1-product-foundation.md)

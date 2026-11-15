@@ -1,0 +1,10 @@
+{
+  "canEditDecision": false,
+  "allowedTransitions": [],
+  "canExportDecision": false,
+  "canCreateWorkLink": false,
+  "canRemoveWorkLink": false,
+  "canReactivateWorkLink": false,
+  "canRequestDeletionReview": false,
+  "canCancelDeletionReview": false
+}
