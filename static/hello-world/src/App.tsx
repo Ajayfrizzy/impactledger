@@ -21,7 +21,7 @@ type ListState =
 
 type DetailState =
   | { state: 'closed' }
-  | { state: 'loading' }
+  | { state: 'loading'; decisionId: string }
   | { state: 'error'; message: string }
   | { state: 'ready'; detail: DecisionDetail };
 
@@ -183,7 +183,9 @@ function DecisionForm({
 function DecisionList({
   decisions,
   onSelect,
+  loadingId,
 }: {
+  loadingId?: string;
   decisions: Decision[];
   onSelect: (id: string) => void;
 }) {
@@ -204,6 +206,7 @@ function DecisionList({
             <button
               className="button button--link"
               type="button"
+              disabled={loadingId === decision.id}
               onClick={() => onSelect(decision.id)}
             >
               View details
@@ -279,7 +282,7 @@ export default function App() {
 
   async function openDetail(id: string) {
     const request = ++detailRequest.current;
-    setDetailState({ state: 'loading' });
+    setDetailState({ state: 'loading', decisionId: id });
     setShowEdit(false);
     setMutationError(undefined);
     try {
@@ -410,7 +413,7 @@ export default function App() {
 
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void loadDecisions(filters);
+    if (listState.state !== 'loading') void loadDecisions(filters);
   }
 
   return (
@@ -513,7 +516,11 @@ export default function App() {
               />
               Owned by me
             </label>
-            <button className="button button--secondary" type="submit">
+            <button
+              className="button button--secondary"
+              type="submit"
+              disabled={listState.state === 'loading'}
+            >
               Apply filters
             </button>
           </form>
@@ -558,6 +565,7 @@ export default function App() {
             <>
               <DecisionList
                 decisions={listState.decisions}
+                loadingId={detailState.state === 'loading' ? detailState.decisionId : undefined}
                 onSelect={(id) => void openDetail(id)}
               />
               {listState.nextCursor && (

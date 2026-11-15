@@ -20,21 +20,25 @@ function safeFilenameId(value: string) {
 
 function downloadJsonExport(value: DecisionDataExport) {
   const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });
+  const anchor = document.createElement('a');
   const url = URL.createObjectURL(blob);
   try {
-    const anchor = document.createElement('a');
     anchor.href = url;
     anchor.download = `impactledger-${safeFilenameId(value.scope.decisionId)}.json`;
     anchor.style.display = 'none';
     document.body.append(anchor);
     anchor.click();
-    anchor.remove();
   } finally {
+    anchor.remove();
     URL.revokeObjectURL(url);
   }
 }
 
 export function DecisionExport({ decisionId }: { decisionId: string }) {
+  return <SelectedDecisionExport key={decisionId} decisionId={decisionId} />;
+}
+
+function SelectedDecisionExport({ decisionId }: { decisionId: string }) {
   const [state, setState] = useState<ExportState>({ state: 'idle' });
   const requestSequence = useRef(0);
 
