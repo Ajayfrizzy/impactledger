@@ -28,10 +28,12 @@
 - [M1.6 cross-team impact intelligence](architecture/M1.6-cross-team-impact-intelligence.md)
 - [M1.8 data lifecycle architecture](architecture/M1.8-data-lifecycle.md)
 - [M1.9 decision data export architecture](architecture/M1.9-data-export.md)
+- [M2.3B.16 failure resilience architecture](architecture/M2.3B.16-failure-resilience.md)
 - [M1 scoped implementation plan](plans/M1-implementation-plan.md)
 - [M1.2 integration validation plan](plans/M1.2-integration-validation-plan.md)
 - [M1.5 demo scenario](plans/M1.5-demo-scenario.md)
 - [M1.6 impact demo scenario](plans/M1.6-impact-demo-scenario.md)
+- [M2.3B.16 implementation plan](plans/M2.3B.16-implementation-plan.md)
 - [M1.7 release process](releases/M1.7-release-process.md)
 - [M1.7 staging validation matrix](releases/M1.7-staging-validation-matrix.md)
 - [M2.0 staging release candidate](releases/M2.0-release-candidate.md)
@@ -43,6 +45,7 @@
 - [M1.8 data handling and privacy drafts](marketplace/M1.8-data-handling-and-privacy.md)
 - [M1.9 customer data portability draft](marketplace/M1.9-customer-data-portability.md)
 - [M1 test strategy](testing/M1-test-strategy.md)
+- [M2.3B.16 failure test matrix](testing/M2.3B.16-failure-test-matrix.md)
 
 ## Feasibility and security
 
