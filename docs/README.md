@@ -26,6 +26,7 @@
 - [M2.3B.16C storage and export resilience verification](reports/M2.3B.16C-implementation-report.md)
 
 - [M2.3B.16D frontend resilience and release verification](reports/M2.3B.16D-implementation-report.md)
+- [M2.3B.16 consolidated closure evidence](releases/M2.3B.16-closure-record.md)
 
 ## Product foundation
 
