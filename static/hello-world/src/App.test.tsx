@@ -1,8 +1,11 @@
 import { invoke } from '@forge/bridge';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
+import { RelationshipEvidence } from './work-links/RelationshipEvidence';
+import { DecisionExport } from './data-export/DecisionExport';
+import type { RelationshipEvidencePage } from './work-links/types';
 import type { DecisionDataExport } from './data-export/types';
 import type { Decision, DecisionDetail } from './decisions/types';
 import type { WorkLinkView } from './work-links/types';
@@ -126,6 +129,51 @@ const dataExport: DecisionDataExport = {
   warnings: ['Downloaded copies are outside Forge access controls.'],
 };
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason: Error) => void;
+  const promise = new Promise<T>((yes, no) => {
+    resolve = yes;
+    reject = no;
+  });
+  return { promise, resolve, reject };
+}
+function evidencePage(key = 'WEB-1', nextCursor?: string): RelationshipEvidencePage {
+  return {
+    source: workLink.workItem,
+    values: [
+      {
+        evidence: {
+          ...workLink.evidence,
+          id: `evidence-${key}`,
+          evidenceClass: 'observed-product-relationship',
+          source: 'jira-rest',
+        },
+        relationship: {
+          direction: 'outward',
+          label: 'blocks',
+          typeName: 'Blocks',
+          availability: 'available',
+          target: {
+            id: key,
+            key,
+            summary: `Review ${key}`,
+            statusName: 'Backlog',
+            projectKey: 'WEB',
+          },
+        },
+      },
+    ],
+    nextCursor,
+    coverage: {
+      processingState: 'complete',
+      visibilityCoverage: 'current-viewer',
+      globalCoverage: 'not-verifiable',
+    },
+    partial: false,
+    limitations: [],
+  };
+}
 function success<T>(data: T) {
   return { ok: true as const, data };
 }
@@ -964,5 +1012,361 @@ describe('Decision register', () => {
       'This work link changed. Reload it before trying again.',
     );
     expect(screen.getByText('Build decision work links')).toBeInTheDocument();
+  });
+  it('F1/F11: named pending register and detail reads prevent duplicates and recover after rejection', async () => {
+    const list = deferred<unknown>();
+    const detailRequest = deferred<unknown>();
+    mockedInvoke.mockImplementation((name) =>
+      name === 'listDecisions'
+        ? list.promise
+        : name === 'getDecision'
+          ? detailRequest.promise
+          : Promise.resolve(success({ values: [] })),
+    );
+    render(<App />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading decisions');
+    expect(screen.getByRole('button', { name: 'Apply filters' })).toBeDisabled();
+    await act(async () => list.resolve(success({ values: [decision] })));
+    expect(screen.getByRole('button', { name: 'Apply filters' })).toBeEnabled();
+    const select = screen.getByRole('button', { name: 'View details' });
+    fireEvent.click(select);
+    fireEvent.click(select);
+    expect(select).toBeDisabled();
+    expect(within(screen.getByLabelText('Decision details')).getByRole('status')).toHaveTextContent(
+      'Loading decision',
+    );
+    expect(mockedInvoke.mock.calls.filter(([name]) => name === 'getDecision')).toHaveLength(1);
+    await act(async () => detailRequest.reject(new Error('Detail unavailable')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Detail unavailable');
+    expect(select).toBeEnabled();
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(success(name === 'getDecision' ? detail : { values: [] })),
+    );
+    fireEvent.click(select);
+    expect(await screen.findByRole('heading', { name: 'Audit history' })).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('F1/F10: register rejection clears loading and permits explicit accessible retry', async () => {
+    const retry = deferred<unknown>();
+    mockedInvoke
+      .mockRejectedValueOnce(new Error('Register unavailable'))
+      .mockReturnValueOnce(retry.promise);
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Register unavailable');
+    const button = screen.getByRole('button', { name: 'Try again' });
+    button.focus();
+    expect(button).toHaveFocus();
+    expect(button.tagName).toBe('BUTTON');
+    expect(button).toHaveAttribute('type', 'button');
+    fireEvent.click(button);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading decisions');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await act(async () => retry.resolve(success({ values: [] })));
+    expect(screen.getByRole('heading', { name: 'No decisions yet' })).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(mockedInvoke).toHaveBeenCalledTimes(2);
+  });
+
+  it('F2/F10/F11: evidence rejection clears on explicit retry without duplicate requests', async () => {
+    const pending = deferred<unknown>();
+    mockedInvoke
+      .mockRejectedValueOnce(new Error('Evidence unavailable'))
+      .mockReturnValueOnce(pending.promise);
+    render(<RelationshipEvidence decisionId={decision.id} workLinkId={workLink.link.id} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading Jira relationship evidence');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Evidence unavailable');
+    const retry = screen.getByRole('button', { name: 'Retry evidence' });
+    retry.focus();
+    expect(retry).toHaveFocus();
+    fireEvent.click(retry);
+    fireEvent.click(retry);
+    expect(mockedInvoke).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await act(async () => pending.resolve(success(evidencePage())));
+    expect(screen.getByText(/Review WEB-1/)).toBeInTheDocument();
+    expect(screen.getByRole('note')).toHaveTextContent('available to your current account');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('F6/F9/F10/F11: pagination failure retains records and cursor for explicit deduplicated retry', async () => {
+    const pending = deferred<unknown>();
+    const retry = deferred<unknown>();
+    const first = evidencePage('WEB-1', 'cursor-one');
+    first.coverage.processingState = 'partial';
+    first.partial = true;
+    mockedInvoke
+      .mockResolvedValueOnce(success(first))
+      .mockReturnValueOnce(pending.promise)
+      .mockReturnValueOnce(retry.promise);
+    render(<RelationshipEvidence decisionId={decision.id} workLinkId={workLink.link.id} />);
+    await screen.findByText(/Review WEB-1/);
+    const more = screen.getByRole('button', { name: 'Load more relationships' });
+    more.focus();
+    fireEvent.click(more);
+    fireEvent.click(more);
+    expect(screen.getByRole('button', { name: 'Loading relationships…' })).toBeDisabled();
+    expect(mockedInvoke).toHaveBeenCalledTimes(2);
+    await act(async () => pending.reject(new Error('Next page unavailable')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Next page unavailable');
+    expect(screen.getByText(/Review WEB-1/)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('could not be fully processed');
+    const button = screen.getByRole('button', { name: 'Retry evidence' });
+    expect(button).toBeEnabled();
+    expect(button).toHaveFocus();
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(mockedInvoke).toHaveBeenCalledTimes(3);
+    expect(mockedInvoke.mock.calls[2]).toEqual([
+      'listDecisionRelationshipEvidence',
+      { decisionId: decision.id, workLinkId: workLink.link.id, cursor: 'cursor-one', limit: 10 },
+    ]);
+    const second = evidencePage('WEB-2');
+    second.values.unshift(first.values[0]);
+    await act(async () => retry.resolve(success(second)));
+    expect(screen.getAllByText(/Review WEB-1/)).toHaveLength(1);
+    expect(screen.getByText(/Review WEB-2/)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Load more relationships' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('could not be fully processed');
+  });
+
+  it('F5: evidence selection hides old data and ignores late pagination completion', async () => {
+    const old = deferred<unknown>();
+    const current = deferred<unknown>();
+    mockedInvoke
+      .mockResolvedValueOnce(success(evidencePage('OLD-1', 'next')))
+      .mockReturnValueOnce(old.promise)
+      .mockReturnValueOnce(current.promise);
+    const view = render(<RelationshipEvidence decisionId="first" workLinkId="first-link" />);
+    await screen.findByText(/Review OLD-1/);
+    fireEvent.click(screen.getByRole('button', { name: 'Load more relationships' }));
+    view.rerender(<RelationshipEvidence decisionId="second" workLinkId="second-link" />);
+    expect(screen.queryByText(/Review OLD-1/)).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading Jira relationship evidence');
+    await act(async () => current.resolve(success(evidencePage('NEW-1'))));
+    await act(async () => old.resolve(success(evidencePage('STALE-1'))));
+    expect(screen.getByText(/Review NEW-1/)).toBeInTheDocument();
+    expect(screen.queryByText(/Review STALE-1/)).not.toBeInTheDocument();
+  });
+
+  it('F4/F10/F11: export rejection recovers explicitly and pending actions do not duplicate requests', async () => {
+    const pending = deferred<unknown>();
+    const retry = deferred<unknown>();
+    mockedInvoke.mockReturnValueOnce(pending.promise).mockReturnValueOnce(retry.promise);
+    render(<DecisionExport decisionId={decision.id} />);
+    const download = screen.getByRole('button', { name: 'Download JSON' });
+    fireEvent.click(download);
+    fireEvent.click(download);
+    expect(mockedInvoke).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Preparing…' })).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('Preparing a bounded');
+    await act(async () => pending.reject(new Error('Export unavailable')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Export unavailable');
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    const again = screen.getByRole('button', { name: 'Try again' });
+    again.focus();
+    expect(again).toHaveFocus();
+    fireEvent.click(again);
+    fireEvent.click(again);
+    expect(mockedInvoke).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await act(async () => retry.resolve(success(dataExport)));
+    expect(screen.getByRole('status')).toHaveTextContent('JSON export downloaded');
+    expect(screen.getByRole('button', { name: 'Refresh export' })).toBeEnabled();
+    expect(HTMLAnchorElement.prototype.click).toHaveBeenCalledTimes(1);
+    expect(
+      mockedInvoke.mock.calls.every(
+        ([name, payload]) =>
+          name === 'exportDecisionData' &&
+          JSON.stringify(payload) === JSON.stringify({ decisionId: decision.id }),
+      ),
+    ).toBe(true);
+  });
+
+  for (const failure of ['blob', 'anchor'] as const) {
+    it(`F7/F8: ${failure} failure keeps prepared data and retry downloads without a resolver call`, async () => {
+      mockedInvoke.mockResolvedValue(success(dataExport));
+      if (failure === 'blob')
+        vi.spyOn(globalThis, 'Blob').mockImplementationOnce(() => {
+          throw new Error('Blob unavailable');
+        });
+      else
+        vi.mocked(HTMLAnchorElement.prototype.click).mockImplementationOnce(() => {
+          throw new Error('Anchor unavailable');
+        });
+      render(<DecisionExport decisionId={decision.id} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Download JSON' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent('export was prepared');
+      expect(document.querySelectorAll('a[download]')).toHaveLength(0);
+      const retry = screen.getByRole('button', { name: 'Retry download' });
+      retry.focus();
+      expect(retry).toHaveFocus();
+      fireEvent.click(retry);
+      await screen.findByText('JSON export downloaded.');
+      expect(screen.getByRole('status')).toHaveTextContent('JSON export downloaded');
+      expect(mockedInvoke).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:impactledger-export');
+      const blob = vi.mocked(URL.createObjectURL).mock.calls.at(-1)?.[0] as Blob;
+      const contents = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      expect(JSON.parse(contents)).toEqual(dataExport);
+      expect(JSON.parse(contents).schemaVersion).toBe('impactledger.decision-export.v2');
+    });
+  }
+
+  it('F5: changed export selection blocks obsolete downloads and clears prepared state', async () => {
+    const old = deferred<unknown>();
+    mockedInvoke
+      .mockReturnValueOnce(old.promise)
+      .mockResolvedValueOnce(
+        success({ ...dataExport, scope: { ...dataExport.scope, decisionId: 'second' } }),
+      );
+    const view = render(<DecisionExport decisionId="first" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Download JSON' }));
+    view.rerender(<DecisionExport decisionId="second" />);
+    expect(screen.getByRole('button', { name: 'Download JSON' })).toBeEnabled();
+    await act(async () => old.resolve(success(dataExport)));
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    expect(screen.queryByText('JSON export downloaded.')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Download JSON' }));
+    await screen.findByText('JSON export downloaded.');
+    expect(screen.getByRole('status')).toHaveTextContent('JSON export downloaded');
+    view.rerender(<DecisionExport decisionId="third" />);
+    expect(
+      screen.queryByRole('button', { name: 'Download this JSON again' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('F9: export status distinguishes bounded processing and provider-unavailable omissions', async () => {
+    mockedInvoke.mockResolvedValue(
+      success({
+        ...dataExport,
+        completeness: {
+          ...dataExport.completeness,
+          coverage: 'bounded-partial',
+          omitted: {
+            ...dataExport.completeness.omitted,
+            unavailableWorkLinks: 0,
+            providerUnavailableWorkLinks: 1,
+          },
+        },
+      }),
+    );
+    render(<DecisionExport decisionId={decision.id} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Download JSON' }));
+    await screen.findByText('JSON export downloaded.');
+    const status = screen.getByRole('status');
+    expect(status).toHaveTextContent('bounded partial');
+    expect(status).toHaveTextContent('visibility could not be verified');
+    expect(status).toHaveTextContent('best-effort, non-transactional snapshot');
+    expect(status).not.toHaveTextContent('globally complete');
+  });
+  it('F1/F11: rejected creation retains input and reenables explicit submission without automatic retries', async () => {
+    const pending = deferred<unknown>();
+    mockedInvoke.mockImplementation((name) =>
+      name === 'createDecision' ? pending.promise : Promise.resolve(success({ values: [] })),
+    );
+    render(<App />);
+    await screen.findByRole('heading', { name: 'No decisions yet' });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Create decision' })[0]);
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Retained title' } });
+    const createPanel = screen
+      .getByRole('heading', { name: 'Create a decision' })
+      .closest('section')!;
+    const save = within(createPanel).getByRole('button', { name: 'Create decision' });
+    fireEvent.click(save);
+    fireEvent.click(save);
+    expect(screen.getByRole('button', { name: 'Saving…' })).toBeDisabled();
+    expect(mockedInvoke.mock.calls.filter(([name]) => name === 'createDecision')).toHaveLength(1);
+    await act(async () => pending.reject(new Error('Save unavailable')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Save unavailable');
+    expect(screen.getByLabelText('Title')).toHaveValue('Retained title');
+    expect(within(createPanel).getByRole('button', { name: 'Create decision' })).toBeEnabled();
+    expect(mockedInvoke.mock.calls.filter(([name]) => name === 'createDecision')).toHaveLength(1);
+  });
+
+  for (const outcome of ['resolve', 'reject'] as const) {
+    it(`F5: late ${outcome} detail completion cannot replace the selected decision`, async () => {
+      const old = deferred<unknown>();
+      const second = { ...decision, id: 'second', title: 'Current selection' };
+      mockedInvoke.mockImplementation((name, payload) =>
+        name === 'listDecisions'
+          ? Promise.resolve(success({ values: [decision, second] }))
+          : name === 'getDecision'
+            ? payload?.decisionId === decision.id
+              ? old.promise
+              : Promise.resolve(success({ ...detail, decision: second }))
+            : Promise.resolve(success({ values: [] })),
+      );
+      render(<App />);
+      await screen.findByRole('heading', { name: second.title });
+      const buttons = screen.getAllByRole('button', { name: 'View details' });
+      fireEvent.click(buttons[0]);
+      fireEvent.click(buttons[1]);
+      const panel = screen.getByLabelText('Decision details');
+      await within(panel).findByRole('heading', { name: second.title });
+      await act(async () => {
+        if (outcome === 'resolve') old.resolve(success(detail));
+        else old.reject(new Error('Old detail failure'));
+      });
+      expect(within(panel).getByRole('heading', { name: second.title })).toBeInTheDocument();
+      expect(within(panel).queryByRole('alert')).not.toBeInTheDocument();
+      expect(
+        within(panel).queryByRole('heading', { name: decision.title }),
+      ).not.toBeInTheDocument();
+    });
+
+    it(`F5: late ${outcome} initial evidence completion cannot overwrite newer selection`, async () => {
+      const old = deferred<unknown>();
+      mockedInvoke
+        .mockReturnValueOnce(old.promise)
+        .mockResolvedValueOnce(success(evidencePage('CURRENT-1')));
+      const view = render(<RelationshipEvidence decisionId="first" workLinkId="first-link" />);
+      view.rerender(<RelationshipEvidence decisionId="second" workLinkId="second-link" />);
+      await screen.findByText(/Review CURRENT-1/);
+      await act(async () => {
+        if (outcome === 'resolve') old.resolve(success(evidencePage('OLD-1')));
+        else old.reject(new Error('Old evidence failure'));
+      });
+      expect(screen.getByText(/Review CURRENT-1/)).toBeInTheDocument();
+      expect(screen.queryByText(/Review OLD-1/)).not.toBeInTheDocument();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+  }
+
+  it('F9/F10: complete evidence with legacy aliases keeps its viewer limitation discoverable', async () => {
+    const page = evidencePage();
+    page.values = [];
+    mockedInvoke.mockResolvedValue(success(page));
+    render(<RelationshipEvidence decisionId={decision.id} workLinkId={workLink.link.id} />);
+    expect(
+      await screen.findByText('Jira reports no visible issue-link relationships.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('note')).toHaveTextContent(
+      'absence of a relationship does not guarantee that none exists',
+    );
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText(/globally complete/i)).not.toBeInTheDocument();
+  });
+
+  it('F10: native recovery controls preserve logical document order and focusable names', async () => {
+    mockedInvoke.mockRejectedValueOnce(new Error('Evidence unavailable'));
+    render(<RelationshipEvidence decisionId={decision.id} workLinkId={workLink.link.id} />);
+    const alert = await screen.findByRole('alert');
+    const retry = screen.getByRole('button', { name: 'Retry evidence' });
+    expect(alert).toContainElement(retry);
+    expect(retry).toHaveAttribute('type', 'button');
+    expect(retry.tabIndex).toBe(0);
+    expect(retry).not.toHaveAttribute('aria-hidden');
+    retry.focus();
+    expect(document.activeElement).toBe(retry);
   });
 });

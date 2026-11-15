@@ -1,5 +1,5 @@
 import { invoke } from '@forge/bridge';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ImpactAssessmentPanel } from './ImpactAssessmentPanel';
@@ -211,5 +211,86 @@ describe('Impact assessment panel', () => {
     resolveFirst?.({ ok: true, data: assessment('decision_one', 'STALE-1') });
     await waitFor(() => expect(screen.queryByText('Review STALE-1')).not.toBeInTheDocument());
     expect(screen.getByText('Review DATA-88')).toBeInTheDocument();
+  });
+  it('F3/F10/F11: pending assessment blocks duplicates and explicit rejection recovery clears stale results', async () => {
+    let reject!: (error: Error) => void;
+    const pending = new Promise((_yes, no) => {
+      reject = no;
+    });
+    mockedInvoke
+      .mockReturnValueOnce(pending)
+      .mockResolvedValueOnce({ ok: true, data: assessment('decision_one') })
+      .mockRejectedValueOnce(new Error('Refresh unavailable'));
+    render(<ImpactAssessmentPanel decisionId="decision_one" />);
+    const generate = screen.getByRole('button', { name: 'Generate assessment' });
+    generate.focus();
+    fireEvent.click(generate);
+    fireEvent.click(generate);
+    expect(screen.getByRole('status')).toHaveTextContent('Generating a bounded');
+    expect(screen.getByRole('button', { name: 'Assessing…' })).toBeDisabled();
+    expect(mockedInvoke).toHaveBeenCalledTimes(1);
+    await act(async () => reject(new Error('Assessment unavailable')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Assessment unavailable');
+    const retry = screen.getByRole('button', { name: 'Retry assessment' });
+    retry.focus();
+    expect(retry).toHaveFocus();
+    expect(retry.tagName).toBe('BUTTON');
+    expect(retry).toHaveAttribute('type', 'button');
+    fireEvent.click(retry);
+    expect(await screen.findByText('Review WEB-204')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Refresh assessment' })).toBeEnabled();
+    const notes = screen.getAllByRole('note');
+    expect(notes[0]).toHaveTextContent('available to your current account');
+    expect(notes[1]).toHaveTextContent('do not establish');
+    expect(screen.getByRole('status')).toHaveTextContent('Partial assessment');
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh assessment' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Refresh unavailable');
+    expect(screen.queryByText('Review WEB-204')).not.toBeInTheDocument();
+    expect(mockedInvoke).toHaveBeenCalledTimes(3);
+  });
+
+  it('F5/F9: stale rejected assessment cannot overwrite a new viewer-scoped complete result', async () => {
+    let rejectOld!: (error: Error) => void;
+    mockedInvoke.mockReturnValueOnce(
+      new Promise((_resolve, reject) => {
+        rejectOld = reject;
+      }),
+    );
+    const view = render(<ImpactAssessmentPanel decisionId="old" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Generate assessment' }));
+    view.rerender(<ImpactAssessmentPanel decisionId="new" />);
+    const complete = assessment('new', 'NEW-1');
+    complete.completeness.processingState = 'complete';
+    complete.completeness.state = 'complete';
+    complete.completeness.limitations = [complete.completeness.limitations[0]];
+    mockedInvoke.mockResolvedValueOnce({ ok: true, data: complete });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate assessment' }));
+    await screen.findByText('Review NEW-1');
+    await act(async () => rejectOld(new Error('Old failure')));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByText('Review NEW-1')).toBeInTheDocument();
+    expect(screen.getAllByRole('note')[0]).toHaveTextContent(
+      'absence of a relationship does not guarantee that none exists',
+    );
+  });
+
+  it('F3/F11: successful gated assessment permits one request then reenables refresh', async () => {
+    let resolve!: (value: unknown) => void;
+    mockedInvoke.mockReturnValueOnce(
+      new Promise((yes) => {
+        resolve = yes;
+      }),
+    );
+    render(<ImpactAssessmentPanel decisionId="decision_one" />);
+    const generate = screen.getByRole('button', { name: 'Generate assessment' });
+    fireEvent.click(generate);
+    fireEvent.click(generate);
+    expect(mockedInvoke).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Assessing…' })).toBeDisabled();
+    await act(async () => resolve({ ok: true, data: assessment('decision_one') }));
+    expect(screen.getByRole('button', { name: 'Refresh assessment' })).toBeEnabled();
+    expect(screen.queryByText('Generating a bounded impact assessment…')).not.toBeInTheDocument();
   });
 });

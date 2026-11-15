@@ -19,6 +19,15 @@
 - [M2.1 staging activation readiness](reports/M2.1-staging-activation-readiness.md)
 - [M2.3B.11 visibility-scoped evidence implementation](reports/M2.3B.11-implementation-report.md)
 
+- [M2.3B.16A failure resilience inventory and fault fixtures](reports/M2.3B.16A-implementation-report.md)
+
+- [M2.3B.16B Jira and impact resilience verification](reports/M2.3B.16B-implementation-report.md)
+
+- [M2.3B.16C storage and export resilience verification](reports/M2.3B.16C-implementation-report.md)
+
+- [M2.3B.16D frontend resilience and release verification](reports/M2.3B.16D-implementation-report.md)
+- [M2.3B.16 consolidated closure evidence](releases/M2.3B.16-closure-record.md)
+
 ## Product foundation
 
 - [M1 architecture specification](architecture/M1-product-foundation.md)
