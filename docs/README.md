@@ -23,6 +23,8 @@
 
 - [M2.3B.16B Jira and impact resilience verification](reports/M2.3B.16B-implementation-report.md)
 
+- [M2.3B.16C storage and export resilience verification](reports/M2.3B.16C-implementation-report.md)
+
 ## Product foundation
 
 - [M1 architecture specification](architecture/M1-product-foundation.md)
