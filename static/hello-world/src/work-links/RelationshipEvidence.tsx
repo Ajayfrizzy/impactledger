@@ -11,6 +11,7 @@ type EvidenceState =
       values: ObservedRelationshipView[];
       nextCursor?: string;
       coverage: EvidenceCoverage;
+      pageError?: string;
     };
 
 function messageFrom(error: unknown) {
@@ -18,6 +19,23 @@ function messageFrom(error: unknown) {
 }
 
 export function RelationshipEvidence({
+  decisionId,
+  workLinkId,
+}: {
+  decisionId: string;
+  workLinkId: string;
+}) {
+  // Scope pending requests and retained pages to one decision/link selection.
+  return (
+    <SelectedRelationshipEvidence
+      key={`${decisionId}:${workLinkId}`}
+      decisionId={decisionId}
+      workLinkId={workLinkId}
+    />
+  );
+}
+
+function SelectedRelationshipEvidence({
   decisionId,
   workLinkId,
 }: {
@@ -32,14 +50,25 @@ export function RelationshipEvidence({
     async (cursor?: string) => {
       const request = ++requestSequence.current;
       if (!cursor) setState({ state: 'loading' });
-      else setLoadingMore(true);
+      else {
+        setLoadingMore(true);
+        setState((current) =>
+          current.state === 'ready' ? { ...current, pageError: undefined } : current,
+        );
+      }
       try {
         const page = await workLinkApi.listEvidence(decisionId, workLinkId, cursor);
         if (request !== requestSequence.current) return;
         setState((current) => ({
           state: 'ready',
           values:
-            cursor && current.state === 'ready' ? [...current.values, ...page.values] : page.values,
+            cursor && current.state === 'ready'
+              ? [
+                  ...new Map(
+                    [...current.values, ...page.values].map((value) => [value.evidence.id, value]),
+                  ).values(),
+                ]
+              : page.values,
           nextCursor: page.nextCursor,
           coverage: {
             ...page.coverage,
@@ -52,7 +81,11 @@ export function RelationshipEvidence({
         }));
       } catch (error) {
         if (request === requestSequence.current) {
-          setState({ state: 'error', message: messageFrom(error) });
+          setState((current) =>
+            cursor && current.state === 'ready'
+              ? { ...current, pageError: messageFrom(error) }
+              : { state: 'error', message: messageFrom(error) },
+          );
         }
       } finally {
         if (request === requestSequence.current) setLoadingMore(false);
@@ -83,6 +116,7 @@ export function RelationshipEvidence({
       });
     return () => {
       active = false;
+      requestSequence.current += 1;
     };
   }, [decisionId, workLinkId]);
 
@@ -144,6 +178,7 @@ export function RelationshipEvidence({
           ))}
         </ul>
       )}
+      {state.pageError && <p role="alert">{state.pageError}</p>}
       {state.nextCursor && (
         <button
           className="button button--secondary"
@@ -151,7 +186,11 @@ export function RelationshipEvidence({
           disabled={loadingMore}
           onClick={() => void load(state.nextCursor)}
         >
-          {loadingMore ? 'Loading relationships…' : 'Load more relationships'}
+          {loadingMore
+            ? 'Loading relationships…'
+            : state.pageError
+              ? 'Retry evidence'
+              : 'Load more relationships'}
         </button>
       )}
     </div>

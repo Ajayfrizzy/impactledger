@@ -25,6 +25,8 @@
 
 - [M2.3B.16C storage and export resilience verification](reports/M2.3B.16C-implementation-report.md)
 
+- [M2.3B.16D frontend resilience and release verification](reports/M2.3B.16D-implementation-report.md)
+
 ## Product foundation
 
 - [M1 architecture specification](architecture/M1-product-foundation.md)
