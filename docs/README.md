@@ -30,6 +30,11 @@
 
 ## Product foundation
 
+- [M2.4 decision follow-through architecture and decision register](architecture/M2.4-decision-follow-through.md)
+- [M2.4 authorization and data lifecycle](security/M2.4-authorization-and-data-lifecycle.md)
+- [M2.4 deterministic test matrix](testing/M2.4-test-matrix.md)
+- [M2.4 implementation plan](plans/M2.4-implementation-plan.md)
+
 - [M1 architecture specification](architecture/M1-product-foundation.md)
 - [M1.2 decision intelligence architecture](architecture/M1.2-decision-intelligence-architecture.md)
 - [M1.3 decision work links architecture](architecture/M1.3-decision-work-links.md)
