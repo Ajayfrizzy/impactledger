@@ -97,6 +97,9 @@ for (const index of expectedIndexes) {
 }
 
 const expectedResolvers = [
+  'updateDecisionCommitment',
+  'actOnDecisionCommitment',
+  'manageCommitmentParticipation',
   'createDecisionCommitment',
   'listDecisionCommitments',
   'listMyCommitments',
