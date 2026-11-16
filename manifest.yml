@@ -166,3 +166,180 @@ app:
               - status
             range:
               - updatedAt
+      - name: impactledger-commitment
+        attributes:
+          decisionId:
+            type: string
+          title:
+            type: string
+          description:
+            type: string
+          assigneeAccountId:
+            type: string
+          createdByAccountId:
+            type: string
+          reviewerAccountId:
+            type: string
+          status:
+            type: string
+          cancellationDisposition:
+            type: string
+          dueDate:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          completionNote:
+            type: string
+          evidenceWorkLinkId:
+            type: string
+          submittedByAccountId:
+            type: string
+          submittedAt:
+            type: string
+          reviewedByAccountId:
+            type: string
+          reviewedAt:
+            type: string
+          lastReason:
+            type: string
+          version:
+            type: integer
+          assigneeConsentCycle:
+            type: integer
+          reviewerConsentCycle:
+            type: integer
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+        indexes:
+          - name: by-decision-updated
+            partition:
+              - decisionId
+            range:
+              - updatedAt
+          - name: by-decision-status-updated
+            partition:
+              - decisionId
+              - status
+            range:
+              - updatedAt
+          - name: by-assignee-updated
+            partition:
+              - assigneeAccountId
+            range:
+              - updatedAt
+      - name: impactledger-commitment-audit
+        attributes:
+          decisionId:
+            type: string
+          commitmentId:
+            type: string
+          action:
+            type: string
+          actorAccountId:
+            type: string
+          occurredAt:
+            type: string
+          commitmentVersion:
+            type: integer
+          parentDecisionVersion:
+            type: integer
+          changes:
+            type: any
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+        indexes:
+          - name: by-decision-time
+            partition:
+              - decisionId
+            range:
+              - occurredAt
+          - name: by-commitment-time
+            partition:
+              - commitmentId
+            range:
+              - occurredAt
+      - name: impactledger-commitment-mutation
+        attributes:
+          decisionId:
+            type: string
+          commitmentId:
+            type: string
+          actorAccountId:
+            type: string
+          operation:
+            type: string
+          fingerprint:
+            type: string
+          state:
+            type: string
+          createdAt:
+            type: string
+          completedAt:
+            type: string
+          expectedVersion:
+            type: integer
+          parentDecisionVersion:
+            type: integer
+          resultCommitment:
+            type: any
+          resultParticipation:
+            type: any
+          creationToken:
+            type: string
+        indexes:
+          - name: by-decision-state-created
+            partition:
+              - decisionId
+              - state
+            range:
+              - createdAt
+      - name: impactledger-commitment-participant
+        attributes:
+          decisionId:
+            type: string
+          commitmentId:
+            type: string
+          accountId:
+            type: string
+          role:
+            type: string
+          state:
+            type: string
+          confirmedByAccountId:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          version:
+            type: integer
+          consentCycle:
+            type: integer
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+        indexes:
+          - name: by-commitment-updated
+            partition:
+              - commitmentId
+            range:
+              - updatedAt

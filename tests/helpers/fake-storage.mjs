@@ -7,6 +7,10 @@ import {
 import { faultPlan } from './fault-plan.mjs';
 
 const INDEX_FIELDS = {
+  'by-decision-updated': 'decisionId',
+  'by-assignee-updated': 'assigneeAccountId',
+  'by-commitment-time': 'commitmentId',
+  'by-commitment-updated': 'commitmentId',
   'by-status-updated': 'status',
   'by-project-updated': 'projectKey',
   'by-owner-updated': 'ownerAccountId',
@@ -95,17 +99,11 @@ export class FakeStorage {
                   fields.every((field, index) => value[field] === state.options.partition[index]),
                 );
               }
-              for (const condition of state.filters?.filters?.() ?? []) {
-                entries = entries.filter(
-                  ([, value]) => value[condition.property] === condition.values[0],
-                );
-              }
-              const sortField =
-                state.index === 'by-decision-time'
-                  ? 'occurredAt'
-                  : state.index === 'by-decision-state-created'
-                    ? 'createdAt'
-                    : 'updatedAt';
+              const sortField = ['by-decision-time', 'by-commitment-time'].includes(state.index)
+                ? 'occurredAt'
+                : state.index === 'by-decision-state-created'
+                  ? 'createdAt'
+                  : 'updatedAt';
               entries.sort((left, right) => {
                 const compared = String(left[1][sortField]).localeCompare(
                   String(right[1][sortField]),
@@ -115,8 +113,14 @@ export class FakeStorage {
               const offset = state.cursor?.startsWith('cursor_')
                 ? Number(state.cursor.slice('cursor_'.length))
                 : 0;
-              const page = entries.slice(offset, offset + state.limit);
-              const nextOffset = offset + page.length;
+              // Forge in-memory filters run after the page bound, so empty pages can continue.
+              const rawPage = entries.slice(offset, offset + state.limit);
+              const nextOffset = offset + rawPage.length;
+              const page = rawPage.filter(([, value]) =>
+                (state.filters?.filters?.() ?? []).every(
+                  (condition) => value[condition.property] === condition.values[0],
+                ),
+              );
               return {
                 results: page.map(([key, value]) => ({ key, value: structuredClone(value) })),
                 nextCursor: nextOffset < entries.length ? `cursor_${nextOffset}` : undefined,
@@ -161,6 +165,8 @@ export class FakeStorage {
           this.failTransaction = false;
           throw new Error('transaction failed');
         }
+        if (new Set(operations.map((operation) => operation.key)).size !== operations.length)
+          throw new Error('duplicate transaction key');
         for (const operation of operations) {
           if (!operation.checkOnly) this.validateEntityValue(operation.value);
         }

@@ -1,3 +1,5 @@
+import { ForgeCommitmentRepository } from './commitments/forge-repository.mjs';
+import { createCommitmentService } from './commitments/service.mjs';
 import Resolver from '@forge/resolver';
 import { ForgeDecisionRepository } from './decisions/forge-repository.mjs';
 import { JiraProjectAuthorizer } from './decisions/project-authorizer.mjs';
@@ -57,5 +59,25 @@ resolver.define('generateDecisionImpactAssessment', (request) =>
   impactAssessmentService.generateImpactAssessment(request),
 );
 resolver.define('exportDecisionData', (request) => decisionExportService.exportDecision(request));
+
+// Only the functioning M2.4B foundation boundaries are registered; no lifecycle placeholders.
+const commitmentService = createCommitmentService({
+  repository: new ForgeCommitmentRepository(),
+  decisions: repository,
+});
+resolver.define('createDecisionCommitment', (request) =>
+  commitmentService.createDecisionCommitment(request),
+);
+resolver.define('listDecisionCommitments', (request) =>
+  commitmentService.listDecisionCommitments(request),
+);
+resolver.define('listMyCommitments', (request) => commitmentService.listMyCommitments(request));
+resolver.define('getDecisionCommitment', (request) =>
+  commitmentService.getDecisionCommitment(request),
+);
+resolver.define('listCommitmentAudit', (request) => commitmentService.listCommitmentAudit(request));
+resolver.define('listCommitmentParticipants', (request) =>
+  commitmentService.listCommitmentParticipants(request),
+);
 
 export const handler = resolver.getDefinitions();
