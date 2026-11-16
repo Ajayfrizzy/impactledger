@@ -16,6 +16,9 @@ const [manifest, repository, resolver, rootPackageText, frontendPackageText, bui
     read('static/hello-world/package.json'),
     read('static/hello-world/build/index.html'),
   ]);
+const commitmentRepository = await read('src/commitments/forge-repository.mjs');
+const commitmentSchema = await read('src/commitments/schema.mjs');
+const persistenceSources = repository + commitmentRepository + commitmentSchema;
 const rootPackage = JSON.parse(rootPackageText);
 const frontendPackage = JSON.parse(frontendPackageText);
 
@@ -52,6 +55,10 @@ assert.deepEqual(scopes, ['read:jira-work', 'storage:app']);
 
 const expectedEntities = [
   'impactledger-audit-event',
+  'impactledger-commitment',
+  'impactledger-commitment-audit',
+  'impactledger-commitment-mutation',
+  'impactledger-commitment-participant',
   'impactledger-decision',
   'impactledger-mutation',
   'impactledger-work-link',
@@ -62,6 +69,13 @@ const manifestEntities = [...manifest.matchAll(/^\s{6}- name: (impactledger-[a-z
 assert.deepEqual(manifestEntities, expectedEntities);
 
 const expectedIndexes = [
+  'by-assignee-updated',
+  'by-commitment-time',
+  'by-commitment-updated',
+  'by-decision-state-created',
+  'by-decision-status-updated',
+  'by-decision-time',
+  'by-decision-updated',
   'by-decision-state-created',
   'by-decision-status-updated',
   'by-decision-time',
@@ -73,16 +87,22 @@ const expectedIndexes = [
 const manifestIndexes = [...manifest.matchAll(/^\s{10}- name: (by-[a-z-]+)$/gm)]
   .map(([, index]) => index)
   .sort();
-assert.deepEqual(manifestIndexes, expectedIndexes);
+assert.deepEqual(manifestIndexes, expectedIndexes.sort());
 
 for (const entity of expectedEntities) {
-  assert.ok(repository.includes(`'${entity}'`), `Repository is missing entity ${entity}.`);
+  assert.ok(persistenceSources.includes(`'${entity}'`), `Repository is missing entity ${entity}.`);
 }
 for (const index of expectedIndexes) {
-  assert.ok(repository.includes(`'${index}'`), `Repository is missing index ${index}.`);
+  assert.ok(persistenceSources.includes(`'${index}'`), `Repository is missing index ${index}.`);
 }
 
 const expectedResolvers = [
+  'createDecisionCommitment',
+  'listDecisionCommitments',
+  'listMyCommitments',
+  'getDecisionCommitment',
+  'listCommitmentAudit',
+  'listCommitmentParticipants',
   'cancelDecisionDeletion',
   'createDecision',
   'createDecisionWorkLink',
@@ -103,7 +123,7 @@ const expectedResolvers = [
 const resolverNames = [...resolver.matchAll(/resolver\.define\('([^']+)'/g)]
   .map(([, name]) => name)
   .sort();
-assert.deepEqual(resolverNames, expectedResolvers);
+assert.deepEqual(resolverNames, expectedResolvers.sort());
 
 const assetReferences = [...buildHtml.matchAll(/(?:src|href)="([^"]+)"/g)].map(
   ([, reference]) => reference,
