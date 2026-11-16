@@ -397,7 +397,7 @@ test('M24-01: blank optional description is omitted and normalized UUID/title re
   assert.equal((await h.service.createDecisionCommitment(h.request())).data.duplicate, true);
 });
 
-test('M24-44: exactly six functioning B resolver additions, no C/D/E registrations', async () => {
+test('M24-44: six B resolver contracts preserved alongside exactly three reviewed C commands', async () => {
   const source = await readFile(new URL('../src/index.js', import.meta.url), 'utf8');
   const expected = JSON.parse(
     await readFile(new URL('./fixtures/m2.3b.16-contract.json', import.meta.url), 'utf8'),
@@ -411,7 +411,16 @@ test('M24-44: exactly six functioning B resolver additions, no C/D/E registratio
     'listCommitmentAudit',
     'listCommitmentParticipants',
   ];
-  assert.deepEqual(names.sort(), [...expected, ...additions].sort());
+  assert.deepEqual(
+    names.sort(),
+    [
+      ...expected,
+      ...additions,
+      'updateDecisionCommitment',
+      'actOnDecisionCommitment',
+      'manageCommitmentParticipation',
+    ].sort(),
+  );
 });
 
 for (const entity of [COMMITMENT_ENTITY, PARTICIPANT_ENTITY, AUDIT_ENTITY, MUTATION_ENTITY]) {

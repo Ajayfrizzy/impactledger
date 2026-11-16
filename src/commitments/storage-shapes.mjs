@@ -56,8 +56,14 @@ export function validReceipt(value) {
     'parentDecisionVersion',
     'creationToken',
   ];
-  if (value.state === 'completed')
-    fields.push('completedAt', 'resultCommitment', 'resultParticipation');
+  const lifecycle = ['commitment.update', 'commitment.act', 'commitment.participation'].includes(
+    value.operation,
+  );
+  if (lifecycle) fields.push('expectedVersion', 'resultParticipation');
+  if (value.state === 'completed') {
+    fields.push('completedAt', 'resultCommitment');
+    if (!lifecycle) fields.push('resultParticipation');
+  }
   if (
     !['reserved', 'completed'].includes(value.state) ||
     Object.keys(value).length !== fields.length ||
@@ -65,35 +71,68 @@ export function validReceipt(value) {
   )
     return false;
   if (Buffer.byteLength(JSON.stringify(value), 'utf8') > BUDGETS.receipt) return false;
+  if (lifecycle) {
+    const snapshot = value.resultParticipation;
+    if (!object(snapshot)) return false;
+    const previous = snapshot.expectedPreviousParticipant;
+    if (
+      previous !== undefined &&
+      (!object(previous) ||
+        Object.keys(previous).length !== 3 ||
+        !/^commitmentparticipant_[a-f0-9]{32}$/.test(previous.id) ||
+        !valid(() => {
+          positiveVersion(previous.version);
+          positiveVersion(previous.consentCycle);
+        }))
+    )
+      return false;
+    const expectedKeys =
+      value.state === 'completed' && value.operation === 'commitment.participation'
+        ? ['participation', 'participantEffects']
+        : [];
+    if (previous !== undefined) expectedKeys.push('expectedPreviousParticipant');
+    if (
+      Object.keys(snapshot).length !== expectedKeys.length ||
+      !expectedKeys.every((key) => Object.hasOwn(snapshot, key))
+    )
+      return false;
+  }
   if (value.state === 'completed') {
     const result = value.resultCommitment;
-    const participant = value.resultParticipation;
     if (
       !object(result) ||
-      !object(participant) ||
-      [...Object.keys(result), ...Object.keys(participant)].some((key) =>
-        key.startsWith('creation'),
-      )
-    )
-      return false;
-    if (
+      Object.keys(result).some((key) => key.startsWith('creation')) ||
       !committed({ ...result, ...creationMarkers(value, 'committed') }, 'commitment') ||
-      !committed({ ...participant, ...creationMarkers(value, 'committed') }, 'participant')
-    )
-      return false;
-    if (
       result.id !== value.commitmentId ||
-      result.decisionId !== value.decisionId ||
-      participant.commitmentId !== value.commitmentId ||
-      participant.decisionId !== value.decisionId
+      result.decisionId !== value.decisionId
     )
       return false;
+    if (!lifecycle || value.operation === 'commitment.participation') {
+      const snapshot = value.resultParticipation;
+      const participant = lifecycle ? snapshot?.participation : snapshot;
+      if (
+        !object(participant) ||
+        Object.keys(participant).some((key) => key.startsWith('creation')) ||
+        !committed({ ...participant, ...creationMarkers(value, 'committed') }, 'participant') ||
+        participant.commitmentId !== value.commitmentId ||
+        participant.decisionId !== value.decisionId
+      )
+        return false;
+      if (
+        lifecycle &&
+        (!object(snapshot) ||
+          Object.keys(snapshot).length !== (snapshot.expectedPreviousParticipant ? 3 : 2) ||
+          !Object.hasOwn(snapshot, 'participantEffects') ||
+          !validChanges({ participantEffects: snapshot.participantEffects }))
+      )
+        return false;
+    }
   }
   return (
     receiptId(value.id) &&
     hex(value.creationToken) &&
     hex(value.fingerprint) &&
-    value.operation === 'commitment.create' &&
+    (value.operation === 'commitment.create' || lifecycle) &&
     timestamp(value.createdAt) &&
     (value.state !== 'completed' || timestamp(value.completedAt)) &&
     valid(() => {
@@ -101,6 +140,7 @@ export function validReceipt(value) {
       commitmentId(value.commitmentId);
       accountId(value.actorAccountId);
       positiveVersion(value.parentDecisionVersion);
+      if (lifecycle) positiveVersion(value.expectedVersion);
     })
   );
 }

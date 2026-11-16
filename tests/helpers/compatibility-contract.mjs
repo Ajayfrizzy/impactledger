@@ -71,6 +71,9 @@ export async function contractDeclarations() {
       .filter(
         (name) =>
           ![
+            'updateDecisionCommitment',
+            'actOnDecisionCommitment',
+            'manageCommitmentParticipation',
             'createDecisionCommitment',
             'listDecisionCommitments',
             'listMyCommitments',

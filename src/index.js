@@ -1,3 +1,5 @@
+import { ForgeCommitmentLifecycleRepository } from './commitments/lifecycle-repository.mjs';
+import { createCommitmentLifecycleService } from './commitments/lifecycle-service.mjs';
 import { ForgeCommitmentRepository } from './commitments/forge-repository.mjs';
 import { createCommitmentService } from './commitments/service.mjs';
 import Resolver from '@forge/resolver';
@@ -78,6 +80,21 @@ resolver.define('getDecisionCommitment', (request) =>
 resolver.define('listCommitmentAudit', (request) => commitmentService.listCommitmentAudit(request));
 resolver.define('listCommitmentParticipants', (request) =>
   commitmentService.listCommitmentParticipants(request),
+);
+
+// M2.4C registers only implemented lifecycle commands; B query contracts remain unchanged.
+const commitmentLifecycleService = createCommitmentLifecycleService({
+  repository: new ForgeCommitmentLifecycleRepository(),
+  decisions: repository,
+});
+resolver.define('updateDecisionCommitment', (request) =>
+  commitmentLifecycleService.updateDecisionCommitment(request),
+);
+resolver.define('actOnDecisionCommitment', (request) =>
+  commitmentLifecycleService.actOnDecisionCommitment(request),
+);
+resolver.define('manageCommitmentParticipation', (request) =>
+  commitmentLifecycleService.manageCommitmentParticipation(request),
 );
 
 export const handler = resolver.getDefinitions();
