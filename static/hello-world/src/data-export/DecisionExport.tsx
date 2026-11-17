@@ -1,3 +1,4 @@
+import { PortabilityDisclosure } from '../commitments/PortabilityDisclosure';
 import { useEffect, useRef, useState } from 'react';
 
 import { exportDecisionData } from './api';
@@ -98,6 +99,7 @@ function SelectedDecisionExport({ decisionId }: { decisionId: string }) {
         </button>
       </div>
 
+      <PortabilityDisclosure />
       <ul className="export-scope-list">
         <li>Stored decision content and lifecycle metadata</li>
         <li>Bounded audit history</li>

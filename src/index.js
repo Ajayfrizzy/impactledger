@@ -1,3 +1,5 @@
+import { createCommitmentObservationService } from './commitments/observation-service.mjs';
+import { registerCommitmentObservationResolvers } from './commitments/observation-resolvers.mjs';
 import { ForgeCommitmentLifecycleRepository } from './commitments/lifecycle-repository.mjs';
 import { createCommitmentLifecycleService } from './commitments/lifecycle-service.mjs';
 import { ForgeCommitmentRepository } from './commitments/forge-repository.mjs';
@@ -95,6 +97,15 @@ resolver.define('actOnDecisionCommitment', (request) =>
 );
 resolver.define('manageCommitmentParticipation', (request) =>
   commitmentLifecycleService.manageCommitmentParticipation(request),
+);
+
+registerCommitmentObservationResolvers(
+  resolver,
+  createCommitmentObservationService({
+    repository: new ForgeCommitmentRepository(),
+    decisions: repository,
+    workItemProvider: new JiraWorkItemProvider(),
+  }),
 );
 
 export const handler = resolver.getDefinitions();
