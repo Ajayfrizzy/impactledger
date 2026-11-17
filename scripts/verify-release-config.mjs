@@ -97,6 +97,8 @@ for (const index of expectedIndexes) {
 }
 
 const expectedResolvers = [
+  'getDecisionCommitmentProgress',
+  'getCommitmentJiraEvidence',
   'updateDecisionCommitment',
   'actOnDecisionCommitment',
   'manageCommitmentParticipation',
@@ -123,7 +125,11 @@ const expectedResolvers = [
   'transitionDecision',
   'updateDecision',
 ];
-const resolverNames = [...resolver.matchAll(/resolver\.define\('([^']+)'/g)]
+const resolverNames = [
+  ...(resolver + (await read('src/commitments/observation-resolvers.mjs'))).matchAll(
+    /resolver\.define\('([^']+)'/g,
+  ),
+]
   .map(([, name]) => name)
   .sort();
 assert.deepEqual(resolverNames, expectedResolvers.sort());

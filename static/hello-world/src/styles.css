@@ -771,3 +771,35 @@ h3 {
     flex-direction: column;
   }
 }
+
+.follow-through {
+  margin-block: 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border, #dfe1e6);
+}
+.follow-through fieldset,
+.panel fieldset {
+  min-width: 0;
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+}
+.follow-through button,
+.panel fieldset button {
+  margin: 0.25rem;
+}
+.audit-changes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.follow-through .metadata {
+  overflow-wrap: anywhere;
+}
+.follow-through input,
+.follow-through select,
+.follow-through textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}

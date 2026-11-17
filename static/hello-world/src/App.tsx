@@ -4,6 +4,7 @@ import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
 import { DecisionExport } from './data-export/DecisionExport';
 import { ImpactAssessmentPanel } from './impact-assessment/ImpactAssessmentPanel';
+import { Commitments, MyCommitments } from './commitments/Commitments';
 import { WorkLinks } from './work-links/WorkLinks';
 
 const EMPTY_FILTERS: DecisionFilters = { status: '', projectKey: '', ownedByMe: false };
@@ -474,6 +475,7 @@ export default function App() {
         </section>
       )}
 
+      <MyCommitments />
       <section className="workspace">
         <div className="register-column">
           <form className="filters" onSubmit={applyFilters} aria-label="Decision filters">
@@ -832,6 +834,7 @@ function DecisionDetailPanel({
           {capabilities.canExportDecision && (
             <DecisionExport key={decision.id} decisionId={decision.id} />
           )}
+          <Commitments decision={decision} />
           <WorkLinks
             decisionId={decision.id}
             canCreate={capabilities.canCreateWorkLink}

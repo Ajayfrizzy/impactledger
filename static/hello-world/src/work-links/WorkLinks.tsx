@@ -275,6 +275,9 @@ export function WorkLinks({
                     {link.workItem.availability === 'available' ? (
                       <>
                         <strong>{link.workItem.key}</strong>
+                        <p>
+                          Evidence work-link ID: <code>{link.link.id}</code>
+                        </p>
                         <p>{link.workItem.summary}</p>
                         <span>
                           {link.workItem.projectKey} · {link.workItem.statusName}
