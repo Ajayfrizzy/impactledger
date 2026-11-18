@@ -115,7 +115,7 @@ describe('M24-39/41: mutation, errors and focus', () => {
     expect(screen.getByRole('heading', { name: child.title })).toHaveFocus();
     expect(screen.getByLabelText('Participation role')).toBeVisible();
     expect(screen.getByLabelText('Scope title')).toHaveValue(child.title);
-    expect(screen.getByRole('button', { name: 'Accept assignment' })).toBeEnabled();
+    expect(await screen.findByRole('button', { name: 'Accept assignment' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Decline assignment' })).toBeDisabled();
   });
   it('prevents duplicate create, retains input after uncertainty and retries only the identical request ID', async () => {
@@ -375,7 +375,7 @@ describe('M24-50/53: authority, participation and cancellation', () => {
   it('archived parent permits resolution but no edits or reassignment', async () => {
     decision.status = 'archived';
     await open();
-    expect(screen.getByRole('button', { name: 'Accept assignment' })).toBeEnabled();
+    expect(await screen.findByRole('button', { name: 'Accept assignment' })).toBeEnabled();
     expect(screen.queryByLabelText('Scope title')).not.toBeInTheDocument();
     expect(screen.getByText(/existing work may be resolved/)).toBeVisible();
   });
