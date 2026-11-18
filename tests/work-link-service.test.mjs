@@ -9,6 +9,21 @@ import { createLifecyclePlanner } from '../src/lifecycle/planner.mjs';
 import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from '../src/work-links/service.mjs';
 
+const emptyCommitmentInventory = {
+  async listDecisionCommitmentCandidates() {
+    return { values: [] };
+  },
+  async listDecisionCommitmentAuditCandidates() {
+    return { values: [] };
+  },
+  async listDecisionCommitmentReceiptCandidates() {
+    return { values: [] };
+  },
+  async listCommitmentParticipantCandidates() {
+    return { values: [] };
+  },
+};
+
 const ACTOR = 'account-owner';
 const OTHER_ACTOR = 'account-other';
 const INSTALLATION = 'installation-one';
@@ -673,6 +688,7 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
 
     const planner = createLifecyclePlanner({
       repository,
+      commitmentInventory: emptyCommitmentInventory,
       installationAuthorizer: { requireInstallationAdmin: async () => undefined },
     });
     const plan = await planner.planDecisionDeletion({
@@ -699,6 +715,7 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
 
     const planner = createLifecyclePlanner({
       repository,
+      commitmentInventory: emptyCommitmentInventory,
       installationAuthorizer: { requireInstallationAdmin: async () => undefined },
     });
     const plan = await planner.planDecisionDeletion({

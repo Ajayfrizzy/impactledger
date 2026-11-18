@@ -8,6 +8,7 @@ import { AllowProjectAuthorizer } from '../src/decisions/project-authorizer.mjs'
 import { createWorkLinkService } from '../src/work-links/service.mjs';
 import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 import { createDecisionExportService } from '../src/export/service.mjs';
+import { ForgeCommitmentInventory } from '../src/lifecycle/forge-commitment-inventory.mjs';
 import { createLifecyclePlanner } from '../src/lifecycle/planner.mjs';
 import { ForgeCommitmentRepository } from '../src/commitments/forge-repository.mjs';
 import { ForgeCommitmentLifecycleRepository } from '../src/commitments/lifecycle-repository.mjs';
@@ -483,12 +484,13 @@ test('M24-15/16/21/23/35/48/52 E3: interrupted actual-key claims survive freeze 
   assert.equal(h.jiraCalls(), 0);
 });
 
-test('M24-46 E4 characterization only: legacy planner remains safe but omits all four commitment categories', async () => {
+test('M24-46 E4: prior legacy omission corrected by bounded observation, never a complete erasure inventory', async () => {
   const h = await fixture();
   await h.create();
   await h.freeze();
   const planner = createLifecyclePlanner({
     repository: h.repository,
+    commitmentInventory: new ForgeCommitmentInventory({ storage: h.storage }),
     installationAuthorizer: {
       async requireInstallationAdmin({ actorAccountId }) {
         assert.equal(actorAccountId, 'local-test-admin');
@@ -509,9 +511,14 @@ test('M24-46 E4 characterization only: legacy planner remains safe but omits all
   const queried = h.storage.faults.calls
     .filter((c) => c.stage === 'page')
     .map((c) => c.context.entity);
-  for (const entity of COMMITMENT_ENTITIES) assert.ok(!queried.includes(entity.name));
-  // This documents the outstanding M24-46 requirement, not a passing commitment-aware inventory.
-  assert.equal(Object.hasOwn(result.dependencies, 'commitments'), false);
+  for (const entity of COMMITMENT_ENTITIES) assert.ok(queried.includes(entity.name));
+  // E-G01.B adds category awareness. The original omission is retained in Git/report history;
+  // these positive assertions replace it without weakening non-destruction or completeness limits.
+  assert.equal(Object.hasOwn(result.dependencies, 'commitments'), true);
+  assert.equal(result.dependencies.commitments.values.length, 1);
+  assert.equal(result.coverage, 'bounded-observation');
+  assert.ok(result.limitations.includes('raw-unindexed-records-unverified'));
+  assert.ok(result.limitations.includes('inbound-references-unverified'));
   assert.ok(h.storage.entities.get(COMMITMENT_ENTITY).size > 0);
   assert.ok(h.storage.entities.get(PARTICIPANT_ENTITY).size > 0);
 });
