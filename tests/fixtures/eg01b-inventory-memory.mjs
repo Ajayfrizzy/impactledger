@@ -1,3 +1,4 @@
+import { localAdmission } from '../helpers/local-admission.mjs';
 import { performance } from 'node:perf_hooks';
 // Local synthetic transport only; no Forge/Jira call. Run in a fresh constrained Node process.
 import { Buffer } from 'node:buffer';
@@ -231,6 +232,7 @@ const start = process.memoryUsage();
 sample();
 const began = performance.now();
 const plan = await createLifecyclePlanner({
+  admission: localAdmission(),
   repository,
   commitmentInventory: inventory,
   installationAuthorizer: { async requireInstallationAdmin() {} },

@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { createHash } from 'node:crypto';
 
 import { DecisionError, toResolverResult, withInternalStage } from './errors.mjs';
@@ -136,11 +137,16 @@ export function decisionCapabilities(decision, actorAccountId) {
 }
 
 export function createDecisionService({
+  admission,
   repository,
   projectAuthorizer,
   now = () => new Date().toISOString(),
   diagnosticLogger = console.error,
 }) {
+  [repository, projectAuthorizer] = protectDependencies('decision', admission, [
+    repository,
+    projectAuthorizer,
+  ]);
   if (!projectAuthorizer) {
     throw new Error('A server-side Jira project authorizer is required.');
   }
@@ -148,7 +154,7 @@ export function createDecisionService({
   const resolve = (operationId, operation) =>
     toResolverResult(operation, { operationId, diagnosticLogger });
 
-  return {
+  const service = {
     createDecision(request) {
       return resolve('decision.create', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
@@ -181,7 +187,11 @@ export function createDecisionService({
         };
         const mutation = mutationRecord({
           id: stableId('mutation', actorAccountId, clientRequestId),
-          fingerprint: mutationFingerprint({ operation: 'create', actorAccountId, ...normalized }),
+          fingerprint: mutationFingerprint({
+            operation: 'create',
+            actorAccountId,
+            ...normalized,
+          }),
           actorAccountId,
           operation: 'decision.create',
           decisionId: decision.id,
@@ -601,4 +611,5 @@ export function createDecisionService({
       });
     },
   };
+  return protectService('decision', service, admission);
 }

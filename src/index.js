@@ -1,3 +1,4 @@
+import { createAdmittedResolver } from './admission/boundary.mjs';
 import { createCommitmentObservationService } from './commitments/observation-service.mjs';
 import { registerCommitmentObservationResolvers } from './commitments/observation-resolvers.mjs';
 import { ForgeCommitmentLifecycleRepository } from './commitments/lifecycle-repository.mjs';
@@ -14,7 +15,7 @@ import { createImpactAssessmentService } from './impact-assessment/service.mjs';
 import { JiraWorkItemProvider } from './work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from './work-links/service.mjs';
 
-const resolver = new Resolver();
+const resolver = createAdmittedResolver(new Resolver());
 
 // Keep this resolver key stable because the Custom UI invokes it by name.
 // The implementation lives in a small dependency-free module so its public

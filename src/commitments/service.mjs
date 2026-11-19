@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { randomBytes } from 'node:crypto';
 import { creationMarkers, validReceipt, committed } from './storage-shapes.mjs';
 import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
@@ -106,11 +107,13 @@ function equivalent(existing, receipt) {
 }
 
 export function createCommitmentService({
+  admission,
   repository,
   decisions,
   now = () => new Date().toISOString(),
   diagnosticLogger = console.error,
 }) {
+  [repository, decisions] = protectDependencies('commitment', admission, [repository, decisions]);
   const resolve = (operationId, operation) =>
     toResolverResult(
       async () => enforceBudget({ ok: true, data: await operation() }, 'response').data,
@@ -144,7 +147,7 @@ export function createCommitmentService({
       historical: true,
     };
   }
-  return {
+  const service = {
     createDecisionCommitment(request) {
       return resolve('commitment.create', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
@@ -273,7 +276,11 @@ export function createCommitmentService({
         enforceBudget(
           {
             ok: true,
-            data: { commitment: publicCommitment(commitment), duplicate: false, historical: false },
+            data: {
+              commitment: publicCommitment(commitment),
+              duplicate: false,
+              historical: false,
+            },
           },
           'response',
         );
@@ -390,6 +397,7 @@ export function createCommitmentService({
       return listChildPage(request, 'participants');
     },
   };
+  return protectService('commitment', service, admission);
   function listChildPage(request, kind) {
     return resolve(`commitment.${kind}.list`, async () => {
       const { installationKey } = trustedContext(request);

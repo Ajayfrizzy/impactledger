@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -81,6 +82,7 @@ test('checkpoint A happy export v2 and owner/viewer capability shapes match the 
   );
   let reads = 0;
   const service = createDecisionExportService({
+    admission: localAdmission(),
     repository: {
       async getDecision() {
         reads += 1;

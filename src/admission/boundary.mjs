@@ -1,0 +1,140 @@
+import { DecisionError } from '../decisions/errors.mjs';
+import { getText } from '../get-text.mjs';
+import { evaluateAdmission } from './policy.mjs';
+import { productionAdmitted } from './forge-admission.mjs';
+import { RESOLVER_CLASSES, SERVICE_OPERATIONS } from './registry.mjs';
+
+export const UNAVAILABLE_MESSAGE = 'ImpactLedger operations are temporarily unavailable.';
+const capabilities = new WeakMap();
+const deny = () => ({ ok: false, error: { code: 'INTERNAL_ERROR', message: UNAVAILABLE_MESSAGE } });
+
+// Explicit backend test-construction capability, never read from an invocation or production
+// configuration. No permissive fixture values live here. Copies/objects/callbacks cannot mint it.
+function copyData(value, depth = 0) {
+  if (depth > 8) throw new Error('Invalid admission data');
+  if (
+    value === undefined ||
+    value === null ||
+    ['string', 'number', 'boolean'].includes(typeof value)
+  )
+    return value;
+  if (typeof value !== 'object') throw new Error('Invalid admission data');
+  const array = Array.isArray(value);
+  if (array && Object.getPrototypeOf(value) !== Array.prototype)
+    throw new Error('Invalid admission data');
+  if (!array && ![Object.prototype, null].includes(Object.getPrototypeOf(value)))
+    throw new Error('Invalid admission data');
+  const keys = Reflect.ownKeys(value).filter((k) => !(array && k === 'length'));
+  if (keys.length > 32 || (array && keys.length !== value.length))
+    throw new Error('Invalid admission data');
+  const copy = array ? [] : Object.create(null);
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (typeof key !== 'string' || !Object.hasOwn(descriptor, 'value'))
+      throw new Error('Invalid admission data');
+    Object.defineProperty(copy, key, {
+      value: copyData(descriptor.value, depth + 1),
+      enumerable: true,
+    });
+  }
+  return Object.freeze(copy);
+}
+export function createLocalTestAdmission(input) {
+  const capability = Object.freeze({});
+  try {
+    if (
+      !input ||
+      typeof input !== 'object' ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(input)) ||
+      Reflect.ownKeys(input).length !== 4
+    )
+      throw new Error('Invalid local fixture');
+    for (const key of ['control', 'identity', 'buildIdentity', 'now'])
+      if (!Object.hasOwn(Object.getOwnPropertyDescriptor(input, key) ?? {}, 'value'))
+        throw new Error('Invalid local fixture');
+    const { now } = input;
+    if (typeof now !== 'function') throw new Error('Invalid clock');
+    const snapshot = copyData({
+      control: input.control,
+      identity: input.identity,
+      buildIdentity: input.buildIdentity,
+    });
+    capabilities.set(capability, () => evaluateAdmission({ ...snapshot, now: now() }));
+  } catch {
+    capabilities.set(capability, () => false);
+  }
+  return capability;
+}
+function admitted(capability, operation) {
+  if (
+    operation !== 'planDecisionDeletion' &&
+    (!Object.hasOwn(RESOLVER_CLASSES, operation) || operation === 'getText')
+  )
+    return false;
+  try {
+    return capability === undefined
+      ? productionAdmitted()
+      : capabilities.get(capability)?.() === true;
+  } catch {
+    return false;
+  }
+}
+// Per-construction facades preserve class private-field receivers and never mutate a shared
+// repository/provider. Recheck before each service-to-dependency phase, including claims/execute.
+export function protectDependencies(kind, admission, dependencies) {
+  const operation = Object.values(SERVICE_OPERATIONS[kind] ?? {})[0];
+  return dependencies.map(
+    (target) =>
+      target &&
+      new Proxy(target, {
+        get(object, key) {
+          const value = Reflect.get(object, key, object);
+          if (typeof value !== 'function') return value;
+          return (...args) => {
+            if (!operation || !admitted(admission, operation))
+              throw new DecisionError('INTERNAL_ERROR', UNAVAILABLE_MESSAGE);
+            return Reflect.apply(value, object, args);
+          };
+        },
+      }),
+  );
+}
+
+export function protectService(kind, service, admission) {
+  const mapping = SERVICE_OPERATIONS[kind];
+  return Object.fromEntries(
+    Object.entries(service).map(([method, fn]) => [
+      method,
+      (...args) => {
+        const operation = mapping && Object.hasOwn(mapping, method) ? mapping[method] : undefined;
+        if (!operation || !admitted(admission, operation)) {
+          if (kind === 'inventory')
+            return Promise.reject(new DecisionError('INTERNAL_ERROR', UNAVAILABLE_MESSAGE));
+          return Promise.resolve(deny());
+        }
+        return fn(...args);
+      },
+    ]),
+  );
+}
+export function createAdmittedResolver(resolver, admission) {
+  return {
+    define(name, fn) {
+      if (name === 'getText') {
+        if (fn !== getText) throw new Error('The public diagnostic must remain pure.');
+        resolver.define(name, getText);
+      } else resolver.define(name, (...args) => (admitted(admission, name) ? fn(...args) : deny()));
+      return this;
+    },
+    getDefinitions() {
+      const handler = resolver.getDefinitions();
+      // Reject unclassified dispatch before SDK lookup as well as before registered callbacks.
+      return (...args) => {
+        const name = args[0]?.call?.functionKey;
+        if (typeof name !== 'string' || !Object.hasOwn(RESOLVER_CLASSES, name))
+          return Promise.resolve(deny());
+        return handler(...args);
+      };
+    },
+  };
+}

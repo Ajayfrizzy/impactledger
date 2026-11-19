@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
@@ -34,6 +35,7 @@ const planInput = (h) => ({
 });
 function planner(h, { storage = h.storage, authorize, repository } = {}) {
   return createLifecyclePlanner({
+    admission: localAdmission(),
     repository: repository ?? new ForgeDecisionRepository({ storage }),
     commitmentInventory: new ForgeCommitmentInventory({ storage }),
     installationAuthorizer: {

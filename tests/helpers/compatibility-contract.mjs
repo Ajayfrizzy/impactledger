@@ -26,6 +26,12 @@ export async function contractDeclarations() {
       source = source.split('      - name: impactledger-commitment\n')[0];
     if (file === 'src/index.js')
       source = source
+        // E-G02.B changes only the private admission facade; registration declarations remain frozen.
+        .replace("import { createAdmittedResolver } from './admission/boundary.mjs';\n", '')
+        .replace(
+          'const resolver = createAdmittedResolver(new Resolver());',
+          'const resolver = new Resolver();',
+        )
         .replace(/^import .* from '\.\/commitments\/[^']+';\n/gm, '')
         .replace(
           /\/\/ Only the functioning M2\.4B foundation boundaries[\s\S]*?(?=export const handler)/,

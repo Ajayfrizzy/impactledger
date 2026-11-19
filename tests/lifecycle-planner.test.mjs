@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -20,6 +21,7 @@ async function setup() {
   const repository = new InMemoryDecisionRepository();
   let clock = 0;
   const decisions = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => `2026-10-29T20:00:${String(clock++).padStart(2, '0')}.000Z`,
@@ -44,6 +46,7 @@ async function setup() {
 
 function planner(repository, allowedInstallation = INSTALLATION) {
   return createLifecyclePlanner({
+    admission: localAdmission(),
     repository,
     commitmentInventory: {
       async listDecisionCommitmentCandidates() {

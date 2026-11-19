@@ -204,7 +204,8 @@ function localRoute(strings, ...values) {
 }
 
 export class LocalDemoHarness {
-  constructor() {
+  constructor({ admission } = {}) {
+    this.admission = admission;
     this.jira = new LocalJiraTransport();
     this.reset();
   }
@@ -215,6 +216,7 @@ export class LocalDemoHarness {
     let tick = 0;
     this.now = () => `2026-10-29T12:00:${String(tick++).padStart(2, '0')}.000Z`;
     this.decisionService = createDecisionService({
+      admission: this.admission,
       repository: this.repository,
       projectAuthorizer: new AllowProjectAuthorizer(),
       now: this.now,
@@ -242,6 +244,7 @@ export class LocalDemoHarness {
     // Constructing the provider at the request boundary mirrors Forge's
     // request-scoped identity: every asUser() call closes over this account.
     const workLinkService = createWorkLinkService({
+      admission: this.admission,
       repository: this.repository,
       workItemProvider: new JiraWorkItemProvider({
         apiClient: this.jira.forActor(accountId),
@@ -250,6 +253,7 @@ export class LocalDemoHarness {
       now: this.now,
     });
     const impactAssessmentService = createImpactAssessmentService({
+      admission: this.admission,
       repository: this.repository,
       workItemProvider: new JiraWorkItemProvider({
         apiClient: this.jira.forActor(accountId),
@@ -258,6 +262,7 @@ export class LocalDemoHarness {
       now: this.now,
     });
     const decisionExportService = createDecisionExportService({
+      admission: this.admission,
       repository: this.repository,
       workItemProvider: new JiraWorkItemProvider({
         apiClient: this.jira.forActor(accountId),
@@ -288,6 +293,6 @@ export class LocalDemoHarness {
   }
 }
 
-export function createLocalDemoHarness() {
-  return new LocalDemoHarness();
+export function createLocalDemoHarness(options) {
+  return new LocalDemoHarness(options);
 }

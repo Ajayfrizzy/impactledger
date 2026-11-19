@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toResolverResult } from '../src/decisions/errors.mjs';
@@ -394,6 +395,7 @@ test('S9/S10: unauthorized mutations and forged context selectors leave all stat
   );
   const local = new InMemoryDecisionRepository();
   const service = createDecisionService({
+    admission: localAdmission(),
     repository: local,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => TIME,

@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { commitmentHarness, PARENT_ID } from './helpers/commitment-harness.mjs';
@@ -27,6 +28,7 @@ async function fixture() {
   const id = initial.commitment.id;
   const repo = new ForgeCommitmentLifecycleRepository({ storage: h.storage });
   const c = createCommitmentLifecycleService({
+    admission: localAdmission(),
     repository: repo,
     decisions: h.decisions,
     now: () => '2026-11-16T14:00:00.000Z',
