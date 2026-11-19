@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { randomBytes } from 'node:crypto';
 import { toResolverResult, DecisionError } from '../decisions/errors.mjs';
 import { mutationFingerprint, stableId, trustedContext, payload } from '../decisions/service.mjs';
@@ -8,17 +9,19 @@ import { publicCommitment, publicParticipant } from './service.mjs';
 import { enforceBudget } from './validation.mjs';
 
 export function createCommitmentLifecycleService({
+  admission,
   repository,
   decisions,
   now = () => new Date().toISOString(),
   diagnosticLogger = console.error,
 }) {
+  [repository, decisions] = protectDependencies('lifecycle', admission, [repository, decisions]);
   const methods = {
     updateDecisionCommitment: 'update',
     actOnDecisionCommitment: 'act',
     manageCommitmentParticipation: 'participation',
   };
-  return Object.fromEntries(
+  const service = Object.fromEntries(
     Object.entries(methods).map(([name, kind]) => [
       name,
       (request) =>
@@ -204,4 +207,5 @@ export function createCommitmentLifecycleService({
         ),
     ]),
   );
+  return protectService('lifecycle', service, admission);
 }

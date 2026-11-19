@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
@@ -66,6 +67,7 @@ async function fixture({ response, failure } = {}) {
       strings.reduce((s, part, i) => s + part + (values[i] ?? ''), ''),
   });
   const service = createCommitmentObservationService({
+    admission: localAdmission(),
     repository: h.repository,
     decisions: h.decisions,
     workItemProvider: provider,
@@ -285,6 +287,7 @@ for (const [name, change] of Object.entries(driftCases))
     const entered = deferred();
     const h = await fixture();
     const service = createCommitmentObservationService({
+      admission: localAdmission(),
       repository: h.repository,
       decisions: h.decisions,
       now: () => TIME,
@@ -474,6 +477,7 @@ for (const loop of [true, false])
     const record = await h.repository.getCommitment('x', h.id);
     let pages = 0;
     const service = createCommitmentObservationService({
+      admission: localAdmission(),
       decisions: h.decisions,
       repository: {
         async listCommitments(_installation, _id, options) {
@@ -509,6 +513,7 @@ test('M24-31/36: oversized adapter page is processed at most 50, never a hidden 
   const record = await h.repository.getCommitment('x', h.id);
   let pages = 0;
   const service = createCommitmentObservationService({
+    admission: localAdmission(),
     decisions: h.decisions,
     repository: {
       async listCommitments() {
@@ -563,6 +568,7 @@ test('M24-29: authored history, lists, participants and completed replay redact 
 test('M24-28: submission link guard rejects removed link without provider calls', async () => {
   const h = await fixture();
   const lifecycle = createCommitmentLifecycleService({
+    admission: localAdmission(),
     repository: new ForgeCommitmentLifecycleRepository({ storage: h.storage }),
     decisions: h.decisions,
     now: () => TIME,
@@ -621,6 +627,7 @@ test('M24-37/53: existing export v2 document and query plan are identical with n
   const { createDecisionExportService } = await import('../src/export/service.mjs');
   const h = await fixture();
   const service = createDecisionExportService({
+    admission: localAdmission(),
     repository: h.decisions,
     workItemProvider: h.provider,
     now: () => TIME,
@@ -675,6 +682,7 @@ for (const value of [
     const h = await fixture();
     let pages = 0;
     const service = createCommitmentObservationService({
+      admission: localAdmission(),
       repository: {
         async listCommitments() {
           pages++;
@@ -702,6 +710,7 @@ test('M24-31: duplicate, cross-parent and malformed rows never inflate observed 
   const h = await fixture();
   const record = await h.repository.getCommitment('x', h.id);
   const service = createCommitmentObservationService({
+    admission: localAdmission(),
     repository: {
       async listCommitments() {
         return {

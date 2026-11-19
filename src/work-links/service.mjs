@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
 import {
   mutationFingerprint,
@@ -118,13 +119,18 @@ async function requireDecision(repository, installationKey, id) {
 }
 
 export function createWorkLinkService({
+  admission,
   repository,
   workItemProvider,
   now = () => new Date().toISOString(),
 }) {
+  [repository, workItemProvider] = protectDependencies('workLink', admission, [
+    repository,
+    workItemProvider,
+  ]);
   if (!workItemProvider) throw new Error('A server-side Jira work-item provider is required.');
 
-  return {
+  const service = {
     createWorkLink(request) {
       return toResolverResult(async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
@@ -382,4 +388,5 @@ export function createWorkLinkService({
       });
     },
   };
+  return protectService('workLink', service, admission);
 }

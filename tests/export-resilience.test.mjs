@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { test } from 'node:test';
@@ -418,6 +419,7 @@ test('E8/E10: genuine local installation isolation denies export before collecti
   const { repositoryFaults } = await import('./helpers/fault-plan.mjs');
   const repository = new InMemoryDecisionRepository();
   const service = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => TIME,
@@ -461,6 +463,7 @@ test('E8/E10: genuine local installation isolation denies export before collecti
   const before = await snapshot();
   const wrapper = repositoryFaults(repository);
   const exporter = createDecisionExportService({
+    admission: localAdmission(),
     repository: wrapper.repository,
     workItemProvider: {
       async getVisibleWorkItem() {

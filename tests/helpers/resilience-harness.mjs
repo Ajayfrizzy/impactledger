@@ -1,3 +1,4 @@
+import { localAdmission } from './local-admission.mjs';
 import assert from 'node:assert/strict';
 import { FakeStorage } from './fake-storage.mjs';
 import { repositoryFaults } from './fault-plan.mjs';
@@ -99,6 +100,7 @@ export function harness({ audits = [], links = [], record = decision(), steps = 
   const jira = jiraSequence(steps);
   const provider = new JiraWorkItemProvider({ apiClient: jira.apiClient, routeBuilder });
   const options = {
+    admission: localAdmission(),
     repository: wrapper.repository,
     workItemProvider: provider,
     projectAuthorizer: new AllowProjectAuthorizer(),

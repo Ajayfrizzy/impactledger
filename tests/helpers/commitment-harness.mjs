@@ -1,3 +1,4 @@
+import { localAdmission } from './local-admission.mjs';
 import { ForgeCommitmentRepository } from '../../src/commitments/forge-repository.mjs';
 import { createCommitmentService } from '../../src/commitments/service.mjs';
 import { COMMITMENT_ENTITIES } from '../../src/commitments/schema.mjs';
@@ -23,6 +24,7 @@ export function commitmentHarness() {
   const decisions = new ForgeDecisionRepository({ storage });
   const diagnostics = [];
   const service = createCommitmentService({
+    admission: localAdmission(),
     repository,
     decisions,
     now: () => '2026-11-16T12:00:00.000Z',

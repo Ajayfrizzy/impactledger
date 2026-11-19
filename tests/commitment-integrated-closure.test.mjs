@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import { Buffer } from 'node:buffer';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -87,24 +88,38 @@ async function fixture() {
     },
   });
   const decisions = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     ...options,
   });
-  const b = createCommitmentService({ repository: commitments, decisions: repository, ...options });
+  const b = createCommitmentService({
+    admission: localAdmission(),
+    repository: commitments,
+    decisions: repository,
+    ...options,
+  });
   const c = createCommitmentLifecycleService({
+    admission: localAdmission(),
     repository: new ForgeCommitmentLifecycleRepository({ storage }),
     decisions: repository,
     ...options,
   });
   const d = createCommitmentObservationService({
+    admission: localAdmission(),
     repository: commitments,
     decisions: repository,
     workItemProvider: provider,
     ...options,
   });
-  const links = createWorkLinkService({ repository, workItemProvider: provider, ...options });
+  const links = createWorkLinkService({
+    admission: localAdmission(),
+    repository,
+    workItemProvider: provider,
+    ...options,
+  });
   const exports = createDecisionExportService({
+    admission: localAdmission(),
     repository,
     workItemProvider: provider,
     ...options,
@@ -489,6 +504,7 @@ test('M24-46 E4: prior legacy omission corrected by bounded observation, never a
   await h.create();
   await h.freeze();
   const planner = createLifecyclePlanner({
+    admission: localAdmission(),
     repository: h.repository,
     commitmentInventory: new ForgeCommitmentInventory({ storage: h.storage }),
     installationAuthorizer: {

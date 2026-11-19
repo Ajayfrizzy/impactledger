@@ -1,3 +1,4 @@
+import { localAdmission } from './local-admission.mjs';
 // Test-only composition of the actual M1.8 and M2.4 service/repository boundaries.
 import assert from 'node:assert/strict';
 import { FakeStorage } from './fake-storage.mjs';
@@ -70,24 +71,38 @@ export async function inventoryJourney({ installation = INSTALLATION } = {}) {
     },
   });
   const decisions = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     ...options,
   });
-  const b = createCommitmentService({ repository: commitments, decisions: repository, ...options });
+  const b = createCommitmentService({
+    admission: localAdmission(),
+    repository: commitments,
+    decisions: repository,
+    ...options,
+  });
   const c = createCommitmentLifecycleService({
+    admission: localAdmission(),
     repository: new ForgeCommitmentLifecycleRepository({ storage }),
     decisions: repository,
     ...options,
   });
   const d = createCommitmentObservationService({
+    admission: localAdmission(),
     repository: commitments,
     decisions: repository,
     workItemProvider: provider,
     ...options,
   });
-  const links = createWorkLinkService({ repository, workItemProvider: provider, ...options });
+  const links = createWorkLinkService({
+    admission: localAdmission(),
+    repository,
+    workItemProvider: provider,
+    ...options,
+  });
   const exports = createDecisionExportService({
+    admission: localAdmission(),
     repository,
     workItemProvider: provider,
     ...options,

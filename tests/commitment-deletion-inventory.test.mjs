@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -121,6 +122,7 @@ async function fixture() {
   const plan = (extra = {}, options = {}) => {
     h.storage.faults.calls.length = 0;
     return createLifecyclePlanner({
+      admission: localAdmission(),
       repository: h.decisions,
       commitmentInventory: adapter,
       installationAuthorizer: authorizer,
@@ -251,7 +253,12 @@ for (const [name, input] of [
 test('EG01-46-02: missing trusted authorizer is rejected without a replacement role mechanism', async () => {
   const h = await fixture();
   assert.throws(
-    () => createLifecyclePlanner({ repository: h.decisions, commitmentInventory: h.adapter }),
+    () =>
+      createLifecyclePlanner({
+        admission: localAdmission(),
+        repository: h.decisions,
+        commitmentInventory: h.adapter,
+      }),
     generic,
   );
   assert.equal(readCount(h), 0);

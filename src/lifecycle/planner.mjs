@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { DecisionError } from '../decisions/errors.mjs';
 import { decisionId, pageLimit } from '../decisions/validation.mjs';
 import { accountId } from '../commitments/validation.mjs';
@@ -25,14 +26,20 @@ const candidateMethods = [
  * authority is supplied here. Every successful result remains unsafe to delete, even on empty pages.
  */
 export function createLifecyclePlanner({
+  admission,
   repository,
   commitmentInventory,
   installationAuthorizer,
   now = () => new Date().toISOString(),
 }) {
+  [repository, commitmentInventory, installationAuthorizer] = protectDependencies(
+    'inventory',
+    admission,
+    [repository, commitmentInventory, installationAuthorizer],
+  );
   if (typeof installationAuthorizer?.requireInstallationAdmin !== 'function')
     throw inventoryFailure();
-  return {
+  const service = {
     async planDecisionDeletion(input) {
       try {
         if (
@@ -318,4 +325,5 @@ export function createLifecyclePlanner({
       }
     },
   };
+  return protectService('inventory', service, admission);
 }

@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
 import { payload, trustedContext } from '../decisions/service.mjs';
 import { decisionId, rejectUnknownFields } from '../decisions/validation.mjs';
@@ -51,12 +52,18 @@ function visibleMetadata(value) {
 
 // Read-only observations: these paths never reserve receipts or infer authored outcomes from Jira.
 export function createCommitmentObservationService({
+  admission,
   repository,
   decisions,
   workItemProvider,
   now = () => new Date().toISOString(),
   diagnosticLogger = console.error,
 }) {
+  [repository, decisions, workItemProvider] = protectDependencies('observation', admission, [
+    repository,
+    decisions,
+    workItemProvider,
+  ]);
   const resolve = (name, operation) =>
     toResolverResult(
       async () => enforceBudget({ ok: true, data: await operation() }, 'response').data,
@@ -78,7 +85,7 @@ export function createCommitmentObservationService({
     if (!parent) missing();
     return parent;
   }
-  return {
+  const service = {
     getDecisionCommitmentProgress(request) {
       return resolve('commitment.progress', async () => {
         const { installationKey, id } = context(request);
@@ -146,7 +153,10 @@ export function createCommitmentObservationService({
         const parent = await parentRead(installationKey, id);
         const child = await repository.getCommitment(installationKey, childId);
         if (!committed(child, 'commitment') || child.decisionId !== id) missing();
-        const unavailable = (availability = 'unavailable') => ({ availability, observedAt: now() });
+        const unavailable = (availability = 'unavailable') => ({
+          availability,
+          observedAt: now(),
+        });
         if (frozen(parent) || !child.evidenceWorkLinkId) return unavailable();
         const link = await decisions.getWorkLink(installationKey, child.evidenceWorkLinkId);
         if (!validLink(link, parent)) return unavailable();
@@ -179,4 +189,5 @@ export function createCommitmentObservationService({
       });
     },
   };
+  return protectService('observation', service, admission);
 }
