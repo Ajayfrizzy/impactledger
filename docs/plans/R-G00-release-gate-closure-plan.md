@@ -12,8 +12,7 @@ unchanged. All new export, privacy, inventory, activation and dependency choices
 | R-G03 platform and zero-spend assurance | R-G02 approved data obligations and OD decisions; owner-supplied read-only usage/installation/eligibility evidence; provider confirmation before any live plan | Independent financial/security approval of exact no-charge coverage and evidence lifetime. Then separate bounded platform-test authorization for identity/isolation, indexes, transactions, acknowledgement loss, permissions and host accessibility. If no safe entitlement, BLOCKED with no live execution |
 | R-G04 integrated release decision | All prior evidence and explicit outstanding risk dispositions; final traceability reconciliation and authoritative documentation synchronization | Retain original 53 M2.4, 20 EG01-46 and 26 EG02 cases; distinguish executed/local/manual/provider results; review every ADR/OD/F10 and current audit. Independent code/security/privacy/owner release approval, followed by separately authorized Git publication/merge and separately authorized staging/main promotion. Deployment remains a separate authorization |
 
-Each checkpoint starts from a verified clean approved baseline on a short-lived branch, declares an
-exact file scope and records command/exit/count evidence. New schema, index, scope, dependency,
+Each checkpoint starts from a verified clean approved baseline, using `develop` as the default development and integration branch unless the owner explicitly authorizes a different short-lived branch. Each checkpoint declares an exact file scope and records command/exit/count evidence. New schema, index, scope, dependency,
 retention or lifecycle contracts require documented change control before implementation. Preserve
 observed-only progress, one-page cursor behavior, B01 markers, freezes and historical replay.
 
