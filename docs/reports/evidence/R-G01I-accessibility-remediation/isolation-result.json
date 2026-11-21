@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "baselineCommit": "c032c15b12ef93d71525612338d4b996b142c2b3",
+  "baselineTree": "05aed2db742bc81fbc3b30a902c0829c9aeb19b1",
+  "workspace": "[LOCAL_ISOLATION_WORKSPACE]",
+  "oldWorkspace": "[LOCAL_BASELINE_WORKSPACE]",
+  "sourceHashes": {
+    "static/hello-world/src/App.test.tsx": "79e6a1af373327f4dc65951d695da5ca2f0590606d040c9002f8e1a0a99d9755",
+    "static/hello-world/src/App.tsx": "b52ccf23a9985ae7e486291fbb8dad5af6ba4544da3c7126db1ca76328567c97",
+    "static/hello-world/src/styles.css": "cb6f39d443ed3b41002c898a2340d86226f1a8f45cc346b6d5239729e9f0d1dc"
+  },
+  "changedModules": [
+    "src/App.tsx",
+    "src/styles.css"
+  ],
+  "virtualModules": [
+    "\u0000vite/modulepreload-polyfill.js",
+    "\u0000vite/preload-helper.js"
+  ],
+  "oldAssets": {
+    "index.html": "fa0ee468137f887aca124d65aec90701a9af77667214481da39cf9d720b18470",
+    "assets/iframe-resizer-BqZYCrgo.js": "739c27ddf748ceb310df1493fdbfc20532d84740e7dc080f48dfb61d1f1d8286",
+    "assets/index-Bp9f87kq.js": "bf058675365a70533da5585b35003153ba4d5398288f187d58dedecf44e66d31",
+    "assets/index-gASdVB2i.css": "985c6a3b14f2f66ef658560b7b9e63fe11f71fcaffbe0e66e037a4b29f641f7b"
+  },
+  "currentAssets": {
+    "index.html": "fd0acb57297580ae6ad0c0a24554394f226a9913bcccdcdaf40b482333945b04",
+    "assets/iframe-resizer-BV-1pUCT.js": "16e0871ddb0d0644733eeb82c2e9fdb91feaffa6fa82179bbe1dcf7766c7c0ef",
+    "assets/index-BTlFxcy6.css": "22a1d29a59c0030949f728ef741ae3840fb420465f578ec52b00bc911921390a",
+    "assets/index-DTfn-uIG.js": "2f41fc34b8db18ed9474dce5101c3008ec6b907c5df43ddf9bc2cae73a065f91"
+  },
+  "assetDifferences": {
+    "removed": [
+      "assets/iframe-resizer-BqZYCrgo.js",
+      "assets/index-Bp9f87kq.js",
+      "assets/index-gASdVB2i.css"
+    ],
+    "added": [
+      "assets/iframe-resizer-BV-1pUCT.js",
+      "assets/index-BTlFxcy6.css",
+      "assets/index-DTfn-uIG.js"
+    ],
+    "modified": [
+      "index.html"
+    ],
+    "unchanged": []
+  },
+  "productionModules": 161,
+  "harnessModules": 31,
+  "publicationRedactions": [
+    "Temporary workspace locations only; source/output hashes unchanged."
+  ]
+}
