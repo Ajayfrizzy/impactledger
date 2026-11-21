@@ -1,0 +1,619 @@
+{
+  "environment": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.37",
+      "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "startedAt": "2026-11-21T15:00:01.265Z",
+    "viewport": {
+      "width": 1280,
+      "height": 900,
+      "deviceScaleFactor": 1
+    }
+  },
+  "finishedAt": "2026-11-21T15:00:05.112Z",
+  "origin": "http://127.0.0.1:5173",
+  "requests": [
+    "http://127.0.0.1:5173/",
+    "http://127.0.0.1:5173/@vite/client",
+    "http://127.0.0.1:5173/main.tsx",
+    "http://127.0.0.1:5173/@react-refresh",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=2c36037e",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+    "http://127.0.0.1:5173/app/App.tsx",
+    "http://127.0.0.1:5173/app/styles.css",
+    "http://127.0.0.1:5173/controller.ts",
+    "http://127.0.0.1:5173/scenarios.ts",
+    "http://127.0.0.1:5173/bridge.ts",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=2c36037e",
+    "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=2c36037e",
+    "http://127.0.0.1:5173/app/decisions/api.ts",
+    "http://127.0.0.1:5173/app/data-export/DecisionExport.tsx",
+    "http://127.0.0.1:5173/app/impact-assessment/ImpactAssessmentPanel.tsx",
+    "http://127.0.0.1:5173/app/commitments/Commitments.tsx",
+    "http://127.0.0.1:5173/app/work-links/WorkLinks.tsx",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CFuoV50Q.js?v=2c36037e",
+    "http://127.0.0.1:5173/validation.ts",
+    "http://127.0.0.1:5173/app/commitments/PortabilityDisclosure.tsx",
+    "http://127.0.0.1:5173/app/data-export/api.ts",
+    "http://127.0.0.1:5173/app/impact-assessment/api.ts",
+    "http://127.0.0.1:5173/app/work-links/api.ts",
+    "http://127.0.0.1:5173/app/work-links/RelationshipEvidence.tsx",
+    "http://127.0.0.1:5173/app/commitments/api.ts",
+    "http://127.0.0.1:5173/app/commitments/presentation.ts",
+    "http://127.0.0.1:5173/favicon.ico"
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:5173/",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:5173/main.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@vite/client",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@react-refresh",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=2c36037e",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/App.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/styles.css",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/controller.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=2c36037e",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/scenarios.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/bridge.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=2c36037e",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/decisions/api.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/data-export/DecisionExport.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/impact-assessment/ImpactAssessmentPanel.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/work-links/WorkLinks.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/commitments/Commitments.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CFuoV50Q.js?v=2c36037e",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/validation.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/commitments/PortabilityDisclosure.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/data-export/api.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/impact-assessment/api.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/work-links/api.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/work-links/RelationshipEvidence.tsx",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/commitments/api.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/app/commitments/presentation.ts",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/favicon.ico",
+      "status": 404,
+      "type": "Other"
+    },
+    {
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+      "status": 200,
+      "type": "Image"
+    }
+  ],
+  "blocked": [],
+  "websockets": [
+    "ws://127.0.0.1:5173/?token=[REDACTED_LOCAL_DEV_TOKEN]"
+  ],
+  "consoleEvents": [
+    {
+      "type": "debug",
+      "args": [
+        {
+          "type": "string",
+          "value": "[vite] connecting..."
+        }
+      ],
+      "executionContextId": 2,
+      "timestamp": 1795273201415.965,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 945,
+            "columnNumber": 8
+          }
+        ]
+      }
+    },
+    {
+      "type": "debug",
+      "args": [
+        {
+          "type": "string",
+          "value": "[vite] connected."
+        }
+      ],
+      "executionContextId": 2,
+      "timestamp": 1795273201433.772,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "handleMessage",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 1054,
+            "columnNumber": 11
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 674,
+            "columnNumber": 41
+          },
+          {
+            "functionName": "dequeue",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 696,
+            "columnNumber": 7
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 688,
+            "columnNumber": 8
+          },
+          {
+            "functionName": "enqueue",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 682,
+            "columnNumber": 9
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 674,
+            "columnNumber": 27
+          },
+          {
+            "functionName": "onMessage",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 107,
+            "columnNumber": 5
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:5173/@vite/client",
+            "lineNumber": 225,
+            "columnNumber": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "info",
+      "args": [
+        {
+          "type": "string",
+          "value": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
+        },
+        {
+          "type": "string",
+          "value": "font-weight:bold"
+        }
+      ],
+      "executionContextId": 2,
+      "timestamp": 1795273201467.869,
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "",
+            "scriptId": "9",
+            "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+            "lineNumber": 15801,
+            "columnNumber": 48
+          },
+          {
+            "functionName": "",
+            "scriptId": "9",
+            "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+            "lineNumber": 15838,
+            "columnNumber": 3
+          },
+          {
+            "functionName": "",
+            "scriptId": "16",
+            "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=2c36037e",
+            "lineNumber": 1,
+            "columnNumber": 48
+          },
+          {
+            "functionName": "",
+            "scriptId": "9",
+            "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+            "lineNumber": 15842,
+            "columnNumber": 18
+          },
+          {
+            "functionName": "",
+            "scriptId": "16",
+            "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=2c36037e",
+            "lineNumber": 1,
+            "columnNumber": 48
+          },
+          {
+            "functionName": "",
+            "scriptId": "9",
+            "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+            "lineNumber": 15844,
+            "columnNumber": 15
+          }
+        ]
+      }
+    }
+  ],
+  "exceptions": [],
+  "logEntries": [
+    {
+      "source": "network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1795273201538.474,
+      "url": "http://127.0.0.1:5173/favicon.ico",
+      "networkRequestId": "18321.32"
+    }
+  ],
+  "rendered": true,
+  "journeys": [
+    {
+      "scenario": "review",
+      "status": "fulfilled",
+      "acceptanceVisible": true,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "actOnDecisionCommitment",
+        "listDecisionCommitments"
+      ]
+    },
+    {
+      "scenario": "review-revoked",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-old-cycle",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-replaced",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-wrong-role",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-not-independent",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-frozen",
+      "status": "submitted",
+      "acceptanceVisible": true,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-withdrawn",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "saveFocus": {
+        "before": "INPUT",
+        "hasFocus": true,
+        "prepared": "Save changes"
+      },
+      "activeRole": "status",
+      "scenario": "draft-edit",
+      "decisionStatus": "draft",
+      "version": 2,
+      "auditCount": 1,
+      "editVisible": true
+    },
+    {
+      "saveFocus": {
+        "before": "INPUT",
+        "hasFocus": true,
+        "prepared": "Save changes"
+      },
+      "activeRole": "status",
+      "scenario": "proposed-edit",
+      "decisionStatus": "proposed",
+      "version": 2,
+      "auditCount": 1,
+      "editVisible": true
+    },
+    {
+      "saveFocus": null,
+      "activeRole": null,
+      "scenario": "populated",
+      "decisionStatus": "approved",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    },
+    {
+      "saveFocus": null,
+      "activeRole": null,
+      "scenario": "immutable-superseded",
+      "decisionStatus": "superseded",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    },
+    {
+      "saveFocus": null,
+      "activeRole": null,
+      "scenario": "immutable-archived",
+      "decisionStatus": "archived",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    },
+    {
+      "saveFocus": null,
+      "activeRole": null,
+      "scenario": "draft-edit-unauthorized",
+      "decisionStatus": "draft",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    }
+  ],
+  "redactions": [
+    "Ephemeral Vite local WebSocket token"
+  ]
+}

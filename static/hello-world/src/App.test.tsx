@@ -1013,6 +1013,178 @@ describe('Decision register', () => {
     );
     expect(screen.getByText('Build decision work links')).toBeInTheDocument();
   });
+  for (const openerIndex of [0, 1]) {
+    it(`R-G01.I: cancelling creation restores opener ${openerIndex} without a mutation`, async () => {
+      mockedInvoke.mockResolvedValue(success({ values: [] }));
+      render(<App />);
+      await screen.findByRole('heading', { name: 'No decisions yet' });
+      const opener = screen.getAllByRole('button', { name: 'Create decision' })[openerIndex];
+      opener.focus();
+      fireEvent.click(opener);
+      expect(screen.getByLabelText('Title')).toHaveFocus();
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      await waitFor(() => expect(opener).toHaveFocus());
+      expect(mockedInvoke.mock.calls.every(([name]) => name !== 'createDecision')).toBe(true);
+    });
+  }
+
+  it('R-G01.I: cancelling editing restores the newly rendered Edit control', async () => {
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(
+        success(
+          name === 'listDecisions'
+            ? { values: [decision] }
+            : name === 'getDecision'
+              ? detail
+              : { values: [] },
+        ),
+      ),
+    );
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    const edit = await screen.findByRole('button', { name: 'Edit' });
+    edit.focus();
+    fireEvent.click(edit);
+    expect(screen.getByLabelText('Title')).toHaveFocus();
+    expect(edit).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Edit' })).toHaveFocus());
+    expect(mockedInvoke.mock.calls.every(([name]) => name !== 'updateDecision')).toBe(true);
+  });
+
+  for (const outcome of ['resolve', 'reject'] as const) {
+    it(`R-G01.I: focused retry hands off to loading then ${outcome} content`, async () => {
+      const retry = deferred<unknown>();
+      mockedInvoke
+        .mockRejectedValueOnce(new Error('Register unavailable'))
+        .mockReturnValueOnce(retry.promise);
+      render(<App />);
+      const alert = await screen.findByRole('alert');
+      const button = within(alert).getByRole('button', { name: 'Try again' });
+      button.focus();
+      fireEvent.click(button);
+      expect(screen.getByRole('status')).toHaveFocus();
+      await act(async () => {
+        if (outcome === 'resolve') retry.resolve(success({ values: [] }));
+        else retry.reject(new Error('Still unavailable'));
+      });
+      expect(
+        outcome === 'reject'
+          ? screen.getByRole('alert')
+          : screen.getByLabelText('Decision register results'),
+      ).toHaveFocus();
+      expect(mockedInvoke).toHaveBeenCalledTimes(2);
+    });
+  }
+
+  it('R-G01.I: retry completion does not steal focus after the user moves elsewhere', async () => {
+    const retry = deferred<unknown>();
+    mockedInvoke.mockRejectedValueOnce(new Error('Unavailable')).mockReturnValueOnce(retry.promise);
+    render(<App />);
+    const button = await screen.findByRole('button', { name: 'Try again' });
+    button.focus();
+    fireEvent.click(button);
+    const create = screen.getByRole('button', { name: 'Create decision' });
+    create.focus();
+    await act(async () => retry.resolve(success({ values: [] })));
+    expect(create).toHaveFocus();
+  });
+
+  it('R-G01.I: initial loading completion does not autofocus ordinary results', async () => {
+    const first = deferred<unknown>();
+    mockedInvoke.mockReturnValue(first.promise);
+    render(<App />);
+    const create = screen.getByRole('button', { name: 'Create decision' });
+    create.focus();
+    await act(async () => first.resolve(success({ values: [] })));
+    expect(create).toHaveFocus();
+  });
+
+  it('R-G01.I: closing decision details returns focus to its surviving list control', async () => {
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(
+        success(
+          name === 'listDecisions'
+            ? { values: [decision] }
+            : name === 'getDecision'
+              ? detail
+              : { values: [] },
+        ),
+      ),
+    );
+    render(<App />);
+    const opener = await screen.findByRole('button', { name: 'View details' });
+    opener.focus();
+    fireEvent.click(opener);
+    const close = await screen.findByRole('button', { name: 'Close decision details' });
+    close.focus();
+    fireEvent.click(close);
+    expect(opener).toHaveFocus();
+  });
+
+  for (const moveAway of [false, true]) {
+    it(`R-G01.I: successful edit focus respects user move ${moveAway}`, async () => {
+      const save = deferred<unknown>();
+      mockedInvoke.mockImplementation((name) =>
+        name === 'updateDecision'
+          ? save.promise
+          : Promise.resolve(
+              success(
+                name === 'listDecisions'
+                  ? { values: [decision] }
+                  : name === 'getDecision'
+                    ? detail
+                    : { values: [] },
+              ),
+            ),
+      );
+      render(<App />);
+      fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+      const button = screen.getByRole('button', { name: 'Save changes' });
+      button.focus();
+      fireEvent.click(button);
+      const create = screen.getByRole('button', { name: 'Create decision' });
+      if (moveAway) create.focus();
+      await act(async () =>
+        save.resolve(success({ decision: { ...decision, version: 2 }, duplicate: false })),
+      );
+      const status = await screen.findByRole('status');
+      expect(status).toHaveTextContent('Decision updated.');
+      expect(moveAway ? create : status).toHaveFocus();
+    });
+  }
+
+  it('R-G01.I: an immediately resolved edit retains its focus handoff until form removal', async () => {
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(
+        success(
+          name === 'listDecisions'
+            ? { values: [decision] }
+            : name === 'getDecision'
+              ? detail
+              : name === 'updateDecision'
+                ? { decision: { ...decision, version: 2 }, duplicate: false }
+                : { values: [] },
+        ),
+      ),
+    );
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const button = screen.getByRole('button', { name: 'Save changes' });
+    button.focus();
+    fireEvent.click(button);
+    const status = await screen.findByRole('status');
+    await waitFor(() => expect(status).toHaveFocus());
+    expect(status).toHaveTextContent('Decision updated.');
+    const dismiss = screen.getByRole('button', { name: 'Dismiss notification' });
+    dismiss.focus();
+    fireEvent.click(dismiss);
+    expect(screen.getByRole('button', { name: 'Create decision' })).toHaveFocus();
+    expect(status).not.toBeInTheDocument();
+  });
+
   it('F1/F11: named pending register and detail reads prevent duplicates and recover after rejection', async () => {
     const list = deferred<unknown>();
     const detailRequest = deferred<unknown>();

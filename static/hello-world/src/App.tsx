@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 
 import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
@@ -188,7 +188,7 @@ function DecisionList({
 }: {
   loadingId?: string;
   decisions: Decision[];
-  onSelect: (id: string) => void;
+  onSelect: (id: string, trigger: HTMLButtonElement) => void;
 }) {
   return (
     <div className="decision-list">
@@ -208,7 +208,7 @@ function DecisionList({
               className="button button--link"
               type="button"
               disabled={loadingId === decision.id}
-              onClick={() => onSelect(decision.id)}
+              onClick={(event) => onSelect(decision.id, event.currentTarget)}
             >
               View details
             </button>
@@ -231,10 +231,71 @@ export default function App() {
   const [mutationError, setMutationError] = useState<string>();
   const listRequest = useRef(0);
   const detailRequest = useRef(0);
+  const createButton = useRef<HTMLButtonElement>(null);
+  const createOpener = useRef<HTMLButtonElement | null>(null);
+  const detailOpener = useRef<HTMLButtonElement | null>(null);
+  const register = useRef<HTMLDivElement>(null);
+  const listLoading = useRef<HTMLDivElement>(null);
+  const listError = useRef<HTMLDivElement>(null);
+  const noticeTarget = useRef<HTMLDivElement>(null);
+  const noticeFocusSource = useRef<HTMLElement | null>(null);
+  const listFocus = useRef<{ source: HTMLElement; handoff: HTMLElement | null } | null>(null);
+
+  function startCreate(event: MouseEvent<HTMLButtonElement>) {
+    createOpener.current = event.currentTarget;
+    setShowCreate(true);
+  }
+  function cancelCreate() {
+    setShowCreate(false);
+    (createOpener.current?.isConnected ? createOpener.current : createButton.current)?.focus();
+  }
+
+  // Restore only focus owned by a control that this read removed. Initial reads and a user
+  // moving elsewhere never opt in; a loading handoff can then move to the final result/error.
+  useEffect(() => {
+    const pending = listFocus.current;
+    if (!pending) return;
+    const active = document.activeElement;
+    if (active !== document.body && active !== pending.source && active !== pending.handoff) {
+      listFocus.current = null;
+      return;
+    }
+    if (pending.source.isConnected && !pending.handoff) {
+      if (listState.state !== 'loading') listFocus.current = null;
+      return;
+    }
+    const target =
+      listState.state === 'loading'
+        ? listLoading.current
+        : listState.state === 'error'
+          ? listError.current
+          : register.current;
+    target?.focus();
+    if (listState.state === 'loading') pending.handoff = target;
+    else listFocus.current = null;
+  }, [listState]);
+
+  // A successful save removes its form. Announce its existing status without stealing focus
+  // from a user who left the form while the request was pending. The intent is consumed once.
+  useEffect(() => {
+    const source = noticeFocusSource.current;
+    // Fast fixture/bridge responses can resolve before the previous passive effects run.
+    // Do not consume the intent until the form is actually removed and its status is mounted.
+    if (!source || source.isConnected || !noticeTarget.current) return;
+    noticeFocusSource.current = null;
+    if (document.activeElement === document.body) noticeTarget.current.focus();
+  });
 
   const loadDecisions = useCallback(async (activeFilters: DecisionFilters, cursor?: string) => {
     const request = ++listRequest.current;
-    if (!cursor) setListState({ state: 'loading' });
+    if (!cursor) {
+      const source = document.activeElement;
+      listFocus.current =
+        source instanceof HTMLElement && register.current?.contains(source)
+          ? { source, handoff: null }
+          : null;
+      setListState({ state: 'loading' });
+    }
     try {
       const page = await decisionApi.list(activeFilters, cursor);
       if (request !== listRequest.current) return;
@@ -297,11 +358,16 @@ export default function App() {
   }
 
   async function createDecision(values: DecisionFormValues) {
+    const focusSource = document.activeElement;
     setPending(true);
     setFieldErrors({});
     setMutationError(undefined);
     try {
       const result = await decisionApi.create({ ...values, clientRequestId: newRequestId() });
+      noticeFocusSource.current =
+        focusSource instanceof HTMLElement && focusSource.closest('.decision-form')
+          ? focusSource
+          : null;
       setShowCreate(false);
       setNotice(result.duplicate ? 'This request was already saved.' : 'Decision created.');
       await loadDecisions(filters);
@@ -315,6 +381,7 @@ export default function App() {
   }
 
   async function updateDecision(values: DecisionFormValues) {
+    const focusSource = document.activeElement;
     if (detailState.state !== 'ready') return;
     setPending(true);
     setFieldErrors({});
@@ -326,6 +393,10 @@ export default function App() {
         patch: values,
         clientRequestId: newRequestId(),
       });
+      noticeFocusSource.current =
+        focusSource instanceof HTMLElement && focusSource.closest('.decision-form')
+          ? focusSource
+          : null;
       setShowEdit(false);
       setNotice(result.duplicate ? 'This update was already saved.' : 'Decision updated.');
       await loadDecisions(filters);
@@ -430,8 +501,9 @@ export default function App() {
         <button
           className="button button--primary"
           type="button"
-          onClick={() => {
-            setShowCreate(true);
+          ref={createButton}
+          onClick={(event) => {
+            startCreate(event);
             setMutationError(undefined);
           }}
         >
@@ -440,12 +512,15 @@ export default function App() {
       </header>
 
       {notice && (
-        <div className="banner banner--success" role="status">
+        <div className="banner banner--success" role="status" ref={noticeTarget} tabIndex={-1}>
           {notice}
           <button
             type="button"
             aria-label="Dismiss notification"
-            onClick={() => setNotice(undefined)}
+            onClick={(event) => {
+              if (document.activeElement === event.currentTarget) createButton.current?.focus();
+              setNotice(undefined);
+            }}
           >
             ×
           </button>
@@ -470,14 +545,20 @@ export default function App() {
             pending={pending}
             fieldErrors={fieldErrors}
             onSubmit={createDecision}
-            onCancel={() => setShowCreate(false)}
+            onCancel={cancelCreate}
           />
         </section>
       )}
 
       <MyCommitments />
       <section className="workspace">
-        <div className="register-column">
+        <div
+          className="register-column"
+          ref={register}
+          tabIndex={-1}
+          role="region"
+          aria-label="Decision register results"
+        >
           <form className="filters" onSubmit={applyFilters} aria-label="Decision filters">
             <div className="field field--compact">
               <label htmlFor="status-filter">Status</label>
@@ -528,13 +609,18 @@ export default function App() {
           </form>
 
           {listState.state === 'loading' && (
-            <div className="state-panel" role="status">
+            <div className="state-panel" role="status" ref={listLoading} tabIndex={-1}>
               <span className="spinner" />
               Loading decisions…
             </div>
           )}
           {listState.state === 'error' && (
-            <div className="state-panel state-panel--error" role="alert">
+            <div
+              className="state-panel state-panel--error"
+              role="alert"
+              ref={listError}
+              tabIndex={-1}
+            >
               <h2>
                 {listState.code === 'STORAGE_UNAVAILABLE'
                   ? 'Decision storage is not enabled'
@@ -554,11 +640,7 @@ export default function App() {
             <div className="state-panel">
               <h2>No decisions yet</h2>
               <p>Create the first decision or adjust the active filters.</p>
-              <button
-                className="button button--primary"
-                type="button"
-                onClick={() => setShowCreate(true)}
-              >
+              <button className="button button--primary" type="button" onClick={startCreate}>
                 Create decision
               </button>
             </div>
@@ -568,7 +650,10 @@ export default function App() {
               <DecisionList
                 decisions={listState.decisions}
                 loadingId={detailState.state === 'loading' ? detailState.decisionId : undefined}
-                onSelect={(id) => void openDetail(id)}
+                onSelect={(id, trigger) => {
+                  detailOpener.current = trigger;
+                  void openDetail(id);
+                }}
               />
               {listState.nextCursor && (
                 <button
@@ -613,6 +698,10 @@ export default function App() {
               onClose={() => {
                 detailRequest.current += 1;
                 setDetailState({ state: 'closed' });
+                (detailOpener.current?.isConnected
+                  ? detailOpener.current
+                  : register.current
+                )?.focus();
               }}
               onStartEdit={() => {
                 setShowEdit(true);
@@ -665,6 +754,15 @@ function DecisionDetailPanel({
   const [successorDecisionId, setSuccessorDecisionId] = useState('');
   const [confirmDeletionRequest, setConfirmDeletionRequest] = useState(false);
   const deletionPending = decision.deletionState === 'requested';
+  const editButton = useRef<HTMLButtonElement>(null);
+  const restoreEditFocus = useRef(false);
+  useEffect(() => {
+    if (!showEdit && restoreEditFocus.current) {
+      restoreEditFocus.current = false;
+      editButton.current?.focus();
+    }
+  }, [showEdit]);
+
   return (
     <section className="detail-panel">
       <div className="detail-heading">
@@ -707,7 +805,10 @@ function DecisionDetailPanel({
           pending={pending}
           fieldErrors={fieldErrors}
           onSubmit={onUpdate}
-          onCancel={onCancelEdit}
+          onCancel={() => {
+            restoreEditFocus.current = true;
+            onCancelEdit();
+          }}
         />
       ) : (
         <>
@@ -745,7 +846,12 @@ function DecisionDetailPanel({
           </div>
           <div className="button-row">
             {capabilities.canEditDecision && (
-              <button className="button button--secondary" type="button" onClick={onStartEdit}>
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={onStartEdit}
+                ref={editButton}
+              >
                 Edit
               </button>
             )}

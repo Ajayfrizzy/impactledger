@@ -1,0 +1,36 @@
+{
+  "data": {
+    "before": {
+      "viewport": 320,
+      "scrollWidth": 330,
+      "columns": "314px"
+    },
+    "probes": [
+      {
+        "selector": ".detail-column",
+        "property": "min-width",
+        "value": "0",
+        "scrollWidth": 320,
+        "columns": "288px",
+        "bounds": {
+          "left": 16,
+          "right": 304
+        },
+        "overflowing": []
+      },
+      {
+        "selector": ".workspace",
+        "property": "grid-template-columns",
+        "value": "minmax(0,1fr)",
+        "scrollWidth": 320,
+        "columns": "288px",
+        "bounds": {
+          "left": 16,
+          "right": 304
+        },
+        "overflowing": []
+      }
+    ]
+  },
+  "blocked": []
+}
