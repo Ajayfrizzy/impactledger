@@ -1,0 +1,19 @@
+{
+  "log": "forge-lint-owner-environment.log",
+  "originalLogSha256": "d6fe34d42f70c0a4038435c6c8ab07b8bc55ecf09dd9a0b24f1610e6c65e80ab",
+  "redactions": 1,
+  "field": "preSignedUrl",
+  "reason": "Temporary signed URL contains credential material;never include in review evidence",
+  "preserved": "All validation results, CLI output, actual command, exit1 and duration",
+  "manifestSha256": "40ba7d60b79b421674c615d51276f8a7d74987249f051bf16d226b359afbcd75",
+  "result": {
+    "errors": 0,
+    "warnings": 0,
+    "approvals": 1,
+    "rule": "MAJOR_VERSION_RULE"
+  },
+  "scope": "New candidate actual CLI validation;not deployment/installation/upgrade approval",
+  "additionalCredentialUrlOccurrences": 1,
+  "totalRedactedOccurrences": 2,
+  "redactedLogSha256": "feaea31cc5b9966dce05673949074bb2e090bd039b3b2e5e5ab11d7cf5fff5fe"
+}

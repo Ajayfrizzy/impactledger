@@ -714,7 +714,19 @@ test('EG01-46-19: planner/adapter remain unregistered with no schema, public API
   assert.ok(!index.includes('createLifecyclePlanner'));
   assert.ok(!index.includes('ForgeCommitmentInventory'));
   const prototype = Object.getOwnPropertyNames(ForgeCommitmentInventory.prototype);
-  assert.deepEqual(prototype.sort(), ['constructor', 'page', ...methods].sort());
+  assert.deepEqual(
+    prototype.sort(),
+    [
+      'constructor',
+      'page',
+      ...methods,
+      'listDecisionProposalCandidates',
+      'listDecisionCaseCandidates',
+      'listDecisionCaseAuditCandidates',
+      'listDecisionCaseReceiptCandidates',
+      'listDecisionCaseMembershipCandidates',
+    ].sort(),
+  );
 });
 
 for (const [method, args, entity, index, partition] of [

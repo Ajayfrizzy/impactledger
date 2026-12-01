@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "docs/releases/R-G03C-consolidation-and-release-plan.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.175
+}

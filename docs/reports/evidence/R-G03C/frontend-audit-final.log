@@ -1,0 +1,352 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@atlaskit/adf-schema": {
+      "name": "@atlaskit/adf-schema",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@atlaskit/adf-schema-generator",
+        "@atlaskit/editor-prosemirror"
+      ],
+      "effects": [
+        "@forge/bridge"
+      ],
+      "range": ">=26.4.1",
+      "nodes": [
+        "node_modules/@atlaskit/adf-schema"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@atlaskit/adf-schema-generator": {
+      "name": "@atlaskit/adf-schema-generator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@atlaskit/editor-prosemirror"
+      ],
+      "effects": [
+        "@atlaskit/adf-schema"
+      ],
+      "range": ">=1.7.5",
+      "nodes": [
+        "node_modules/@atlaskit/adf-schema-generator"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@atlaskit/editor-prosemirror": {
+      "name": "@atlaskit/editor-prosemirror",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "prosemirror-view"
+      ],
+      "effects": [
+        "@atlaskit/adf-schema",
+        "@atlaskit/adf-schema-generator"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@atlaskit/adf-schema-generator/node_modules/@atlaskit/editor-prosemirror",
+        "node_modules/@atlaskit/editor-prosemirror"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@eslint/config-array": {
+      "name": "@eslint/config-array",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [],
+      "range": "0.23.0 - 0.23.5",
+      "nodes": [
+        "node_modules/@eslint/config-array"
+      ],
+      "fixAvailable": true
+    },
+    "@forge/bridge": {
+      "name": "@forge/bridge",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@atlaskit/adf-schema"
+      ],
+      "effects": [],
+      "range": "5.6.1-next.0 - 5.7.0-next.9-experimental-04e7c02 || >=5.8.1-next.0",
+      "nodes": [
+        "node_modules/@forge/bridge"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@typescript-eslint/eslint-plugin": {
+      "name": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/eslint-plugin"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@typescript-eslint/parser": {
+      "name": "@typescript-eslint/parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/parser"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@typescript-eslint/type-utils": {
+      "name": "@typescript-eslint/type-utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [
+        "@typescript-eslint/eslint-plugin"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/type-utils"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@typescript-eslint/typescript-estree": {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "@typescript-eslint/parser",
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils",
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/typescript-estree"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    },
+    "@typescript-eslint/utils": {
+      "name": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "effects": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/type-utils",
+        "typescript-eslint"
+      ],
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/utils"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    },
+    "eslint": {
+      "name": "eslint",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [],
+      "range": "10.0.0-alpha.0 - 10.14.0",
+      "nodes": [
+        "node_modules/eslint"
+      ],
+      "fixAvailable": {
+        "name": "eslint",
+        "version": "10.16.0",
+        "isSemVerMajor": false
+      }
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        },
+        {
+          "source": 1251035,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
+          "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.0.3 <=11.0.7"
+        }
+      ],
+      "effects": [
+        "@eslint/config-array",
+        "@typescript-eslint/typescript-estree",
+        "eslint"
+      ],
+      "range": "7.4.0 - 11.0.7",
+      "nodes": [
+        "node_modules/minimatch"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    },
+    "prosemirror-view": {
+      "name": "prosemirror-view",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1241270,
+          "name": "prosemirror-view",
+          "dependency": "prosemirror-view",
+          "title": "ProseMirror has a XSS vulnerability in prosemirror-view's paste handling",
+          "url": "https://github.com/advisories/GHSA-c8x8-7fp4-3x9w",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<1.42.3"
+        }
+      ],
+      "effects": [
+        "@atlaskit/editor-prosemirror"
+      ],
+      "range": "<1.42.3",
+      "nodes": [
+        "node_modules/prosemirror-view"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "typescript-eslint": {
+      "name": "typescript-eslint",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "effects": [],
+      "range": "<=8.72.2",
+      "nodes": [
+        "node_modules/typescript-eslint"
+      ],
+      "fixAvailable": {
+        "name": "typescript-eslint",
+        "version": "8.74.0",
+        "isSemVerMajor": false
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 5,
+      "critical": 0,
+      "total": 14
+    },
+    "dependencies": {
+      "prod": 132,
+      "dev": 228,
+      "optional": 27,
+      "peer": 1,
+      "peerOptional": 0,
+      "total": 360
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "data": {
+    "contractVersion": 1,
+    "panel": "negotiations",
+    "observedAt": "2026-11-29T12:00:00.000Z",
+    "coverage": "bounded-observed-page",
+    "complete": false,
+    "coherence": "individual-record-observations",
+    "values": [
+      {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "kind": "case",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "title": "Assess service migration",
+        "version": 5,
+        "status": "assessing",
+        "explanation": "Authoritative outstanding proposal references require explicit response or application.",
+        "health": "requires-detailed-assessment",
+        "historicalVerified": false,
+        "related": [
+          {
+            "id": "impactproposal_792133ad9d7ca9b64047d0c2bb0fe11b",
+            "kind": "proposal",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+            "state": "awaiting-response"
+          }
+        ]
+      }
+    ],
+    "observedMetrics": {
+      "records": 1,
+      "byState": {
+        "assessing": 1
+      }
+    },
+    "limitations": [
+      "counts-of-observed-page-not-installation-totals",
+      "eventual-index-empty-is-not-absence",
+      "detailed-health-not-hydrated"
+    ]
+  }
+}

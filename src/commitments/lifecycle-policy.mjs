@@ -340,7 +340,13 @@ export async function planLifecycle({
   if (input.reason) next.lastReason = input.reason;
   const changes = {};
   for (const key of new Set([...Object.keys(current), ...Object.keys(next)])) {
-    if (key === 'id' || key === 'version' || key === 'updatedAt' || key.startsWith('creation'))
+    if (
+      key === 'id' ||
+      key === 'version' ||
+      key === 'updatedAt' ||
+      key.startsWith('creation') ||
+      key.startsWith('dependency')
+    )
       continue;
     if (current[key] === next[key]) continue;
     if (key === 'evidenceWorkLinkId') changes.evidenceChanged = true;

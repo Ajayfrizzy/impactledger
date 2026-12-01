@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "ls",
+    "cross-spawn",
+    "glob",
+    "--all",
+    "--json"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 0.25
+}

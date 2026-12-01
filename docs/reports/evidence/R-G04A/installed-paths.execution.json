@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "ls",
+    "@forge/bridge",
+    "@atlaskit/adf-schema",
+    "@atlaskit/editor-prosemirror",
+    "prosemirror-view",
+    "--all",
+    "--json"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 0.454
+}

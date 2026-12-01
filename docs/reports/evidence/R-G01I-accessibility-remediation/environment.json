@@ -1,0 +1,8 @@
+{
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434\n",
+  "node": "v24.22.1",
+  "npm": "11.19.1",
+  "baseCommit": "c032c15b12ef93d71525612338d4b996b142c2b3",
+  "baseTree": "05aed2db742bc81fbc3b30a902c0829c9aeb19b1",
+  "workingBranch": "develop"
+}

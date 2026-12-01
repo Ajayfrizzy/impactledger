@@ -1,0 +1,9 @@
+{
+  "command": [
+    "node",
+    "tests/rg04a-browser-harness/browser.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 1,
+  "durationSeconds": 12.461
+}

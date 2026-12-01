@@ -1,0 +1,88 @@
+{
+  "scope": "Actual local maximum fixture with synthetic compiled admission;not hosted billing proof",
+  "business": {
+    "reads": 1304,
+    "queries": 14,
+    "operations": 1318,
+    "rawQueryRows": 47,
+    "writes": 0
+  },
+  "admission": {
+    "reads": 4277,
+    "transactions": 2,
+    "transactionSets": 3,
+    "requests": 1431
+  },
+  "storageSdk": {
+    "gets": 16737,
+    "pages": 42,
+    "rawRows": 16878,
+    "claimAttempts": 0,
+    "transactions": 6,
+    "transactionSets": 9,
+    "transactionChecks": 0
+  },
+  "physicalSdk": {
+    "requests": 1445,
+    "readRequests": 1443,
+    "roundedReadUnits": 1470,
+    "writeRequests": 2,
+    "roundedWriteUnits": 2,
+    "requestBytes": 736112,
+    "responseBytes": 4921971,
+    "batches": 1424,
+    "batchMembers": 5574,
+    "singles": 5,
+    "queries": 14,
+    "transactions": 2,
+    "maxInFlight": 1,
+    "criticalPathRequests": 1445
+  },
+  "concurrentPhysicalSdk": {
+    "requests": 2890,
+    "readRequests": 2886,
+    "roundedReadUnits": 2940,
+    "writeRequests": 4,
+    "roundedWriteUnits": 4,
+    "requestBytes": 1472226,
+    "responseBytes": 9847079,
+    "batches": 2848,
+    "batchMembers": 11148,
+    "singles": 10,
+    "queries": 28,
+    "transactions": 4,
+    "maxInFlight": 2,
+    "criticalPathRequests": 2890
+  },
+  "estimate": "Conservative ceil((JSON request + response bytes)/10000) per SDK read;not invoice proof",
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "getDecisionMonitoring",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [],
+    "control": 1431,
+    "business": 1318,
+    "phases": 103,
+    "projection": 1,
+    "bytes": 6630999,
+    "detail": {
+      "controlReads": 4277,
+      "controlBatches": 1424,
+      "coReadBusiness": 1304,
+      "coReadDeduplicated": 2,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 1304,
+      "businessClaims": 0,
+      "businessQueries": 14,
+      "businessRawRows": 47,
+      "businessTransactions": 0,
+      "businessTransactionSets": 0,
+      "businessTransactionChecks": 0,
+      "providerPhases": 0
+    }
+  }
+}

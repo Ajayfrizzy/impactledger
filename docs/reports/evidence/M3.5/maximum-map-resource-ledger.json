@@ -1,0 +1,23 @@
+{
+  "fictionalLocalFixture": true,
+  "service": {
+    "storageReads": 20,
+    "jiraCalls": 4,
+    "graphCalls": 4,
+    "rawNodes": 4,
+    "graphBytes": 400,
+    "writes": 0,
+    "responseBytes": 45288
+  },
+  "sdk": {
+    "gets": 16,
+    "pages": 4,
+    "rawRows": 28,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "nodes": 16,
+  "edges": 19
+}

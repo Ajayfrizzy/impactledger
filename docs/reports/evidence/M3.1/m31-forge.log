@@ -1,0 +1,5 @@
+
+Error: Keytar error detected: An unknown error occurred.
+Something went wrong while accessing Keychain Access. Try locking and unlocking the login keychain.
+
+Rerunning the command with --verbose may give more details.

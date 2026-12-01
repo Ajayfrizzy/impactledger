@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "view",
+    "@atlaskit/adf-schema@^56.7.0",
+    "version",
+    "dependencies",
+    "--json",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 2.301
+}

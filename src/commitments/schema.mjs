@@ -42,6 +42,7 @@ export const COMMITMENT_ENTITIES = [
       index('by-decision-updated', ['decisionId'], 'updatedAt'),
       index('by-decision-status-updated', ['decisionId', 'status'], 'updatedAt'),
       index('by-assignee-updated', ['assigneeAccountId'], 'updatedAt'),
+      { name: 'by-due-date', range: ['dueDate'] },
     ],
   },
   {
@@ -105,3 +106,6 @@ for (const entity of COMMITMENT_ENTITIES) {
     entity.attributes[field] = { type: 'string' };
   }
 }
+
+COMMITMENT_ENTITIES[0].attributes.dependencyWorkspaceId = { type: 'string' };
+COMMITMENT_ENTITIES[0].attributes.dependencyReviewProof = { type: 'any' };

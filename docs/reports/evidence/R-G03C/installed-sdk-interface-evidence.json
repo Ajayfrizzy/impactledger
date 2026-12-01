@@ -1,0 +1,53 @@
+{
+  "sdk": [
+    {
+      "package": "@forge/api",
+      "version": "8.4.0"
+    },
+    {
+      "package": "@forge/kvs",
+      "version": "2.1.1"
+    },
+    {
+      "package": "@forge/resolver",
+      "version": "2.0.2"
+    }
+  ],
+  "interfaces": [
+    {
+      "path": "node_modules/@forge/api/out/api/runtime.d.ts",
+      "sha256": "6859fd0a53d5047bef9a616c51d11e037662dd138d823cdb65dd5aeac50a3c7e"
+    },
+    {
+      "path": "node_modules/@forge/api/out/api/runtime.js",
+      "sha256": "3f9ad2763200f46e9b695b2782668ee8b83e7202e029ba8f65c0231341d634ff"
+    },
+    {
+      "path": "node_modules/@forge/resolver/out/shared/index.d.ts",
+      "sha256": "55730538fe6c764a29f29daceafab1c1c1e0a03900c41d5db1967b1f714f2263"
+    },
+    {
+      "path": "node_modules/@forge/resolver/out/index.js",
+      "sha256": "dd6d7fc788a21409415db2d3a8be830267440b0848d3ad849bb7b30b90297d42"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/transaction-api.js",
+      "sha256": "427b1d5fc5b7b95b18f47ebc81d7be8a95e2ec1a337d9083b8ae518754bce9c7"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/utils/transaction-request-builder.js",
+      "sha256": "7fbf243f73111491155833096182926e59f708f5a32e0ca32312638b41d23422"
+    }
+  ],
+  "actor": "Installed Resolver maps backendRuntimePayload.principal.accountId onto request.context.accountId,overwriting context claims;AppContext supplies no actor",
+  "runtimeFields": [
+    "appAri.appId",
+    "environmentAri.environmentId",
+    "environmentType",
+    "installationAri.installationId",
+    "appVersion",
+    "invocationId"
+  ],
+  "storage": "Standalone keyPolicy FAIL_IF_EXISTS;public Filter.operator()/filters();native TransactionBuilderImpl capture used in tests to verify exact request serialization",
+  "hostedInterfaceAcceptance": "NOT RUN;no assertion actual tenant/runtime context or transaction semantics has been hosted-verified"
+}

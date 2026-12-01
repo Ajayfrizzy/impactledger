@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { view } from '@forge/bridge';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { view } from '../bridge';
 import { decisionApi, DecisionApiError } from '../decisions/api';
 import type { Decision } from '../decisions/types';
 import { commitmentApi } from './api';
@@ -172,8 +172,16 @@ function Status({ value }: { value: Commitment }) {
   );
 }
 
-export function Commitments({ decision }: { decision: Decision }) {
-  const [open, setOpen] = useState(false);
+export function Commitments({
+  decision,
+  onContextChanged,
+  selectedCommitmentId,
+}: {
+  decision: Decision;
+  onContextChanged?: () => void;
+  selectedCommitmentId?: string;
+}) {
+  const [open, setOpen] = useState(Boolean(selectedCommitmentId));
   return (
     <section className="follow-through">
       <h3>Decision follow-through</h3>
@@ -189,18 +197,28 @@ export function Commitments({ decision }: { decision: Decision }) {
         <DecisionCommitments
           key={`${decision.id}:${decision.version}:${decision.status}:${decision.deletionState ?? ''}`}
           decision={decision}
+          onContextChanged={onContextChanged}
+          selectedCommitmentId={selectedCommitmentId}
         />
       )}
     </section>
   );
 }
-function DecisionCommitments({ decision }: { decision: Decision }) {
+function DecisionCommitments({
+  decision,
+  onContextChanged,
+  selectedCommitmentId,
+}: {
+  decision: Decision;
+  onContextChanged?: () => void;
+  selectedCommitmentId?: string;
+}) {
   const actor = useIdentity();
   const generationRef = useAlive();
   const [page, setPage] = useState<Page<Commitment>>();
   const [error, setError] = useState<string>();
   const [loading, setLoading] = useState(true);
-  const [selected, setSelected] = useState<string>();
+  const [selected, setSelected] = useState<string | undefined>(selectedCommitmentId);
   const selectionRef = useRef<HTMLButtonElement>(null);
   const [refresh, setRefresh] = useState(0);
   const [progress, setProgress] = useState<Progress>();
@@ -280,6 +298,7 @@ function DecisionCommitments({ decision }: { decision: Decision }) {
             decision={decision}
             actor={actor!}
             onCreated={async (value) => {
+              onContextChanged?.();
               setSelected(value.commitment.id);
               setRefresh((n) => n + 1);
             }}
@@ -317,6 +336,11 @@ function DecisionCommitments({ decision }: { decision: Decision }) {
           )}
         </>
       )}
+      <p>
+        Enrolled commitments enforce current prerequisites at independent fulfillment. See{' '}
+        <a href="#dependency-workspaces-heading">Dependency workspaces</a> for readiness and
+        unverified blockers;historical fulfillment is not automatically reopened.
+      </p>
       <section aria-label="Observed commitment progress">
         <h4>Observed progress</h4>
         <button type="button" disabled={progressLoading} onClick={() => void observe()}>
@@ -365,6 +389,7 @@ function DecisionCommitments({ decision }: { decision: Decision }) {
             selectionRef.current?.focus();
           }}
           onChanged={() => {
+            onContextChanged?.();
             void load();
             setProgress(undefined);
             setProgressLoading(false);
@@ -458,19 +483,25 @@ function CreateCommitment({
   );
 }
 
-export function MyCommitments() {
+export function MyCommitments({
+  onOpenSource,
+}: { onOpenSource?: (decisionId: string, commitmentId: string) => void } = {}) {
   const [open, setOpen] = useState(false);
   return (
     <section className="panel">
-      <h2>My work</h2>
+      <h2 id="my-work-heading">My work</h2>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? 'Close my work' : 'View my assignments'}
       </button>
-      {open && <MyWorkPage />}
+      {open && <MyWorkPage onOpenSource={onOpenSource} />}
     </section>
   );
 }
-function MyWorkPage() {
+function MyWorkPage({
+  onOpenSource,
+}: {
+  onOpenSource?: (decisionId: string, commitmentId: string) => void;
+}) {
   const generationRef = useAlive();
   const [page, setPage] = useState<Page<Commitment>>();
   const [error, setError] = useState<string>();
@@ -536,6 +567,11 @@ function MyWorkPage() {
                 >
                   {c.title}
                 </button>{' '}
+                {onOpenSource && (
+                  <button type="button" onClick={() => onOpenSource(c.decisionId, c.id)}>
+                    Open decision source
+                  </button>
+                )}
                 <Status value={c} />
               </li>
             ))}
@@ -599,7 +635,7 @@ function CommitmentDetail({
       generationRef.current += 1;
     };
   }, [decisionId, commitmentId, generationRef, refresh]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (loaded) heading.current?.focus();
   }, [loaded]);
   return (

@@ -1,0 +1,64 @@
+{
+  "version": "1.1.21",
+  "name": "impactledger-forge-app",
+  "dependencies": {
+    "@forge/api": {
+      "version": "8.4.0",
+      "resolved": "https://registry.npmjs.org/@forge/api/-/api-8.4.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@forge/manifest": {
+          "version": "13.8.0",
+          "resolved": "https://registry.npmjs.org/@forge/manifest/-/manifest-13.8.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "glob": {
+              "version": "14.0.6",
+              "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz",
+              "overridden": true,
+              "dependencies": {
+                "minimatch": {
+                  "version": "11.0.8"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "eslint": {
+      "version": "10.13.0",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.13.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@eslint/config-array": {
+          "version": "0.23.5",
+          "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.5.tgz",
+          "overridden": false,
+          "dependencies": {
+            "minimatch": {
+              "version": "11.0.8"
+            }
+          }
+        },
+        "cross-spawn": {
+          "version": "7.1.2",
+          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+          "overridden": false
+        },
+        "minimatch": {
+          "version": "11.0.8",
+          "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.8.tgz",
+          "overridden": true,
+          "dependencies": {
+            "@isaacs/nonrecursive-glob-match": {
+              "version": "1.1.0",
+              "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+              "overridden": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

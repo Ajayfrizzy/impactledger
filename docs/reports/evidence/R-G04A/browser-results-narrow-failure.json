@@ -1,0 +1,249 @@
+{
+  "scope": "Actual current React App + real local services/FakeStorage;Jira/Graph explicitly simulated;no human/hosted accessibility claim",
+  "screens": [
+    {
+      "screen": "Overview",
+      "heading": "Overview",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Decisions",
+      "heading": "Decisions",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Impact map",
+      "heading": "Impact map",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Resolution cases",
+      "heading": "Resolution cases",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Commitments",
+      "heading": "Commitments",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Dependency workspaces",
+      "heading": "Dependency workspaces",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "My work",
+      "heading": "My work",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Consequence timeline",
+      "heading": "Consequence timeline",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Data and lifecycle",
+      "heading": "Data and lifecycle",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "theme": "light",
+      "viewport": 320,
+      "documentWidth": 503,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(23, 43, 77)",
+      "background": "rgb(241, 242, 244)",
+      "mobile": false,
+      "status": "FAIL"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "viewport": 320,
+      "documentWidth": 503,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(222, 228, 234)",
+      "background": "rgb(40, 46, 51)",
+      "mobile": false,
+      "status": "FAIL"
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "viewport": 375,
+      "documentWidth": 503,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(23, 43, 77)",
+      "background": "rgb(241, 242, 244)",
+      "mobile": false,
+      "status": "FAIL"
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "viewport": 375,
+      "documentWidth": 503,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(222, 228, 234)",
+      "background": "rgb(40, 46, 51)",
+      "mobile": false,
+      "status": "FAIL"
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "viewport": 768,
+      "documentWidth": 768,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(23, 43, 77)",
+      "background": "rgb(241, 242, 244)",
+      "mobile": false,
+      "status": "PASS"
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "viewport": 768,
+      "documentWidth": 768,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(222, 228, 234)",
+      "background": "rgb(40, 46, 51)",
+      "mobile": false,
+      "status": "PASS"
+    },
+    {
+      "width": 1280,
+      "theme": "light",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(23, 43, 77)",
+      "background": "rgb(241, 242, 244)",
+      "mobile": false,
+      "status": "PASS"
+    },
+    {
+      "width": 1280,
+      "theme": "dark",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "heading": "Decisions",
+      "unnamedControls": [],
+      "foreground": "rgb(222, 228, 234)",
+      "background": "rgb(40, 46, 51)",
+      "mobile": false,
+      "status": "PASS"
+    }
+  ],
+  "journeys": [
+    {
+      "step": "Explicit Jira impact assessment",
+      "text": "Skip to page content\n\nImpactLedger\n\nDecision consequences, owned.\n\nOverview\nDecisions\nImpact map\nResolution cases\nCommitments\nDependency workspaces\nMy work\nConsequence timeline\nData and lifecycle\nDecision register\n/ Fictional credential migration · v1\n/ Impact map\nImpact map\nSelected decision\nSelect an observed decision\nFictional credential migration\nDRAFT\nFictional credential migration\n×\nChange monitoring and reassessment\n\nRead-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.\n\nReview authored changes\n\nAuthored dependencies use a separately bounded dependency workspace observation;they are observed separately from this22-read provider assessment.\n\nOrganizational context\n\nExplicit current-user Teamwork Graph observations. Empty results may reflect withheld scopes or permissions, not organizational absence. Associations do not confirm impact or team-member responsibility.\n\nDiscover organizational context\nImpact map\n\nDiscover organizational context to assess the current bounded map. Refresh after source associations or permissions change.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nRefresh assessment\n\nGenerated Nov 29, 2026, 1:00 PM\n\nResults reflect the Jira relationships available to your current account. Jira permissions may limit what appears, so the absence of a relationship does not guarantee that none exists.\nJira relationships may identify work to review. They do not establish that this decision caused a downstream change.\nExplicit associations\nEXPLICIT ASSOCIATION\nIMP-1\n\nSimulated Jira migration work\n\nThis decision is explicitly associated with IMP-1 using the “implements” intent.\n\nSource: ImpactLedger work link · implements\nWork that may warrant review\n\nNo visible first-degree Jira relationships were found.\n\nVisible Jira projects\n\nProject keys group visible work; they do not identify a team or imply ownership.\n\nIMP\nIMP-1 — Simulated Jira migration work",
+      "provider": "SIMULATED"
+    },
+    {
+      "step": "Actual case selection and protected evidence inspection",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Actual linked commitment detail and consent controls",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Workspace selection and approved prerequisite relationship",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Current actor personal queue through actual service",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Authored edit cancel and focus restoration",
+      "status": "PASS"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5194/",
+    "http://127.0.0.1:5194/assets/index-n48i4cPQ.js",
+    "http://127.0.0.1:5194/assets/index-B45pSv0r.css",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/favicon.ico",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke"
+  ],
+  "blocked": [],
+  "errors": [],
+  "performance": {
+    "navigation": [
+      {
+        "duration": 36.40000009536743,
+        "domContentLoaded": 36,
+        "load": 36.40000009536743
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:5194/assets/index-n48i4cPQ.js",
+        "duration": 11,
+        "transferSize": 453731
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "name": "impactledger-consequences-decision_c63703202f66c589878f7e06a80dde7a.json",
+      "schema": "impactledger.consequence-export.v1",
+      "bytes": 4573
+    },
+    {
+      "name": "impactledger-decision_c63703202f66c589878f7e06a80dde7a.json",
+      "schema": "impactledger.decision-export.v2",
+      "bytes": 3997
+    },
+    {
+      "name": "impactledger-follow-through-decision_c63703202f66c589878f7e06a80dde7a.json",
+      "schema": "impactledger.follow-through-export.v1",
+      "bytes": 5959
+    }
+  ],
+  "status": "PASS LOCAL"
+}

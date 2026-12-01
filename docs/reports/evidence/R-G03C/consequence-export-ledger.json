@@ -1,0 +1,23 @@
+{
+  "sdk": {
+    "gets": 15,
+    "pages": 4,
+    "rawRows": 36,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "service": {
+    "directReads": 15,
+    "queries": 4,
+    "rawRows": 21,
+    "directRows": 15,
+    "writes": 0,
+    "providerCalls": 0,
+    "responseBytes": 11661,
+    "totalRawRows": 36
+  },
+  "caseBytes": 1711,
+  "responseBytes": 11661
+}

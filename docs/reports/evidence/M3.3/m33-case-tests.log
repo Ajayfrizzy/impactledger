@@ -1,0 +1,100 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ Jira current-authority case creation persists only explicitly authored assessment (7.332ms)
+✔ explicit-link targeted current-provider creation (1.619166ms)
+✔ issue-goal targeted current-provider creation (1.078458ms)
+✔ space-team targeted current-provider creation (0.965333ms)
+✔ team-space targeted current-provider creation (1.329291ms)
+✔ deterministic duplicate case converges without repeated writes and changed semantics stay distinct (1.762667ms)
+✔ completed equivalent receipt replays immutable history with zero provider calls (1.4755ms)
+✔ forged/stale/foreign relationship and manager identity deny without cases (1.716083ms)
+✔ lost final acknowledgement recovers one atomic case/audit/completed receipt (1.048208ms)
+✔ interrupted actual-key claim recovers only equivalent owned reservation (1.799625ms)
+✔ foreign malformed receipt collision is never overwritten (0.341917ms)
+✔ basic self consent binds terms; managers cannot impersonate; lifecycle not arbitrary patches (2.94975ms)
+✔ commitment direct-key membership prevents second-case association (4.057334ms)
+✔ unfulfilled and empty closure reject; parent freeze races final transaction (7.088291ms)
+✔ default-deny blocks all service methods before storage or provider access (0.125792ms)
+✔ genuine independent review closes atomically; child reopen changes health without rewriting history (9.213417ms)
+✔ source/target permission loss and relationship drift prevent creation and hide evidence on detail (1.573666ms)
+✔ foreign/malformed actual case and audit keys survive collision without takeover (2.158791ms)
+✔ concurrent canonical case claims publish exactly one case and domain event (0.969209ms)
+✔ material amendments supersede prior acceptance; stale self-consent is denied (3.22ms)
+✔ malformed public closure or receipt snapshots never leak through projections (1.4ms)
+✔ cross-installation parent lookup denies before provider or writer (0.242125ms)
+Three-child closure SDK allocation {"fictionalLocalFixture":true,"storage":{"storageReads":20,"jiraCalls":0,"graphCalls":0,"rawNodes":0,"graphBytes":0,"writes":5,"claims":2,"transactions":1},"sdkReads":{"gets":20,"pages":0,"rawRows":17,"claimAttempts":2,"transactions":1,"transactionSets":3,"transactionChecks":16},"sdkTransaction":{"operations":19,"distinctKeys":19,"bytes":22714,"entries":[{"entity":"impactledger-decision","key":"decision_c63703202f66c589878f7e06a80dde7a","operation":"check","conditions":["version","status","ownerAccountId","createdByAccountId","deletionState"]},{"entity":"impactledger-m3-case","key":"impactcase_fdfccf144d50aa8affe94439ab2dfe3f","operation":"set","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","decisionId"]},{"entity":"impactledger-m3-audit","key":"m3audit_e7b08e40f7df122cb4ae76fa92b13d6d","operation":"set","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint"]},{"entity":"impactledger-m3-mutation","key":"m3mutation_c37ec2297d3c10e14d004c5559bb0313","operation":"set","conditions":["state","creationToken","fingerprint","actorAccountId","operation","decisionId","aggregateId","parentDecisionVersion","expectedVersion"]},{"entity":"impactledger-commitment","key":"commitment_64a80d636a8089daabaf9d73d87bc7f1","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","status","decisionId"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_a4944384e75e38bdd15fa5015cf7d9d9","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_151e72c104f88e90e58d7b29ad104340","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-audit","key":"commitmentaudit_33a817be6a7f0698bad8892fefc67a84","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","commitmentVersion","actorAccountId","action"]},{"entity":"impactledger-m3-case-membership","key":"casemembership_5a52d3a4c85e11fc90aa84b0673cae2e","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","caseId","commitmentId"]},{"entity":"impactledger-commitment","key":"commitment_33000af43e381eed75d1f7ece4c29a8a","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","status","decisionId"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_a93ac5be7985f43c3e751e410fe328a3","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_ed4b2e51c6d8a63e6e299a731b61e0fd","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-audit","key":"commitmentaudit_6a29220f0be8726575c42854e71f1006","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","commitmentVersion","actorAccountId","action"]},{"entity":"impactledger-m3-case-membership","key":"casemembership_43e90ee3cce5640ee4444ebfebf28d82","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","caseId","commitmentId"]},{"entity":"impactledger-commitment","key":"commitment_43633cf368959dce1a380b5b70b3f9d8","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","status","decisionId"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_a9cf00196dd5abc0964dc72b212aef9e","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_43b6c1c0665080ed347a5f5bb6a7c1ce","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-audit","key":"commitmentaudit_bba619c2e69891d0afbe3126ba2717c2","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","commitmentVersion","actorAccountId","action"]},{"entity":"impactledger-m3-case-membership","key":"casemembership_1c1895f5dbda7b526450d766e7c8a598","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","caseId","commitmentId"]}]}}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.linkImpactCaseCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ three independently reviewed children use a bounded distinct SDK transaction ledger (19.840709ms)
+✔ concurrent child version and participant-cycle races abort closure without partial events (13.898375ms)
+✔ concurrent membership claims and duplicate/cross-parent links cannot both succeed (4.3055ms)
+Case creation SDK allocation {"fictionalLocalFixture":true,"sdk":{"gets":8,"pages":0,"rawRows":3,"claimAttempts":3,"transactions":1,"transactionSets":3,"transactionChecks":3},"service":{"storageReads":8,"jiraCalls":2,"graphCalls":0,"rawNodes":0,"graphBytes":0,"writes":6,"claims":3,"transactions":1},"transaction":{"operations":6,"bytes":6223,"keys":[{"entity":"impactledger-decision","key":"decision_c63703202f66c589878f7e06a80dde7a","operation":"check"},{"entity":"impactledger-m3-case","key":"impactcase_fdfccf144d50aa8affe94439ab2dfe3f","operation":"set"},{"entity":"impactledger-m3-audit","key":"m3audit_1ed453c038e24ca1aeda52ac2aada11d","operation":"set"},{"entity":"impactledger-m3-mutation","key":"m3mutation_ad2a8de0c4ee11df48c3a6b34d1d22da","operation":"set"},{"entity":"impactledger-work-link","key":"worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","operation":"check"},{"entity":"impactledger-decision-change","key":"decisionchange_01c09e58860242ee581acf74dda11664","operation":"check"}]}}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.actImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fresh creation actual SDK reads/writes match the service ledger (1.43125ms)
+✔ map projects actual authorized cases with private refs omitted and direct freshness checks (7.528708ms)
+✔ abandoned audit reservation cannot block a different valid mutation to existing case (1.548375ms)
+✔ cancelled children and invalid review provenance or consent cycles never verify closure (21.226791ms)
+✔ one-page lists hide reservations, preserve cursors, and redact private references (1.531667ms)
+✔ new internal inventory categories expose only bounded candidate pages and never imply deletion safety (1.483875ms)
+Maximum case map SDK allocation {"fictionalLocalFixture":true,"service":{"storageReads":20,"jiraCalls":4,"graphCalls":4,"rawNodes":4,"graphBytes":400,"writes":0,"responseBytes":45288},"sdk":{"gets":16,"pages":4,"rawRows":28,"claimAttempts":0,"transactions":0,"transactionSets":0,"transactionChecks":0},"nodes":16,"edges":19}
+✔ map with three actual cases,five commitments,successor and change uses exactly20 underlying reads (7.007625ms)
+✔ new executable schema attributes match the manifest exactly (0.588292ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.590458

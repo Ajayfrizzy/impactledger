@@ -15,7 +15,7 @@ import {
   AUDIT_ENTITY,
   MUTATION_ENTITY,
 } from '../../src/decisions/forge-repository.mjs';
-import { createDecisionService } from '../../src/decisions/service.mjs';
+import { stableId, createDecisionService } from '../../src/decisions/service.mjs';
 import { AllowProjectAuthorizer } from '../../src/decisions/project-authorizer.mjs';
 import { createWorkLinkService } from '../../src/work-links/service.mjs';
 import { createDecisionExportService } from '../../src/export/service.mjs';
@@ -71,16 +71,35 @@ export const audit = (index = 0, extra = {}) => ({
   changes: {},
   ...extra,
 });
-export const receipt = (extra = {}) => ({
-  id: 'receipt-one',
-  decisionId: ID,
-  actorAccountId: 'owner',
-  operation: 'decision.create',
-  fingerprint: 'PRIVATE_REQUEST_FINGERPRINT',
-  state: 'reserved',
-  createdAt: TIME,
-  ...extra,
-});
+export const receipt = (extra = {}) => {
+  const value = {
+    id: 'receipt-one',
+    decisionId: ID,
+    actorAccountId: 'owner',
+    operation: 'decision.create',
+    fingerprint: 'PRIVATE_REQUEST_FINGERPRINT',
+    state: 'reserved',
+    createdAt: TIME,
+    ...extra,
+  };
+  const operations = {
+    create: 'decision.create',
+    decision: 'decision.create',
+    update: 'decision.update',
+    'decision-update': 'decision.update',
+    link: 'decision.work-link.create',
+    'link-create': 'decision.work-link.create',
+    recover: 'decision.work-link.create',
+    'link-recover': 'decision.work-link.create',
+    remove: 'decision.work-link.remove',
+    'link-remove': 'decision.work-link.remove',
+  };
+  return {
+    ...value,
+    id: value.id.startsWith('mutation_') ? value.id : stableId('mutation', value.id),
+    operation: operations[value.operation] ?? value.operation,
+  };
+};
 export const visibleResponse = (reference = '10000') =>
   jiraResponse(jiraIssue({ id: reference, key: `OPS-${reference}` }));
 export const sensitiveError = () =>

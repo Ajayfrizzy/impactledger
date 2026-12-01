@@ -1,0 +1,721 @@
+{
+  "overlappingObservations": 2,
+  "scope": "Actual maximum local authored fixture under synthetic JUDGING,not unrestricted local admission;no hosted timing claim",
+  "pages": [
+    {
+      "page": 1,
+      "progress": {
+        "status": "partial",
+        "pages": 1,
+        "observedKeys": 192,
+        "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiwxLCJhNDYzNjc4MzFjMGQ2YzAzZTE1Njk3YjMwMDJiYjkwNWQyYTAwOTc2M2IyYTdkMTQ4NmNiMDVlZmZhN2I2ZGJkIl0"
+      },
+      "overlappingProgress": [
+        {
+          "status": "partial",
+          "pages": 1,
+          "observedKeys": 192,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiwxLCJhNDYzNjc4MzFjMGQ2YzAzZTE1Njk3YjMwMDJiYjkwNWQyYTAwOTc2M2IyYTdkMTQ4NmNiMDVlZmZhN2I2ZGJkIl0"
+        },
+        {
+          "status": "partial",
+          "pages": 1,
+          "observedKeys": 192,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGNhNDFiODcwOGI2ZWRjNTVkYmI2YjFiYzY4MTExMTMxMWUwZDMxYzg0YWY0ZmE3ODE0NTZhN2ZlOTQ2NzdjIiwxLCJkZDdkMmI1NjhhODJmMjcwMDUyZDU2M2FiZjU0ZTEyMThkMzE0ZGFmYTBmMzkxMGY2OGU4ZGIwMDVlYzk3Y2M1Il0"
+        }
+      ],
+      "physical": {
+        "requests": 473,
+        "readRequests": 466,
+        "roundedReadUnits": 478,
+        "writeRequests": 7,
+        "roundedWriteUnits": 13,
+        "requestBytes": 297673,
+        "responseBytes": 1710098,
+        "batches": 440,
+        "batchMembers": 1710,
+        "singles": 18,
+        "queries": 8,
+        "transactions": 5,
+        "maxInFlight": 2,
+        "criticalPathRequests": 473
+      },
+      "resources": {
+        "sdkRequests": 240,
+        "readUnits": 242,
+        "writeUnits": 7,
+        "readBytes": 857182,
+        "writeBytes": 39650,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    },
+    {
+      "page": 2,
+      "progress": {
+        "status": "partial",
+        "pages": 2,
+        "observedKeys": 384,
+        "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiwyLCJkYzQ5OGQxMjUzYjA2MGY5NTdiYzExNjJlZTI3OTExZDBmYThmM2JhMGQ2YzlkYWM0MGI4YWI1ZjI3OGVjOTg4Il0"
+      },
+      "overlappingProgress": [
+        {
+          "status": "partial",
+          "pages": 2,
+          "observedKeys": 384,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiwyLCJkYzQ5OGQxMjUzYjA2MGY5NTdiYzExNjJlZTI3OTExZDBmYThmM2JhMGQ2YzlkYWM0MGI4YWI1ZjI3OGVjOTg4Il0"
+        },
+        {
+          "status": "partial",
+          "pages": 2,
+          "observedKeys": 384,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGNhNDFiODcwOGI2ZWRjNTVkYmI2YjFiYzY4MTExMTMxMWUwZDMxYzg0YWY0ZmE3ODE0NTZhN2ZlOTQ2NzdjIiwyLCI1ZDJmNjVlMWFkMjgzZDEyMjkzNmM3MmM1NGMxNmMzZTY5ZDg0NDI0OWFlNmIxYjM1N2NkYmFlZDExNjkxOTNjIl0"
+        }
+      ],
+      "physical": {
+        "requests": 541,
+        "readRequests": 534,
+        "roundedReadUnits": 590,
+        "writeRequests": 7,
+        "roundedWriteUnits": 19,
+        "requestBytes": 414843,
+        "responseBytes": 2380402,
+        "batches": 504,
+        "batchMembers": 2216,
+        "singles": 20,
+        "queries": 10,
+        "transactions": 7,
+        "maxInFlight": 2,
+        "criticalPathRequests": 541
+      },
+      "resources": {
+        "sdkRequests": 274,
+        "readUnits": 298,
+        "writeUnits": 10,
+        "readBytes": 1192334,
+        "writeBytes": 71782,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    },
+    {
+      "page": 3,
+      "progress": {
+        "status": "partial",
+        "pages": 3,
+        "observedKeys": 576,
+        "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiwzLCJiYjMyYzk3ZTNjODA0N2E3OTNmNjc3ZDQyMTY3YWRhNDU0ZmIyNjMwZGIzY2NmM2RkMjRmNjUwY2Q0MTVmMmRkIl0"
+      },
+      "overlappingProgress": [
+        {
+          "status": "partial",
+          "pages": 3,
+          "observedKeys": 576,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiwzLCJiYjMyYzk3ZTNjODA0N2E3OTNmNjc3ZDQyMTY3YWRhNDU0ZmIyNjMwZGIzY2NmM2RkMjRmNjUwY2Q0MTVmMmRkIl0"
+        },
+        {
+          "status": "partial",
+          "pages": 3,
+          "observedKeys": 576,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGNhNDFiODcwOGI2ZWRjNTVkYmI2YjFiYzY4MTExMTMxMWUwZDMxYzg0YWY0ZmE3ODE0NTZhN2ZlOTQ2NzdjIiwzLCJjYTA1ZDgwOTdmNTQ4NzIzMTkyMDkzZTg4MmU0ZDJhZTgwOTJkZjkwNjMxNDI4N2Q2MGNiODdiNzJhZmUwMjQ5Il0"
+        }
+      ],
+      "physical": {
+        "requests": 629,
+        "readRequests": 622,
+        "roundedReadUnits": 730,
+        "writeRequests": 7,
+        "roundedWriteUnits": 25,
+        "requestBytes": 540734,
+        "responseBytes": 3133353,
+        "batches": 592,
+        "batchMembers": 2792,
+        "singles": 20,
+        "queries": 10,
+        "transactions": 7,
+        "maxInFlight": 2,
+        "criticalPathRequests": 629
+      },
+      "resources": {
+        "sdkRequests": 318,
+        "readUnits": 368,
+        "writeUnits": 13,
+        "readBytes": 1568674,
+        "writeBytes": 101697,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    },
+    {
+      "page": 4,
+      "progress": {
+        "status": "partial",
+        "pages": 4,
+        "observedKeys": 768,
+        "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiw0LCIwNzQ4Y2RjMzBjNzE3ZmFlMjEwNDU4ZDg2MTg5OTdmNDljYzMxZmE4NzUyNTc3YjljZTlmOTEzNzNlZTE4ZGM2Il0"
+      },
+      "overlappingProgress": [
+        {
+          "status": "partial",
+          "pages": 4,
+          "observedKeys": 768,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiw0LCIwNzQ4Y2RjMzBjNzE3ZmFlMjEwNDU4ZDg2MTg5OTdmNDljYzMxZmE4NzUyNTc3YjljZTlmOTEzNzNlZTE4ZGM2Il0"
+        },
+        {
+          "status": "partial",
+          "pages": 4,
+          "observedKeys": 768,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGNhNDFiODcwOGI2ZWRjNTVkYmI2YjFiYzY4MTExMTMxMWUwZDMxYzg0YWY0ZmE3ODE0NTZhN2ZlOTQ2NzdjIiw0LCIzNTJlZWVlZWVjNDIzZmM5ODM1NzU1MjUzMmZjMTE1MmIyZTE2OWIzNzE1OTYwZDBkZTY0ZmU2MjkwYjA3MGU1Il0"
+        }
+      ],
+      "physical": {
+        "requests": 695,
+        "readRequests": 688,
+        "roundedReadUnits": 840,
+        "writeRequests": 7,
+        "roundedWriteUnits": 31,
+        "requestBytes": 656668,
+        "responseBytes": 3744923,
+        "batches": 656,
+        "batchMembers": 3296,
+        "singles": 20,
+        "queries": 12,
+        "transactions": 7,
+        "maxInFlight": 2,
+        "criticalPathRequests": 695
+      },
+      "resources": {
+        "sdkRequests": 351,
+        "readUnits": 423,
+        "writeUnits": 16,
+        "readBytes": 1874449,
+        "writeBytes": 131654,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    },
+    {
+      "page": 5,
+      "progress": {
+        "status": "partial",
+        "pages": 5,
+        "observedKeys": 960,
+        "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiw1LCJjNDdhNzRmYmQ4MzkwZWQwYjQ0YzBlMDNiNmU1Yjk4MjE5MzVlZGFlMzFmMTAzZTllMzcwMjVjZWNkMjllN2QzIl0"
+      },
+      "overlappingProgress": [
+        {
+          "status": "partial",
+          "pages": 5,
+          "observedKeys": 960,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiw1LCJjNDdhNzRmYmQ4MzkwZWQwYjQ0YzBlMDNiNmU1Yjk4MjE5MzVlZGFlMzFmMTAzZTllMzcwMjVjZWNkMjllN2QzIl0"
+        },
+        {
+          "status": "partial",
+          "pages": 5,
+          "observedKeys": 960,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGNhNDFiODcwOGI2ZWRjNTVkYmI2YjFiYzY4MTExMTMxMWUwZDMxYzg0YWY0ZmE3ODE0NTZhN2ZlOTQ2NzdjIiw1LCI0YjViNTQ1MGYwZTI5YjliMTMwMDM2YTgwNmVlYjhkZmIzMTAxMDgxZGNlOWM5MjdlZmE3ZDA4OTdmNjJmMzIyIl0"
+        }
+      ],
+      "physical": {
+        "requests": 779,
+        "readRequests": 772,
+        "roundedReadUnits": 970,
+        "writeRequests": 7,
+        "roundedWriteUnits": 37,
+        "requestBytes": 781026,
+        "responseBytes": 4491370,
+        "batches": 740,
+        "batchMembers": 3860,
+        "singles": 20,
+        "queries": 12,
+        "transactions": 7,
+        "maxInFlight": 2,
+        "criticalPathRequests": 779
+      },
+      "resources": {
+        "sdkRequests": 393,
+        "readUnits": 488,
+        "writeUnits": 19,
+        "readBytes": 2247819,
+        "writeBytes": 161610,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    },
+    {
+      "page": 6,
+      "progress": {
+        "status": "partial",
+        "pages": 6,
+        "observedKeys": 1152,
+        "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiw2LCIwZDg0ZWNkYzRkZDRmZTgzOTJiMzFkNzQyM2Q5ZjM5NmJjMjYwNTNmNzBkZDc1ZWNjYWZmMzlkYmQ4MDZmMjlmIl0"
+      },
+      "overlappingProgress": [
+        {
+          "status": "partial",
+          "pages": 6,
+          "observedKeys": 1152,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGJhOTU5M2NlMzQ4OTUwYjdlYzA2NWUwYmQyMjQxZjE5ZjdjZTFhOGZjNWY4Njk4MjZjZDY3YjBhYmE1NTUzIiw2LCIwZDg0ZWNkYzRkZDRmZTgzOTJiMzFkNzQyM2Q5ZjM5NmJjMjYwNTNmNzBkZDc1ZWNjYWZmMzlkYmQ4MDZmMjlmIl0"
+        },
+        {
+          "status": "partial",
+          "pages": 6,
+          "observedKeys": 1152,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl9kOGNhNDFiODcwOGI2ZWRjNTVkYmI2YjFiYzY4MTExMTMxMWUwZDMxYzg0YWY0ZmE3ODE0NTZhN2ZlOTQ2NzdjIiw2LCJjOTM5OGNhNmFkMzgxNDdmN2U2Nzg4ZWVlM2U3MDkzOTk1ZTEyNmJhNTVjNTljNDY4ZTA0NThhYTQyMzVlZjk5Il0"
+        }
+      ],
+      "physical": {
+        "requests": 917,
+        "readRequests": 910,
+        "roundedReadUnits": 1156,
+        "writeRequests": 7,
+        "roundedWriteUnits": 43,
+        "requestBytes": 926108,
+        "responseBytes": 5371767,
+        "batches": 862,
+        "batchMembers": 4552,
+        "singles": 20,
+        "queries": 28,
+        "transactions": 7,
+        "maxInFlight": 2,
+        "criticalPathRequests": 917
+      },
+      "resources": {
+        "sdkRequests": 462,
+        "readUnits": 581,
+        "writeUnits": 22,
+        "readBytes": 2688018,
+        "writeBytes": 192371,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    },
+    {
+      "page": 7,
+      "progress": {
+        "status": "complete",
+        "pages": 7,
+        "observedKeys": 1249
+      },
+      "overlappingProgress": [
+        {
+          "status": "complete",
+          "pages": 7,
+          "observedKeys": 1249
+        },
+        {
+          "status": "complete",
+          "pages": 7,
+          "observedKeys": 1249
+        }
+      ],
+      "physical": {
+        "requests": 1177,
+        "readRequests": 1170,
+        "roundedReadUnits": 1730,
+        "writeRequests": 7,
+        "roundedWriteUnits": 45,
+        "requestBytes": 1255575,
+        "responseBytes": 9189566,
+        "batches": 1096,
+        "batchMembers": 7398,
+        "singles": 20,
+        "queries": 54,
+        "transactions": 7,
+        "maxInFlight": 2,
+        "criticalPathRequests": 1177
+      },
+      "resources": {
+        "sdkRequests": 585,
+        "readUnits": 862,
+        "writeUnits": 22,
+        "readBytes": 4592621,
+        "writeBytes": 203905,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      }
+    }
+  ],
+  "physical": {
+    "requests": 5211,
+    "readRequests": 5162,
+    "roundedReadUnits": 6494,
+    "writeRequests": 49,
+    "roundedWriteUnits": 213,
+    "requestBytes": 4872627,
+    "responseBytes": 30021479,
+    "batches": 4890,
+    "batchMembers": 25824,
+    "singles": 138,
+    "queries": 134,
+    "transactions": 47,
+    "maxInFlight": 2,
+    "criticalPathRequests": 5211
+  },
+  "result": {
+    "contractVersion": 1,
+    "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+    "decisionVersion": 1,
+    "observedAt": "2026-11-29T12:00:00.000Z",
+    "generation": "ba2adc854e2af7f5f044126cdd8417bb939d04070abf9bd4e6750f09cb4ab253",
+    "indicators": [
+      {
+        "kind": "decision-change",
+        "id": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "version": 1,
+        "classification": "baseline",
+        "changedFields": [
+          "status"
+        ]
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_fdb61330fc69f176ada9bc2b01df2ad1",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.created"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_9ff4a7ef280ee1451739fda7a8b1f8e3",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_b9a6eb38b88a4db03aad37965cde8f93",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.submitted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_02936cea2acb5edaf955f577c2ff02d3",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.participation.offered"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_820173fb9098d249be501a2eae6b9c7a",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.participation.confirmed"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_8f81dc5114c9f0d9487d73eef5268612",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_13b7d9149ac6f388d936f511e058d3b2",
+        "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+        "classification": "lifecycle",
+        "action": "commitment.completion-accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_5718bf2fa7a3eed40ce230f3aa50b54a",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.created"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_1258ad0b6d9d1b361c1e775e93d3fed0",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_26914d0ba011c6ca2c81006b66ae9777",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.submitted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_64e059ed4b9e3f93bedee45dd17c1f56",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.offered"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_4e9007ef703b5ab898bba74605470ad3",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.confirmed"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_4759a2c48a81f947ea853882fbf0b5e5",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_6a29220f0be8726575c42854e71f1006",
+        "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "classification": "lifecycle",
+        "action": "commitment.completion-accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_c135e508d84b013d8f47d77e92c43974",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.created"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_776747bb68c55537735676567795781c",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_0022b44a302043881dda66719936aa3f",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.submitted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_e2db57e3af39113a83c02cd1e7cee385",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.participation.offered"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_75a58b13571bfc83eec77b0832db4b6f",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.participation.confirmed"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_8ac9272be7d1f6cb2739f83cbfae2b9c",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_1a6b848f3ea76bdaf4c764df2a3ec9f1",
+        "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "classification": "lifecycle",
+        "action": "commitment.completion-accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_7e4f64455d4be728931db8899c0546f3",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.created"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_a020d5cd22539e607e5253be7ce7d6c5",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_ed6fe935d70307812fb8314610186bb2",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.submitted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_bb7500ab573dfb968b8454a08a0bfda7",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.participation.offered"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_ad5e994a8a1d641275025ed07d9e8d32",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.participation.confirmed"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_b5eb9240ef9e7350ea13e9a7c9d4b399",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_ac09de7789cfe7e31ebcc2e9997d4992",
+        "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "classification": "lifecycle",
+        "action": "commitment.completion-accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_db12d047f976d1b1b91674c848896101",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.created"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_0ce71f702c1f6f5918f30e04b784db24",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_9814b2da9f49f060e5ad9605ed76c7c1",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.submitted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_a63be22ba04368d7f429898842bedf39",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.offered"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_0ec78cf596af53aaa8a864c11975e825",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.confirmed"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_5d42253357cc1106bb11b8a1b5928098",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.participation.accepted"
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_2ba1b1f61a6f29d6183d83e005ffb7a5",
+        "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "classification": "lifecycle",
+        "action": "commitment.completion-accepted"
+      }
+    ],
+    "cases": [
+      {
+        "id": "impactcase_96c2c727705e466ef096c1bc4c44a722",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 10,
+        "state": "resolved",
+        "health": {
+          "state": "healthy",
+          "historicalVerified": true,
+          "reasons": [],
+          "historicalDependencyProof": "recorded"
+        },
+        "proposals": [],
+        "coverage": "bounded-observed-page"
+      },
+      {
+        "id": "impactcase_8722ec2181b5090af3e064d197b3b7eb",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 10,
+        "state": "resolved",
+        "health": {
+          "state": "healthy",
+          "historicalVerified": true,
+          "reasons": [],
+          "historicalDependencyProof": "recorded"
+        },
+        "proposals": [],
+        "coverage": "bounded-observed-page"
+      },
+      {
+        "id": "impactcase_0e575cf79c1a5090e29dc04398650ceb",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 10,
+        "state": "resolved",
+        "health": {
+          "state": "healthy",
+          "historicalVerified": true,
+          "reasons": [],
+          "historicalDependencyProof": "recorded"
+        },
+        "proposals": [],
+        "coverage": "bounded-observed-page"
+      }
+    ],
+    "commitments": [
+      {
+        "id": "commitment_caa1f189d43951612178fdaa86d63188",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 7,
+        "status": "fulfilled",
+        "overdue": false
+      },
+      {
+        "id": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 7,
+        "status": "fulfilled",
+        "overdue": false
+      },
+      {
+        "id": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 7,
+        "status": "fulfilled",
+        "overdue": false
+      },
+      {
+        "id": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 7,
+        "status": "fulfilled",
+        "overdue": false
+      },
+      {
+        "id": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 7,
+        "status": "fulfilled",
+        "overdue": false
+      }
+    ],
+    "historicalCoverage": "bounded-verified-history",
+    "coverage": "bounded-observation",
+    "complete": false,
+    "limitations": [
+      "no-global-metrics",
+      "no-deletion-inference",
+      "no-provider-refresh",
+      "historical-pages-not-exhaustive",
+      "individual-version-bound-observations-not-installation-snapshot"
+    ],
+    "observation": {
+      "status": "complete",
+      "pages": 7,
+      "observedKeys": 1249
+    }
+  }
+}

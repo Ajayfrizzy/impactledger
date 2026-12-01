@@ -1,3 +1,7 @@
+import { readConsistency } from '../dependencies/consistency.mjs';
+import { enrollmentGuard, preserveEnrollment } from '../dependencies/metadata.mjs';
+import { mergeOperations } from '../dependencies/enforcement.mjs';
+import { bytes } from '../changes/records.mjs';
 import { Filter, FilterConditions } from '@forge/kvs';
 import { ForgeCommitmentRepository } from './forge-repository.mjs';
 import { COMMITMENT_ENTITY, PARTICIPANT_ENTITY, AUDIT_ENTITY, MUTATION_ENTITY } from './schema.mjs';
@@ -27,9 +31,16 @@ function current(record, kind) {
       .and('accountId', eq(record.accountId))
       .and('role', eq(record.role))
       .and('commitmentId', eq(record.commitmentId));
+  if (kind === 'commitment') filter = enrollmentGuard(filter, record);
   return filter;
 }
 export class ForgeCommitmentLifecycleRepository extends ForgeCommitmentRepository {
+  async dependencyConsistency(tenant) {
+    return readConsistency(this.storage, tenant);
+  }
+  async getRawStorage(entity, key) {
+    return this.storage.entity(entity).get(key);
+  }
   async getRawParticipant(_installation, id) {
     return this.storage.entity(PARTICIPANT_ENTITY).get(id);
   }
@@ -38,13 +49,14 @@ export class ForgeCommitmentLifecycleRepository extends ForgeCommitmentRepositor
   }
   prepareMutation({ parent, plan, receipt }) {
     const { current: before, next, event, participants, link } = plan;
+    preserveEnrollment(before, next);
     if (!committed(next, 'commitment') || !committed(event, 'audit'))
       throw new Error('Invalid final mutation shape');
     enforceBudget(next, 'commitment');
     enforceBudget(event, 'audit');
     enforceBudget(receipt, 'receipt');
     enforceBudget(creationMarkers(receipt), 'reservation');
-    const operations = [
+    let operations = [
       {
         key: parent.id,
         entityName: 'impactledger-decision',
@@ -105,7 +117,15 @@ export class ForgeCommitmentLifecycleRepository extends ForgeCommitmentRepositor
           .and('status', eq('active'))
           .and('version', eq(link.version)),
       });
-    if (operations.length > 7 || new Set(operations.map((op) => op.key)).size !== operations.length)
+    operations = mergeOperations([
+      ...operations,
+      ...(plan.dependencyChecks ?? []),
+      ...(plan.consistencyWrite ? [plan.consistencyWrite] : []),
+    ]);
+    if (
+      operations.length > (plan.dependencyExpanded ? 25 : plan.consistencyWrite ? 8 : 7) ||
+      new Set(operations.map((op) => op.key)).size !== operations.length
+    )
       throw new Error('Mutation resource budget exceeded');
     const wire = { set: [], check: [] };
     for (const { conditions, ...operation } of operations)
@@ -113,7 +133,9 @@ export class ForgeCommitmentLifecycleRepository extends ForgeCommitmentRepositor
         ...operation,
         conditions: { [conditions.operator()]: conditions.filters() },
       });
-    enforceBudget(wire, 'transaction');
+    if (plan.dependencyExpanded) {
+      if (bytes(wire) > 524288) throw new Error('Dependency transaction budget');
+    } else enforceBudget(wire, 'transaction');
     return operations;
   }
   async claimMutation(_installation, { plan, receipt }, recover, readAudit) {

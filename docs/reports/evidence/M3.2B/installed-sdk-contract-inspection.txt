@@ -1,0 +1,157 @@
+Installed SDK inspection only; NOT hosted enforcement evidence.
+Package: @forge/kvs 2.1.1
+
+interfaces/transaction.d.ts SHA256 78e6be1a7bce84a43abb287499f5220900f791e4ecffe0392a49ec438ad6d62f
+import { BaseFilter } from '../entity-query';
+import { SetOptions } from './types';
+export interface TransactSet<T> {
+    key: string;
+    value: T;
+    entity?: EntityConditions<T>;
+    options?: SetOptions;
+}
+export interface TransactDelete<T> {
+    key: string;
+    entity?: EntityConditions<T>;
+}
+export interface TransactCheck<T> {
+    key: string;
+    entity: EntityRequiredConditions<T>;
+}
+export type EntityConditions<T> = {
+    entityName: string;
+    conditions?: BaseFilter<T>;
+};
+export type EntityRequiredConditions<T> = Omit<EntityConditions<T>, 'conditions'> & {
+    conditions: BaseFilter<T>;
+};
+export type StorageValue = string | number | boolean | Record<string, any> | any[];
+export interface TransactionBuilder {
+    set<T>(key: string, value: T, entity?: EntityConditions<T>, options?: SetOptions): this;
+    delete<T>(key: string, entity?: EntityConditions<T>): this;
+    check<T>(key: string, entity: EntityRequiredConditions<T>): this;
+    execute(): Promise<void>;
+}
+//# sourceMappingURL=transaction.d.ts.map
+
+transaction-api.js SHA256 427b1d5fc5b7b95b18f47ebc81d7be8a95e2ec1a337d9083b8ae518754bce9c7
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TransactionBuilderImpl = void 0;
+const transaction_request_builder_1 = require("./utils/transaction-request-builder");
+class TransactionBuilderImpl {
+    storageApi;
+    sets;
+    deletes;
+    checks;
+    constructor(storageApi, sets = [], deletes = [], checks = []) {
+        this.storageApi = storageApi;
+        this.sets = sets;
+        this.deletes = deletes;
+        this.checks = checks;
+    }
+    set(key, value, entity, options) {
+        const transactSet = {
+            key,
+            value,
+            options
+        };
+        if (entity) {
+            transactSet.entity = {
+                entityName: entity.entityName,
+                conditions: entity.conditions
+            };
+        }
+        this.sets.push(transactSet);
+        return this;
+    }
+    delete(key, entity) {
+        const transactDelete = {
+            key
+        };
+        if (entity) {
+            transactDelete.entity = {
+                entityName: entity.entityName,
+                conditions: entity.conditions
+            };
+        }
+        this.deletes.push(transactDelete);
+        return this;
+    }
+    check(key, { entityName, conditions }) {
+        const transactCheck = {
+            key,
+            entity: {
+                entityName,
+                conditions
+            }
+        };
+        this.checks.push(transactCheck);
+        return this;
+    }
+    async execute() {
+        const undefineEmptyArray = (arr) => {
+            return arr.length === 0 ? undefined : arr;
+        };
+        const request = {
+            set: undefineEmptyArray(this.sets.map(transaction_request_builder_1.buildRequestSet)),
+            delete: undefineEmptyArray(this.deletes.map(transaction_request_builder_1.buildRequestDeletes)),
+            check: undefineEmptyArray(this.checks.map(transaction_request_builder_1.buildRequestChecks))
+        };
+        await this.storageApi.transact(request);
+    }
+}
+exports.TransactionBuilderImpl = TransactionBuilderImpl;
+
+
+utils/transaction-request-builder.js SHA256 7fbf243f73111491155833096182926e59f708f5a32e0ca32312638b41d23422
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.buildRequestChecks = exports.buildRequestDeletes = exports.buildRequestSet = void 0;
+const errors_1 = require("../errors");
+function buildConditionsRequest(filter) {
+    if (!filter) {
+        return undefined;
+    }
+    if (filter.filters().length === 0) {
+        throw new errors_1.ForgeKvsError('Builder must have at least one condition set');
+    }
+    return {
+        [filter.operator()]: filter.filters()
+    };
+}
+const buildRequestSet = (setOperation) => {
+    const { key, value, entity, options } = setOperation;
+    const entityName = entity?.entityName;
+    const conditions = buildConditionsRequest(entity?.conditions);
+    return {
+        key,
+        value,
+        entityName,
+        conditions,
+        options
+    };
+};
+exports.buildRequestSet = buildRequestSet;
+const buildRequestDeletes = (deleteOperation) => {
+    const { key, entity } = deleteOperation;
+    const entityName = entity?.entityName;
+    const conditions = buildConditionsRequest(entity?.conditions);
+    return {
+        key,
+        entityName,
+        conditions
+    };
+};
+exports.buildRequestDeletes = buildRequestDeletes;
+const buildRequestChecks = (checkOperation) => {
+    const { key, entity } = checkOperation;
+    const entityName = entity.entityName;
+    const conditions = buildConditionsRequest(entity.conditions);
+    return {
+        key,
+        entityName,
+        conditions
+    };
+};
+exports.buildRequestChecks = buildRequestChecks;

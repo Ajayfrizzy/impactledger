@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "update",
+    "cross-spawn",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 8.882
+}

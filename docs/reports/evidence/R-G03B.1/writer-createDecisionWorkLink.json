@@ -1,0 +1,127 @@
+{
+  "resolver": "createDecisionWorkLink",
+  "keys": 6,
+  "bytes": 5525,
+  "conditions": [
+    {
+      "entity": "impactledger-work-link",
+      "kind": "set",
+      "fields": [
+        "status",
+        "reservationFingerprint",
+        "reservationActorAccountId"
+      ]
+    },
+    {
+      "entity": "impactledger-audit-event",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "auditIdentityVersion",
+        "creationToken"
+      ]
+    },
+    {
+      "entity": "impactledger-dependency-consistency",
+      "kind": "set",
+      "fields": [
+        "schemaVersion",
+        "installationBinding",
+        "creationIdentity",
+        "revision"
+      ]
+    },
+    {
+      "entity": "impactledger-decision",
+      "kind": "check",
+      "fields": [
+        "version",
+        "deletionState"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "createDecisionWorkLink",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 6,
+        "bytes": 5525,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-work-link",
+          "impactledger-audit-event",
+          "impactledger-mutation",
+          "impactledger-dependency-consistency",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "c43812ab8a49121262113c9aadea178e71e657b9f21b8735343a45ce930209ec",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "control": 25,
+    "business": 16,
+    "phases": 5,
+    "projection": 1,
+    "bytes": 54578,
+    "detail": {
+      "controlReads": 59,
+      "controlBatches": 18,
+      "coReadBusiness": 5,
+      "coReadDeduplicated": 1,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 5,
+      "businessClaims": 3,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 4,
+      "businessTransactionChecks": 2,
+      "providerPhases": 1
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Actual services with FakeStorage and explicit simulated Jira/Graph providers;no hosted execution",
+  "decision": "decision_c63703202f66c589878f7e06a80dde7a",
+  "case": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+  "commitments": [
+    "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+    "commitment_cc422261d9691ebce2622b4743fa960f"
+  ],
+  "workspace": "dependencyworkspace_d7f26177bc85872c9322e0844eb0661a"
+}

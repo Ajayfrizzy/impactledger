@@ -1,0 +1,1199 @@
+{
+  "production": "BLOCKED",
+  "F10": "PARTIAL",
+  "M24-42": "NOT RUN",
+  "completeBackend": 1266,
+  "completeFrontend": 203,
+  "backendFiles": 40,
+  "frontendFiles": 18,
+  "AppTests": 67,
+  "inventory": "18/28/52",
+  "frontendAudit": "FAIL:five HIGH",
+  "forgeLint": "BLOCKED:Keychain",
+  "monitoring": {
+    "observedOperations": 1318,
+    "rawRows": 1351,
+    "requestedFigure": 1315,
+    "acceptedRuntimeCeiling": 1664,
+    "disposition": "PARTIAL:acceptance discrepancy"
+  },
+  "candidateSourceInventorySha256": "fdedf16d6bcc91670bcb28cb0381b33312c8472c52763a11bf2d5dde242c2f7e",
+  "executions": {
+    "backend-complete-verified": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 8.457
+    },
+    "backend-final": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 4.573
+    },
+    "backend-initial": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 7.266
+    },
+    "backend-lint-initial": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 1.435
+    },
+    "backend-release-final": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 7.578
+    },
+    "browser-closure": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 3.292
+    },
+    "browser-expanded-2": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 1.209
+    },
+    "browser-expanded-3": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 6.665
+    },
+    "browser-expanded": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 11.792
+    },
+    "browser-final-corrected": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 3.991
+    },
+    "browser-final": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 3.418
+    },
+    "browser-multi-actor-2": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 11.638
+    },
+    "browser-multi-actor-3": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 11.861
+    },
+    "browser-multi-actor-4": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 3.372
+    },
+    "browser-multi-actor": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 1.814
+    },
+    "browser-release-final": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 6.47
+    },
+    "browser-seven-final": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 4.687
+    },
+    "browser-seven-journeys-2": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 1.674
+    },
+    "browser-seven-journeys-3": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 12.461
+    },
+    "browser-seven-journeys-4": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 4.746
+    },
+    "browser-seven-journeys": {
+      "command": [
+        "node",
+        "tests/rg04a-browser-harness/browser.mjs"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 8.26
+    },
+    "document-format-verified": {
+      "command": [
+        "./node_modules/.bin/prettier",
+        "--check",
+        "--ignore-path",
+        "/dev/null",
+        "docs/architecture/R-G03B-hosted-admission-and-maintenance-contract.md",
+        "docs/security/R-G04A-dependency-and-release-findings.md",
+        "docs/testing/R-G04A-owner-human-verification.md",
+        "docs/testing/R-G04A-regression-corrections.md",
+        "docs/testing/R-G04A-verification-matrix.md",
+        "docs/testing/R-G04-comprehensive-system-verification-plan.md",
+        "docs/releases/R-G04A-remaining-release-gates.md",
+        "docs/releases/R-G03-hosted-cutover-and-verification-runbook.md",
+        "docs/reports/R-G04A-comprehensive-local-verification-report.md"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 0.163
+    },
+    "forge-lint": {
+      "command": [
+        "forge",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 1.636
+    },
+    "format-complete-verified": {
+      "command": [
+        "npm",
+        "run",
+        "format:check"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 2.689
+    },
+    "format-final": {
+      "command": [
+        "npm",
+        "run",
+        "format:check"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 4.751
+    },
+    "format-initial": {
+      "command": [
+        "npm",
+        "run",
+        "format:check"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 2.98
+    },
+    "format-release": {
+      "command": [
+        "npm",
+        "run",
+        "format:check"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 3.754
+    },
+    "frontend-audit": {
+      "command": [
+        "npm",
+        "audit",
+        "--json",
+        "--fetch-retries=0",
+        "--fetch-timeout=15000"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 1,
+      "durationSeconds": 5.803
+    },
+    "frontend-build-release": {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 2,
+      "durationSeconds": 3.278
+    },
+    "frontend-build-serialized": {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 3.026
+    },
+    "frontend-build-verified": {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 2,
+      "durationSeconds": 6.847
+    },
+    "frontend-build": {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 4.65
+    },
+    "frontend-complete-verified": {
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-complete-verified-results.json"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 8.586
+    },
+    "frontend-correction-1": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 1,
+      "durationSeconds": 4.793
+    },
+    "frontend-correction-2": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 5.058
+    },
+    "frontend-final-corrected": {
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-final-corrected-results.json"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 5.138
+    },
+    "frontend-final": {
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-final-results.json"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 1,
+      "durationSeconds": 7.826
+    },
+    "frontend-focus-correction": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 5.603
+    },
+    "frontend-initial": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 1,
+      "durationSeconds": 11.184
+    },
+    "frontend-integration-expanded": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 1,
+      "durationSeconds": 5.688
+    },
+    "frontend-lint-initial": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 3.39
+    },
+    "frontend-lint-release": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 3.967
+    },
+    "frontend-lint-verified": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 3.259
+    },
+    "frontend-lint": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 5.057
+    },
+    "frontend-release-final": {
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-release-final-results.json"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 7.598
+    },
+    "frontend-typecheck-release": {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 2,
+      "durationSeconds": 3.251
+    },
+    "frontend-typecheck-verified": {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 6.822
+    },
+    "frontend-typecheck": {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 4.062
+    },
+    "frontend-viewer-complete": {
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-viewer-complete-results.json"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 5.67
+    },
+    "frontend-viewer-integration": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 5.437
+    },
+    "installed-paths": {
+      "command": [
+        "npm",
+        "ls",
+        "@forge/bridge",
+        "@atlaskit/adf-schema",
+        "@atlaskit/editor-prosemirror",
+        "prosemirror-view",
+        "--all",
+        "--json"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 0.454
+    },
+    "release-config-verified": {
+      "command": [
+        "npm",
+        "run",
+        "verify:release-config"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 0.111
+    },
+    "release-config": {
+      "command": [
+        "npm",
+        "run",
+        "verify:release-config"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 0.239
+    },
+    "root-audit": {
+      "command": [
+        "npm",
+        "audit",
+        "--json",
+        "--fetch-retries=0",
+        "--fetch-timeout=15000"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 1.737
+    },
+    "root-lint-release": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 1.994
+    },
+    "root-lint-verified": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 0,
+      "durationSeconds": 1.379
+    },
+    "root-lint": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger",
+      "exitCode": 1,
+      "durationSeconds": 2.18
+    },
+    "typecheck-initial": {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+      "exitCode": 0,
+      "durationSeconds": 2.673
+    }
+  },
+  "browser": {
+    "scope": "Actual current React App + real local services/FakeStorage;Jira/Graph explicitly simulated;no human/hosted accessibility claim",
+    "screens": [
+      {
+        "screen": "Overview",
+        "heading": "Overview",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Decisions",
+        "heading": "Decisions",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Impact map",
+        "heading": "Impact map",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Resolution cases",
+        "heading": "Resolution cases",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Commitments",
+        "heading": "Commitments",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Dependency workspaces",
+        "heading": "Dependency workspaces",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "My work",
+        "heading": "My work",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Consequence timeline",
+        "heading": "Consequence timeline",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      },
+      {
+        "screen": "Data and lifecycle",
+        "heading": "Data and lifecycle",
+        "focus": "product-page-heading",
+        "status": "PASS"
+      }
+    ],
+    "viewports": [
+      {
+        "width": 320,
+        "theme": "light",
+        "contentTop": 158.390625,
+        "sidebarLeft": 0,
+        "viewport": 320,
+        "documentWidth": 320,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(23, 43, 77)",
+        "background": "rgb(241, 242, 244)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "contentTop": 158.390625,
+        "sidebarLeft": 0,
+        "viewport": 320,
+        "documentWidth": 320,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(222, 228, 234)",
+        "background": "rgb(40, 46, 51)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 375,
+        "theme": "light",
+        "contentTop": 158.390625,
+        "sidebarLeft": 0,
+        "viewport": 375,
+        "documentWidth": 375,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(23, 43, 77)",
+        "background": "rgb(241, 242, 244)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 375,
+        "theme": "dark",
+        "contentTop": 158.390625,
+        "sidebarLeft": 0,
+        "viewport": 375,
+        "documentWidth": 375,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(222, 228, 234)",
+        "background": "rgb(40, 46, 51)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 768,
+        "theme": "light",
+        "contentTop": 158.390625,
+        "sidebarLeft": 0,
+        "viewport": 768,
+        "documentWidth": 768,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(23, 43, 77)",
+        "background": "rgb(241, 242, 244)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 768,
+        "theme": "dark",
+        "contentTop": 158.390625,
+        "sidebarLeft": 0,
+        "viewport": 768,
+        "documentWidth": 768,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(222, 228, 234)",
+        "background": "rgb(40, 46, 51)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 1280,
+        "theme": "light",
+        "contentTop": 0,
+        "sidebarLeft": 0,
+        "viewport": 1280,
+        "documentWidth": 1280,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(23, 43, 77)",
+        "background": "rgb(241, 242, 244)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      },
+      {
+        "width": 1280,
+        "theme": "dark",
+        "contentTop": 0,
+        "sidebarLeft": 0,
+        "viewport": 1280,
+        "documentWidth": 1280,
+        "heading": "Decisions",
+        "unnamedControls": [],
+        "foreground": "rgb(222, 228, 234)",
+        "background": "rgb(40, 46, 51)",
+        "mobile": false,
+        "overflowElements": [],
+        "status": "PASS"
+      }
+    ],
+    "journeys": [
+      {
+        "step": "Overview review queue -> actual proposed decision -> historical comparison -> explicit Jira assessment",
+        "status": "PASS LOCAL",
+        "provider": "SIMULATED"
+      },
+      {
+        "step": "Explicit Jira impact assessment",
+        "text": "Skip to page content\n\nImpactLedger\n\nDecision consequences, owned.\n\nOverview\nDecisions\nImpact map\nResolution cases\nCommitments\nDependency workspaces\nMy work\nConsequence timeline\nData and lifecycle\nDecision register\n/ Fictional credential migration \u00b7 v1\n/ Impact map\nImpact map\nSelected decision\nSelect an observed decision\nFictional credential migration\nReviewable browser decision\nDRAFT\nFictional credential migration\n\u00d7\nChange monitoring and reassessment\n\nRead-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.\n\nReview authored changes\n\nAuthored dependencies use a separately bounded dependency workspace observation;they are observed separately from this22-read provider assessment.\n\nOrganizational context\n\nExplicit current-user Teamwork Graph observations. Empty results may reflect withheld scopes or permissions, not organizational absence. Associations do not confirm impact or team-member responsibility.\n\nDiscover organizational context\nImpact map\n\nDiscover organizational context to assess the current bounded map. Refresh after source associations or permissions change.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nRefresh assessment\n\nGenerated Nov 29, 2026, 1:00 PM\n\nResults reflect the Jira relationships available to your current account. Jira permissions may limit what appears, so the absence of a relationship does not guarantee that none exists.\nJira relationships may identify work to review. They do not establish that this decision caused a downstream change.\nExplicit associations\nEXPLICIT ASSOCIATION\nIMP-1\n\nSimulated Jira migration work\n\nThis decision is explicitly associated with IMP-1 using the \u201cimplements\u201d intent.\n\nSource: ImpactLedger work link \u00b7 implements\nWork that may warrant review\n\nNo visible first-degree Jira relationships were found.\n\nVisible Jira projects\n\nProject keys group visible work; they do not identify a team or imply ownership.\n\nIMP\nIMP-1 \u2014 Simulated Jira migration work",
+        "provider": "SIMULATED"
+      },
+      {
+        "step": "Simulated Graph finding -> server-revalidated case -> challenge/decline -> proposal acceptance and atomic application",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Actual case selection and protected evidence inspection",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Actual linked commitment detail and consent controls",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Actual case-linked commitment -> workspace -> current endpoint approval -> dependency activation before dependent independent fulfillment",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Actual assignee acceptance and submission, distinct trusted fixture actor offer, manager nomination, independent consent and prerequisite-fenced fulfillment",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Case with genuine linked dependent and independently fulfilled prerequisite -> accepted terms -> execution -> consistency-fenced verified closure",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Workspace selection and approved prerequisite relationship",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "My work actual assigned record -> corresponding decision and commitment source",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Current actor personal queue through actual service",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Verified case closure -> historical timeline -> explicit current provider reassessment;historical proof retained",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Actual browser download failure -> prepared local retry without a second resolver",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Non-destructive deletion freeze and explicit cancellation through actual services",
+        "status": "PASS LOCAL"
+      },
+      {
+        "step": "Authored edit cancel and focus restoration",
+        "status": "PASS"
+      }
+    ],
+    "requests": [
+      "http://127.0.0.1:5194/",
+      "http://127.0.0.1:5194/assets/index-qtb3JCH9.js",
+      "http://127.0.0.1:5194/assets/index-nXcBaq_G.css",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/favicon.ico",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/fixture-viewer?actor=reviewer",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/fixture-viewer?actor=manager",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/fixture-viewer?actor=reviewer",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/fixture-viewer?actor=manager",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/invoke",
+      "http://127.0.0.1:5194/context"
+    ],
+    "blocked": [],
+    "errors": [],
+    "keyboard": [
+      {
+        "tag": "BUTTON",
+        "name": "Move to Proposed",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Move to Archived",
+        "hidden": false
+      },
+      {
+        "tag": "A",
+        "name": "current-user observation and impact map",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Review authored changes",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Refresh change history",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Version 2 \u2192 3: administrative",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Version 1 \u2192 2: administrative",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Version 0 \u2192 1: baseline",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Add Jira link",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Remove",
+        "hidden": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Show Jira relationships",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Skip to page contentImpactLedgerDecision consequences, ",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      },
+      {
+        "tag": "BODY",
+        "name": "ImpactLedger requires JavaScript to run.\n    Checking current viewer context\u2026Skip to page contentImp",
+        "hidden": false
+      }
+    ],
+    "performance": {
+      "navigation": [
+        {
+          "duration": 36.19999980926514,
+          "domContentLoaded": 36.09999990463257,
+          "load": 36.19999980926514
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:5194/assets/index-qtb3JCH9.js",
+          "duration": 8.900000095367432,
+          "transferSize": 454189
+        }
+      ]
+    },
+    "downloads": [
+      {
+        "name": "impactledger-consequences-decision_c63703202f66c589878f7e06a80dde7a.json",
+        "schema": "impactledger.consequence-export.v1",
+        "bytes": 13041
+      },
+      {
+        "name": "impactledger-decision_c63703202f66c589878f7e06a80dde7a.json",
+        "schema": "impactledger.decision-export.v2",
+        "bytes": 3997
+      },
+      {
+        "name": "impactledger-follow-through-decision_c63703202f66c589878f7e06a80dde7a.json",
+        "schema": "impactledger.follow-through-export.v1",
+        "bytes": 16928
+      }
+    ],
+    "status": "PASS LOCAL"
+  },
+  "limitations": [
+    "No hosted/provider/financial execution.",
+    "No human screen-reader/full keyboard/zoom/host-appearance acceptance.",
+    "All seven local actual-service browser journeys pass;genuine hosted uninterrupted multi-user journeys NOT RUN.",
+    "No R-G03B implementation,activation or remote operations."
+  ]
+}

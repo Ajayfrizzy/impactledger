@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  3 passed (3)
+      Tests  123 passed (123)
+   Start at  15:39:36
+   Duration  2.13s (tests 56%, environment 37%, setup 5%, import 2%, transform 1%)
+

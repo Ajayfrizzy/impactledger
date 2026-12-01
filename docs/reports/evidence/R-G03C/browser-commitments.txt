@@ -1,0 +1,104 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Commitments
+Commitments
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Decision follow-through
+Close follow-through
+
+Authored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.
+
+Create commitment
+
+Decision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.
+
+Initial assignment proposes yourself; it is not acceptance. Cross-account assignment requires a self-offer, manager confirmation and fresh assignee acceptance.
+
+New commitment scope
+Commitment title
+Commitment description (optional)
+Due date (UTC day, optional)
+Initial evidence work-link ID (optional)
+
+Use an active evidence work-link ID shown in this decision’s Jira links. Selection is a reference, never proof of completion.
+
+Create commitment
+
+Loading decision commitments…
+
+Reload commitments
+
+Enrolled commitments enforce current prerequisites at independent fulfillment. See Dependency workspaces for readiness and unverified blockers;historical fulfillment is not automatically reopened.
+
+Observed progress
+Refresh observed progress
+Close commitment detailsRefresh commitment details
+Dependent migration work
+ASSIGNED — ACCEPTANCE PENDING
+
+ASSIGNEE
+manager
+REVIEWER NOMINEE
+No independent reviewer nominated
+REVISION
+1
+DUE DATE (UTC)
+None
+
+Current authority: decision manager. Consent bindings: assignee 1, reviewer renewal required.
+
+Account IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.
+
+Commitment actions
+Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)
+Cancel commitment — not fulfilled
+Edit scope
+Scope title
+Scope description
+Scope due date (UTC)
+Scope evidence work-link ID (leave blank to retain)
+Remove current evidence associationSave commitment scope
+Participation and reviewer consent
+
+Loading participants and history…
+
+Self-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.
+
+Participation controls
+Participation role
+Assignee
+Independent reviewer
+
+Your assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.
+
+Offer my participationExisting participant offer
+Select an observed participant
+Current-viewer Jira evidence
+
+Evidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.
+
+Refresh Jira evidence
+Commitment history
+
+Decision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.

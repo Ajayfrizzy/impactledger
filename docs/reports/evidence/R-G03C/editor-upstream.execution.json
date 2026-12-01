@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "view",
+    "@atlaskit/editor-prosemirror@latest",
+    "version",
+    "dependencies",
+    "peerDependencies",
+    "--json",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 3.343
+}

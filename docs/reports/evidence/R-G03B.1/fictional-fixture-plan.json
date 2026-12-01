@@ -1,0 +1,111 @@
+{
+  "status": "SYNTHETIC LOCAL ONLY;not real authorization",
+  "actorRoles": [
+    "operator",
+    "manager",
+    "reviewer"
+  ],
+  "installation": "11111111-1111-4111-8111-111111111111",
+  "decisionId": "decision_ca601c49075270143c6fd95b8cbbbb9b",
+  "scope": {
+    "roots": [
+      "decision_ca601c49075270143c6fd95b8cbbbb9b"
+    ],
+    "keys": {
+      "impactledger-mutation": [
+        "mutation_aaecd0b399fd57143c9ed355451471f4",
+        "mutation_ca601c49075270143c6fd95b8cbbbb9b"
+      ],
+      "impactledger-decision-change": [
+        "decisionchange_4cf0556c5fe9b7b475ec5fb1f2f080d9"
+      ],
+      "impactledger-decision": [
+        "decision_ca601c49075270143c6fd95b8cbbbb9b"
+      ],
+      "impactledger-audit-event": [
+        "audit_5035b47afa80b36a55a4a33cf3500357",
+        "audit_efddc02e074b57f7999d2bb0d4e11a65"
+      ],
+      "impactledger-work-link": [
+        "worklink_e79bbb962798f80046ef2fad458995b5"
+      ],
+      "impactledger-dependency-consistency": [
+        "dependencyconsistency_f0170ed3d254edcdf6bad1c8ab7902d316b332c4c8493db9bbdfa40fa364f89f"
+      ]
+    },
+    "queries": [
+      "[\"impactledger-audit-event\",\"by-decision-time\",[\"decision_ca601c49075270143c6fd95b8cbbbb9b\"]]",
+      "[\"impactledger-commitment\",\"by-decision-updated\",[\"decision_ca601c49075270143c6fd95b8cbbbb9b\"]]",
+      "[\"impactledger-decision-change\",\"by-decision-version\",[\"decision_ca601c49075270143c6fd95b8cbbbb9b\"]]",
+      "[\"impactledger-m3-case\",\"by-decision-updated\",[\"decision_ca601c49075270143c6fd95b8cbbbb9b\"]]",
+      "[\"impactledger-work-link\",\"by-decision-status-updated\",[\"decision_ca601c49075270143c6fd95b8cbbbb9b\",\"active\"]]"
+    ],
+    "providers": {
+      "jiraReferences": [
+        "VERIFY-1",
+        "10001",
+        "2"
+      ],
+      "projectKeys": [],
+      "graphSources": [
+        "ari:cloud:identity::team/security",
+        "ari:cloud:jira:11111111-1111-4111-8111-111111111111:issue/10001",
+        "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/10"
+      ]
+    }
+  },
+  "scopeDigest": "36723172e37a84ea49dd856903b835cb649f5dcb0aa6622dab37f97297c5010b",
+  "steps": [
+    {
+      "resolver": "createDecision",
+      "result": "PASS LOCAL",
+      "payload": {
+        "clientRequestId": "00000301-1111-4111-8111-111111111111",
+        "title": "R-G03B.1 fictional verification decision",
+        "description": "Approved fictional authored fixture only",
+        "rationale": "Verify hosted admission and current-user authorization"
+      }
+    },
+    {
+      "resolver": "createDecisionWorkLink",
+      "result": "PASS LOCAL",
+      "payload": {
+        "decisionId": "decision_ca601c49075270143c6fd95b8cbbbb9b",
+        "clientRequestId": "00000302-1111-4111-8111-111111111111",
+        "jiraIssue": "VERIFY-1",
+        "relationshipIntent": "implements"
+      }
+    },
+    {
+      "resolver": "getDecision",
+      "result": "PASS LOCAL",
+      "payload": {
+        "decisionId": "decision_ca601c49075270143c6fd95b8cbbbb9b"
+      }
+    },
+    {
+      "resolver": "getDecisionMonitoring",
+      "result": "PASS LOCAL",
+      "payload": {
+        "decisionId": "decision_ca601c49075270143c6fd95b8cbbbb9b",
+        "expectedDecisionVersion": 1
+      }
+    },
+    {
+      "resolver": "getDecisionGraphContext",
+      "result": "PASS LOCAL",
+      "payload": {
+        "decisionId": "decision_ca601c49075270143c6fd95b8cbbbb9b",
+        "expectedDecisionVersion": 1
+      }
+    },
+    {
+      "resolver": "listImpactCases",
+      "result": "PASS LOCAL",
+      "payload": {
+        "decisionId": "decision_ca601c49075270143c6fd95b8cbbbb9b"
+      }
+    }
+  ],
+  "providerEvidence": "Explicit local stand-ins;no hosted Jira/Graph evidence"
+}

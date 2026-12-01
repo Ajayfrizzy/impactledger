@@ -1,0 +1,320 @@
+{
+  "historicalFourteenFindingAudit": "docs/reports/evidence/R-G03C/frontend-audit-final.log",
+  "historicalModerateCount": 9,
+  "freshFrontend": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 5,
+    "critical": 0,
+    "total": 5
+  },
+  "locks": {
+    "package-lock.json": {
+      "sha256": "954a3e3027b7a17c5d5baf857e8b13aed52f96d4d9f7c5bbf2339778abe1b310",
+      "installedMinimatch": "11.0.8",
+      "lockMinimatch": "11.0.8"
+    },
+    "static/hello-world/package-lock.json": {
+      "sha256": "278a4343b773a906c9ef86b8f8469da498385abf7f4d28393b69cb8cde1db38f",
+      "installedMinimatch": "11.0.8",
+      "lockMinimatch": "11.0.8"
+    }
+  },
+  "moderate": [
+    {
+      "name": "@eslint/config-array",
+      "via": [
+        "minimatch"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@eslint/config-array",
+          "installedVersion": "0.23.5",
+          "aggregateHistoricalRange": "0.23.0 - 0.23.5",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "via": [
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/eslint-plugin",
+          "installedVersion": "8.72.1",
+          "aggregateHistoricalRange": "6.16.0 - 8.72.2",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/parser",
+          "installedVersion": "8.72.1",
+          "aggregateHistoricalRange": "6.16.0 - 8.72.2",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "@typescript-eslint/type-utils",
+      "via": [
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/type-utils",
+          "installedVersion": "8.72.1",
+          "aggregateHistoricalRange": "6.16.0 - 8.72.2",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "@typescript-eslint/typescript-estree",
+      "via": [
+        "minimatch"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/typescript-estree",
+          "installedVersion": "8.72.1",
+          "aggregateHistoricalRange": "6.16.0 - 8.72.2",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "@typescript-eslint/utils",
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/@typescript-eslint/utils",
+          "installedVersion": "8.72.1",
+          "aggregateHistoricalRange": "6.16.0 - 8.72.2",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "eslint",
+      "via": [
+        "minimatch"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/eslint",
+          "installedVersion": "10.13.0",
+          "aggregateHistoricalRange": "10.0.0-alpha.0 - 10.14.0",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    },
+    {
+      "name": "minimatch",
+      "via": [
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        },
+        {
+          "source": 1251035,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
+          "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.0.3 <=11.0.7"
+        }
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/minimatch",
+          "installedVersion": "11.0.8",
+          "aggregateHistoricalRange": "7.4.0 - 11.0.7",
+          "aggregateRangeIncludesInstalled": false,
+          "directAdvisories": [
+            {
+              "advisory": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+              "affected": ">=7.4.0 <=11.0.7",
+              "installedAffected": false
+            },
+            {
+              "advisory": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+              "affected": ">=11.0.3 <=11.0.7",
+              "installedAffected": false
+            }
+          ]
+        }
+      ],
+      "resolution": "11.0.8 is outside both authoritative affected ranges;fresh audit omits these advisories"
+    },
+    {
+      "name": "typescript-eslint",
+      "via": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ],
+      "nodes": [
+        {
+          "path": "node_modules/typescript-eslint",
+          "installedVersion": "8.72.1",
+          "aggregateHistoricalRange": "<=8.72.2",
+          "aggregateRangeIncludesInstalled": true,
+          "directAdvisories": []
+        }
+      ],
+      "resolution": "Historical meta-vulnerability propagated through minimatch;installed patched leaf removes this route;fresh audit omits record"
+    }
+  ],
+  "remaining": [
+    {
+      "name": "@atlaskit/adf-schema",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/@atlaskit/adf-schema",
+          "installedVersion": "56.7.3",
+          "aggregateRange": ">=26.4.1",
+          "aggregateRangeIncludesInstalled": true,
+          "via": [
+            "@atlaskit/adf-schema-generator",
+            "@atlaskit/editor-prosemirror"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "@atlaskit/adf-schema-generator",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/@atlaskit/adf-schema-generator",
+          "installedVersion": "4.0.4",
+          "aggregateRange": ">=1.7.5",
+          "aggregateRangeIncludesInstalled": true,
+          "via": [
+            "@atlaskit/editor-prosemirror"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "@atlaskit/editor-prosemirror",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/@atlaskit/adf-schema-generator/node_modules/@atlaskit/editor-prosemirror",
+          "installedVersion": "9.0.0",
+          "aggregateRange": "*",
+          "aggregateRangeIncludesInstalled": true,
+          "via": [
+            "prosemirror-view"
+          ]
+        },
+        {
+          "path": "node_modules/@atlaskit/editor-prosemirror",
+          "installedVersion": "8.0.3",
+          "aggregateRange": "*",
+          "aggregateRangeIncludesInstalled": true,
+          "via": [
+            "prosemirror-view"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "@forge/bridge",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/@forge/bridge",
+          "installedVersion": "7.2.1",
+          "aggregateRange": "5.6.1-next.0 - 5.7.0-next.9-experimental-04e7c02 || >=5.8.1-next.0",
+          "aggregateRangeIncludesInstalled": true,
+          "via": [
+            "@atlaskit/adf-schema"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "prosemirror-view",
+      "severity": "high",
+      "nodes": [
+        {
+          "path": "node_modules/prosemirror-view",
+          "installedVersion": "1.41.5",
+          "aggregateRange": "<1.42.3",
+          "aggregateRangeIncludesInstalled": true,
+          "via": [
+            {
+              "source": 1241270,
+              "name": "prosemirror-view",
+              "dependency": "prosemirror-view",
+              "title": "ProseMirror has a XSS vulnerability in prosemirror-view's paste handling",
+              "url": "https://github.com/advisories/GHSA-c8x8-7fp4-3x9w",
+              "severity": "high",
+              "cwe": [
+                "CWE-79"
+              ],
+              "cvss": {
+                "score": 0,
+                "vectorString": null
+              },
+              "range": "<1.42.3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "provenance": "Historical14finding receipt contains no contemporaneous lock hash/version. Compatibility narrative documents intermediate11.0.7 then11.0.8;do not infer a registry inconsistency from filename final. Fresh audits,installed paths and authoritative ranges establish the current reviewed state."
+}

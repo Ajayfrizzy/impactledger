@@ -1,0 +1,7 @@
+{
+  "records": 9,
+  "maximumBytes": 46083,
+  "default20Response": "rejected-without-continuation",
+  "size1": "all-authored-values-retained",
+  "cursorSizeChange": "PASS"
+}

@@ -1,3 +1,4 @@
+import { validProof } from '../dependencies/metadata.mjs';
 import { COMMITMENT_ENTITIES, CREATION_FIELDS } from './schema.mjs';
 import {
   BUDGETS,
@@ -101,7 +102,9 @@ export function validReceipt(value) {
     const result = value.resultCommitment;
     if (
       !object(result) ||
-      Object.keys(result).some((key) => key.startsWith('creation')) ||
+      Object.keys(result).some(
+        (key) => key.startsWith('creation') || key.startsWith('dependency'),
+      ) ||
       !committed({ ...result, ...creationMarkers(value, 'committed') }, 'commitment') ||
       result.id !== value.commitmentId ||
       result.decisionId !== value.decisionId
@@ -112,7 +115,9 @@ export function validReceipt(value) {
       const participant = lifecycle ? snapshot?.participation : snapshot;
       if (
         !object(participant) ||
-        Object.keys(participant).some((key) => key.startsWith('creation')) ||
+        Object.keys(participant).some(
+          (key) => key.startsWith('creation') || key.startsWith('dependency'),
+        ) ||
         !committed({ ...participant, ...creationMarkers(value, 'committed') }, 'participant') ||
         participant.commitmentId !== value.commitmentId ||
         participant.decisionId !== value.decisionId
@@ -209,6 +214,12 @@ export function committed(value, kind) {
         if (type === 'integer') positiveVersion(entry);
       }
       if (kind === 'commitment') {
+        if (
+          value.dependencyWorkspaceId !== undefined &&
+          !/^dependencyworkspace_[a-f0-9]{32}$/.test(value.dependencyWorkspaceId)
+        )
+          throw new Error();
+        if (value.dependencyReviewProof !== undefined && !validProof(value)) throw new Error();
         commitmentId(value.id);
         accountId(value.assigneeAccountId);
         accountId(value.createdByAccountId);
@@ -294,7 +305,7 @@ const causes = [
   'initial-self-offer',
 ];
 const auditChangeFields = Object.keys(COMMITMENT_ENTITIES[0].attributes).filter(
-  (key) => !key.startsWith('creation'),
+  (key) => !(key.startsWith('creation') || key.startsWith('dependency')),
 );
 function validChanges(changes) {
   if (!object(changes)) return false;

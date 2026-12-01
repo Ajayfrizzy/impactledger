@@ -1,0 +1,119 @@
+{
+  "resolver": "createDecision",
+  "keys": 5,
+  "bytes": 6097,
+  "conditions": [
+    {
+      "entity": "impactledger-decision",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-audit-event",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "changeEvidenceVersion",
+        "creationToken"
+      ]
+    },
+    {
+      "entity": "impactledger-decision-change",
+      "kind": "set",
+      "fields": [
+        "state",
+        "token",
+        "fingerprint",
+        "intentDigest"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "createDecision",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 5,
+        "bytes": 6097,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-audit-event",
+          "impactledger-mutation",
+          "impactledger-decision-change",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "ab46db73bbc9d17ad0b2e0dbf1edcf944723dd2f08c239d922791533f9c75c3b",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "control": 22,
+    "business": 14,
+    "phases": 3,
+    "projection": 1,
+    "bytes": 47221,
+    "detail": {
+      "controlReads": 50,
+      "controlBatches": 15,
+      "coReadBusiness": 3,
+      "coReadDeduplicated": 0,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 3,
+      "businessClaims": 4,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 4,
+      "businessTransactionChecks": 1,
+      "providerPhases": 1
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

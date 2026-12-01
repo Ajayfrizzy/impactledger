@@ -1,4 +1,4 @@
-import { invoke } from '@forge/bridge';
+import { invoke } from '../bridge';
 
 import { DecisionApiError } from '../decisions/api';
 import type { ResolverResult } from '../decisions/types';

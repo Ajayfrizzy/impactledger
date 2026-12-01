@@ -1,0 +1,14 @@
+Graph synthetic allocation {"graphCalls":5,"jiraCalls":0,"graphBytes":4594,"rawNodes":35}
+Combined synthetic allocation {"storageReads":5,"jiraCalls":4,"graphCalls":5,"rawNodes":35,"graphBytes":4594,"writes":0,"responseBytes":16973}
+✔ genuine SDK asUser static curated method, all three paths and full raw allocation (1.924917ms)
+✔ empty scope ambiguity, errored partial GraphQL data and HTTP failures (0.434875ms)
+✔ combined operation derives sources on server and stays read-only/bounded (3.730625ms)
+✔ default deny and unavailable trusted site do not call graph provider (0.239875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.542292

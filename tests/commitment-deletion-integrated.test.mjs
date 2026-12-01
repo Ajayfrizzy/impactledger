@@ -598,7 +598,7 @@ test('C8 / EG01-46-19/20: original 53 IDs, private registration and schema remai
   assert.equal(index.includes('planDecisionDeletion'), false);
   assert.equal(index.includes('ForgeCommitmentInventory'), false);
   const manifest = readFileSync('manifest.yml', 'utf8');
-  assert.equal((manifest.match(/^ {6}- name: /gm) ?? []).length, 8);
+  assert.equal((manifest.match(/^ {6}- name: /gm) ?? []).length, 20);
 });
 
 test('C3 / EG01-46-17: completed lifecycle replay interleaved with planning adds only reads', async () => {

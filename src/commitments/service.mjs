@@ -27,7 +27,10 @@ const pick = (value, fields) =>
       .map((field) => [field, structuredClone(value[field])]),
   );
 const commitmentFields = ['id', ...Object.keys(COMMITMENT_ENTITIES[0].attributes)].filter(
-  (field) => field !== 'evidenceWorkLinkId' && !field.startsWith('creation'),
+  (field) =>
+    field !== 'evidenceWorkLinkId' &&
+    !field.startsWith('creation') &&
+    !field.startsWith('dependency'),
 );
 const participantFields = ['id', ...Object.keys(COMMITMENT_ENTITIES[3].attributes)].filter(
   (field) => !field.startsWith('creation'),

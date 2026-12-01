@@ -78,3 +78,18 @@
 - [M2.3B.11 visibility-scoped Jira evidence](security/M2.3B.11-visibility-scoped-jira-evidence.md)
 - [M2.3B.15 export capability and authorization](security/M2.3B.15-export-capability-authorization.md)
 - [M1.5 local integration testing](testing/M1.5-local-integration-testing.md)
+
+## R-G03C final local release candidate
+
+Production remains **BLOCKED**; F10 is **PARTIAL** and M24-42 is **NOT RUN**. Real authorization and the finite verification presentation are disabled. The owner's no-card decision is no longer an independent release blocker.
+
+- [Final implementation report](reports/R-G03C-final-release-candidate-report.md)
+- [Judging admission and release contract](architecture/R-G03C-judging-admission-and-release-contract.md)
+- [Monitoring continuation and measurements](architecture/R-G03C-monitoring-continuation-contract-and-measurements.md)
+- [Financial resource and rate ledger](security/R-G03C-financial-resource-and-rate-ledger.md)
+- [Dependency security disposition](security/R-G03C-dependency-security-disposition.md)
+- [Resolver and writer coverage](reports/R-G03C-admission-coverage-matrix.md)
+- [Hosted owner runbook](releases/R-G03C-hosted-installation-and-acceptance-runbook.md)
+- [Release verification and gates](releases/R-G03C-release-gate-matrix.md)
+- [Organizer clarification draft (not sent)](releases/R-G03C-organizer-clarification-draft.md)
+- [Consolidation plan](releases/R-G03C-consolidation-and-release-plan.md)

@@ -1,0 +1,316 @@
+{
+  "modules": [
+    {
+      "id": "[DEPENDENCIES]/react-dom/cjs/react-dom-client.production.js",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/index.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/scheduler/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "a319b413b7a19ee34422d9a12a8e7afd003c07846716d278ba1a0898e8cb6251"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/cjs/react-dom.production.js",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7a05d7f7bb2b02aae84018a88d4815a2181eef48d2cb8172d403eaa2b131eefd"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/client.js",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/cjs/react-dom-client.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/index.js",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/cjs/react-dom.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/cjs/react-jsx-runtime.production.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/cjs/react.production.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "0b5529981841afa1b58c76ba85c29bb681ff5f07cd8cde6a10b967d3915b8e1c"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/index.js",
+      "imports": [
+        "[DEPENDENCIES]/react/cjs/react.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/jsx-runtime.js",
+      "imports": [
+        "[DEPENDENCIES]/react/cjs/react-jsx-runtime.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc"
+    },
+    {
+      "id": "[DEPENDENCIES]/scheduler/cjs/scheduler.production.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "679adff761d31e9426604f80c0e99be44a3e6f4c6834b0218ecf0312a67c171f"
+    },
+    {
+      "id": "[DEPENDENCIES]/scheduler/index.js",
+      "imports": [
+        "[DEPENDENCIES]/scheduler/cjs/scheduler.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb"
+    },
+    {
+      "id": "[FRONTEND]/app/App.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/commitments/Commitments.tsx",
+        "[FRONTEND]/app/data-export/DecisionExport.tsx",
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/app/impact-assessment/ImpactAssessmentPanel.tsx",
+        "[FRONTEND]/app/work-links/WorkLinks.tsx"
+      ],
+      "dynamic": [],
+      "sourceHash": "b52ccf23a9985ae7e486291fbb8dad5af6ba4544da3c7126db1ca76328567c97"
+    },
+    {
+      "id": "[FRONTEND]/app/commitments/api.ts",
+      "imports": [
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/bridge.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "9c23c361583b0607815a7f9d7ce9bcf6ea9baf943558d868d42a60f911e4a7d7"
+    },
+    {
+      "id": "[FRONTEND]/app/commitments/Commitments.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/commitments/PortabilityDisclosure.tsx",
+        "[FRONTEND]/app/commitments/api.ts",
+        "[FRONTEND]/app/commitments/presentation.ts",
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/bridge.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "b56fe99f5e2190d0086a7f46a6b6c4a83c10ebc8fdf0e4f812e6c0afd26c17c5"
+    },
+    {
+      "id": "[FRONTEND]/app/commitments/PortabilityDisclosure.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/jsx-runtime.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d05300032f837df79b0511e23d0580bbbd638a75439285b77c99cb30b3730c59"
+    },
+    {
+      "id": "[FRONTEND]/app/commitments/presentation.ts",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "45619cd8eaf446513d8692bcde8d973edd9219ecdb6db7e46d32ffdff32e9d74"
+    },
+    {
+      "id": "[FRONTEND]/app/data-export/api.ts",
+      "imports": [
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/bridge.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "dbe03b149e14eae4e24b8b01a9ef44fcca24d15929220cf4e8fd24527bb06ea2"
+    },
+    {
+      "id": "[FRONTEND]/app/data-export/DecisionExport.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/commitments/PortabilityDisclosure.tsx",
+        "[FRONTEND]/app/data-export/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "6cef678b06542ba8f70f1992c9fb284ceee438c8de153d8be6185502e382cd7d"
+    },
+    {
+      "id": "[FRONTEND]/app/decisions/api.ts",
+      "imports": [
+        "[FRONTEND]/bridge.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "3c8e8c78d20f4e6b938891c816d8055e472641913c4c163dfd233a7a8aaeff64"
+    },
+    {
+      "id": "[FRONTEND]/app/impact-assessment/api.ts",
+      "imports": [
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/bridge.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "cb32f2ef75d23a6fb5ce3177211c28e3ef0df87b8e28aec98938f28865a91811"
+    },
+    {
+      "id": "[FRONTEND]/app/impact-assessment/ImpactAssessmentPanel.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/impact-assessment/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "b45fd1e4a59e629a4837e0a8f14ec0fe79743a0a9acec7c2826557cc8b099a17"
+    },
+    {
+      "id": "[FRONTEND]/app/styles.css",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "cb6f39d443ed3b41002c898a2340d86226f1a8f45cc346b6d5239729e9f0d1dc"
+    },
+    {
+      "id": "[FRONTEND]/app/work-links/api.ts",
+      "imports": [
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/bridge.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "fcc9c15f2947a84c1d370def15d9712e2fbbba8482b6f4d8a56ef1d304f63f43"
+    },
+    {
+      "id": "[FRONTEND]/app/work-links/RelationshipEvidence.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/work-links/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "36b40574ecbcd95514b4c9cb8239717e1208549ba74ae38bb7b641e457395868"
+    },
+    {
+      "id": "[FRONTEND]/app/work-links/WorkLinks.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/app/work-links/RelationshipEvidence.tsx",
+        "[FRONTEND]/app/work-links/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "ef08025bd512f0a1d5219a7a241aeb1a53cf7411a60dd0275977b65fd8be0052"
+    },
+    {
+      "id": "[FRONTEND]/bridge.ts",
+      "imports": [
+        "[FRONTEND]/controller.ts",
+        "[FRONTEND]/scenarios.ts",
+        "[FRONTEND]/validation.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "b08cff17c018714f02750d8213d6ca5110c9e146efb5b09707f53123656a0587"
+    },
+    {
+      "id": "[FRONTEND]/controller.ts",
+      "imports": [
+        "[FRONTEND]/scenarios.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "fb59980751aa4ba14d3f7fd9eb6fe81e60cefe1e7a1776296d9aa722d86d737e"
+    },
+    {
+      "id": "[FRONTEND]/index.html",
+      "imports": [
+        "\u0000vite/modulepreload-polyfill.js",
+        "[FRONTEND]/main.tsx"
+      ],
+      "dynamic": [],
+      "sourceHash": "d2a9e0fd7c59e6307f348aad79cdfe0042024456722b53e9e8b4c75b27f74e4e"
+    },
+    {
+      "id": "[FRONTEND]/main.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/client.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/app/App.tsx",
+        "[FRONTEND]/app/styles.css",
+        "[FRONTEND]/bridge.ts",
+        "[FRONTEND]/controller.ts",
+        "[FRONTEND]/scenarios.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "3ddad40566e096f342de6e85b413e451fa5f55e62102ac4ce5f465b33eb4cdf8"
+    },
+    {
+      "id": "[FRONTEND]/scenarios.ts",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "766b34396c700b11b9a50c3fc0da2b996aeb6dafd7f6944d779049ec59357740"
+    },
+    {
+      "id": "[FRONTEND]/validation.ts",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "6fc75ae46a4a0a73752308a2e9af73084898bebf1b48476abe8ea2faa635bb55"
+    },
+    {
+      "id": "\u0000vite/modulepreload-polyfill.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": null
+    }
+  ],
+  "chunks": [
+    {
+      "file": "assets/index-DmSuIuiR.js",
+      "modules": [
+        "\u0000rolldown/runtime.js",
+        "\u0000vite/modulepreload-polyfill.js",
+        "[DEPENDENCIES]/react-dom/cjs/react-dom-client.production.js",
+        "[DEPENDENCIES]/react-dom/cjs/react-dom.production.js",
+        "[DEPENDENCIES]/react-dom/client.js",
+        "[DEPENDENCIES]/react-dom/index.js",
+        "[DEPENDENCIES]/react/cjs/react-jsx-runtime.production.js",
+        "[DEPENDENCIES]/react/cjs/react.production.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[DEPENDENCIES]/scheduler/cjs/scheduler.production.js",
+        "[DEPENDENCIES]/scheduler/index.js",
+        "[FRONTEND]/app/App.tsx",
+        "[FRONTEND]/app/commitments/Commitments.tsx",
+        "[FRONTEND]/app/commitments/PortabilityDisclosure.tsx",
+        "[FRONTEND]/app/commitments/api.ts",
+        "[FRONTEND]/app/commitments/presentation.ts",
+        "[FRONTEND]/app/data-export/DecisionExport.tsx",
+        "[FRONTEND]/app/data-export/api.ts",
+        "[FRONTEND]/app/decisions/api.ts",
+        "[FRONTEND]/app/impact-assessment/ImpactAssessmentPanel.tsx",
+        "[FRONTEND]/app/impact-assessment/api.ts",
+        "[FRONTEND]/app/styles.css",
+        "[FRONTEND]/app/work-links/RelationshipEvidence.tsx",
+        "[FRONTEND]/app/work-links/WorkLinks.tsx",
+        "[FRONTEND]/app/work-links/api.ts",
+        "[FRONTEND]/bridge.ts",
+        "[FRONTEND]/controller.ts",
+        "[FRONTEND]/index.html",
+        "[FRONTEND]/main.tsx",
+        "[FRONTEND]/scenarios.ts",
+        "[FRONTEND]/validation.ts"
+      ],
+      "imports": [],
+      "dynamic": []
+    }
+  ]
+}

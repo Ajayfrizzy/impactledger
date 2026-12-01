@@ -1,0 +1,47 @@
+[
+  {
+    "command": "npm run format:check",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-0.log"
+  },
+  {
+    "command": "npm run lint",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-1.log"
+  },
+  {
+    "command": "npm test",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-2.log"
+  },
+  {
+    "command": "npm run lint --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-3.log"
+  },
+  {
+    "command": "npm run typecheck --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-4.log"
+  },
+  {
+    "command": "npm test --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-5.log"
+  },
+  {
+    "command": "npm run build --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-6.log"
+  },
+  {
+    "command": "npm run verify:release-config",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-7.log"
+  },
+  {
+    "command": "node tests/accessibility-harness/contract-check.mjs",
+    "exit": 0,
+    "log": "/tmp/rg01i-check-8.log"
+  }
+]

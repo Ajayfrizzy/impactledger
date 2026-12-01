@@ -1,0 +1,42 @@
+✔ R-G03B.1 maintenance completion before-check (40.13075ms)
+✔ R-G03B.1 maintenance completion between-check-and-read (11.133125ms)
+✔ R-G03B.1 maintenance completion after-read-before-execute (11.201458ms)
+✔ R-G03B.1 maintenance completion uninterrupted (10.715375ms)
+✔ R-G03B.1 maintenance completion equivalent-ack (14.092666ms)
+✖ R-G03B.1 maintenance completion unknown-ack (9.567875ms)
+✔ R-G03B.1 batch fails closed on metadata-failed with no published data (10.735166ms)
+✔ R-G03B.1 batch fails closed on missing-member with no published data (10.851375ms)
+✔ R-G03B.1 batch fails closed on duplicate with no published data (10.442292ms)
+✔ R-G03B.1 batch fails closed on unexpected with no published data (13.781792ms)
+✔ R-G03B.1 batch fails closed on business-failed with no published data (10.467416ms)
+✔ R-G03B.1 batch fails closed on malformed with no published data (10.159167ms)
+✔ R-G03B.1 batch returns unordered associated records through installed SDK interface (11.555ms)
+✔ R-G03B.1 new checks never reuse prior batch authorization and deadline denies publication (10.131584ms)
+✔ R-G03B.1 maintenance lease replacement prevents completion without overwriting control (10.774333ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.947666
+
+✖ failing tests:
+
+test at tests/hosted-admission-corrections.test.mjs:10:3
+✖ R-G03B.1 maintenance completion unknown-ack (9.567875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission-corrections.test.mjs:59:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

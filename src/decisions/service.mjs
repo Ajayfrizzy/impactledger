@@ -79,6 +79,8 @@ async function replayCompletedMutation(repository, installationKey, mutation) {
   ) {
     throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
   }
+  if (existing.state === 'completed' && typeof repository.verifyChangeReplay === 'function')
+    await repository.verifyChangeReplay(installationKey, mutation, existing);
   return existing.state === 'completed'
     ? { decision: publicDecision(existing.resultDecision), duplicate: true }
     : undefined;
@@ -128,6 +130,8 @@ export function decisionCapabilities(decision, actorAccountId) {
     canEditDecision: activeMutationAccess && ['draft', 'proposed'].includes(decision.status),
     allowedTransitions: activeMutationAccess ? [...ALLOWED_TRANSITIONS[decision.status]] : [],
     canExportDecision: canMutate,
+    canExportFollowThrough: canMutate,
+    canExportConsequences: canMutate,
     canCreateWorkLink: canChangeLinks,
     canRemoveWorkLink: canChangeLinks,
     canReactivateWorkLink: canChangeLinks,
@@ -492,6 +496,7 @@ export function createDecisionService({
           event,
           version,
           mutation,
+          successor,
         );
         return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
       });

@@ -1,0 +1,21 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run src/verification/client.test.tsx src/App.test.tsx --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B.1/frontend-affected-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/verification/client.test.tsx (10 tests) 250ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ✓ src/App.test.tsx (67 tests) 4300ms
+   ✓ Decision register (56)
+     ✓ renders an accessible loading state while the register is requested 327ms
+
+ Test Files  2 passed (2)
+      Tests  77 passed (77)
+   Start at  15:21:33
+   Duration  6.42s (tests 56%, environment 29%, setup 7%, transform 6%, import 2%)
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B.1/frontend-affected-results.json

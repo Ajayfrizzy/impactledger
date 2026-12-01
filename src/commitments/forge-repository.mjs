@@ -1,3 +1,4 @@
+import { scopeStorage } from '../admission/scoped-storage.mjs';
 import { Filter, FilterConditions, Sort, kvs } from '@forge/kvs';
 import { CommitmentRepository } from './repository-contract.mjs';
 import { COMMITMENT_ENTITY, AUDIT_ENTITY, MUTATION_ENTITY, PARTICIPANT_ENTITY } from './schema.mjs';
@@ -17,7 +18,7 @@ function record(value, id) {
 export class ForgeCommitmentRepository extends CommitmentRepository {
   constructor({ storage = kvs } = {}) {
     super();
-    this.storage = storage;
+    this.storage = scopeStorage(storage);
   }
   async getCommitment(_installation, id) {
     const value = record(await this.storage.entity(COMMITMENT_ENTITY).get(id), id);

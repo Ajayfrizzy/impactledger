@@ -1,0 +1,20 @@
+{
+  "command": [
+    "./node_modules/.bin/prettier",
+    "--check",
+    "--ignore-path",
+    "/dev/null",
+    "docs/architecture/R-G03B-hosted-admission-and-maintenance-contract.md",
+    "docs/security/R-G04A-dependency-and-release-findings.md",
+    "docs/testing/R-G04A-owner-human-verification.md",
+    "docs/testing/R-G04A-regression-corrections.md",
+    "docs/testing/R-G04A-verification-matrix.md",
+    "docs/testing/R-G04-comprehensive-system-verification-plan.md",
+    "docs/releases/R-G04A-remaining-release-gates.md",
+    "docs/releases/R-G03-hosted-cutover-and-verification-runbook.md",
+    "docs/reports/R-G04A-comprehensive-local-verification-report.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.163
+}

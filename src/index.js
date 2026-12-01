@@ -1,3 +1,17 @@
+import { createConsequenceExportService } from './consequence-export/service.mjs';
+import { ForgeConsequenceRepository } from './consequences/repository.mjs';
+import { createConsequenceService } from './consequences/service.mjs';
+import { createMonitoringService } from './monitoring/service.mjs';
+import { ForgeDependencyRepository } from './dependencies/repository.mjs';
+import { createDependencyService } from './dependencies/service.mjs';
+import { createNegotiationService } from './negotiation/service.mjs';
+import { ForgeCaseRepository } from './cases/repository.mjs';
+import { createCaseService } from './cases/service.mjs';
+import { TeamworkGraphProvider } from './teamwork-graph/provider.mjs';
+import { createGraphContextService } from './teamwork-graph/service.mjs';
+import { createChangeService, ForgeChangeRepository } from './changes/service.mjs';
+import { createFollowThroughExportService } from './follow-through-export/service.mjs';
+import { ForgeFollowThroughRepository } from './follow-through-export/repository.mjs';
 import { createAdmittedResolver } from './admission/boundary.mjs';
 import { createCommitmentObservationService } from './commitments/observation-service.mjs';
 import { registerCommitmentObservationResolvers } from './commitments/observation-resolvers.mjs';
@@ -21,6 +35,10 @@ const resolver = createAdmittedResolver(new Resolver());
 // The implementation lives in a small dependency-free module so its public
 // contract can be verified locally without emulating the Forge runtime.
 resolver.define('getText', getText);
+// Authenticated operator dispatch is handled by the same fail-closed registration boundary.
+resolver.define('admissionOperator', () => {
+  throw new Error('Operator boundary required');
+});
 
 const repository = new ForgeDecisionRepository();
 const decisionService = createDecisionService({
@@ -107,6 +125,110 @@ registerCommitmentObservationResolvers(
     decisions: repository,
     workItemProvider: new JiraWorkItemProvider(),
   }),
+);
+
+const followThrough = createFollowThroughExportService({
+  repository: new ForgeFollowThroughRepository(),
+  decisions: repository,
+});
+resolver.define('exportDecisionFollowThrough', (request) =>
+  followThrough.exportDecisionFollowThrough(request),
+);
+
+const changes = createChangeService({
+  repository: new ForgeChangeRepository(),
+  decisions: repository,
+});
+resolver.define('listDecisionChanges', (request) => changes.listDecisionChanges(request));
+resolver.define('compareDecisionChange', (request) => changes.compareDecisionChange(request));
+
+const graphContext = createGraphContextService({
+  repository,
+  provider: new TeamworkGraphProvider(),
+  caseRepository: new ForgeCaseRepository(),
+  commitmentsRepository: new ForgeCommitmentRepository(),
+  changesRepository: new ForgeChangeRepository(),
+});
+resolver.define('getDecisionGraphContext', (request) =>
+  graphContext.getDecisionGraphContext(request),
+);
+
+const negotiationService = createNegotiationService({
+  repository: new ForgeCaseRepository(),
+  decisions: repository,
+  lifecycleRepository: new ForgeCommitmentLifecycleRepository(),
+});
+resolver.define('createImpactProposal', (request) =>
+  negotiationService.createImpactProposal(request),
+);
+resolver.define('getImpactProposal', (request) => negotiationService.getImpactProposal(request));
+resolver.define('listImpactProposals', (request) =>
+  negotiationService.listImpactProposals(request),
+);
+resolver.define('actImpactProposal', (request) => negotiationService.actImpactProposal(request));
+resolver.define('applyImpactProposal', (request) =>
+  negotiationService.applyImpactProposal(request),
+);
+const caseService = createCaseService({
+  negotiation: negotiationService,
+  repository: new ForgeCaseRepository(),
+  decisions: repository,
+  changes: new ForgeChangeRepository(),
+  provider: new TeamworkGraphProvider(),
+});
+resolver.define('createImpactCase', (request) => caseService.createImpactCase(request));
+resolver.define('listImpactCases', (request) => caseService.listImpactCases(request));
+resolver.define('getImpactCase', (request) => caseService.getImpactCase(request));
+resolver.define('actImpactCase', (request) => caseService.actImpactCase(request));
+resolver.define('linkImpactCaseCommitment', (request) =>
+  caseService.linkImpactCaseCommitment(request),
+);
+resolver.define('listImpactCaseAudit', (request) => caseService.listImpactCaseAudit(request));
+
+const dependencyService = createDependencyService({
+  repository: new ForgeDependencyRepository(),
+  decisions: repository,
+});
+resolver.define('createDependencyWorkspace', (request) =>
+  dependencyService.createDependencyWorkspace(request),
+);
+resolver.define('listDependencyWorkspaces', (request) =>
+  dependencyService.listDependencyWorkspaces(request),
+);
+resolver.define('getDependencyWorkspace', (request) =>
+  dependencyService.getDependencyWorkspace(request),
+);
+resolver.define('enrollDependencyCommitment', (request) =>
+  dependencyService.enrollDependencyCommitment(request),
+);
+resolver.define('mutateDependencyEdge', (request) =>
+  dependencyService.mutateDependencyEdge(request),
+);
+resolver.define('listDependencyHistory', (request) =>
+  dependencyService.listDependencyHistory(request),
+);
+
+const monitoring = createMonitoringService({
+  decisions: repository,
+  changes: new ForgeChangeRepository(),
+  repository: new ForgeCaseRepository(),
+  commitments: new ForgeCommitmentRepository(),
+});
+resolver.define('getDecisionMonitoring', (request) => monitoring.getDecisionMonitoring(request));
+
+const consequences = createConsequenceService({ repository: new ForgeConsequenceRepository() });
+resolver.define('getConsequenceOverview', (request) =>
+  consequences.getConsequenceOverview(request),
+);
+resolver.define('listConsequenceTimeline', (request) =>
+  consequences.listConsequenceTimeline(request),
+);
+
+const consequenceExport = createConsequenceExportService({
+  repository: new ForgeConsequenceRepository(),
+});
+resolver.define('exportDecisionConsequences', (request) =>
+  consequenceExport.exportDecisionConsequences(request),
 );
 
 export const handler = resolver.getDefinitions();

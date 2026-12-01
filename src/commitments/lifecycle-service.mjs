@@ -1,3 +1,5 @@
+import { consistencyOperation } from '../dependencies/consistency.mjs';
+import { reviewProof, dependencyGuard } from '../dependencies/enforcement.mjs';
 import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { randomBytes } from 'node:crypto';
 import { toResolverResult, DecisionError } from '../decisions/errors.mjs';
@@ -31,15 +33,18 @@ export function createCommitmentLifecycleService({
               trustedContext(request);
             const input = lifecycleInput(payload(request), kind);
             let reads = 0;
+            let readLimit = 9;
             // Each storage read is charged before execution; exceeding the approved cap fails closed.
             const read = async (operation) => {
-              if (++reads > 9) throw new Error('Read budget exhausted');
+              if (++reads > readLimit) throw new Error('Read budget exhausted');
               return operation();
             };
             const parent = await read(() => decisions.getDecision(installation, input.decisionId));
             const current = await read(() =>
               repository.getCommitment(installation, input.commitmentId),
             );
+            if (input.action === 'accept-completion' && current)
+              readLimit = current.dependencyWorkspaceId ? 32 : 10;
             if (!parent || !current || current.decisionId !== parent.id)
               throw new DecisionError('NOT_FOUND', 'Commitment or decision not found.');
             const operation = `commitment.${kind}`;
@@ -133,6 +138,25 @@ export function createCommitmentLifecycleService({
               },
               readLink: (id) => read(() => decisions.getWorkLink(installation, id)),
             });
+            const rawRead = (entity, key) => read(() => repository.getRawStorage(entity, key));
+            plan.dependencyChecks = await reviewProof({ plan, readRaw: rawRead });
+            if (input.action === 'accept-completion' && current.dependencyWorkspaceId) {
+              plan.dependencyExpanded = true;
+              plan.dependencyChecks.push(
+                ...(await dependencyGuard({
+                  current,
+                  parent,
+                  readRaw: rawRead,
+                  tenant: installation,
+                })),
+              );
+            }
+            if (current.dependencyWorkspaceId) {
+              readLimit++;
+              const revision = await read(() => repository.dependencyConsistency(installation));
+              if (revision)
+                plan.consistencyWrite = consistencyOperation(installation, revision, true);
+            }
             const previous = plan.expectedPreviousParticipant;
             const plannedFingerprint = intentFingerprint(previous);
             if (existing && plannedFingerprint !== receipt.fingerprint) changed();

@@ -1,0 +1,55 @@
+{
+  "initialBytes": 11661,
+  "budget": 8661,
+  "resultBytes": 8284,
+  "categories": {
+    "decision": {
+      "coverage": "selected-records",
+      "hasMore": false,
+      "returned": 1,
+      "payloadLimited": false
+    },
+    "changes": {
+      "coverage": "bounded-page",
+      "hasMore": false,
+      "returned": 1,
+      "payloadLimited": false
+    },
+    "cases": {
+      "coverage": "bounded-page",
+      "hasMore": false,
+      "returned": 1,
+      "payloadLimited": false
+    },
+    "proposals": {
+      "coverage": "bounded-page",
+      "hasMore": false,
+      "returned": 1,
+      "payloadLimited": false
+    },
+    "auditHistory": {
+      "coverage": "bounded-page",
+      "hasMore": true,
+      "returned": 4,
+      "payloadLimited": true
+    },
+    "workspaces": {
+      "coverage": "selected-records",
+      "hasMore": false,
+      "returned": 1,
+      "payloadLimited": false
+    },
+    "dependencies": {
+      "coverage": "selected-records",
+      "hasMore": false,
+      "returned": 1,
+      "payloadLimited": false
+    },
+    "externalReferences": {
+      "coverage": "selected-records",
+      "hasMore": false,
+      "returned": 3,
+      "payloadLimited": true
+    }
+  }
+}

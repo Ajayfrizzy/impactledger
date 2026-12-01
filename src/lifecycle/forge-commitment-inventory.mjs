@@ -1,3 +1,11 @@
+import { scopeStorage } from '../admission/scoped-storage.mjs';
+import { PROPOSAL } from '../negotiation/schema.mjs';
+import {
+  CASE,
+  AUDIT as CASE_AUDIT,
+  RECEIPT as CASE_RECEIPT,
+  MEMBERSHIP,
+} from '../cases/schema.mjs';
 import { kvs, Sort } from '@forge/kvs';
 import { decisionId, pageLimit, cursor } from '../decisions/validation.mjs';
 import { commitmentId } from '../commitments/validation.mjs';
@@ -12,7 +20,7 @@ import { inventoryFailure, object } from './inventory-validation.mjs';
 // Internal administrative candidate surface only. Never use public committed-only filters here.
 export class ForgeCommitmentInventory {
   constructor({ storage = kvs } = {}) {
-    this.storage = storage;
+    this.storage = scopeStorage(storage);
   }
   async page(entity, index, partition, options) {
     try {
@@ -59,5 +67,21 @@ export class ForgeCommitmentInventory {
   }
   listCommitmentParticipantCandidates(_installation, id, options) {
     return this.page(PARTICIPANT_ENTITY, 'by-commitment-updated', [commitmentId(id)], options);
+  }
+  listDecisionCaseCandidates(_installation, id, options) {
+    return this.page(CASE, 'by-decision-updated', [decisionId(id)], options);
+  }
+  listDecisionCaseAuditCandidates(_installation, id, options) {
+    return this.page(CASE_AUDIT, 'by-decision-time', [decisionId(id)], options);
+  }
+  listDecisionCaseReceiptCandidates(_installation, id, state, options) {
+    if (!['reserved', 'completed'].includes(state)) throw inventoryFailure();
+    return this.page(CASE_RECEIPT, 'by-decision-state-created', [decisionId(id), state], options);
+  }
+  listDecisionCaseMembershipCandidates(_installation, id, options) {
+    return this.page(MEMBERSHIP, 'by-decision-created', [decisionId(id)], options);
+  }
+  listDecisionProposalCandidates(_installation, id, options) {
+    return this.page(PROPOSAL, 'by-decision-created', [decisionId(id)], options);
   }
 }

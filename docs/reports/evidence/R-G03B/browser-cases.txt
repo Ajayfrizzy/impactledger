@@ -1,0 +1,105 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Resolution cases
+Resolution cases
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Change monitoring and reassessment
+
+Read-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.
+
+Review authored changes
+Resolution cases
+
+Authored assessments and accountable responses. Present provider observations do not prove historical causation. Existing decision export v2 and follow-through v1 exclude M3 cases, case consent, audits and membership.
+
+Load resolution cases
+
+Case command confirmed by the server.
+
+One bounded observed page; not a complete inventory.
+
+Assess service migration · assessing
+Browser verified consequence case · assessing
+Browser verified consequence case
+
+assessing · version 11 · unverified · owner manager
+
+Originating change decisionchange_01c09e58860242ee581acf74dda11664 · resulting decision version 1
+
+Current simulated Graph relationship was revalidated by the actual case service.
+
+Proposed resolution: Revised explicitly accepted migration resolution
+
+Reload case detail
+Evidence provenance
+
+teamwork-graph · issue-goal · API-1 · Authorized current issue → Visible goal · 2026-12-01T00:14:25.882Z. Present relationship observation; authored impact remains unconfirmed causation.
+
+Responsibility consent
+
+Current terms generation 3. Acceptance from older terms is superseded.
+
+manager · accepted · generation 3 · manager-approved required
+Participant response reason
+Acknowledge impact myself
+Accept my responsibility for current terms
+Challenge impact with reason
+Decline responsibility with reason
+Request revised resolution
+Withdraw my responsibility
+Participant to nominate or address
+Participant management reason
+Nominate required participantExplicitly remove required duty
+Negotiations and participation requests
+
+0 authoritative outstanding negotiations. Proposed and accepted-but-unapplied terms block agreement,execution and verified closure. Challenges,declines and missing required responsibility consent also block progression.
+
+Pre-M3.4 records may lack historical manager approval or exact authored terms. Unavailable history is never reconstructed from current values.
+
+Request my participationLoad proposal and request history
+Propose alternative or revised resolution
+Proposal target
+Case resolution
+Linked commitment terms
+Alternative case resolution
+Submit immutable proposal
+Execution commitments
+
+Linking does not transfer responsibility or fulfill work. Membership is not silently recycled.
+
+Open existing commitment creation and listChoose existing commitment
+Manager lifecycle commands
+Agree current accepted terms
+Amend authored terms
+Lifecycle reason
+Cancel with reason
+
+Dependency readiness can require reassessment independently of historical fulfillment. Inspect current dependency workspace health.
+
+Historical closure and current health
+Inspect historical consequence timeline
+
+Current resolution health: unavailable. Historical verified closure is not rewritten by later child changes.
+
+Load attributable case history

@@ -1,0 +1,12 @@
+impactledger-forge-app@1.1.21 /Users/oluwaseun/Desktop/impactledger
+├─┬ @forge/api@8.4.0
+│ └─┬ @forge/manifest@13.8.0
+│   └─┬ glob@14.0.6 overridden
+│     └── minimatch@11.0.8 deduped
+└─┬ eslint@10.13.0
+  ├─┬ @eslint/config-array@0.23.5
+  │ └── minimatch@11.0.8 deduped
+  ├── cross-spawn@7.1.2
+  └─┬ minimatch@11.0.8 overridden
+    └── @isaacs/nonrecursive-glob-match@1.1.0
+

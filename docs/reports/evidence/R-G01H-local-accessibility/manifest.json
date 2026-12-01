@@ -1,0 +1,43 @@
+{
+  "gitCommit": "c032c15b12ef93d71525612338d4b996b142c2b3",
+  "gitTree": "05aed2db742bc81fbc3b30a902c0829c9aeb19b1",
+  "reviewedHarness": {
+    "tests/accessibility-harness/bridge.ts": "b08cff17c018714f02750d8213d6ca5110c9e146efb5b09707f53123656a0587",
+    "tests/accessibility-harness/browser-check.mjs": "02c0d4c537d973af3d1f47d721d8e28f5b347a3eacb40ac1c3de21e35e5268ae",
+    "tests/accessibility-harness/contract-check.mjs": "9a6862a094e4371c4398296050657d485cc4d93bd51e15e87e85c7271a5b7db8",
+    "tests/accessibility-harness/controller.ts": "fb59980751aa4ba14d3f7fd9eb6fe81e60cefe1e7a1776296d9aa722d86d737e",
+    "tests/accessibility-harness/index.html": "d2a9e0fd7c59e6307f348aad79cdfe0042024456722b53e9e8b4c75b27f74e4e",
+    "tests/accessibility-harness/main.tsx": "3ddad40566e096f342de6e85b413e451fa5f55e62102ac4ce5f465b33eb4cdf8",
+    "tests/accessibility-harness/scenarios.ts": "766b34396c700b11b9a50c3fc0da2b996aeb6dafd7f6944d779049ec59357740",
+    "tests/accessibility-harness/validation.ts": "6fc75ae46a4a0a73752308a2e9af73084898bebf1b48476abe8ea2faa635bb55",
+    "tests/accessibility-harness/verify-isolation.mjs": "43619032d3f461c52ecf449cd950022ffc04a10792360128b75f8d49beae472b",
+    "tests/accessibility-harness/vite.config.ts": "be9933bdf35400e6d3d9d82683a84c428086c6c8fd8671e291d530ba6d355938"
+  },
+  "files": {
+    "01-register-detail.png": "011114f7a64f357f5dd1ab99a93c46344208f7e4a43ffadbfb85660adf740770",
+    "02-commitment-focus.png": "a27995860951a0348b4eb8fc1e5cf9d06b10a53c7b62125f4dd45c23dee8dde9",
+    "03-validation-error.png": "a2c5ec91d7084efa4739d1492eb8bb83a9d0451949dc06d1247dff44eeb63e18",
+    "04-loading.png": "f3ccf0ed1cd42520c33027669fa02ced0d526e676f6943641fa6308f2df0c955",
+    "05-permission-error.png": "2c6653fe98fc42ffcdf97e3266545ebcaf74db1e8bd06609f94f65596b1ebfaf",
+    "06-focus-contrast.png": "011114f7a64f357f5dd1ab99a93c46344208f7e4a43ffadbfb85660adf740770",
+    "07-reflow-draft-edit-320.png": "1b4328ab893539c09477dea92e7f6880cdbf8b510eab580a698e82a361f9ff07",
+    "07-reflow-draft-edit-640.png": "6236919c8b4bbf0ade9a18492a31a2702f56c05c9bcbcbe64002567fdb207b67",
+    "07-reflow-review-320.png": "01e14f1de08857df9d375dba9dc07416cb11b86a677b36220d42dd6df435e179",
+    "07-reflow-review-640.png": "06d4d8ae6ab843fc0d09ad64acf36f7a18fcb1c6eebf8d74c2d567a0c34ecb0a",
+    "browser-evidence.json": "09263210ea1a8bb74f98c11da1c46c1a5d7346ebc7f83b31f0beee424eb2b811",
+    "commitment-accessibility-tree.json": "14c5aca9e8458c62e7d2692286c9442bf443c024ca45f859aa8e8c6483c59755",
+    "contract.txt": "26577f5000d296d18e6c232ec0d72282d1293fd0b083365556c70a16502c13de",
+    "driver-partial-observations.json": "87734ba1bee2ff762411b949a162fa53cadc3ac9c3dadfef0d3f8a4d09ab8156",
+    "environment.json": "859e84ab125fc9e3c4b757f27534c1dfc73bc708ee128a19a63950523bc35996",
+    "execution-driver.mjs": "61ad46076d7dd9e8cf0bebebd7e65acdcd1140ed065cc49db444ad9351fbf37b",
+    "execution.txt": "7a666e68712cd9e7ab7ec29a3d25002b4fc273fb26dca3e79d44a44c7280ad66",
+    "initial-enter-driver-failure.json": "d05208c862cf966eb6f1677d00346a38833b0a68a838f815b033e5e1afca5a06",
+    "initial-enter-driver.txt": "756888d574c29ec99ed1bc3720f1b06f4256115f47a8d88d3d628c08d8570c78",
+    "isolation-command.txt": "69ba97cc1aa4f103e05bcee06b000603d06b330e3fdab733d1946832cad10875",
+    "native-key-driver.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-key-focus-diagnostic.json": "d8d2f60ca44443facbc9bf4de07c0a47310e6bc0b0a25de2b91580ac40e348ba",
+    "observations.json": "7c320687a1639c3d64d41cc284904e92c04c1b7847239bc77c548b0d17f22015",
+    "observations.partial.json": "55044dec300cf2f7041be02ec6c9c75b2a1d1a824053c59f6b2a27e207e6c6dd",
+    "production-isolation.json": "af6a1f09f9bdcf16b639e1f81a6136b2836c315bce538335fe214e7279167224"
+  }
+}

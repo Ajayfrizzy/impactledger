@@ -1,0 +1,812 @@
+[
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 1.578165999999328
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.7379159999982221
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.8421669999988808
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.3787080000001879
+  },
+  {
+    "name": "getConsequenceOverview",
+    "ok": true,
+    "milliseconds": 0.8483330000017304
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.22158300000228337
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.30866600000081235
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.07949999999982538
+  },
+  {
+    "name": "compareDecisionChange",
+    "ok": true,
+    "milliseconds": 0.8125
+  },
+  {
+    "name": "generateDecisionImpactAssessment",
+    "ok": true,
+    "milliseconds": 0.49675000000206637
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.19029199999931734
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.2604169999976875
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.11449999999967986
+  },
+  {
+    "name": "compareDecisionChange",
+    "ok": true,
+    "milliseconds": 0.3674170000012964
+  },
+  {
+    "name": "generateDecisionImpactAssessment",
+    "ok": true,
+    "milliseconds": 0.4397500000013679
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "ok": true,
+    "milliseconds": 3.3594579999989946
+  },
+  {
+    "name": "createImpactCase",
+    "ok": true,
+    "milliseconds": 1.3171669999974256
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.7778330000001006
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 1.1592920000002778
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.4083749999990687
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 1.0592500000020664
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.8445839999985765
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 1.0192499999975553
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.5023750000000291
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 0.832749999997759
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 1.0625419999996666
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 0.8244159999994736
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.5436249999984284
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 0.9495829999978014
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.6279579999973066
+  },
+  {
+    "name": "createImpactProposal",
+    "ok": true,
+    "milliseconds": 2.409124999998312
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.5331250000017462
+  },
+  {
+    "name": "actImpactProposal",
+    "ok": true,
+    "milliseconds": 1.906582999999955
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.5192920000008598
+  },
+  {
+    "name": "applyImpactProposal",
+    "ok": true,
+    "milliseconds": 2.387209000000439
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.48149999999805004
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 1.4401670000006561
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.537625000000844
+  },
+  {
+    "name": "listImpactCases",
+    "ok": true,
+    "milliseconds": 0.3522919999995793
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 2.20745800000077
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.27358299999832525
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.29145799999969313
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.4850409999999101
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.37941700000010314
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.26745800000207964
+  },
+  {
+    "name": "listDependencyWorkspaces",
+    "ok": true,
+    "milliseconds": 0.30437499999970896
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "ok": true,
+    "milliseconds": 0.6937919999982114
+  },
+  {
+    "name": "listDependencyHistory",
+    "ok": true,
+    "milliseconds": 0.32687499999883585
+  },
+  {
+    "name": "mutateDependencyEdge",
+    "ok": true,
+    "milliseconds": 1.7743749999972351
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "ok": true,
+    "milliseconds": 0.36587499999950523
+  },
+  {
+    "name": "listDependencyHistory",
+    "ok": true,
+    "milliseconds": 0.2649170000004233
+  },
+  {
+    "name": "mutateDependencyEdge",
+    "ok": true,
+    "milliseconds": 1.695000000003347
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "ok": true,
+    "milliseconds": 0.8004159999982221
+  },
+  {
+    "name": "actOnDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.7464160000017728
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.24987500000133878
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.13829200000327546
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.0938750000022992
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.21166700000321725
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.22983400000157417
+  },
+  {
+    "name": "actOnDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.9568749999998545
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.3193749999991269
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.1712920000027225
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.14141599999857135
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.2279579999994894
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.3480420000014419
+  },
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 0.12433400000008987
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.1608330000017304
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.21662500000093132
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.1014580000010028
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.34962499999892316
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.18920799999978044
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.1237089999995078
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.22616700000071432
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.2524589999993623
+  },
+  {
+    "name": "manageCommitmentParticipation",
+    "ok": true,
+    "milliseconds": 1.2711660000022675
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.5308340000010503
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.282416000001831
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.10887500000171713
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.30870900000081747
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.2792910000025586
+  },
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 0.1320000000014261
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.33841599999868777
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.2364579999994021
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.10191699999995762
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.3748330000016722
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.1717079999980342
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.10308299999815063
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.26062500000261934
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.26270799999838346
+  },
+  {
+    "name": "manageCommitmentParticipation",
+    "ok": true,
+    "milliseconds": 0.7864999999983411
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.2869590000009339
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.3107080000008864
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.16716699999960838
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.22370799999771407
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.32016599999769824
+  },
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 0.2235000000000582
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.14391699999760021
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.2376250000015716
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.30291699999725097
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.3299169999991136
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.18300000000090222
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.11599999999816646
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.22466699999858974
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.2955419999998412
+  },
+  {
+    "name": "manageCommitmentParticipation",
+    "ok": true,
+    "milliseconds": 0.7773339999985183
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.2455420000005688
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.12674999999944703
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.10212500000125146
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.21262500000011642
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.3688750000001164
+  },
+  {
+    "name": "actOnDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.8963330000005953
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.18649999999979627
+  },
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 0.15825000000040745
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.13312500000029104
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.19395900000017718
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.09529199999815319
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.4806250000001455
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.1607079999994312
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.12283300000126474
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.23029200000019046
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.3683339999988675
+  },
+  {
+    "name": "listImpactCases",
+    "ok": true,
+    "milliseconds": 0.3007499999985157
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.8969159999978729
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 0.7602499999993597
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.7527499999996508
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 0.7434170000015001
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.7030410000006668
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 1.0814160000008997
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.7857499999990978
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 1.3618329999990237
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 0.6820000000006985
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.13979099999778555
+  },
+  {
+    "name": "actImpactCase",
+    "ok": true,
+    "milliseconds": 3.8051249999989523
+  },
+  {
+    "name": "getImpactCase",
+    "ok": true,
+    "milliseconds": 1.249415999998746
+  },
+  {
+    "name": "listDependencyWorkspaces",
+    "ok": true,
+    "milliseconds": 0.1579170000004524
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "ok": true,
+    "milliseconds": 0.7570000000014261
+  },
+  {
+    "name": "listMyCommitments",
+    "ok": true,
+    "milliseconds": 0.371791999998095
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.14324999999735155
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.32345799999893643
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.10437500000261934
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.058666000000812346
+  },
+  {
+    "name": "getDecisionCommitment",
+    "ok": true,
+    "milliseconds": 0.09779100000014296
+  },
+  {
+    "name": "listDecisionCommitments",
+    "ok": true,
+    "milliseconds": 0.543375000001106
+  },
+  {
+    "name": "listConsequenceTimeline",
+    "ok": true,
+    "milliseconds": 1.588833000001614
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "ok": true,
+    "milliseconds": 0.26612500000192085
+  },
+  {
+    "name": "listCommitmentAudit",
+    "ok": true,
+    "milliseconds": 0.42004200000155834
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "ok": true,
+    "milliseconds": 1.7186670000010054
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "ok": true,
+    "milliseconds": 2.3543749999989814
+  },
+  {
+    "name": "exportDecisionData",
+    "ok": true,
+    "milliseconds": 1.0659169999998994
+  },
+  {
+    "name": "exportDecisionFollowThrough",
+    "ok": true,
+    "milliseconds": 1.804167000002053
+  },
+  {
+    "name": "exportDecisionConsequences",
+    "ok": true,
+    "milliseconds": 3.4162499999983993
+  },
+  {
+    "name": "exportDecisionData",
+    "ok": true,
+    "milliseconds": 0.6131249999998545
+  },
+  {
+    "name": "requestDecisionDeletion",
+    "ok": true,
+    "milliseconds": 0.6410839999989548
+  },
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 0.13545800000065356
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.1446250000008149
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.2632499999999709
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.13450000000011642
+  },
+  {
+    "name": "cancelDecisionDeletion",
+    "ok": true,
+    "milliseconds": 0.5689999999995052
+  },
+  {
+    "name": "listDecisions",
+    "ok": true,
+    "milliseconds": 0.17250000000058208
+  },
+  {
+    "name": "getDecision",
+    "ok": true,
+    "milliseconds": 0.13695799999914016
+  },
+  {
+    "name": "listDecisionChanges",
+    "ok": true,
+    "milliseconds": 0.2686250000006112
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "ok": true,
+    "milliseconds": 0.10945799999899464
+  }
+]

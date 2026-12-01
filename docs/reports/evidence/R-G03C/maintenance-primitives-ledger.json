@@ -1,0 +1,752 @@
+{
+  "scope": "LOCAL synthetic fixtures only;not hosted proof",
+  "proof": {
+    "operation": "verify-supported-primitives",
+    "verified": true,
+    "fixtureVersion": 1,
+    "fixtureKeys": 23,
+    "shapes": [
+      {
+        "distinctKeys": 21,
+        "bytes": 18806,
+        "invalid": false,
+        "rejected": false
+      },
+      {
+        "distinctKeys": 22,
+        "bytes": 19703,
+        "invalid": false,
+        "rejected": false
+      },
+      {
+        "distinctKeys": 22,
+        "bytes": 19399,
+        "invalid": true,
+        "rejected": true
+      }
+    ],
+    "counts": {
+      "reads": 110,
+      "claims": 25,
+      "transactions": 3,
+      "bytes": 129033
+    },
+    "digests": [
+      {
+        "probe": 0,
+        "before": "f550d099d711700c073c95f926a88044d4ea9e2cec661d6b70941d9cd23f9b0b",
+        "after": "bd8c022ab7ff3007938f50c3f61bbd1908444c9fec8e22f44eac99a08384e3cf"
+      },
+      {
+        "probe": 1,
+        "before": "066a12907dd92aac14545c8de017dd348503f0b3ad7647dfb5fce2d9536bd653",
+        "after": "12d3436de310a7cccb83331b5474f4aaba8854b57f3eb98f171227631ff7ef2d"
+      },
+      {
+        "probe": 2,
+        "before": "8ac6802d59fd76ae94240cd33fc51e0717deac6a21f4978bbd23702b0f9cad71",
+        "after": "b1f0ad55401b7d7cc6313902a81aac3d498805ce836ba2d975b3a3bd00daf393"
+      },
+      {
+        "probe": 3,
+        "before": "f9032b88d3fce21aecbb5f66e08cb8e0d33791f3af5d849258f7bf6fdcc8810a",
+        "after": "2d0b8718004c01959c8280f344645642729fa6f43a28b9bcd1a7316a4ef38864"
+      },
+      {
+        "probe": 4,
+        "before": "cb5615f2c948cb6f51ef8dcb83b9b076519b3f8a1994f8cb8f7ed084502331c3",
+        "after": "52a0b659cbd5ea9a15859e6a6129620f8a6d029a3abc2001a8f3e9868776229d"
+      },
+      {
+        "probe": 5,
+        "before": "81b224347d8eb8da4f26daf4e41558c966af69ac9a0eb06d34cc47c785eeeb05",
+        "after": "bd663e2f77726f56ba986529a8d5503beaacce4495fef05c228e351f83af91bf"
+      },
+      {
+        "probe": 6,
+        "before": "78560f5f0fbfcc357c86a4ed8481de30e95588582ef31d262ee613813159def8",
+        "after": "8116c53aa94a1ae0df7f141aff29df3309c5252598d9173f6fd9772a5638cf60"
+      },
+      {
+        "probe": 7,
+        "before": "c3bc62e711b5122adecc13755098ffa02a954091a2b7da5db573f469f12be273",
+        "after": "3ad47af8bb4f87d9c03ca5262b0e841a71c2916f81b3559679670b76b712391d"
+      },
+      {
+        "probe": 8,
+        "before": "b55b44d2a5c0f15c5a057c1e916a2dd090fb8e80890fa53977b3e449feb075cc",
+        "after": "9d7ce49c1785c7b877d143c938bfef8afa8cbab6c94e1393b33a98e4e8051a1c"
+      },
+      {
+        "probe": 9,
+        "before": "e5f9e7aaea8df79c5781a7238dd30e07b83d4f02a287f1a2fc956c2d334fc00c",
+        "after": "0c36cc6d2d2bf79a9113d5eb7c8455ded227a9ea821b6af6cd359d9e6d3b891c"
+      },
+      {
+        "probe": 10,
+        "before": "e52a7cc5cd7e12a7dd6ac5658c9ae9f925839560cb6164858be443ced275ea38",
+        "after": "3fe77687940fb8301de40e6262a0ec6e9c43a817ee3f3dfc1c68a626c2dcd787"
+      },
+      {
+        "probe": 11,
+        "before": "d6b4a980723a17f3c140f9eb47da198fc830d3358cb17fc1e9b623f4d1d9e457",
+        "after": "1955d6c0a2615a7b985d792fae8fee567396dd73f67cd8b4ac92481a86542280"
+      },
+      {
+        "probe": 12,
+        "before": "8544b02b2e0bd41f20e34a5ff65fb63dfbd43a05fed955b1aecaa62c777bb2d6",
+        "after": "9d243da9c8d3179343ec557053a39e16a8bfa082a00fcdf1b057216b2f6b7544"
+      },
+      {
+        "probe": 13,
+        "before": "1e99e02f2dacdbd47b22fe0a4b86604727c1500bcde1ad171f7f849df1bcd214",
+        "after": "ce6ad0679cf000876aadd66e6bc1875b584775861c2f9fe214339957dee1fe52"
+      },
+      {
+        "probe": 14,
+        "before": "8b4814f5b7f76a6ec9c0148da48bdcc07a1f46b1d4b560b5a06e76e19fc14a9b",
+        "after": "4debeea68ba02461ea74bedf5afda0eab6c315adc0a05db4883371038ab1fc12"
+      },
+      {
+        "probe": 15,
+        "before": "7bb69b17b70f161690fadfe0f820231a8bee9a547aac2a00ed9964e1ee09f74f",
+        "after": "22d44ec58acef646586a2d4da5c4c1796e07fc43ecdd3e55cb84efa8dceeb57e"
+      },
+      {
+        "probe": 16,
+        "before": "1b2a9604f4e44bc406a7c6d45c1b029c4b65f54fee264de70515f6bda44d4bcb",
+        "after": "1458136e07b0bf7a4196aa1bc4abc326f179cce613dbc3eb20f90457dd5f2ded"
+      },
+      {
+        "probe": 17,
+        "before": "4c5080d0760941e5e1e4c1cd8295b75d93f5db94bda3b1a760257085b404277e",
+        "after": "f8f3f0a9e1c81d341cd5e0d5b4fada1966113b659869cf66ec398659cead56ac"
+      },
+      {
+        "probe": 18,
+        "before": "09baa415e2bba30a79a74c65890119ea08783e27a1598fea084ccb4db217c8d1",
+        "after": "1ac2bddf6625c65b31e399f21ad00137fc23493bf3c8dfd3e0e6df7cc6409afe"
+      },
+      {
+        "probe": 19,
+        "before": "2ca6ce5a5eb1e59bb2d53d4d308ea05437b69821f3a8276f9bc648162449edbf",
+        "after": "80513e224414517f61b5aff3cf199bf06ca67d60e3c1e9eba4cf0250362b976a"
+      },
+      {
+        "probe": 20,
+        "before": "ea6be33a5c58c4a2549ea40a078d1f0903b1349784e237ae5e5dd8fbd6a709c8",
+        "after": "107b1d4f1371d83a3a60a65eb1948df95be8dd90f7a9a2ebf53dbc6554e7be39"
+      },
+      {
+        "probe": 21,
+        "before": "fe6e63b1a9ea269dfca09212aa7d4a33140a7d2042776929a1fe3c8dd9ed0517",
+        "after": "fe6e63b1a9ea269dfca09212aa7d4a33140a7d2042776929a1fe3c8dd9ed0517"
+      },
+      {
+        "probe": 22,
+        "before": "60ade346c088efcdbb5771c6c64960f01f4f88334fbd3b4351b361b667771c49",
+        "after": "60ade346c088efcdbb5771c6c64960f01f4f88334fbd3b4351b361b667771c49"
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 3,
+        "readUnits": 3,
+        "writeUnits": 0,
+        "readBytes": 3000,
+        "writeBytes": 0,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 3,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 3072,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 3000,
+        "writeDataBytes": 0,
+        "emptyReads": 3,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 12,
+        "readUnits": 9,
+        "writeUnits": 3,
+        "readBytes": 5669,
+        "writeBytes": 1658,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 12,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 6906,
+      "detail": {
+        "controlReads": 9,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 3,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 5669,
+        "writeDataBytes": 1141,
+        "emptyReads": 4,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 3,
+        "readUnits": 3,
+        "writeUnits": 0,
+        "readBytes": 1141,
+        "writeBytes": 0,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 3,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 1141,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1141,
+        "writeDataBytes": 0,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 4,
+        "readUnits": 3,
+        "writeUnits": 1,
+        "readBytes": 1141,
+        "writeBytes": 1764,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 4,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 1965,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 1,
+        "controlTransactionSets": 1,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1141,
+        "writeDataBytes": 824,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 3,
+        "readUnits": 3,
+        "writeUnits": 0,
+        "readBytes": 1352,
+        "writeBytes": 0,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 3,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 1352,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1352,
+        "writeDataBytes": 0,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "admitted-invocation",
+      "mode": "MAINTENANCE",
+      "resolver": "admissionOperator",
+      "generation": 2,
+      "slot": 0,
+      "uncertain": false,
+      "transactions": [],
+      "usage": {
+        "sdkRequests": 289,
+        "readUnits": 258,
+        "writeUnits": 34,
+        "readBytes": 301327,
+        "writeBytes": 81677,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 151,
+      "business": 138,
+      "phases": 0,
+      "projection": 1,
+      "bytes": 387775,
+      "detail": {
+        "controlReads": 289,
+        "controlBatches": 141,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 3,
+        "controlTransactionSets": 4,
+        "businessReads": 110,
+        "businessClaims": 25,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 3,
+        "businessTransactionSets": 62,
+        "businessTransactionChecks": 3,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 255361,
+        "writeDataBytes": 37170,
+        "emptyReads": 23,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 289,
+        "readUnits": 258,
+        "writeUnits": 34,
+        "readBytes": 301327,
+        "writeBytes": 81677,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 151,
+      "business": 138,
+      "phases": 0,
+      "projection": 1,
+      "bytes": 387775,
+      "detail": {
+        "controlReads": 289,
+        "controlBatches": 141,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 3,
+        "controlTransactionSets": 4,
+        "businessReads": 110,
+        "businessClaims": 25,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 3,
+        "businessTransactionSets": 62,
+        "businessTransactionChecks": 3,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 255361,
+        "writeDataBytes": 37170,
+        "emptyReads": 23,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 3,
+        "readUnits": 3,
+        "writeUnits": 0,
+        "readBytes": 5795,
+        "writeBytes": 0,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 3,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 5795,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 5795,
+        "writeDataBytes": 0,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "admitted-invocation",
+      "mode": "MAINTENANCE",
+      "resolver": "admissionOperator",
+      "generation": 2,
+      "slot": 0,
+      "uncertain": false,
+      "transactions": [],
+      "usage": {
+        "sdkRequests": 21,
+        "readUnits": 17,
+        "writeUnits": 4,
+        "readBytes": 63649,
+        "writeBytes": 12220,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 18,
+      "business": 3,
+      "phases": 0,
+      "projection": 1,
+      "bytes": 71620,
+      "detail": {
+        "controlReads": 23,
+        "controlBatches": 8,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 3,
+        "controlTransactionSets": 4,
+        "businessReads": 2,
+        "businessClaims": 1,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 61041,
+        "writeDataBytes": 7451,
+        "emptyReads": 1,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 21,
+        "readUnits": 17,
+        "writeUnits": 4,
+        "readBytes": 63649,
+        "writeBytes": 12220,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 18,
+      "business": 3,
+      "phases": 0,
+      "projection": 1,
+      "bytes": 71620,
+      "detail": {
+        "controlReads": 23,
+        "controlBatches": 8,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 3,
+        "controlTransactionSets": 4,
+        "businessReads": 2,
+        "businessClaims": 1,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 61041,
+        "writeDataBytes": 7451,
+        "emptyReads": 1,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 3,
+        "readUnits": 3,
+        "writeUnits": 0,
+        "readBytes": 1694,
+        "writeBytes": 0,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 3,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 1694,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1694,
+        "writeDataBytes": 0,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 2,
+        "readUnits": 1,
+        "writeUnits": 1,
+        "readBytes": 1166,
+        "writeBytes": 1821,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 2,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 2042,
+      "detail": {
+        "controlReads": 1,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 1,
+        "controlTransactionSets": 1,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1166,
+        "writeDataBytes": 876,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 3,
+        "readUnits": 3,
+        "writeUnits": 0,
+        "readBytes": 1404,
+        "writeBytes": 0,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 3,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 1404,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 0,
+        "controlTransactionSets": 0,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1404,
+        "writeDataBytes": 0,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    },
+    {
+      "event": "operator-request",
+      "resolver": "admissionOperator",
+      "usage": {
+        "sdkRequests": 4,
+        "readUnits": 3,
+        "writeUnits": 1,
+        "readBytes": 1404,
+        "writeBytes": 1812,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 4,
+      "business": 0,
+      "phases": 0,
+      "projection": 0,
+      "bytes": 2276,
+      "detail": {
+        "controlReads": 3,
+        "controlBatches": 0,
+        "coReadBusiness": 0,
+        "coReadDeduplicated": 0,
+        "controlClaims": 0,
+        "controlTransactions": 1,
+        "controlTransactionSets": 1,
+        "businessReads": 0,
+        "businessClaims": 0,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 0,
+        "businessTransactionSets": 0,
+        "businessTransactionChecks": 0,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 1404,
+        "writeDataBytes": 872,
+        "emptyReads": 0,
+        "transactionConditionMetering": "not established locally"
+      }
+    }
+  ]
+}

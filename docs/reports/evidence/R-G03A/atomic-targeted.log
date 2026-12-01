@@ -1,0 +1,171 @@
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5294 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 245572 operations 4
+change record bytes 60968
+actual SDK wire bytes 95202 operations 4
+actual SDK wire bytes 215572 operations 4
+change record bytes 30968
+actual SDK wire bytes 65202 operations 4
+actual SDK wire bytes 205572 operations 4
+change record bytes 20968
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5163 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5163 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5172 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5172 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5160 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 246682 operations 5
+max supersession comparison envelope bytes 120894
+max supersession record bytes 121377
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 246682 operations 5
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5184 operations 4
+actual SDK wire bytes 5184 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5175 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5211 operations 4
+actual SDK wire bytes 5211 operations 4
+actual SDK wire bytes 5244 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'change.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ baseline and compact revision commit atomically and compare exact audit values (10.405916ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (10.706583ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (1.892667ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (1.649667ms)
+✔ lost acknowledgement recovers committed evidence without another success (0.734541ms)
+✔ future evidence read remains default denied before dependencies (0.129833ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (16.327292ms)
+✔ concurrent same-version requests commit exactly one complete aggregate (0.930375ms)
+✔ deletion freeze racing final revision prevents all four final writes (0.600166ms)
+✔ unavailable historical interval is explicitly observational (0.845667ms)
+✔ local history adapter isolates installations with identical public decision IDs (1.985083ms)
+✔ M3 receipt marker prevents missing evidence replay; historical legacy receipt remains compatible (0.51075ms)
+✔ same-request concurrent finalization returns one success and equivalent replay (0.756458ms)
+✔ explicit pages navigate bounded local history and selected ID compares outside latest page (2.543125ms)
+✔ malformed snapshot or mismatched mutation key is not publicly projected (0.887375ms)
+▶ Forge decision repository (simulated SDK)
+  ✔ reserves a create key and commits decision, audit, and receipt transactionally (2.584667ms)
+  ✔ stores schema-declared values while reconstructing domain ids from entity keys (0.741ms)
+  ✔ allows only one concurrent first-create transaction to win (0.770292ms)
+  ✔ keeps a reservation resumable when the transaction fails (0.8675ms)
+  ✔ rejects reuse of a historical request ID with different content (1.256542ms)
+  ✔ enforces optimistic concurrency and retains an older mutation result (1.655792ms)
+  ✔ applies indexed and residual filters to simulated query results (15.123292ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (0.595458ms)
+  ✔ atomically commits a reserved work link, audit event, and durable receipt (0.676542ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.402167ms)
+  ✔ fails a work-link update atomically when the parent freezes before commit (0.34275ms)
+  ✔ allows only one concurrent transaction for the same reserved work link (0.390167ms)
+  ✔ leaves a failed link transaction resumable without a partial audit (0.329166ms)
+  ✔ allows a logically equivalent request to recover an abandoned link reservation (0.761084ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.309167ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.169834ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.250958ms)
+  ✔ filters and paginates work links through the compound index (0.167125ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.090917ms)
+✔ Forge decision repository (simulated SDK) (28.578292ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ actual impactledger-decision occupied key cannot be overwritten (malformed) (6.541792ms)
+✔ actual impactledger-decision occupied key cannot be overwritten (reserved) (0.528208ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (malformed) (0.417125ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (reserved) (0.767584ms)
+✔ lost impactledger-decision claim acknowledgement requires explicit equivalent recovery (2.024042ms)
+✔ lost impactledger-audit-event claim acknowledgement requires explicit equivalent recovery (1.079667ms)
+✔ decision and audit reservations are excluded from direct,indexed,parent and export-facing repository reads (1.240541ms)
+✔ abandoned next-version mutation cannot occupy a competing audit identity;loser remains isolated (2.049958ms)
+✔ lost transaction acknowledgement recovers exact immutable result with no extra consistency advance (1.113834ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum multibyte and escaped authored fields use supported actual SDK conditions without fourth-argument policy (5.962917ms)
+✔ separate local installation namespaces cannot recover another installation reservation (0.750708ms)
+ℹ tests 45
+ℹ suites 1
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.620334

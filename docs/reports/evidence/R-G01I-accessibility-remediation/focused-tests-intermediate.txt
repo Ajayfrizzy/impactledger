@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --run src/App.test.tsx -t R-G01.I
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed | 45 skipped (55)
+   Start at  15:39:11
+   Duration  945ms (environment 44%, tests 35%, transform 10%, setup 7%, import 4%)
+

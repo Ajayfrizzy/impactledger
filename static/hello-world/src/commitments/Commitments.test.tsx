@@ -310,6 +310,7 @@ describe('M24-50/53: authority, participation and cancellation', () => {
       confirmedByAccountId: 'manager',
     });
     await open();
+    await screen.findByRole('option', { name: /other — assignee — offered/ });
     fireEvent.change(screen.getByLabelText('Existing participant offer'), {
       target: { value: participants[1].id },
     });
@@ -382,7 +383,7 @@ describe('M24-50/53: authority, participation and cancellation', () => {
   it('deletion freeze disables mutations and preserves history', async () => {
     decision.deletionState = 'requested';
     await open();
-    expect(screen.getByRole('button', { name: 'Accept assignment' })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: 'Accept assignment' })).toBeDisabled();
     expect(screen.getByRole('region', { name: 'Commitment history' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Create commitment' })).not.toBeInTheDocument();
   });

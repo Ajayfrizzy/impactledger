@@ -1,0 +1,25 @@
+{
+  "fictionalLocalFixture": true,
+  "plannedItems": 31,
+  "providerLimit": 25,
+  "sdk": {
+    "gets": 35,
+    "pages": 0,
+    "rawRows": 32,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "service": {
+    "storageReads": 35,
+    "jiraCalls": 0,
+    "graphCalls": 0,
+    "rawNodes": 0,
+    "graphBytes": 0,
+    "writes": 0,
+    "claims": 0,
+    "transactions": 0,
+    "plannedTransactionItems": 31
+  }
+}

@@ -13,6 +13,16 @@ export const INVENTORY_LIMITS = Object.freeze({
   outputBytes: 262144,
 });
 export const INVENTORY_LIMITATIONS = Object.freeze([
+  'm35a-installation-consistency-identity-and-fenced-historical-proofs-unverified',
+  'm35-workspace-membership-and-private-enrollment-markers-unverified',
+  'm35-cross-decision-inbound-dependencies-unverified',
+  'm35-edge-review-proof-reservations-and-shared-receipts-unverified',
+  'm34-proposals-participation-requests-and-reservations-unverified',
+  'm34-acceptance-application-and-shared-receipt-references-unverified',
+  'm3-case-records-and-reservations-unverified',
+  'm3-case-audits-unverified',
+  'm3-case-receipts-and-reservations-unverified',
+  'm3-case-membership-and-reservations-unverified',
   'raw-unindexed-records-unverified',
   'inbound-references-unverified',
   'index-consistency-unverified',

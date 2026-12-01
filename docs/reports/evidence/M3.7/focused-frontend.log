@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --run src/consequences/Consequences.test.tsx src/consequences/AppNavigation.test.tsx src/monitoring/Monitoring.test.tsx src/dependencies/DependencyWorkspaces.test.tsx src/cases/ResolutionCases.test.tsx src/cases/Negotiation.test.tsx src/impact-assessment/ImpactMap.test.tsx src/impact-assessment/OrganizationalContext.test.tsx src/commitments/Commitments.test.tsx
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  9 passed (9)
+      Tests  104 passed (104)
+   Start at  15:55:53
+   Duration  4.07s (environment 45%, tests 42%, setup 6%, import 4%, transform 3%)
+

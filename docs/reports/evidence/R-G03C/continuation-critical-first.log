@@ -1,0 +1,17 @@
+✔ R-G03C monitoring pauses without results and completes a fresh server journal (2398.606042ms)
+✔ R-G03C continuation rejects actor (2140.572291ms)
+✔ R-G03C continuation rejects selected-record (2067.505834ms)
+✔ R-G03C continuation rejects tamper (2033.728042ms)
+✔ R-G03C continuation rejects expiry (2056.050792ms)
+✔ R-G03C continuation rejects generation (2059.720833ms)
+✔ R-G03C continuation rejects source-change (2135.462625ms)
+✔ R-G03C continuation rejects permission-loss (2152.173625ms)
+✔ R-G03C interrupted read-only page can explicitly retry the same signed checkpoint (2396.330292ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19575.646458

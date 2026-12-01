@@ -1,0 +1,1039 @@
+{
+  "childList": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "title": "Verify migration",
+          "assigneeAccountId": "manager",
+          "createdByAccountId": "manager",
+          "reviewerAccountId": "reviewer",
+          "status": "fulfilled",
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "completionNote": "Implemented migration and submitted for independent review.",
+          "submittedByAccountId": "manager",
+          "submittedAt": "2026-11-29T12:00:00.000Z",
+          "reviewedByAccountId": "reviewer",
+          "reviewedAt": "2026-11-29T12:00:00.000Z",
+          "version": 7,
+          "assigneeConsentCycle": 1,
+          "reviewerConsentCycle": 1
+        }
+      ]
+    }
+  },
+  "fictionalLocalFixture": true,
+  "decision": {
+    "id": "decision_c63703202f66c589878f7e06a80dde7a",
+    "title": "Fictional credential migration",
+    "description": "Authored original decision",
+    "rationale": "Reduce risk",
+    "status": "draft",
+    "ownerAccountId": "manager",
+    "createdByAccountId": "manager",
+    "version": 1,
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z"
+  },
+  "candidate": {
+    "schemaVersion": "impactledger.resolution-candidate.v2",
+    "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+    "decisionVersion": 1,
+    "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+    "generation": "521df8bdffbb831fe00579ccd847d78725251293841a2b197978cc80db856810",
+    "edgeId": "c4a335446487eb2e5a6ab2023a178426caba7edb10fb7b3af644787a38668b31",
+    "pathId": "d070c7ecb482689e5aa2de207d3c81eed20a358eadbc5897d4a3418bdc1a75d0",
+    "evidenceRef": {
+      "provider": "jira-rest",
+      "kind": "issue-relationship",
+      "workLinkId": "worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceId": "1",
+      "targetId": "2",
+      "direction": "outward",
+      "relationshipType": "10000",
+      "relationshipId": "100"
+    }
+  },
+  "createResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "identified",
+        "reviewStatus": "unverified",
+        "consentGeneration": 1,
+        "participants": [],
+        "commitmentRefs": [],
+        "version": 1,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "identified": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "identified",
+        "reviewStatus": "unverified",
+        "consentGeneration": 1,
+        "participants": [],
+        "commitmentRefs": [],
+        "version": 1,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.591Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "assessResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 1,
+        "participants": [],
+        "commitmentRefs": [],
+        "version": 2,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "assessing": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 1,
+        "participants": [],
+        "commitmentRefs": [],
+        "version": 2,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.592Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "linked": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 2,
+        "participants": [],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 3,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.594Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "joinResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "joined",
+            "version": 1,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 4,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "joined": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "joined",
+            "version": 1,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 4,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.595Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "acceptResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 5,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "accepted": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "assessing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 5,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.596Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "agreeResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "agreed",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 6,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "agreed": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "agreed",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 6,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.597Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "startResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "executing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 7,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "executing": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "executing",
+        "reviewStatus": "unverified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 7,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.598Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "unavailable",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": true
+      }
+    }
+  },
+  "childDetail": {
+    "ok": true,
+    "data": {
+      "commitment": {
+        "id": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "title": "Verify migration",
+        "assigneeAccountId": "manager",
+        "createdByAccountId": "manager",
+        "reviewerAccountId": "reviewer",
+        "status": "fulfilled",
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "completionNote": "Implemented migration and submitted for independent review.",
+        "submittedByAccountId": "manager",
+        "submittedAt": "2026-11-29T12:00:00.000Z",
+        "reviewedByAccountId": "reviewer",
+        "reviewedAt": "2026-11-29T12:00:00.000Z",
+        "version": 7,
+        "assigneeConsentCycle": 1,
+        "reviewerConsentCycle": 1
+      },
+      "capabilities": {}
+    }
+  },
+  "resolveResult": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "resolved",
+        "reviewStatus": "verified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 8,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [
+          {
+            "caseVersion": 8,
+            "consentGeneration": 3,
+            "caseParticipants": [
+              {
+                "accountId": "manager",
+                "state": "accepted",
+                "version": 2,
+                "generation": 3,
+                "required": true,
+                "approvedBy": "manager",
+                "approvedAt": "2026-11-29T12:00:00.000Z",
+                "acceptedAt": "2026-11-29T12:00:00.000Z"
+              }
+            ],
+            "commitments": [
+              {
+                "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+                "version": 7,
+                "reviewActor": "reviewer",
+                "reviewedAt": "2026-11-29T12:00:00.000Z",
+                "auditId": "commitmentaudit_33a817be6a7f0698bad8892fefc67a84",
+                "participants": [
+                  {
+                    "role": "assignee",
+                    "accountId": "manager",
+                    "version": 2,
+                    "consentCycle": 1
+                  },
+                  {
+                    "role": "reviewer",
+                    "accountId": "reviewer",
+                    "version": 3,
+                    "consentCycle": 1
+                  }
+                ]
+              }
+            ],
+            "closedBy": "manager",
+            "closedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "outstandingProposals": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "resolved": {
+    "ok": true,
+    "data": {
+      "case": {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "provenance": "jira-rest",
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Validate and independently review the migration.",
+        "ownerAccountId": "manager",
+        "state": "resolved",
+        "reviewStatus": "verified",
+        "consentGeneration": 3,
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 2,
+            "generation": 3,
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z",
+            "acceptedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "linkedVersion": 1,
+            "membershipId": "casemembership_5a52d3a4c85e11fc90aa84b0673cae2e"
+          }
+        ],
+        "version": 8,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "closureHistory": [
+          {
+            "caseVersion": 8,
+            "consentGeneration": 3,
+            "caseParticipants": [
+              {
+                "accountId": "manager",
+                "state": "accepted",
+                "version": 2,
+                "generation": 3,
+                "required": true,
+                "approvedBy": "manager",
+                "approvedAt": "2026-11-29T12:00:00.000Z",
+                "acceptedAt": "2026-11-29T12:00:00.000Z"
+              }
+            ],
+            "commitments": [
+              {
+                "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+                "version": 7,
+                "reviewActor": "reviewer",
+                "reviewedAt": "2026-11-29T12:00:00.000Z",
+                "auditId": "commitmentaudit_33a817be6a7f0698bad8892fefc67a84",
+                "participants": [
+                  {
+                    "role": "assignee",
+                    "accountId": "manager",
+                    "version": 2,
+                    "consentCycle": 1
+                  },
+                  {
+                    "role": "reviewer",
+                    "accountId": "reviewer",
+                    "version": 3,
+                    "consentCycle": 1
+                  }
+                ]
+              }
+            ],
+            "closedBy": "manager",
+            "closedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "outstandingProposals": []
+      },
+      "evidence": {
+        "availability": "available",
+        "provider": "jira-rest",
+        "kind": "issue-relationship",
+        "source": "API-1 · Authorized current issue",
+        "target": "API-2 · Authorized current issue",
+        "observedAt": "2026-11-29T06:36:52.603Z",
+        "classification": "present-relationship-observation"
+      },
+      "resolutionHealth": "healthy",
+      "capabilities": {
+        "canManage": true,
+        "canParticipate": false
+      }
+    }
+  },
+  "history": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 1,
+          "actorAccountId": "manager",
+          "action": "created",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "unset",
+            "to": "identified"
+          }
+        },
+        {
+          "id": "m3audit_a21e2fb61605c12358d974131f70af9a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 2,
+          "actorAccountId": "manager",
+          "action": "assess",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "identified",
+            "to": "assessing"
+          }
+        },
+        {
+          "id": "m3audit_bf630fe35c0f3f2e09ed5dc61f0e786b",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 3,
+          "actorAccountId": "manager",
+          "action": "commitment-linked",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "assessing",
+            "to": "assessing",
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        },
+        {
+          "id": "m3audit_fdbb1af492da54faec238a665a9523e8",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 4,
+          "actorAccountId": "manager",
+          "action": "nominate",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "assessing",
+            "to": "assessing",
+            "participant": {
+              "accountId": "manager",
+              "action": "nominate",
+              "generation": 3,
+              "reason": "Explicitly require manager responsibility",
+              "from": "unset",
+              "to": "joined",
+              "participantVersion": 1
+            }
+          }
+        },
+        {
+          "id": "m3audit_e5745e41a34e20eed1c15441ccfa879e",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 5,
+          "actorAccountId": "manager",
+          "action": "accept-responsibility",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "assessing",
+            "to": "assessing",
+            "participant": {
+              "accountId": "manager",
+              "action": "accept-responsibility",
+              "generation": 3,
+              "reason": "",
+              "from": "joined",
+              "to": "accepted",
+              "participantVersion": 2
+            }
+          }
+        },
+        {
+          "id": "m3audit_8ea01feaf96a230a77a5016eb66088de",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 6,
+          "actorAccountId": "manager",
+          "action": "agree",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "assessing",
+            "to": "agreed"
+          }
+        },
+        {
+          "id": "m3audit_22423839bf7f5927873487a996d1b1ce",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 7,
+          "actorAccountId": "manager",
+          "action": "start-execution",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "agreed",
+            "to": "executing"
+          }
+        },
+        {
+          "id": "m3audit_e4ff9b837f2857cefad0d23ef5242335",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateVersion": 8,
+          "actorAccountId": "manager",
+          "action": "resolve",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "from": "executing",
+            "to": "resolved",
+            "closure": {
+              "caseVersion": 8,
+              "consentGeneration": 3,
+              "caseParticipants": [
+                {
+                  "accountId": "manager",
+                  "state": "accepted",
+                  "version": 2,
+                  "generation": 3,
+                  "required": true,
+                  "approvedBy": "manager",
+                  "approvedAt": "2026-11-29T12:00:00.000Z",
+                  "acceptedAt": "2026-11-29T12:00:00.000Z"
+                }
+              ],
+              "commitments": [
+                {
+                  "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+                  "version": 7,
+                  "reviewActor": "reviewer",
+                  "reviewedAt": "2026-11-29T12:00:00.000Z",
+                  "auditId": "commitmentaudit_33a817be6a7f0698bad8892fefc67a84",
+                  "participants": [
+                    {
+                      "role": "assignee",
+                      "accountId": "manager",
+                      "version": 2,
+                      "consentCycle": 1
+                    },
+                    {
+                      "role": "reviewer",
+                      "accountId": "reviewer",
+                      "version": 3,
+                      "consentCycle": 1
+                    }
+                  ]
+                }
+              ],
+              "closedBy": "manager",
+              "closedAt": "2026-11-29T12:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "coverage": "bounded-observed-page",
+      "complete": false
+    }
+  }
+}

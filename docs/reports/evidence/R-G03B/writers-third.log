@@ -1,0 +1,26 @@
+✔ R-G03B actual createDecision writer is admission-fenced and historical replay remains valid (30.442125ms)
+✔ R-G03B actual updateDecision writer is admission-fenced and historical replay remains valid (12.095083ms)
+✔ R-G03B actual transitionDecision writer is admission-fenced and historical replay remains valid (11.52975ms)
+✔ R-G03B actual requestDecisionDeletion writer is admission-fenced and historical replay remains valid (12.075917ms)
+✔ R-G03B actual cancelDecisionDeletion writer is admission-fenced and historical replay remains valid (18.352708ms)
+✔ R-G03B actual createDecisionCommitment writer is admission-fenced and historical replay remains valid (13.104625ms)
+✔ R-G03B actual actOnDecisionCommitment writer is admission-fenced and historical replay remains valid (12.333917ms)
+✔ R-G03B actual updateDecisionCommitment writer is admission-fenced and historical replay remains valid (11.095792ms)
+✔ R-G03B actual manageCommitmentParticipation writer is admission-fenced and historical replay remains valid (10.985584ms)
+✔ R-G03B actual createImpactCase writer is admission-fenced and historical replay remains valid (13.638542ms)
+✔ R-G03B actual actImpactCase writer is admission-fenced and historical replay remains valid (11.204625ms)
+✔ R-G03B actual linkImpactCaseCommitment writer is admission-fenced and historical replay remains valid (12.486875ms)
+✔ R-G03B actual createDependencyWorkspace writer is admission-fenced and historical replay remains valid (11.296333ms)
+✔ R-G03B actual enrollDependencyCommitment writer is admission-fenced and historical replay remains valid (11.836ms)
+✔ R-G03B actual mutateDependencyEdge writer is admission-fenced and historical replay remains valid (13.674125ms)
+✔ R-G03B actual createImpactProposal writer is admission-fenced and historical replay remains valid (16.46525ms)
+✔ R-G03B actual actImpactProposal writer is admission-fenced and historical replay remains valid (14.792292ms)
+✔ R-G03B actual applyImpactProposal writer is admission-fenced and historical replay remains valid (14.955917ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 373.272292

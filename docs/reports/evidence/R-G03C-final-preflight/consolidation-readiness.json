@@ -1,0 +1,23 @@
+{
+  "status": "READY:unconditional local consolidation preflight",
+  "branch": "develop",
+  "HEAD": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "selectedPaths": 2009,
+  "individuallyHashedFiles": 2007,
+  "selfMetadataFiles": 2,
+  "exceptionCount": 173,
+  "historicalEvidenceFilesByteIdentical": 173,
+  "reviewedSourceConfigTestHashesMatched": 290,
+  "lockfilesAndDisabledAuthorizationUnchanged": true,
+  "whitespacePreflight": "PASS:zero violations",
+  "ordinarySourceTestsConfigurationWhitespaceChecks": "PASS:three intentional violations rejected without applying patches",
+  "formatAndDocumentationAndReleaseConfiguration": "PASS",
+  "stagedPaths": [],
+  "actualStagingAndCommit": "NOT RUN;separate authorization required",
+  "expectedBinaryDiff": "External final-preflight supplement expected-staging.json;avoids inventory self-reference",
+  "production": "BLOCKED",
+  "F10": "PARTIAL",
+  "M24-42": "NOT RUN",
+  "regressionRerun": false,
+  "remoteOrBillingOperations": false
+}

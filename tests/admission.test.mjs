@@ -35,17 +35,20 @@ const evaluate = (patch) => {
   patch?.(input);
   return evaluateAdmission({ ...input, now: input.now() });
 };
-test('EG02-01/25: classification equals actual27 registrations, every domain method covered, new registration fails equality', () => {
+test('EG02-01/25: classification equals actual53 registrations, every domain method covered, new registration fails equality', () => {
   const source =
     readFileSync('src/index.js', 'utf8') +
     readFileSync('src/commitments/observation-resolvers.mjs', 'utf8');
   const names = [...source.matchAll(/resolver\.define\('([^']+)'/g)].map((m) => m[1]);
-  assert.equal(names.length, 27);
+  assert.equal(names.length, 53);
   assert.deepEqual(names.sort(), Object.keys(RESOLVER_CLASSES).sort());
   const domain = Object.values(SERVICE_OPERATIONS)
     .flatMap(Object.values)
     .filter((n) => n !== 'planDecisionDeletion');
-  assert.deepEqual(domain.sort(), names.filter((n) => n !== 'getText').sort());
+  assert.deepEqual(
+    domain.sort(),
+    names.filter((n) => !['getText', 'admissionOperator'].includes(n)).sort(),
+  );
   assert.throws(() =>
     assert.deepEqual([...names, 'futureResolver'].sort(), Object.keys(RESOLVER_CLASSES).sort()),
   );

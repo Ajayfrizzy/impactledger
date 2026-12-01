@@ -1,0 +1,80 @@
+✔ authored monitoring is real stored history, bounded, read-only and has no provider calls (42.033417ms)
+✔ material revision and administrative freeze/cancel are distinct immutable indicators (17.59075ms)
+✔ missing immutable audit is a historical gap, not reconstructed before-values (0.763ms)
+✔ actual association additions/removal/reactivation invalidate freshness without parent version changes (2.970625ms)
+✔ consistency drift during observation fails closed with zero observation writes (1.655084ms)
+✔ monitoring default denies before touching any dependency (0.110125ms)
+✔ explicit provider reassessment binds current viewer and consistency without observation writes (25.271541ms)
+✔ three-level upstream risk reaches both current case health and monitoring without rewriting fulfillment (32.8855ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✖ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (3810.997041ms)
+✔ actual challenge, decline, terms drift and pending/stale negotiations expose specific reassessment reasons (14.799667ms)
+✔ legacy dependency observations cannot claim coherent current chain health or initialize authority (1.695333ms)
+✔ new independently fulfilled prerequisite versions do not silently replace historical dependency verification (21.172042ms)
+✔ M3.7 strict SDK index rejects undefined partitions and monitoring supplies explicit active status (1.418ms)
+✔ M3.7 monitoring rejects case-parent even when page and direct record digests agree (4.773125ms)
+✔ M3.7 monitoring rejects case-malformed even when page and direct record digests agree (8.400291ms)
+✔ M3.7 monitoring rejects case-duplicate even when page and direct record digests agree (5.020417ms)
+✔ M3.7 monitoring rejects proposal-parent even when page and direct record digests agree (8.163208ms)
+✔ M3.7 monitoring rejects proposal-key even when page and direct record digests agree (8.719459ms)
+✔ M3.7 monitoring rejects proposal-malformed even when page and direct record digests agree (5.569333ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4183.558042
+
+✖ failing tests:
+
+test at tests/monitoring.test.mjs:313:1
+✖ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (3810.997041ms)
+  Error: Synthetic JUDGING bootstrap denied {"ok":false,"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."}}
+      at Object.bootstrapJudging (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/judging-admission.mjs:14:238)
+      at async exerciseJudgingObservation (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/judging-observation.mjs:5:51)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/monitoring.test.mjs:406:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

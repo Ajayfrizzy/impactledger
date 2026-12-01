@@ -1,3 +1,5 @@
+import type { ResolutionCandidate } from './map-contract';
+import { OrganizationalContext } from './OrganizationalContext';
 import { useEffect, useRef, useState } from 'react';
 
 import { generateImpactAssessment } from './api';
@@ -20,7 +22,25 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-export function ImpactAssessmentPanel({ decisionId }: { decisionId: string }) {
+function SelectedImpactAssessmentPanel({
+  decisionId,
+  decisionVersion,
+  sourceRevision,
+  changeId,
+  onOpenDecision,
+  onOpenCommitment,
+  onCandidate,
+  onOpenCase,
+}: {
+  decisionId: string;
+  decisionVersion?: number;
+  sourceRevision?: number;
+  changeId?: string;
+  onOpenDecision?: (id: string) => void;
+  onOpenCommitment?: (id: string) => void;
+  onCandidate?: (value: ResolutionCandidate) => void;
+  onOpenCase?: (id: string) => void;
+}) {
   const [state, setState] = useState<AssessmentState>({ state: 'idle' });
   const requestSequence = useRef(0);
 
@@ -48,6 +68,18 @@ export function ImpactAssessmentPanel({ decisionId }: { decisionId: string }) {
 
   return (
     <section className="impact-assessment" aria-labelledby="impact-assessment-heading">
+      {decisionVersion !== undefined && (
+        <OrganizationalContext
+          decisionId={decisionId}
+          version={decisionVersion}
+          sourceRevision={sourceRevision}
+          changeId={changeId}
+          onOpenDecision={onOpenDecision}
+          onOpenCommitment={onOpenCommitment}
+          onCandidate={onCandidate}
+          onOpenCase={onOpenCase}
+        />
+      )}
       <div className="section-heading">
         <div>
           <h3 id="impact-assessment-heading">Impact assessment</h3>
@@ -205,5 +237,14 @@ function AssessmentResult({ assessment }: { assessment: ImpactAssessment }) {
         </details>
       )}
     </div>
+  );
+}
+
+export function ImpactAssessmentPanel(props: Parameters<typeof SelectedImpactAssessmentPanel>[0]) {
+  return (
+    <SelectedImpactAssessmentPanel
+      key={`${props.decisionId}:${props.decisionVersion ?? ''}:${props.sourceRevision ?? 0}:${props.changeId ?? ''}`}
+      {...props}
+    />
   );
 }

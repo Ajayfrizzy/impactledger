@@ -1,0 +1,309 @@
+{
+  "verifiedLocalDate": "2026-11-30",
+  "baseline": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "approvedTree": "146a8d03ea69b1fb9e6638e598f081fa09043fcc",
+  "branch": "develop",
+  "inventory": {
+    "entities": 18,
+    "indexes": 26,
+    "resolvers": 49
+  },
+  "backend": {
+    "status": "PASS",
+    "passed": 757,
+    "log": "focused-backend.log",
+    "scope": "16 affected files;not complete historical regression"
+  },
+  "frontend": {
+    "status": "PASS",
+    "featureTests": 108,
+    "selectedAppIntegrationTests": 2,
+    "unselectedAppTests": 55
+  },
+  "format": "PASS",
+  "backendLint": "PASS",
+  "frontendLint": "PASS",
+  "typecheck": "PASS",
+  "build": "PASS",
+  "releaseConfiguration": "PASS",
+  "forgeLint": {
+    "status": "FAIL",
+    "reason": "Keytar/Keychain Access unavailable"
+  },
+  "dependencyAudits": {
+    "status": "FAIL",
+    "reason": "registry.npmjs.org ENOTFOUND;no fresh vulnerability conclusion"
+  },
+  "production": "BLOCKED",
+  "F10": "PARTIAL",
+  "M24-42": "NOT RUN",
+  "liveJiraGraphRequests": 0,
+  "deploymentInstallationCommitPushPRMerge": false,
+  "reviewBoundary": "Stop before M3.7",
+  "resourceEvidence": {
+    "sharedClosure": {
+      "operations": 20,
+      "bytes": 40353,
+      "keys": [
+        {
+          "entity": "impactledger-decision",
+          "key": "decision_c63703202f66c589878f7e06a80dde7a",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case",
+          "key": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-m3-audit",
+          "key": "m3audit_7477569ddc2718eeaeb2ca5c7695cf6c",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-m3-mutation",
+          "key": "m3mutation_6a7f100a11eec143f2bb34693c0dd02c",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_cc422261d9691ebce2622b4743fa960f",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_2462ef7fb61401f99cb41453318bb0ac",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_b1978d8aca978819d6ee2feb42cb6e05",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-audit",
+          "key": "commitmentaudit_ba2cb8604ddffbefef689c621f178fe6",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case-membership",
+          "key": "casemembership_ef346950c7226ea7fe0a44bf96da8b16",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_f5d5675392abfb8b94f5884e6f10bdd3",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_59c90e546e19e375ed514ddd8a239832",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-audit",
+          "key": "commitmentaudit_d9ac276ae85800a7630daf5c2fa2edb9",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case-membership",
+          "key": "casemembership_2641ade441d0cf826ff74f7e11813250",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_68a638f74022c273e2157ebc7a8132f9",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_93f007398c7f9b74bf93cf0f16709979",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-audit",
+          "key": "commitmentaudit_434d3f761b371793db442b84106ff19b",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case-membership",
+          "key": "casemembership_2bf730212076a41cb786231d598a2f67",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-dependency-consistency",
+          "key": "dependencyconsistency_601f148ec137c0ff0c4a6fe18ed6373e104548ed17e883caba5212570db44f28",
+          "operation": "check"
+        }
+      ]
+    },
+    "distinctClosure": {
+      "operations": 20,
+      "bytes": 47527,
+      "keys": [
+        {
+          "entity": "impactledger-decision",
+          "key": "decision_c63703202f66c589878f7e06a80dde7a",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case",
+          "key": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-m3-audit",
+          "key": "m3audit_66c7553dae7bded18c3e8533034e2117",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-m3-mutation",
+          "key": "m3mutation_b8f23c6b5558dc9eb5666d3b008029ba",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_cc422261d9691ebce2622b4743fa960f",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_2462ef7fb61401f99cb41453318bb0ac",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_b1978d8aca978819d6ee2feb42cb6e05",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-audit",
+          "key": "commitmentaudit_ba2cb8604ddffbefef689c621f178fe6",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case-membership",
+          "key": "casemembership_ef346950c7226ea7fe0a44bf96da8b16",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_769ba562d02ee3b03a0257e30d7cdd90",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_418424eb8e3698f9f8c0408682268fd8",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_2294c13b3f8d7e096983d448a2ee3a75",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-audit",
+          "key": "commitmentaudit_6701c9ea85ba3ed9021bb548754b6713",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case-membership",
+          "key": "casemembership_fe62cddc954aac1e12e6705ddc3f69af",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_9ec73186626fc8a582ee02b5fba52c1c",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_86e2d845ac004d8c20e6fc6135fdc524",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-participant",
+          "key": "commitmentparticipant_5de4af8b26ba220ef8310a97f2e74f3d",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-commitment-audit",
+          "key": "commitmentaudit_1d2f96f7a17151fb743fb79edb3c8528",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-m3-case-membership",
+          "key": "casemembership_f65fa769607d5ea022172dac93fdb295",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-dependency-consistency",
+          "key": "dependencyconsistency_601f148ec137c0ff0c4a6fe18ed6373e104548ed17e883caba5212570db44f28",
+          "operation": "check"
+        }
+      ]
+    },
+    "fullWorkspace": {
+      "fixture": "actual authored 32-node,64-edge,6-parent workspace",
+      "sdk": {
+        "gets": 138,
+        "pages": 0,
+        "rawRows": 138,
+        "claimAttempts": 0,
+        "transactions": 0,
+        "transactionSets": 0,
+        "transactionChecks": 0
+      },
+      "responseBytes": 64285,
+      "writes": 0,
+      "capacityReduced": false
+    },
+    "maximumMonitoring": {
+      "fixture": "three cases,three distinct linked-child workspaces each,nine32-node64-edge6-parent workspaces",
+      "sdk": {
+        "gets": 1301,
+        "pages": 14,
+        "rawRows": 1346,
+        "claimAttempts": 0,
+        "transactions": 0,
+        "transactionSets": 0,
+        "transactionChecks": 0
+      },
+      "service": {
+        "reads": 1315,
+        "writes": 0,
+        "jiraCalls": 0,
+        "graphCalls": 0,
+        "limit": 1664
+      },
+      "responseBytes": 9859
+    },
+    "enrolledFulfillment": {
+      "nativeSdkKeys": 21,
+      "nativeSdkBytes": 18153,
+      "request": {
+        "method": "actOnDecisionCommitment",
+        "action": "accept-completion",
+        "sdk": {
+          "gets": 20,
+          "pages": 0,
+          "rawRows": 19,
+          "claimAttempts": 2,
+          "transactions": 1,
+          "transactionSets": 4,
+          "transactionChecks": 17
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "ok": true,
+  "data": {
+    "schemaVersion": "impactledger.follow-through-export.v1",
+    "generatedAt": "2026-11-28T16:48:18.806Z",
+    "decision": {
+      "id": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Parent",
+      "status": "approved",
+      "ownerAccountId": "manager",
+      "createdByAccountId": "creator",
+      "version": 1
+    },
+    "commitments": [
+      {
+        "id": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "title": "Follow through",
+        "assigneeAccountId": "manager",
+        "createdByAccountId": "manager",
+        "status": "assigned",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-28T16:48:18.805Z",
+        "lastReason": "Fresh consent",
+        "version": 7,
+        "assigneeConsentCycle": 2
+      }
+    ],
+    "participants": [
+      {
+        "id": "commitmentparticipant_0f2bd715e124c48e5e3329d966de4ad8",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "accountId": "manager",
+        "role": "assignee",
+        "state": "confirmed",
+        "confirmedByAccountId": "manager",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-28T16:48:18.805Z",
+        "version": 3,
+        "consentCycle": 2
+      }
+    ],
+    "auditHistory": [
+      {
+        "id": "commitmentaudit_ec4e0ddb611651106893c39d1da4caa0",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.reopened",
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-28T16:48:18.805Z",
+        "commitmentVersion": 7,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "reviewerAccountId": {
+            "from": "reviewer",
+            "to": "unset"
+          },
+          "status": {
+            "from": "cancelled",
+            "to": "assigned"
+          },
+          "cancellationDisposition": {
+            "from": "unverified-closure",
+            "to": "unset"
+          },
+          "completionNote": {
+            "from": "Authored completion",
+            "to": "unset"
+          },
+          "submittedByAccountId": {
+            "from": "manager",
+            "to": "unset"
+          },
+          "submittedAt": {
+            "from": "2026-11-28T16:48:18.804Z",
+            "to": "unset"
+          },
+          "lastReason": {
+            "from": "Unverified",
+            "to": "Fresh consent"
+          },
+          "assigneeConsentCycle": {
+            "from": 1,
+            "to": 2
+          },
+          "reviewerConsentCycle": {
+            "from": 1,
+            "to": "unset"
+          },
+          "participantEffects": [
+            {
+              "participantAccountId": "manager",
+              "role": "assignee",
+              "fromState": "accepted",
+              "toState": "confirmed",
+              "fromVersion": 2,
+              "toVersion": 3,
+              "fromConsentCycle": 1,
+              "toConsentCycle": 2,
+              "cause": "reopen"
+            }
+          ]
+        }
+      },
+      {
+        "id": "commitmentaudit_517b5fe9021fef7dfb18d4c30ac3bc8d",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.submitted",
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-28T16:48:18.804Z",
+        "commitmentVersion": 5,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "status": {
+            "from": "open",
+            "to": "submitted"
+          },
+          "completionNote": {
+            "from": "unset",
+            "to": "Authored completion"
+          },
+          "submittedByAccountId": {
+            "from": "unset",
+            "to": "manager"
+          },
+          "submittedAt": {
+            "from": "unset",
+            "to": "2026-11-28T16:48:18.804Z"
+          }
+        }
+      },
+      {
+        "id": "commitmentaudit_b2190d2216f04477a75c1dfbeeff1788",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.cancelled",
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-28T16:48:18.804Z",
+        "commitmentVersion": 6,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "status": {
+            "from": "submitted",
+            "to": "cancelled"
+          },
+          "cancellationDisposition": {
+            "from": "unset",
+            "to": "unverified-closure"
+          },
+          "lastReason": {
+            "from": "unset",
+            "to": "Unverified"
+          }
+        }
+      },
+      {
+        "id": "commitmentaudit_279dee110d73ac81c4aa364590751765",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.participation.confirmed",
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-28T16:48:18.803Z",
+        "commitmentVersion": 3,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "reviewerAccountId": {
+            "from": "unset",
+            "to": "reviewer"
+          },
+          "reviewerConsentCycle": {
+            "from": "unset",
+            "to": 1
+          },
+          "participantEffects": [
+            {
+              "participantAccountId": "reviewer",
+              "role": "reviewer",
+              "fromState": "offered",
+              "toState": "confirmed",
+              "fromVersion": 1,
+              "toVersion": 2,
+              "fromConsentCycle": 1,
+              "toConsentCycle": 1,
+              "cause": "confirm"
+            }
+          ]
+        }
+      },
+      {
+        "id": "commitmentaudit_d06f4bf3c6645f68488b8505fc1c78e0",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.participation.accepted",
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-28T16:48:18.803Z",
+        "commitmentVersion": 4,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "status": {
+            "from": "assigned",
+            "to": "open"
+          },
+          "participantEffects": [
+            {
+              "participantAccountId": "manager",
+              "role": "assignee",
+              "fromState": "confirmed",
+              "toState": "accepted",
+              "fromVersion": 1,
+              "toVersion": 2,
+              "fromConsentCycle": 1,
+              "toConsentCycle": 1,
+              "cause": "accept"
+            }
+          ]
+        }
+      },
+      {
+        "id": "commitmentaudit_b87ab11ec8edba0761bf50b61a52242d",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.participation.offered",
+        "actorAccountId": "reviewer",
+        "occurredAt": "2026-11-28T16:48:18.801Z",
+        "commitmentVersion": 2,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "participantEffects": [
+            {
+              "participantAccountId": "reviewer",
+              "role": "reviewer",
+              "fromState": "unset",
+              "toState": "offered",
+              "fromVersion": 0,
+              "toVersion": 1,
+              "fromConsentCycle": 0,
+              "toConsentCycle": 1,
+              "cause": "offer"
+            }
+          ]
+        }
+      },
+      {
+        "id": "commitmentaudit_438d3a062a9e6f6ff2a47af76c6d62bc",
+        "decisionId": "decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "commitmentId": "commitment_6dd3ae01567cdb3335a3368def935cc0",
+        "action": "commitment.created",
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-16T12:00:00.000Z",
+        "commitmentVersion": 1,
+        "parentDecisionVersion": 1,
+        "changes": {
+          "title": {
+            "from": "unset",
+            "to": "Follow through"
+          },
+          "assigneeAccountId": {
+            "from": "unset",
+            "to": "manager"
+          },
+          "status": {
+            "from": "unset",
+            "to": "assigned"
+          },
+          "assigneeConsentCycle": {
+            "from": "unset",
+            "to": 1
+          },
+          "participantEffects": [
+            {
+              "participantAccountId": "manager",
+              "role": "assignee",
+              "fromState": "unset",
+              "toState": "confirmed",
+              "fromVersion": 0,
+              "toVersion": 1,
+              "fromConsentCycle": 0,
+              "toConsentCycle": 1,
+              "cause": "initial-self-offer"
+            }
+          ]
+        }
+      }
+    ],
+    "completeness": {
+      "complete": false,
+      "coverage": "bounded-observation",
+      "snapshotConsistency": "non-transactional",
+      "categories": {
+        "decision": {
+          "coverage": "observed",
+          "reason": "direct-revalidated"
+        },
+        "commitments": {
+          "coverage": "bounded-partial",
+          "reason": "bounded-sample"
+        },
+        "participants": {
+          "coverage": "bounded-partial",
+          "reason": "bounded-sample"
+        },
+        "auditHistory": {
+          "coverage": "bounded-partial",
+          "reason": "bounded-sample"
+        },
+        "historicalOutcomes": {
+          "coverage": "excluded",
+          "reason": "not-supported"
+        },
+        "evidenceReferences": {
+          "coverage": "excluded",
+          "reason": "not-supported"
+        }
+      },
+      "limitations": [
+        "eventually-consistent-indexes",
+        "sampled-children",
+        "maximum-three-commitments",
+        "maximum-one-participant-per-commitment",
+        "historical-consent-not-complete",
+        "audit-observation-only",
+        "no-global-completeness",
+        "page-remains"
+      ],
+      "payloadTruncated": false,
+      "returned": {
+        "commitments": 1,
+        "participants": 1,
+        "auditHistory": 7
+      }
+    }
+  }
+}

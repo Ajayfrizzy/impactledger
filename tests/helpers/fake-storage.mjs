@@ -7,6 +7,11 @@ import {
 import { faultPlan } from './fault-plan.mjs';
 
 const INDEX_FIELDS = {
+  'by-workspace-created': 'workspaceId',
+  'by-case-created': 'caseId',
+  'by-aggregate-time': 'aggregateId',
+  'by-decision-created': 'decisionId',
+  'by-decision-version': 'decisionId',
   'by-decision-updated': 'decisionId',
   'by-assignee-updated': 'assigneeAccountId',
   'by-commitment-time': 'commitmentId',
@@ -22,6 +27,8 @@ const INDEX_FIELDS = {
 export class FakeStorage {
   constructor({ rejectUndeclaredId = false } = {}) {
     this.entities = new Map([
+      ['impactledger-dependency-consistency', new Map()],
+      ['impactledger-decision-change', new Map()],
       [DECISION_ENTITY, new Map()],
       [AUDIT_ENTITY, new Map()],
       [MUTATION_ENTITY, new Map()],
@@ -34,6 +41,26 @@ export class FakeStorage {
     this.transactionWaiters = [];
     this.beforeTransactionExecute = undefined;
     this.rejectUndeclaredId = rejectUndeclaredId;
+  }
+
+  // SDK-shaped local batch: members complete independently and do not form a snapshot.
+  async batchGet(items) {
+    const successfulKeys = [],
+      failedKeys = [];
+    for (const item of items) {
+      try {
+        const value = await this.entity(item.entityName).get(item.key);
+        if (value === undefined)
+          failedKeys.push({ ...item, error: { code: 'KEY_NOT_FOUND', message: 'Missing' } });
+        else successfulKeys.push({ ...item, value });
+      } catch (error) {
+        failedKeys.push({
+          ...item,
+          error: { code: error.code ?? 'UNKNOWN', message: 'Local read failed' },
+        });
+      }
+    }
+    return { successfulKeys, failedKeys };
   }
 
   validateEntityValue(value) {
@@ -99,15 +126,29 @@ export class FakeStorage {
                   fields.every((field, index) => value[field] === state.options.partition[index]),
                 );
               }
-              const sortField = ['by-decision-time', 'by-commitment-time'].includes(state.index)
-                ? 'occurredAt'
-                : state.index === 'by-decision-state-created'
-                  ? 'createdAt'
-                  : 'updatedAt';
+              if (state.index === 'by-due-date')
+                entries = entries.filter(([, value]) => typeof value.dueDate === 'string');
+              const sortField =
+                state.index === 'by-decision-version'
+                  ? 'toVersion'
+                  : state.index === 'by-due-date'
+                    ? 'dueDate'
+                    : ['by-decision-time', 'by-commitment-time', 'by-aggregate-time'].includes(
+                          state.index,
+                        )
+                      ? 'occurredAt'
+                      : [
+                            'by-decision-state-created',
+                            'by-decision-created',
+                            'by-case-created',
+                          ].includes(state.index)
+                        ? 'createdAt'
+                        : 'updatedAt';
               entries.sort((left, right) => {
-                const compared = String(left[1][sortField]).localeCompare(
-                  String(right[1][sortField]),
-                );
+                const compared =
+                  typeof left[1][sortField] === 'number' && typeof right[1][sortField] === 'number'
+                    ? left[1][sortField] - right[1][sortField]
+                    : String(left[1][sortField]).localeCompare(String(right[1][sortField]));
                 return state.direction === 'DESC' ? -compared : compared;
               });
               const offset = state.cursor?.startsWith('cursor_')
@@ -136,8 +177,8 @@ export class FakeStorage {
   transact() {
     const operations = [];
     const builder = {
-      set: (key, value, entity) => {
-        operations.push({ key, value: structuredClone(value), entity });
+      set: (key, value, entity, options) => {
+        operations.push({ key, value: structuredClone(value), entity, options });
         return builder;
       },
       check: (key, entity) => {
@@ -175,6 +216,8 @@ export class FakeStorage {
         // Condition validation and writes are one synchronous atomic region.
         for (const operation of operations) {
           const current = this.entities.get(operation.entity.entityName).get(operation.key);
+          if (operation.options?.keyPolicy === 'FAIL_IF_EXISTS' && current !== undefined)
+            throw new Error('key exists');
           for (const condition of operation.entity.conditions?.filters?.() ?? []) {
             const matches =
               condition.condition === 'NOT_EXISTS'

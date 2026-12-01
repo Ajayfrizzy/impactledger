@@ -51,15 +51,15 @@ const lookup = (h) => ({
 test('M24-44: exact additive schema, types, indexes and legacy manifest section are preserved', async () => {
   assert.deepEqual(
     COMMITMENT_ENTITIES.map((e) => Object.keys(e.attributes).length),
-    [25, 12, 13, 14],
+    [27, 12, 13, 14],
   );
   assert.deepEqual(
     COMMITMENT_ENTITIES.map((e) => e.indexes.length),
-    [3, 2, 1, 1],
+    [4, 2, 1, 1],
   );
   const manifest = await readFile(new URL('../manifest.yml', import.meta.url), 'utf8');
   const declarations = manifest.split(/^ {6}- name: /m).slice(1);
-  assert.equal(declarations.length, 8);
+  assert.equal(declarations.length, 20);
   for (const entity of COMMITMENT_ENTITIES) {
     const block = declarations.find((v) => v.startsWith(entity.name + '\n'));
     const fields = [
@@ -75,6 +75,10 @@ test('M24-44: exact additive schema, types, indexes and legacy manifest section 
       partition: [...partition.matchAll(/- (\w+)/g)].map(([, value]) => value),
       range: [range],
     }));
+    for (const [, name, range] of block.matchAll(
+      /^ {10}- name: ([^\n]+)\n {12}range:\n {14}- ([^\n]+)/gm,
+    ))
+      indexes.push({ name, range: [range] });
     assert.deepEqual(indexes, entity.indexes);
   }
 });
@@ -411,8 +415,20 @@ test('M24-44: six B resolver contracts preserved alongside exactly three reviewe
     'listCommitmentAudit',
     'listCommitmentParticipants',
   ];
+  assert.equal(new Set(names).size, names.length);
+  assert.equal(names.length, 51); // Two observation registrations are composed separately; cumulative53.
   assert.deepEqual(
-    names.sort(),
+    names
+      .filter((name) =>
+        [
+          ...expected,
+          ...additions,
+          'updateDecisionCommitment',
+          'actOnDecisionCommitment',
+          'manageCommitmentParticipation',
+        ].includes(name),
+      )
+      .sort(),
     [
       ...expected,
       ...additions,

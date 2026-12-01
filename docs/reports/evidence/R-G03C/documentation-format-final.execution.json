@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "docs/README.md",
+    "docs/architecture/R-G03C-judging-admission-and-release-contract.md",
+    "docs/architecture/R-G03C-monitoring-continuation-contract-and-measurements.md",
+    "docs/security/R-G03C-targeted-remediation-compatibility.md",
+    "docs/security/R-G03C-dependency-security-disposition.md",
+    "docs/security/R-G03C-financial-resource-and-rate-ledger.md",
+    "docs/releases/R-G03C-hosted-installation-and-acceptance-runbook.md",
+    "docs/releases/R-G03C-organizer-clarification-draft.md",
+    "docs/releases/R-G03C-release-gate-matrix.md",
+    "docs/reports/R-G03C-final-release-candidate-report.md",
+    "docs/reports/R-G03C-admission-coverage-matrix.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.328
+}

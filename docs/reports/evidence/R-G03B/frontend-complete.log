@@ -1,0 +1,143 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B/frontend-complete-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/impact-assessment/ImpactAssessmentPanel.test.tsx (7 tests) 701ms
+   ✓ Impact assessment panel (7)
+     ✓ renders explicit evidence, review candidates, project groups, and uncertainty 326ms
+ ✓ src/shell/ProductShell.test.tsx (2 tests) 745ms
+   ✓ all nine screens have explicit navigation,selected context and owned focus;drafts survive cross-feature navigation without fan-out 694ms
+ ✓ src/cases/Negotiation.test.tsx (5 tests) 727ms
+   ✓ submits genuine immutable authored alternative then accepts without showing applied success 375ms
+ ✓ src/consequences/AppNavigation.test.tsx (1 test) 922ms
+   ✓ overview navigates to the actual decision and selected proposal through existing case controls without provider or monitoring fan-out 921ms
+ ✓ src/consequences/Consequences.test.tsx (8 tests) 1085ms
+   ✓ overview explicitly loads one selected queue,labels observed metrics and navigates real case/proposal targets 302ms
+stderr | src/dependencies/DependencyWorkspaces.test.tsx > activates an approved dependency and removes it only after explicit approval round
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ✓ src/dependencies/DependencyWorkspaces.test.tsx (7 tests) 1242ms
+   ✓ creates an authored workspace only after server confirmation with no initial provider calls 359ms
+ ✓ src/cases/ResolutionCases.test.tsx (8 tests) 1322ms
+   ✓ creates only explicitly authored assessment through the actual candidate command 459ms
+ ✓ src/impact-assessment/ImpactMap.test.tsx (7 tests) 1304ms
+   ✓ renders SVG selection, actual viewport controls and equal list inspection/candidate flow 946ms
+ ✓ src/impact-assessment/OrganizationalContext.test.tsx (3 tests) 409ms
+   ✓ renders normalized current-user context only after explicit action 373ms
+ ✓ src/shell/ViewerBoundary.test.tsx (4 tests) 403ms
+ ✓ src/monitoring/Reassessment.test.tsx (2 tests) 389ms
+   ✓ compares only previous transient observations and never infers deletion from bounded omission 309ms
+ ✓ src/data-export/follow-through-validation.test.ts (3 tests) 15ms
+ ✓ src/decisions/Changes.test.tsx (4 tests) 267ms
+ ✓ src/data-export/ConsequenceExport.test.tsx (4 tests) 202ms
+ ✓ src/monitoring/Monitoring.test.tsx (4 tests) 217ms
+ ✓ src/data-export/FollowThroughExport.test.tsx (6 tests) 454ms
+   ✓ shows bounded disclosures and explicit preparation retry 381ms
+ ✓ src/commitments/Commitments.test.tsx (61 tests) 3697ms
+   ✓ M24-39/41: mutation, errors and focus (5)
+     ✓ focuses the loaded detail heading and uses labelled semantic controls 580ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ❯ src/App.test.tsx (67 tests | 1 failed) 5813ms
+   ❯ Decision register (56)
+     × renders an accessible loading state while the register is requested 563ms
+     ✓ renders the empty state and creation entry point 166ms
+     ✓ moves focus into creation and link forms 282ms
+     ✓ does not let an older detail response replace the latest selection 226ms
+     ✓ shows the billing-gated storage error with a retry action 34ms
+     ✓ lists decisions and loads an auditable detail view 233ms
+     ✓ uses server-derived capabilities to keep a non-owner detail view read-only 311ms
+     ✓ records and cancels a deletion request without implying immediate erasure 412ms
+     ✓ downloads a permission-minimized JSON export and reports bounded completeness 120ms
+     ✓ keeps a prepared export available when the browser download fails 107ms
+     ✓ shows a retryable error when export preparation fails 99ms
+     ✓ ignores a stale export response after another decision is selected 117ms
+     ✓ creates a decision with trusted ownership and prevents duplicate submission 78ms
+     ✓ renders backend field validation without exposing internal errors 52ms
+     ✓ submits an allowed lifecycle transition with optimistic concurrency 93ms
+     ✓ requires and submits an approved successor when superseding 72ms
+     ✓ loads older audit pages and surfaces pagination failures 150ms
+     ✓ creates a Jira work link and refreshes the visible link list 136ms
+     ✓ renders one neutral unavailable state without protected Jira metadata 213ms
+     ✓ renders deterministic Jira relationship evidence and partial-result guidance 163ms
+     ✓ shows viewer-scoped coverage without a warning when returned relationships are complete 114ms
+     ✓ renders a neutral partial state after relationship target permission denial 74ms
+     ✓ renders a neutral partial state after relationship target ambiguous 404 85ms
+     ✓ renders a neutral partial state after relationship target provider failure 107ms
+     ✓ distinguishes neutral item unavailability from provider failures 51ms
+     ✓ renders link-specific validation errors from the resolver 82ms
+     ✓ requires confirmation and sends the current link version before removal 94ms
+     ✓ keeps a stale link visible when optimistic removal conflicts 94ms
+     ✓ R-G01.I: cancelling creation restores opener 0 without a mutation 39ms
+     ✓ R-G01.I: cancelling creation restores opener 1 without a mutation 42ms
+     ✓ R-G01.I: cancelling editing restores the newly rendered Edit control 90ms
+     ✓ R-G01.I: focused retry hands off to loading then resolve content 22ms
+     ✓ R-G01.I: focused retry hands off to loading then reject content 19ms
+     ✓ R-G01.I: retry completion does not steal focus after the user moves elsewhere 28ms
+     ✓ R-G01.I: initial loading completion does not autofocus ordinary results 12ms
+     ✓ R-G01.I: closing decision details returns focus to its surviving list control 43ms
+     ✓ R-G01.I: successful edit focus respects user move false 77ms
+     ✓ R-G01.I: successful edit focus respects user move true 69ms
+     ✓ R-G01.I: an immediately resolved edit retains its focus handoff until form removal 72ms
+     ✓ F1/F11: named pending register and detail reads prevent duplicates and recover after rejection 36ms
+     ✓ F1/F10: register rejection clears loading and permits explicit accessible retry 19ms
+     ✓ F2/F10/F11: evidence rejection clears on explicit retry without duplicate requests 4ms
+     ✓ F6/F9/F10/F11: pagination failure retains records and cursor for explicit deduplicated retry 6ms
+     ✓ F5: evidence selection hides old data and ignores late pagination completion 5ms
+     ✓ F4/F10/F11: export rejection recovers explicitly and pending actions do not duplicate requests 8ms
+     ✓ F7/F8: blob failure keeps prepared data and retry downloads without a resolver call 10ms
+     ✓ F7/F8: anchor failure keeps prepared data and retry downloads without a resolver call 10ms
+     ✓ F5: changed export selection blocks obsolete downloads and clears prepared state 8ms
+     ✓ F9: export status distinguishes bounded processing and provider-unavailable omissions 6ms
+     ✓ F1/F11: rejected creation retains input and reenables explicit submission without automatic retries 32ms
+     ✓ F5: late resolve detail completion cannot replace the selected decision 36ms
+     ✓ F5: late resolve initial evidence completion cannot overwrite newer selection 3ms
+     ✓ F5: late reject detail completion cannot replace the selected decision 35ms
+     ✓ F5: late reject initial evidence completion cannot overwrite newer selection 1ms
+     ✓ F9/F10: complete evidence with legacy aliases keeps its viewer limitation discoverable 2ms
+     ✓ F10: native recovery controls preserve logical document order and focusable names 3ms
+   ✓ R-G02C2 capability removal suppresses an outstanding valid follow-through export 101ms
+   ✓ R-G04A actual App viewer transition security (10)
+     ✓ pending account observation gates valid old list results and clears the actual App 69ms
+     ✓ pending site observation gates valid old list results and clears the actual App 71ms
+     ✓ pending environment observation gates valid old list results and clears the actual App 68ms
+     ✓ same-viewer pending observation hides and inerts the actual form while preserving its draft 63ms
+     ✓ valid delayed old detail cannot populate the actual App after host failure or account change 40ms
+     ✓ a valid delayed old-viewer export cannot download while host observation is pending 61ms
+     ✓ actual App holds a valid protected provider completion during the pending host interval 68ms
+     ✓ clears actual prepared browser retry on viewer change while same-viewer observation retains it 106ms
+     ✓ holds old mutation feedback and clears the actual edit form on a changed viewer 75ms
+     ✓ ignores out-of-order host responses and clears the actual App when identity is missing 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > Decision register > renders an accessible loading state while the register is requested
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'listDecisions', { limit: 20 } ]
+
+Number of calls: 0
+
+ ❯ src/App.test.tsx:246:26
+    244|     expect(await screen.findByRole('heading', { name: 'Decision regist…
+    245|     expect(screen.getByRole('status')).toHaveTextContent('Loading deci…
+    246|     expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', { limit…
+       |                          ^
+    247|   });
+    248|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 202 passed (203)
+   Start at  00:56:36
+   Duration  7.55s (tests 47%, environment 42%, setup 5%, import 3%, transform 3%)
+
+Environment  jsdom was created 18 times · 17.47s total, 42% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B/frontend-complete-results.json

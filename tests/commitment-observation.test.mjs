@@ -620,7 +620,7 @@ test('M24-36: exactly two additive read-only registrations compose with unchange
   ok(await definitions.get('getDecisionCommitmentProgress')(h.progressRequest()));
   const index = await readFile(new URL('../src/index.js', import.meta.url), 'utf8');
   assert.match(index, /registerCommitmentObservationResolvers\(\s*resolver,/);
-  assert.equal([...index.matchAll(/resolver.define\('/g)].length + definitions.size, 27);
+  assert.equal([...index.matchAll(/resolver.define\('/g)].length + definitions.size, 53);
 });
 
 test('M24-37/53: existing export v2 document and query plan are identical with new follow-through data', async () => {

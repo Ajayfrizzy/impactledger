@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "multibyte",
+    "utf8TextBytes": 12000,
+    "caseBytes": 25694,
+    "auditBytes": 41854,
+    "receiptBytes": 25660,
+    "wireBytes": 95946
+  },
+  {
+    "kind": "escaped",
+    "utf8TextBytes": 4000,
+    "caseBytes": 29694,
+    "auditBytes": 57854,
+    "receiptBytes": 29660,
+    "wireBytes": 119946
+  }
+]

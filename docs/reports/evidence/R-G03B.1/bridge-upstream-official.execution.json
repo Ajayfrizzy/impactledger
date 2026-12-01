@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "view",
+    "@forge/bridge@latest",
+    "version",
+    "dependencies",
+    "peerDependencies",
+    "--json",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 1.284
+}

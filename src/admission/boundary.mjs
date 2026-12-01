@@ -1,7 +1,16 @@
+import { Buffer } from 'node:buffer';
 import { DecisionError } from '../decisions/errors.mjs';
 import { getText } from '../get-text.mjs';
 import { evaluateAdmission } from './policy.mjs';
-import { productionAdmitted } from './forge-admission.mjs';
+import { productionAdmitted, invokeHosted, operatorHosted } from './forge-admission.mjs';
+import {
+  currentScope,
+  assertDependency,
+  enterService,
+  charge,
+  metric,
+  phase,
+} from './request-scope.mjs';
 import { RESOLVER_CLASSES, SERVICE_OPERATIONS } from './registry.mjs';
 
 export const UNAVAILABLE_MESSAGE = 'ImpactLedger operations are temporarily unavailable.';
@@ -91,6 +100,48 @@ export function protectDependencies(kind, admission, dependencies) {
           const value = Reflect.get(object, key, object);
           if (typeof value !== 'function') return value;
           return (...args) => {
+            if (currentScope()) {
+              const cap = assertDependency(kind);
+              charge('phases');
+              if (['prepareCreate', 'prepareMutation', 'prepare'].includes(key)) {
+                const result = Reflect.apply(value, object, args);
+                cap.dynamic?.adoptPlan(result, args[0]);
+                return result;
+              }
+              return phase(() =>
+                cap.check().then(async () => {
+                  const type = {
+                    requireBrowsePermission: 'projectKeys',
+                    getVisibleWorkItem: 'jiraReferences',
+                    listVisibleRelationships: 'jiraReferences',
+                    jiraSource: 'jiraReferences',
+                    query: 'graphSources',
+                  }[key];
+                  if (
+                    type &&
+                    !(key === 'requireBrowsePermission' && args[0] === undefined) &&
+                    !(cap.dynamic
+                      ? cap.dynamic.provider(type, key === 'query' ? args[1] : args[0])
+                      : cap.scope.providers[type].includes(
+                          key === 'query' ? args[1] : String(args[0]),
+                        ))
+                  )
+                    throw new DecisionError('INTERNAL_ERROR', UNAVAILABLE_MESSAGE);
+                  if (!type) return Reflect.apply(value, object, args);
+                  try {
+                    metric('providerPhases');
+                    const result = await Reflect.apply(value, object, args);
+                    cap.dynamic?.providerResult(key, result);
+                    charge('business', Buffer.byteLength(JSON.stringify(result) ?? ''));
+                    await cap.check();
+                    return result;
+                  } catch (error) {
+                    cap.uncertain = true;
+                    throw error;
+                  }
+                }),
+              )();
+            }
             if (!operation || !admitted(admission, operation))
               throw new DecisionError('INTERNAL_ERROR', UNAVAILABLE_MESSAGE);
             return Reflect.apply(value, object, args);
@@ -107,6 +158,10 @@ export function protectService(kind, service, admission) {
       method,
       (...args) => {
         const operation = mapping && Object.hasOwn(mapping, method) ? mapping[method] : undefined;
+        if (currentScope()) {
+          if (!operation) return Promise.resolve(deny());
+          return enterService(kind, operation, () => fn(...args), args[0]);
+        }
         if (!operation || !admitted(admission, operation)) {
           if (kind === 'inventory')
             return Promise.reject(new DecisionError('INTERNAL_ERROR', UNAVAILABLE_MESSAGE));
@@ -123,7 +178,13 @@ export function createAdmittedResolver(resolver, admission) {
       if (name === 'getText') {
         if (fn !== getText) throw new Error('The public diagnostic must remain pure.');
         resolver.define(name, getText);
-      } else resolver.define(name, (...args) => (admitted(admission, name) ? fn(...args) : deny()));
+      } else
+        resolver.define(name, (...args) => {
+          if (name === 'admissionOperator') return operatorHosted(args[0]);
+          if (admission === undefined)
+            return invokeHosted(name, args[0], (request) => fn(request, ...args.slice(1)));
+          return admitted(admission, name) ? fn(...args) : deny();
+        });
       return this;
     },
     getDefinitions() {
