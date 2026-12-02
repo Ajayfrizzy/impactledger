@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 2.84,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 build\n> tsc -b && vite build && node scripts/verify-build.mjs\n\nvite v8.3.5 building client environment for production...\ntransforming...\n\u2713 192 modules transformed.\nrendering chunks...\ncomputing gzip size...\nbuild/index.html                           0.51 kB \u2502 gzip:   0.31 kB\nbuild/assets/index-nXcBaq_G.css           19.81 kB \u2502 gzip:   4.50 kB\nbuild/assets/iframe-resizer-BL8vP5CV.js   29.18 kB \u2502 gzip:  10.27 kB\nbuild/assets/index-DcYxbBEP.js           521.12 kB \u2502 gzip: 145.24 kB\n\n\u2713 built in 113ms\nVerified 2 relative Forge Custom UI asset references.\n",
+  "stderr": "[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+}

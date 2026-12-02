@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "lint"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 1.517,
+  "stdout": "\n> impactledger-forge-app@1.1.21 lint\n> eslint scripts src tests\n\n",
+  "stderr": ""
+}

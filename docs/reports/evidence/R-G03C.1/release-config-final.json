@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "verify:release-config"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.191,
+  "stdout": "\n> impactledger-forge-app@1.1.21 verify:release-config\n> node scripts/verify-release-config.mjs\n\nVerified release configuration: 20 entities, 28 indexes, 53 resolvers, 2 relative assets, and no ProseMirror/editor bundle marker.\nVerified hosted verification client presentation disabled.\nVerified admission release identity 2443ea597b217d7fdf6c11a14c00c30e02a3ef4b10dcdf950dc5d994fcff4a22\n",
+  "stderr": ""
+}
