@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -42,7 +43,7 @@ async function createDecision(harness) {
 
 describe('M1.5 local product journey (simulated Forge and fictional Jira data)', () => {
   test('runs the decision, evidence, audit, removal, and reactivation journey', async () => {
-    const harness = createLocalDemoHarness();
+    const harness = createLocalDemoHarness({ admission: localAdmission() });
     let decision = await createDecision(harness);
 
     decision = data(
@@ -124,7 +125,7 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
   });
 
   test('covers duplicate retry, concurrency, permission revocation, failure, and isolation', async () => {
-    const harness = createLocalDemoHarness();
+    const harness = createLocalDemoHarness({ admission: localAdmission() });
     const decision = await createDecision(harness);
     const payload = {
       decisionId: decision.id,
@@ -238,7 +239,7 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
   });
 
   test('keeps an owner-bound Jira client stable while a viewer request completes', async () => {
-    const harness = createLocalDemoHarness();
+    const harness = createLocalDemoHarness({ admission: localAdmission() });
     const decision = await createDecision(harness);
     const link = data(
       await harness.invoke('createDecisionWorkLink', {
@@ -275,7 +276,7 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
   });
 
   test('exports only the owner-authorized and currently visible decision records', async () => {
-    const harness = createLocalDemoHarness();
+    const harness = createLocalDemoHarness({ admission: localAdmission() });
     const decision = await createDecision(harness);
     await harness.invoke('createDecisionWorkLink', {
       decisionId: decision.id,
@@ -328,7 +329,7 @@ describe('M1.5 local product journey (simulated Forge and fictional Jira data)',
   });
 
   test('runs the release-candidate journey across impact, deletion freeze, export, and recovery', async () => {
-    const harness = createLocalDemoHarness();
+    const harness = createLocalDemoHarness({ admission: localAdmission() });
     let decision = await createDecision(harness);
     decision = data(
       await harness.invoke('updateDecision', {

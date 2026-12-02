@@ -1,0 +1,23 @@
+{
+  "scope": "Installed SDK capture/local synthetic only",
+  "requests": 3,
+  "publication": {
+    "distinctKeys": 2,
+    "bytes": 3032,
+    "sets": 1,
+    "checks": 1,
+    "fields": [
+      [
+        "schemaVersion",
+        "binding",
+        "authority",
+        "slot",
+        "revision",
+        "state",
+        "generation",
+        "invocation",
+        "token"
+      ]
+    ]
+  }
+}

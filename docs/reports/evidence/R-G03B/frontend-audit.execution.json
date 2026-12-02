@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "audit",
+    "--json",
+    "--registry=https://registry.npmjs.org",
+    "--fetch-retries=0",
+    "--fetch-timeout=15000"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 1,
+  "durationSeconds": 4.331
+}

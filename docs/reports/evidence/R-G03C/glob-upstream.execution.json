@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "view",
+    "glob@14.0.6",
+    "version",
+    "engines",
+    "dependencies",
+    "--json",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 2.117
+}

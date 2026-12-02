@@ -1,0 +1,138 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B/frontend-final-candidate-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/impact-assessment/ImpactAssessmentPanel.test.tsx (7 tests) 598ms
+ ✓ src/cases/Negotiation.test.tsx (5 tests) 719ms
+   ✓ submits genuine immutable authored alternative then accepts without showing applied success 355ms
+ ✓ src/shell/ProductShell.test.tsx (2 tests) 734ms
+   ✓ all nine screens have explicit navigation,selected context and owned focus;drafts survive cross-feature navigation without fan-out 625ms
+ ✓ src/consequences/AppNavigation.test.tsx (1 test) 1075ms
+   ✓ overview navigates to the actual decision and selected proposal through existing case controls without provider or monitoring fan-out 1075ms
+ ✓ src/cases/ResolutionCases.test.tsx (8 tests) 1239ms
+ ✓ src/consequences/Consequences.test.tsx (8 tests) 1206ms
+   ✓ overview explicitly loads one selected queue,labels observed metrics and navigates real case/proposal targets 412ms
+ ✓ src/impact-assessment/ImpactMap.test.tsx (7 tests) 1375ms
+   ✓ renders SVG selection, actual viewport controls and equal list inspection/candidate flow 824ms
+stderr | src/dependencies/DependencyWorkspaces.test.tsx > activates an approved dependency and removes it only after explicit approval round
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ✓ src/dependencies/DependencyWorkspaces.test.tsx (7 tests) 1442ms
+   ✓ activates an approved dependency and removes it only after explicit approval round 495ms
+ ✓ src/shell/ViewerBoundary.test.tsx (4 tests) 532ms
+   ✓ genuine account change remounts independently owned features and rejects valid delayed old export/queue results 376ms
+ ✓ src/data-export/FollowThroughExport.test.tsx (6 tests) 396ms
+ ✓ src/impact-assessment/OrganizationalContext.test.tsx (3 tests) 454ms
+   ✓ renders normalized current-user context only after explicit action 402ms
+ ✓ src/data-export/follow-through-validation.test.ts (3 tests) 19ms
+ ✓ src/decisions/Changes.test.tsx (4 tests) 376ms
+   ✓ renders bounded history and actual before/after comparison 323ms
+ ✓ src/monitoring/Monitoring.test.tsx (4 tests) 306ms
+ ✓ src/data-export/ConsequenceExport.test.tsx (4 tests) 348ms
+ ✓ src/monitoring/Reassessment.test.tsx (2 tests) 426ms
+   ✓ compares only previous transient observations and never infers deletion from bounded omission 344ms
+ ❯ src/commitments/Commitments.test.tsx (61 tests | 1 failed) 3803ms
+   ❯ M24-39/41: mutation, errors and focus (5)
+     ✓ focuses the loaded detail heading and uses labelled semantic controls 536ms
+     ✓ prevents duplicate create, retains input after uncertainty and retries only the identical request ID 194ms
+     ✓ retains a completion note and focuses safe error feedback on a stale submission 158ms
+     × announces completed historical replay separately and refreshes server state 136ms
+     ✓ shows readable privacy and explicit no-retry guidance without raw HTML 174ms
+   ✓ M24-50/53: authority, participation and cancellation (12)
+     ✓ owner=creator submitter cannot self-review and sees unverified closure 182ms
+     ✓ accepted independent reviewer can explicitly review without manager powers 45ms
+     ✓ stale reviewer consent never offers independent review 66ms
+     ✓ self-offer sends no arbitrary account selector or authority 74ms
+     ✓ manager confirms only a listed offer and assignment requires a subsequent proposal 193ms
+     ✓ reviewer replacement requires reason and fresh consent 156ms
+     ✓ reviewer nominee explicitly accepts, and withdrawal requires a reason 108ms
+     ✓ reopening requires fresh acceptance rather than reusing old participant acceptance 110ms
+     ✓ archived parent permits resolution but no edits or reassignment 97ms
+     ✓ deletion freeze disables mutations and preserves history 113ms
+     ✓ renders structured ordinary cancellation distinctly 68ms
+     ✓ renders structured unverified-closure cancellation distinctly 48ms
+   ✓ M24-40: stale responses never reach another view (4)
+     ✓ discards delayed evidence after selected commitment changes 196ms
+     ✓ discards delayed details after the selected decision changes 54ms
+     ✓ discards mutation results after closing the view without refreshing the next view 81ms
+     ✓ discards evidence after manual revision refresh invalidates the child 72ms
+   ✓ M24-30/31/43: observed progress and my work (5)
+     ✓ labels progress as observed, splits cancellation counts and explains drift/index lag 43ms
+     ✓ shows loading then empty own assignments and preserves empty continuation pages 7ms
+     ✓ shows permission denial and offers an explicit my-work reload 9ms
+     ✓ never fetches another my-work page without explicit user action 10ms
+     ✓ shows provider failure as unverified availability without Jira details 47ms
+   ✓ M24-37/53: exact portability disclosure appears at creation, history and existing export action 37ms
+   ✓ M24-32: 2026-11-15/assigned uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-16/open uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-17/submitted uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-15/fulfilled uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-15/cancelled uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: overdue changes at UTC midnight without creating a new lifecycle state 0ms
+   ✓ M24-36/43: typed resolver envelopes and privacy (10)
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects protected fields on unavailable evidence 0ms
+     ✓ rejects forged role fields before invoke 0ms
+     ✓ preserves the exact typed existing get/list/participation request boundaries 0ms
+   ✓ M24-41: Escape closes details and restores focus to the invoking commitment button 40ms
+   ✓ M24-39/50: accept sends the approved narrow payload with current versions 46ms
+   ✓ M24-39/50: decline sends the approved narrow payload with current versions 57ms
+   ✓ M24-39/50: submit sends the approved narrow payload with current versions 54ms
+   ✓ M24-39/50: cancel sends the approved narrow payload with current versions 43ms
+   ✓ M24-39/50: reopen sends the approved narrow payload with current versions 39ms
+   ✓ M24-39/50: accept-completion sends the approved narrow payload with current versions 47ms
+   ✓ M24-39/50: reject-completion sends the approved narrow payload with current versions 37ms
+   ✓ M24-49/50: withdraw participation requires an explicit command and exact consent versions 91ms
+   ✓ M24-49/50: revoke participation requires an explicit command and exact consent versions 48ms
+   ✓ M24-49/50: confirm participation requires an explicit command and exact consent versions 39ms
+   ✓ M24-49/50: accept-review participation requires an explicit command and exact consent versions 33ms
+   ✓ M24-40: reviewer selection invalidates a pending evidence request immediately 40ms
+   ✓ M24-40/43: invalidating pending evidence keeps explicit refresh usable 39ms
+   ✓ M24-39: editing scope sends only changed allowlisted fields and explicit evidence removal 47ms
+   ✓ M24-50: reassignment proposes a confirmed account with fresh consent versions 49ms
+   ✓ M24-39/41: known validation rejection retains editable input for an explicit corrected submission 21ms
+   ✓ M24-43: identity failure leaves authored reads available and mutation controls unavailable 11ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ✓ src/App.test.tsx (67 tests) 6196ms
+   ✓ Decision register (56)
+     ✓ renders an accessible loading state while the register is requested 349ms
+     ✓ moves focus into creation and link forms 478ms
+     ✓ uses server-derived capabilities to keep a non-owner detail view read-only 497ms
+     ✓ records and cancels a deletion request without implying immediate erasure 573ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/commitments/Commitments.test.tsx > M24-39/41: mutation, errors and focus > announces completed historical replay separately and refreshes server state
+AssertionError: expected 1 to be greater than 1
+ ❯ src/commitments/Commitments.test.tsx:180:83
+    178|       'Historical replay — already completed; refreshing current serve…
+    179|     );
+    180|     expect(mock.mock.calls.filter(([n]) => n === 'getDecisionCommitmen…
+       |                                                                                   ^
+    181|       1,
+    182|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 202 passed (203)
+   Start at  14:00:07
+   Duration  7.75s (tests 50%, environment 40%, setup 5%, import 3%, transform 2%)
+
+Environment  jsdom was created 18 times · 16.93s total, 40% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B/frontend-final-candidate-results.json

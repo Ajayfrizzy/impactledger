@@ -1,0 +1,80 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ multiple workspaces enroll exact authoritative member with private marker and unchanged public child version (10.63025ms)
+✔ ordinary lifecycle writers preserve marker and condition its absence/presence against enrollment races (4.546875ms)
+✔ edge requires explicit manager approvals and full graph rejects direct/indirect cycles (9.758125ms)
+✔ four verified prerequisites enforce ordinary independent dependent fulfillment and later health (27.026292ms)
+✔ blocked or cancelled prerequisite cannot pass independent fulfillment (12.848667ms)
+✔ concurrent enrollment into conflicting workspaces claims one actual key (1.809792ms)
+✔ stale approvals and foreign workspace nodes cannot activate (4.94425ms)
+✔ workspace cycle and capacity validation is full bounded direct graph (0.828292ms)
+✔ all dependency resolver methods default deny before storage callbacks (0.231708ms)
+Maximum dependency-aware fulfillment {"items":20,"bytes":17435}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum four-prerequisite fulfillment measures20 distinct SDK operations with actual independent proofs (27.473375ms)
+✔ cross-installation lookup is denied and independently managed endpoints must both approve (6.740292ms)
+✔ concurrent opposite activations cannot create a cycle (7.08525ms)
+✔ authorized removal is explicit and retains prior approvals and rationale (7.41675ms)
+✔ prerequisite reopen and concurrent edge removal cannot bypass dependent fulfillment (25.540042ms)
+✔ enrollment and non-enrolled fulfillment race on private marker despite unchanged public version (3.09875ms)
+✔ enrollment loses to concurrent ordinary mutation and leaves no public false membership (1.386583ms)
+✔ owned interrupted membership and ambiguous final acknowledgement recover exactly;foreign claims survive (3.614958ms)
+✔ M3.4 exact application preserves enrollment marker and keeps it out of receipts (10.264583ms)
+✔ case historical closure remains immutable while reopened prerequisite requires reassessment (13.825417ms)
+✔ 64-edge maximum is usable;65edges or a seventh parent are rejected before writes (0.906667ms)
+✔ three linked children with four shared prerequisites stop safely when case closure exceeds25items (54.987083ms)
+✔ enrollment and explicit authored observation expose exact SDK ledgers without provider calls (1.561417ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.245125

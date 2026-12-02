@@ -1,0 +1,16 @@
+
+> impactledger-forge-app@1.1.21 lint
+> eslint scripts src tests
+
+
+/Users/oluwaseun/Desktop/impactledger/src/admission/judging-scope.mjs
+  3:29  error  'committedValue' is defined but never used  no-unused-vars
+
+/Users/oluwaseun/Desktop/impactledger/src/monitoring/continuation.mjs
+  11:3  error  'fail' is defined but never used  no-unused-vars
+
+/Users/oluwaseun/Desktop/impactledger/tests/judging-admission.test.mjs
+  111:69  error  'setTimeout' is not defined  no-undef
+
+✖ 3 problems (3 errors, 0 warnings)
+

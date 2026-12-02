@@ -1,0 +1,10 @@
+{
+  "command": [
+    "forge",
+    "lint",
+    "--verbose"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 1,
+  "durationSeconds": 13.205
+}

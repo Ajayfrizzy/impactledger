@@ -1,0 +1,149 @@
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3627 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 243905 operations 4
+change record bytes 60968
+actual SDK wire bytes 93554 operations 4
+actual SDK wire bytes 213905 operations 4
+change record bytes 30968
+actual SDK wire bytes 63554 operations 4
+actual SDK wire bytes 203905 operations 4
+change record bytes 20968
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3496 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3496 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3505 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3505 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3493 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 245011 operations 5
+max supersession comparison envelope bytes 120894
+max supersession record bytes 121377
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 245011 operations 5
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3517 operations 4
+actual SDK wire bytes 3517 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3508 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3596 operations 4
+✔ baseline and compact revision commit atomically and compare exact audit values (10.797166ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (8.023792ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (1.090958ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (0.944208ms)
+✔ lost acknowledgement recovers committed evidence without another success (0.535792ms)
+✔ future evidence read remains default denied before dependencies (0.114667ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (13.243291ms)
+✔ concurrent same-version requests commit exactly one complete aggregate (0.714833ms)
+✔ deletion freeze racing final revision prevents all four final writes (0.500166ms)
+✔ unavailable historical interval is explicitly observational (0.386125ms)
+✔ local history adapter isolates installations with identical public decision IDs (1.377791ms)
+✔ M3 receipt marker prevents missing evidence replay; historical legacy receipt remains compatible (0.381ms)
+✔ E1/E2: audit duplicate cursor pages deduplicate sort and terminate without looping (8.456334ms)
+✔ E1/E2: active duplicate cursor pages deduplicate sort and terminate without looping (0.816667ms)
+✔ E1/E2: removed duplicate cursor pages deduplicate sort and terminate without looping (0.910708ms)
+✔ E1/E2: empty progressing pages retain later records and alternating cursors cannot loop (0.698041ms)
+✔ E3: audit null missing and non-array values never return a partial document (0.919792ms)
+✔ E3: active null missing and non-array values never return a partial document (0.577583ms)
+✔ E3: removed null missing and non-array values never return a partial document (0.888708ms)
+✔ E4: audit partial final page is retained at the exact page bound (0.945958ms)
+✔ E4: active partial final page is retained at the exact page bound (0.736625ms)
+✔ E4: removed partial final page is retained at the exact page bound (1.035834ms)
+✔ E5/E6: denied and provider-failed Jira exports omit link and audit provenance without writes or retries (1.98ms)
+✔ E7/E8: final decision drift is truthful while disappearance and authority loss return no document (0.486833ms)
+✔ E8/E10: initial denial stops before audit link and Jira reads; original creator retains authority (0.445833ms)
+✔ E11: audit storage rejection returns one safe internal result and no document (0.230333ms)
+✔ E11: active storage rejection returns one safe internal result and no document (0.145833ms)
+✔ E11: removed storage rejection returns one safe internal result and no document (0.170292ms)
+✔ E11: final storage rejection returns one safe internal result and no document (0.178667ms)
+✔ E12: repeated exports recheck current Jira permissions without receipts reservations or audit writes (0.377041ms)
+✔ E4/E9: maximum export measures 13 storage reads 60 Jira checks and three concurrent requests (5.97275ms)
+✔ E9: multibyte payload truncation is deterministic and an irreducible document fails safely (10.18575ms)
+✔ E9: full resolver envelope fits 512 KiB even at the exact document boundary (1.635167ms)
+✔ E8/E10: genuine local installation isolation denies export before collection reads (1.574917ms)
+✔ E6/E12: gated Jira permission loss during hydration omits that link and its audit provenance (0.336917ms)
+✔ E9: oversized hydrated links are removed deterministically when no audit records remain (1.045084ms)
+▶ decision data export service (local simulation)
+  ✔ exports an owner-authorized decision without internal mutation data (9.023208ms)
+  ✔ rejects non-owners, forged identity fields, and cross-installation access (0.576667ms)
+  ✔ rejects a non-owner before Jira hydration or any persistent export side effect (0.789292ms)
+  ✔ allows export while deletion review is pending without claiming erasure (0.653416ms)
+  ✔ reads audit histories across pages and reports bounded truncation honestly (2.282958ms)
+  ✔ reports concurrent decision changes and non-progressing cursors as partial (0.473ms)
+  ✔ bounds the serialized payload and reports records removed by that bound (4.832417ms)
+  ✔ suppresses hidden Jira references, link IDs, audit provenance, and internal secrets (0.421708ms)
+  ✔ emits identical export records, counts, and warnings for Jira 403 and 404 (0.522708ms)
+  ✔ filters mixed active and removed links with user-scoped Jira authorization (0.909625ms)
+  ✔ reflects permission changes and provider failures on every export request (0.49975ms)
+  ✔ is read-only and safely repeatable for the same bounded view (0.296875ms)
+✔ decision data export service (local simulation) (21.990167ms)
+▶ Forge decision repository (simulated SDK)
+  ✔ reserves a create key and commits decision, audit, and receipt transactionally (2.520417ms)
+  ✔ stores schema-declared values while reconstructing domain ids from entity keys (0.523792ms)
+  ✔ allows only one concurrent first-create transaction to win (0.558709ms)
+  ✔ keeps a reservation resumable when the transaction fails (0.794709ms)
+  ✔ rejects reuse of a historical request ID with different content (0.281208ms)
+  ✔ enforces optimistic concurrency and retains an older mutation result (1.051458ms)
+  ✔ applies indexed and residual filters to simulated query results (5.612542ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (1.032917ms)
+  ✔ atomically commits a reserved work link, audit event, and durable receipt (0.418959ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.266541ms)
+  ✔ fails a work-link update atomically when the parent freezes before commit (0.230875ms)
+  ✔ allows only one concurrent transaction for the same reserved work link (0.252417ms)
+  ✔ leaves a failed link transaction resumable without a partial audit (0.242208ms)
+  ✔ allows a logically equivalent request to recover an abandoned link reservation (0.262084ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.211458ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.135583ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.179834ms)
+  ✔ filters and paginates work links through the compound index (0.129417ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.079959ms)
+✔ Forge decision repository (simulated SDK) (15.568125ms)
+ℹ tests 67
+ℹ suites 2
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.68025

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--input-type=module",
+    "-e",
+    "import {validate} from \"@forge/manifest\";import {readFile}from \"node:fs/promises\";const result=await validate(false,await readFile(\"manifest.yml\",\"utf8\"));console.log(JSON.stringify(result,null,2));if(result.success===false)process.exitCode=1;"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 1,
+  "durationSeconds": 0.987
+}

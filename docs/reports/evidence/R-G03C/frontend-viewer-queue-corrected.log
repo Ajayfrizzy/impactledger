@@ -1,0 +1,1392 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ❯ src/App.test.tsx (67 tests | 5 failed) 7871ms
+   ❯ Decision register (56)
+     × does not let an older detail response replace the latest selection 1051ms
+     × F5: late resolve detail completion cannot replace the selected decision 1035ms
+     × F5: late reject detail completion cannot replace the selected decision 1032ms
+   × R-G02C2 capability removal suppresses an outstanding valid follow-through export 1187ms
+   ❯ R-G04A actual App viewer transition security (10)
+     × pending account observation gates valid old list results and clears the actual App 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > Decision register > does not let an older detail response replace the latest selection
+TestingLibraryElementError: Unable to find role="heading" and name "Newer"
+
+Ignored nodes: comments, script, style
+[36m<aside[39m
+  [33maria-label[39m=[32m"Decision details"[39m
+  [33mclass[39m=[32m"detail-column"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"state-panel"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"spinner"[39m
+    [36m/>[39m
+    [0mLoading decision…[0m
+  [36m</div>[39m
+[36m</aside>[39m
+
+Ignored nodes: comments, script, style
+[36m<aside[39m
+  [33maria-label[39m=[32m"Decision details"[39m
+  [33mclass[39m=[32m"detail-column"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"state-panel"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"spinner"[39m
+    [36m/>[39m
+    [0mLoading decision…[0m
+  [36m</div>[39m
+[36m</aside>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:298:34
+    296|     fireEvent.click(detailButtons[1]);
+    297|     const details = screen.getByLabelText('Decision details');
+    298|     expect(await within(details).findByRole('heading', { name: second.…
+       |                                  ^
+    299|     resolveFirst?.(success(detail));
+    300|     await waitFor(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/App.test.tsx > Decision register > F5: late resolve detail completion cannot replace the selected decision
+ FAIL  src/App.test.tsx > Decision register > F5: late reject detail completion cannot replace the selected decision
+TestingLibraryElementError: Unable to find role="heading" and name "Current selection"
+
+Ignored nodes: comments, script, style
+[36m<aside[39m
+  [33maria-label[39m=[32m"Decision details"[39m
+  [33mclass[39m=[32m"detail-column"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"state-panel"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"spinner"[39m
+    [36m/>[39m
+    [0mLoading decision…[0m
+  [36m</div>[39m
+[36m</aside>[39m
+
+Ignored nodes: comments, script, style
+[36m<aside[39m
+  [33maria-label[39m=[32m"Decision details"[39m
+  [33mclass[39m=[32m"detail-column"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"state-panel"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"spinner"[39m
+    [36m/>[39m
+    [0mLoading decision…[0m
+  [36m</div>[39m
+[36m</aside>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:1718:27
+    1716|       fireEvent.click(buttons[1]);
+    1717|       const panel = screen.getByLabelText('Decision details');
+    1718|       await within(panel).findByRole('heading', { name: second.title }…
+       |                           ^
+    1719|       await act(async () => {
+    1720|         if (outcome === 'resolve') old.resolve(success(detail));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/App.test.tsx > R-G02C2 capability removal suppresses an outstanding valid follow-through export
+TestingLibraryElementError: Unable to find role="heading" and name "Audit history"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [36m>[39m
+                    [0mCapture accountable decisions, their rationale, and lifecycle in one auditable register.[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"button button--primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mCreate decision[0m
+                [36m</button>[39m
+              [36m</header>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mhidden[39m=[32m""[39m
+            [36m>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"consequence-overview-heading"[39m
+                [33mclass[39m=[32m"consequence-overview"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"section-heading"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"eyebrow"[39m
+                    [36m>[39m
+                      [0mOrganizational command center[0m
+                    [36m</p>[39m
+                    [36m<h2[39m
+                      [33mid[39m=[32m"consequence-overview-heading"[39m
+                    [36m>[39m
+                      [0mOverview[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"#my-work-heading"[39m
+                  [36m>[39m
+                    [0mMy responsibility and review queues[0m
+                  [36m</a>[39m
+                [36m</div>[39m
+                [36m<p>[39m
+                  [0mCounts describe this observed page only. Empty results do not prove there is no outstanding work. Historical verified outcomes and present health are separate.[0m
+                [36m</p>[39m
+                [36m<label>[39m
+                  [0mOverview panel[0m
+                  [36m<select>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"decision-review"[39m
+                    [36m>[39m
+                      [0mDecisions requiring impact review[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"awaiting-response"[39m
+                    [36m>[39m
+                      [0mAwaiting affected-party responses[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"challenges"[39m
+                    [36m>[39m
+                      [0mChallenges and declines[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"negotiations"[39m
+                    [36m>[39m
+                      [0mOutstanding negotiations[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"dependency-risk"[39m
+                    [36m>[39m
+                      [0mDirect blockers and upstream risks[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"overdue"[39m
+                    [36m>[39m
+                      [0mOverdue commitments[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"historical"[39m
+                    [36m>[39m
+                      [0mHistorically verified resolutions[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"reassessment"[39m
+                    [36m>[39m
+                      [0mResolutions requiring reassessment[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<form[39m
+                  [33maria-label[39m=[32m"Overview filters"[39m
+                  [33mclass[39m=[32m"consequence-filters"[39m
+                [36m>[39m
+                  [36m<label>[39m
+                    [0mProject key[0m
+                    [36m<input[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m/>[39m
+                  [36m</label>[39m
+                  [36m<label>[39m
+                    [0mSource state[0m
+                    [36m<select>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m>[39m
+                        [0mAny observed state[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0mdraft[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0mproposed[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0mapproved[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0msuperseded[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0marchived[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</label>[39m
+                  [36m<label>[39m
+                    [36m<input[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                    [0m [0m
+                    [0mOwned by me[0m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mtype[39m=[32m"submit"[39m
+                  [36m>[39m
+                    [0mApply overview filters[0m
+                  [36m</button>[39m
+                [36m</form>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"consequence-results"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mLoad selected overview panel[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</section>[39m
+            [36m</div>[39m
+            [36m<div />[39m
+            [36m<div[39m
+              [33mhidden[39m=[32m""[39m
+            [36m>[39m
+              [36m<section[39m
+                [33mclass[39m=[32m"panel"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33mid[39m=[32m"my-work-heading"[39m
+                [36m>[39m
+                  [0mMy work[0m
+                [36m</h2>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mView my assignments[0m
+                [36m</button>[39m
+              [36m</section>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"workspace"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Decision register results"[39m
+                [33mclass[39m=[32m"register-column"[39m
+                [33mrole[39m=[32m"region"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+              [36m>[39m
+                [36m<form[39m
+                  [33maria-label[39m=[32m"Decision filters"[39m
+                  [33mclass[39m=[32m"filters"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"field field--compact"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mfor[39m=[32m"status-filter"[39m
+                    [36m>[39m
+                      [0mStatus[0m
+                    [36m</label>[39m
+                    [36m<select[39m
+                      [33mid[39m=[32m"status-filter"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m>[39m
+                        [0mAll statuses[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"draft"[39m
+                      [36m>[39m
+                        [0mDraft[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"proposed"[39m
+                      [36m>[39m
+                        [0mProposed[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"approved"[39m
+                      [36m>[39m
+                        [0mApproved[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"superseded"[39m
+                      [36m>[39m
+                        [0mSuperseded[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"archived"[39m
+                      [36m>[39m
+                        [0mArchived[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"field field--compact"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mfor[39m=[32m"project-filter"[39m
+                    [36m>[39m
+                      [0mProject key[0m
+                    [36m</label>[39m
+                    [36m<input[39m
+                      [33mid[39m=[32m"project-filter"[39m
+                      [33mplaceholder[39m=[32m"All projects"[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"checkbox"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                    [0mOwned by me[0m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"button button--secondary"[39m
+                    [33mtype[39m=[32m"submit"[39m
+                  [36m>[39m
+                    [0mApply filters[0m
+                  [36m</button>[39m
+                [36m</form>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"decision-list"[39m
+                [36m>[39m
+                  [36m<article[39m
+                    [33mclass[39m=[32m"decision-card"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"decision-card__heading"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"lozenge lozenge--draft"[39m
+                      [36m>[39m
+                        [0mDraft[0m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"project-key"[39m
+                      [36m>[39m
+                        [0mIMP[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                    [36m<h3>[39m
+                      [0mAdopt a decision register[0m
+                    [36m</h3>[39m
+                    [36m<p>[39m
+                      [0mCreate one durable place for architectural decisions.[0m
+                    [36m</p>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"decision-card__footer"[39m
+                    [36m>[39m
+                      [36m<span>[39m
+                        [0mUpdated [0m
+                        [0mOct 28, 2026, 1:00 PM[0m
+                      [36m</span>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"button button--link"[39m
+                        [33mdisabled[39m=[32m""[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mView details[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</article>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<aside[39m
+                [33maria-label[39m=[32m"Decision details"[39m
+                [33mclass[39m=[32m"detail-column"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"state-panel"[39m
+                  [33mrole[39m=[32m"status"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"spinner"[39m
+                  [36m/>[39m
+                  [0mLoading decision…[0m
+                [36m</div>[39m
+              [36m</aside>[39m
+            [36m</section>[39m
+          [36m</main>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [36m>[39m
+                    [0mCapture accountable decisions, their rationale, and lifecycle in one auditable register.[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"button button--primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mCreate decision[0m
+                [36m</button>[39m
+              [36m</header>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mhidden[39m=[32m""[39m
+            [36m>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"consequence-overview-heading"[39m
+                [33mclass[39m=[32m"consequence-overview"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"section-heading"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"eyebrow"[39m
+                    [36m>[39m
+                      [0mOrganizational command center[0m
+                    [36m</p>[39m
+                    [36m<h2[39m
+                      [33mid[39m=[32m"consequence-overview-heading"[39m
+                    [36m>[39m
+                      [0mOverview[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"#my-work-heading"[39m
+                  [36m>[39m
+                    [0mMy responsibility and review queues[0m
+                  [36m</a>[39m
+                [36m</div>[39m
+                [36m<p>[39m
+                  [0mCounts describe this observed page only. Empty results do not prove there is no outstanding work. Historical verified outcomes and present health are separate.[0m
+                [36m</p>[39m
+                [36m<label>[39m
+                  [0mOverview panel[0m
+                  [36m<select>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"decision-review"[39m
+                    [36m>[39m
+                      [0mDecisions requiring impact review[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"awaiting-response"[39m
+                    [36m>[39m
+                      [0mAwaiting affected-party responses[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"challenges"[39m
+                    [36m>[39m
+                      [0mChallenges and declines[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"negotiations"[39m
+                    [36m>[39m
+                      [0mOutstanding negotiations[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"dependency-risk"[39m
+                    [36m>[39m
+                      [0mDirect blockers and upstream risks[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"overdue"[39m
+                    [36m>[39m
+                      [0mOverdue commitments[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"historical"[39m
+                    [36m>[39m
+                      [0mHistorically verified resolutions[0m
+                    [36m</option>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m"reassessment"[39m
+                    [36m>[39m
+                      [0mResolutions requiring reassessment[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<form[39m
+                  [33maria-label[39m=[32m"Overview filters"[39m
+                  [33mclass[39m=[32m"consequence-filters"[39m
+                [36m>[39m
+                  [36m<label>[39m
+                    [0mProject key[0m
+                    [36m<input[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m/>[39m
+                  [36m</label>[39m
+                  [36m<label>[39m
+                    [0mSource state[0m
+                    [36m<select>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m>[39m
+                        [0mAny observed state[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0mdraft[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0mproposed[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0mapproved[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0msuperseded[0m
+                      [36m</option>[39m
+                      [36m<option>[39m
+                        [0marchived[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</label>[39m
+                  [36m<label>[39m
+                    [36m<input[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                    [0m [0m
+                    [0mOwned by me[0m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mtype[39m=[32m"submit"[39m
+                  [36m>[39m
+                    [0mApply overview filters[0m
+                  [36m</button>[39m
+                [36m</form>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"consequence-results"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mLoad selected overview panel[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</section>[39m
+            [36m</div>[39m
+            [36m<div />[39m
+            [36m<div[39m
+              [33mhidden[39m=[32m""[39m
+            [36m>[39m
+              [36m<section[39m
+                [33mclass[39m=[32m"panel"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33mid[39m=[32m"my-work-heading"[39m
+                [36m>[39m
+                  [0mMy work[0m
+                [36m</h2>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mView my assignments[0m
+                [36m</button>[39m
+              [36m</section>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"workspace"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Decision register results"[39m
+                [33mclass[39m=[32m"register-column"[39m
+                [33mrole[39m=[32m"region"[39m
+                [33mtabindex[39m=[32m"-1"[39m
+              [36m>[39m
+                [36m<form[39m
+                  [33maria-label[39m=[32m"Decision filters"[39m
+                  [33mclass[39m=[32m"filters"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"field field--compact"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mfor[39m=[32m"status-filter"[39m
+                    [36m>[39m
+                      [0mStatus[0m
+                    [36m</label>[39m
+                    [36m<select[39m
+                      [33mid[39m=[32m"status-filter"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m>[39m
+                        [0mAll statuses[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"draft"[39m
+                      [36m>[39m
+                        [0mDraft[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"proposed"[39m
+                      [36m>[39m
+                        [0mProposed[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"approved"[39m
+                      [36m>[39m
+                        [0mApproved[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"superseded"[39m
+                      [36m>[39m
+                        [0mSuperseded[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"archived"[39m
+                      [36m>[39m
+                        [0mArchived[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"field field--compact"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mfor[39m=[32m"project-filter"[39m
+                    [36m>[39m
+                      [0mProject key[0m
+                    [36m</label>[39m
+                    [36m<input[39m
+                      [33mid[39m=[32m"project-filter"[39m
+                      [33mplaceholder[39m=[32m"All projects"[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"checkbox"[39m
+                  [36m>[39m
+                    [36m<input[39m
+                      [33mtype[39m=[32m"checkbox"[39m
+                    [36m/>[39m
+                    [0mOwned by me[0m
+                  [36m</label>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"button button--secondary"[39m
+                    [33mtype[39m=[32m"submit"[39m
+                  [36m>[39m
+                    [0mApply filters[0m
+                  [36m</button>[39m
+                [36m</form>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"decision-list"[39m
+                [36m>[39m
+                  [36m<article[39m
+                    [33mclass[39m=[32m"decision-card"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"decision-card__heading"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"lozenge lozenge--draft"[39m
+                      [36m>[39m
+                        [0mDraft[0m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"project-key"[39m
+                      [36m>[39m
+                        [0mIMP[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                    [36m<h3>[39m
+                      [0mAdopt a decision register[0m
+                    [36m</h3>[39m
+                    [36m<p>[39m
+                      [0mCreate one durable place for architectural decisions.[0m
+                    [36m</p>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"decision-card__footer"[39m
+                    [36m>[39m
+                      [36m<span>[39m
+                        [0mUpdated [0m
+                        [0mOct 28, 2026, 1:00 PM[0m
+                      [36m</span>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"button button--link"[39m
+                        [33mdisabled[39m=[32m""[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mView details[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</article>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<aside[39m
+                [33maria-label[39m=[32m"Decision details"[39m
+                [33mclass[39m=[32m"detail-column"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"state-panel"[39m
+                  [33mrole[39m=[32m"status"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"spinner"[39m
+                  [36m/>[39m
+                  [0mLoading decision…[0m
+                [36m</div>[39m
+              [36m</aside>[39m
+            [36m</section>[39m
+          [36m</main>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:1820:16
+    1818|   );
+    1819|   fireEvent.click(screen.getByRole('button', { name: 'View details' })…
+    1820|   await screen.findByRole('heading', { name: 'Audit history' });
+       |                ^
+    1821|   fireEvent.click(
+    1822|     within(screen.getByRole('navigation', { name: 'Primary navigation'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/App.test.tsx > R-G04A actual App viewer transition security > pending account observation gates valid old list results and clears the actual App
+TestingLibraryElementError: Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mrole[39m=[32m"status"[39m
+[36m>[39m
+  [0mChecking current viewer context…[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mrole[39m=[32m"status"[39m
+[36m>[39m
+  [0mChecking current viewer context…[0m
+[36m</p>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p[39m
+      [33mrole[39m=[32m"status"[39m
+    [36m>[39m
+      [0mChecking current viewer context…[0m
+    [36m</p>[39m
+    [36m<div[39m
+      [33mhidden[39m=[32m""[39m
+      [33minert[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:1873:21
+    1871|       vi.mocked(view.getContext).mockReturnValue(host.promise);
+    1872|       fireEvent(window, new Event('focus'));
+    1873|       expect(screen.getByRole('status')).toHaveTextContent('Checking c…
+       |                     ^
+    1874|       expect(screen.queryByRole('button', { name: 'Create decision' })…
+    1875|       await act(async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+      Tests  5 failed | 217 passed (222)
+   Start at  20:54:57
+   Duration  9.09s (tests 51%, environment 39%, setup 5%, import 3%, transform 2%)
+
+Environment  jsdom was created 21 times · 12.19s total, 39% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

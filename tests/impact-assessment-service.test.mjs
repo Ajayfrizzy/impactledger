@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -25,7 +26,7 @@ function data(result) {
 }
 
 async function assessmentFixture() {
-  const harness = createLocalDemoHarness();
+  const harness = createLocalDemoHarness({ admission: localAdmission() });
   const decision = data(
     await harness.invoke('createDecision', {
       title: 'Standardize incident communications',
@@ -54,6 +55,7 @@ async function assessmentFixture() {
 describe('Cross-team impact assessment (simulated Forge and fictional Jira data)', () => {
   test('reports complete processing without claiming global Jira coverage', async () => {
     const service = createImpactAssessmentService({
+      admission: localAdmission(),
       repository: {
         async getDecision() {
           return {
@@ -202,6 +204,7 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
     const results = [];
     for (const status of [403, 404]) {
       const service = createImpactAssessmentService({
+        admission: localAdmission(),
         repository: {
           async getDecision() {
             return {
@@ -295,6 +298,7 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
         { ok: false, status },
       ];
       const service = createImpactAssessmentService({
+        admission: localAdmission(),
         repository: {
           async getDecision() {
             return {
@@ -381,6 +385,7 @@ describe('Cross-team impact assessment (simulated Forge and fictional Jira data)
       }),
     );
     const service = createImpactAssessmentService({
+      admission: localAdmission(),
       repository: {
         async getDecision() {
           return {

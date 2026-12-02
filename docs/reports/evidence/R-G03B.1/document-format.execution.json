@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/oluwaseun/Desktop/impactledger/node_modules/.bin/prettier",
+    "--ignore-path",
+    "/dev/null",
+    "--write",
+    "docs/releases/R-G03B.1-consolidation-and-release-plan.md",
+    "docs/releases/R-G03B.1-hosted-verification-client-and-fixture-plan.md",
+    "docs/security/R-G03B.1-dependency-and-security-disposition.md",
+    "docs/architecture/R-G03B.1-admission-resource-contract-amendment.md",
+    "docs/architecture/R-G03B.1-judge-facing-release-authorization-proposal.md",
+    "docs/reports/R-G03B.1-admission-coverage-matrix.md",
+    "docs/reports/R-G03B.1-focused-correction-report.md",
+    "docs/reports/R-G03B.1-corrected-resource-ledger.md",
+    "docs/releases/R-G03-hosted-cutover-and-verification-runbook.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.37
+}

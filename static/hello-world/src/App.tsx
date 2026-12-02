@@ -1,9 +1,24 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { HOSTED_VERIFICATION_CLIENT_MODE } from './verification/config';
+import { VerificationClient } from './verification/VerificationClient';
+import { ViewerBoundary } from './shell/ViewerBoundary';
+import { ProductShell, Feature, type Screen } from './shell/ProductShell';
+import { ConsequenceExport } from './data-export/ConsequenceExport';
+import { Overview } from './consequences/Overview';
+import { ConsequenceTimeline } from './consequences/Timeline';
+import type { Target } from './consequences/api';
+import { Monitoring } from './monitoring/Monitoring';
+import { DependencyWorkspaces } from './dependencies/DependencyWorkspaces';
+import { ResolutionCases } from './cases/ResolutionCases';
+import type { ResolutionCandidate } from './impact-assessment/map-contract';
+import { Changes } from './decisions/Changes';
+import { FollowThroughExport } from './data-export/FollowThroughExport';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 
 import { decisionApi, DecisionApiError } from './decisions/api';
 import type { Decision, DecisionDetail, DecisionFilters, DecisionStatus } from './decisions/types';
 import { DecisionExport } from './data-export/DecisionExport';
 import { ImpactAssessmentPanel } from './impact-assessment/ImpactAssessmentPanel';
+import { Commitments, MyCommitments } from './commitments/Commitments';
 import { WorkLinks } from './work-links/WorkLinks';
 
 const EMPTY_FILTERS: DecisionFilters = { status: '', projectKey: '', ownedByMe: false };
@@ -187,7 +202,7 @@ function DecisionList({
 }: {
   loadingId?: string;
   decisions: Decision[];
-  onSelect: (id: string) => void;
+  onSelect: (id: string, trigger: HTMLButtonElement) => void;
 }) {
   return (
     <div className="decision-list">
@@ -207,7 +222,7 @@ function DecisionList({
               className="button button--link"
               type="button"
               disabled={loadingId === decision.id}
-              onClick={() => onSelect(decision.id)}
+              onClick={(event) => onSelect(decision.id, event.currentTarget)}
             >
               View details
             </button>
@@ -218,7 +233,9 @@ function DecisionList({
   );
 }
 
-export default function App() {
+function AppSession() {
+  const [screen, setScreen] = useState<Screen>('decisions');
+  const [overviewRevision, setOverviewRevision] = useState(0);
   const [filters, setFilters] = useState<DecisionFilters>(EMPTY_FILTERS);
   const [listState, setListState] = useState<ListState>({ state: 'loading' });
   const [detailState, setDetailState] = useState<DetailState>({ state: 'closed' });
@@ -230,10 +247,71 @@ export default function App() {
   const [mutationError, setMutationError] = useState<string>();
   const listRequest = useRef(0);
   const detailRequest = useRef(0);
+  const createButton = useRef<HTMLButtonElement>(null);
+  const createOpener = useRef<HTMLButtonElement | null>(null);
+  const detailOpener = useRef<HTMLButtonElement | null>(null);
+  const register = useRef<HTMLDivElement>(null);
+  const listLoading = useRef<HTMLDivElement>(null);
+  const listError = useRef<HTMLDivElement>(null);
+  const noticeTarget = useRef<HTMLDivElement>(null);
+  const noticeFocusSource = useRef<HTMLElement | null>(null);
+  const listFocus = useRef<{ source: HTMLElement; handoff: HTMLElement | null } | null>(null);
+
+  function startCreate(event: MouseEvent<HTMLButtonElement>) {
+    createOpener.current = event.currentTarget;
+    setShowCreate(true);
+  }
+  function cancelCreate() {
+    setShowCreate(false);
+    (createOpener.current?.isConnected ? createOpener.current : createButton.current)?.focus();
+  }
+
+  // Restore only focus owned by a control that this read removed. Initial reads and a user
+  // moving elsewhere never opt in; a loading handoff can then move to the final result/error.
+  useEffect(() => {
+    const pending = listFocus.current;
+    if (!pending) return;
+    const active = document.activeElement;
+    if (active !== document.body && active !== pending.source && active !== pending.handoff) {
+      listFocus.current = null;
+      return;
+    }
+    if (pending.source.isConnected && !pending.handoff) {
+      if (listState.state !== 'loading') listFocus.current = null;
+      return;
+    }
+    const target =
+      listState.state === 'loading'
+        ? listLoading.current
+        : listState.state === 'error'
+          ? listError.current
+          : register.current;
+    target?.focus();
+    if (listState.state === 'loading') pending.handoff = target;
+    else listFocus.current = null;
+  }, [listState]);
+
+  // A successful save removes its form. Announce its existing status without stealing focus
+  // from a user who left the form while the request was pending. The intent is consumed once.
+  useEffect(() => {
+    const source = noticeFocusSource.current;
+    // Fast fixture/bridge responses can resolve before the previous passive effects run.
+    // Do not consume the intent until the form is actually removed and its status is mounted.
+    if (!source || source.isConnected || !noticeTarget.current) return;
+    noticeFocusSource.current = null;
+    if (document.activeElement === document.body) noticeTarget.current.focus();
+  });
 
   const loadDecisions = useCallback(async (activeFilters: DecisionFilters, cursor?: string) => {
     const request = ++listRequest.current;
-    if (!cursor) setListState({ state: 'loading' });
+    if (!cursor) {
+      const source = document.activeElement;
+      listFocus.current =
+        source instanceof HTMLElement && register.current?.contains(source)
+          ? { source, handoff: null }
+          : null;
+      setListState({ state: 'loading' });
+    }
     try {
       const page = await decisionApi.list(activeFilters, cursor);
       if (request !== listRequest.current) return;
@@ -280,7 +358,22 @@ export default function App() {
     };
   }, []);
 
-  async function openDetail(id: string) {
+  const [requestedCommitment, setRequestedCommitment] = useState<string>();
+  const [requestedConsequence, setRequestedConsequence] = useState<Target>();
+  async function openDetail(id: string, commitmentId?: string, target?: Target) {
+    setRequestedConsequence(target);
+    if (target)
+      setScreen(
+        target.kind === 'case' || target.kind === 'proposal'
+          ? 'cases'
+          : target.kind === 'workspace'
+            ? 'dependencies'
+            : target.kind === 'commitment'
+              ? 'commitments'
+              : 'decisions',
+      );
+    else if (commitmentId) setScreen('commitments');
+    setRequestedCommitment(commitmentId);
     const request = ++detailRequest.current;
     setDetailState({ state: 'loading', decisionId: id });
     setShowEdit(false);
@@ -296,11 +389,16 @@ export default function App() {
   }
 
   async function createDecision(values: DecisionFormValues) {
+    const focusSource = document.activeElement;
     setPending(true);
     setFieldErrors({});
     setMutationError(undefined);
     try {
       const result = await decisionApi.create({ ...values, clientRequestId: newRequestId() });
+      noticeFocusSource.current =
+        focusSource instanceof HTMLElement && focusSource.closest('.decision-form')
+          ? focusSource
+          : null;
       setShowCreate(false);
       setNotice(result.duplicate ? 'This request was already saved.' : 'Decision created.');
       await loadDecisions(filters);
@@ -314,6 +412,7 @@ export default function App() {
   }
 
   async function updateDecision(values: DecisionFormValues) {
+    const focusSource = document.activeElement;
     if (detailState.state !== 'ready') return;
     setPending(true);
     setFieldErrors({});
@@ -325,6 +424,10 @@ export default function App() {
         patch: values,
         clientRequestId: newRequestId(),
       });
+      noticeFocusSource.current =
+        focusSource instanceof HTMLElement && focusSource.closest('.decision-form')
+          ? focusSource
+          : null;
       setShowEdit(false);
       setNotice(result.duplicate ? 'This update was already saved.' : 'Decision updated.');
       await loadDecisions(filters);
@@ -417,217 +520,281 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">ImpactLedger</p>
-          <h1>Decision register</h1>
-          <p className="summary">
-            Capture accountable decisions, their rationale, and lifecycle in one auditable register.
-          </p>
-        </div>
-        <button
-          className="button button--primary"
-          type="button"
-          onClick={() => {
-            setShowCreate(true);
-            setMutationError(undefined);
-          }}
-        >
-          Create decision
-        </button>
-      </header>
-
-      {notice && (
-        <div className="banner banner--success" role="status">
-          {notice}
-          <button
-            type="button"
-            aria-label="Dismiss notification"
-            onClick={() => setNotice(undefined)}
-          >
-            ×
-          </button>
-        </div>
-      )}
-
-      {showCreate && (
-        <section className="panel" aria-labelledby="create-heading">
-          <div className="section-heading">
+    <ProductShell
+      screen={screen}
+      select={setScreen}
+      selected={detailState.state === 'ready' ? detailState.detail.decision : undefined}
+      decisions={listState.state === 'ready' ? listState.decisions : []}
+      onSelectDecision={(id) => void openDetail(id)}
+    >
+      <main className="app-shell">
+        <Feature screens={['decisions']}>
+          <header className="page-header">
             <div>
-              <p className="eyebrow">New record</p>
-              <h2 id="create-heading">Create a decision</h2>
+              <p className="eyebrow">ImpactLedger</p>
+              <h1>Decision register</h1>
+              <p className="summary">
+                Capture accountable decisions, their rationale, and lifecycle in one auditable
+                register.
+              </p>
             </div>
-          </div>
-          {mutationError && (
-            <div className="banner banner--error" role="alert">
-              {mutationError}
-            </div>
-          )}
-          <DecisionForm
-            submitLabel="Create decision"
-            pending={pending}
-            fieldErrors={fieldErrors}
-            onSubmit={createDecision}
-            onCancel={() => setShowCreate(false)}
-          />
-        </section>
-      )}
-
-      <section className="workspace">
-        <div className="register-column">
-          <form className="filters" onSubmit={applyFilters} aria-label="Decision filters">
-            <div className="field field--compact">
-              <label htmlFor="status-filter">Status</label>
-              <select
-                id="status-filter"
-                value={filters.status}
-                onChange={(event) =>
-                  setFilters({
-                    ...filters,
-                    status: event.target.value as DecisionFilters['status'],
-                  })
-                }
-              >
-                <option value="">All statuses</option>
-                {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="field field--compact">
-              <label htmlFor="project-filter">Project key</label>
-              <input
-                id="project-filter"
-                value={filters.projectKey}
-                placeholder="All projects"
-                onChange={(event) =>
-                  setFilters({ ...filters, projectKey: event.target.value.toUpperCase() })
-                }
-              />
-            </div>
-            <label className="checkbox">
-              <input
-                type="checkbox"
-                checked={filters.ownedByMe}
-                onChange={(event) => setFilters({ ...filters, ownedByMe: event.target.checked })}
-              />
-              Owned by me
-            </label>
             <button
-              className="button button--secondary"
-              type="submit"
-              disabled={listState.state === 'loading'}
+              className="button button--primary"
+              type="button"
+              ref={createButton}
+              onClick={(event) => {
+                startCreate(event);
+                setMutationError(undefined);
+              }}
             >
-              Apply filters
+              Create decision
             </button>
-          </form>
+          </header>
+        </Feature>
+        <Feature screens={['overview']}>
+          <Overview
+            key={overviewRevision}
+            onNavigate={(target) => {
+              if (target.decisionId)
+                void openDetail(
+                  target.decisionId,
+                  target.kind === 'commitment' ? target.id : undefined,
+                  target,
+                );
+            }}
+          />
+        </Feature>
+        {notice && (
+          <div className="banner banner--success" role="status" ref={noticeTarget} tabIndex={-1}>
+            {notice}
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              onClick={(event) => {
+                if (document.activeElement === event.currentTarget) createButton.current?.focus();
+                setNotice(undefined);
+              }}
+            >
+              ×
+            </button>
+          </div>
+        )}
 
-          {listState.state === 'loading' && (
-            <div className="state-panel" role="status">
-              <span className="spinner" />
-              Loading decisions…
-            </div>
+        <Feature screens={['decisions']}>
+          {showCreate && (
+            <section className="panel" aria-labelledby="create-heading">
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow">New record</p>
+                  <h2 id="create-heading">Create a decision</h2>
+                </div>
+              </div>
+              {mutationError && (
+                <div className="banner banner--error" role="alert">
+                  {mutationError}
+                </div>
+              )}
+              <DecisionForm
+                submitLabel="Create decision"
+                pending={pending}
+                fieldErrors={fieldErrors}
+                onSubmit={createDecision}
+                onCancel={cancelCreate}
+              />
+            </section>
           )}
-          {listState.state === 'error' && (
-            <div className="state-panel state-panel--error" role="alert">
-              <h2>
-                {listState.code === 'STORAGE_UNAVAILABLE'
-                  ? 'Decision storage is not enabled'
-                  : 'Decisions are unavailable'}
-              </h2>
-              <p>{listState.message}</p>
+        </Feature>
+        <Feature screens={['work']}>
+          <MyCommitments onOpenSource={(id, child) => void openDetail(id, child)} />
+        </Feature>
+        <section className="workspace">
+          <div
+            hidden={screen !== 'decisions'}
+            className="register-column"
+            ref={register}
+            tabIndex={-1}
+            role="region"
+            aria-label="Decision register results"
+          >
+            <form className="filters" onSubmit={applyFilters} aria-label="Decision filters">
+              <div className="field field--compact">
+                <label htmlFor="status-filter">Status</label>
+                <select
+                  id="status-filter"
+                  value={filters.status}
+                  onChange={(event) =>
+                    setFilters({
+                      ...filters,
+                      status: event.target.value as DecisionFilters['status'],
+                    })
+                  }
+                >
+                  <option value="">All statuses</option>
+                  {Object.entries(STATUS_LABELS).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field field--compact">
+                <label htmlFor="project-filter">Project key</label>
+                <input
+                  id="project-filter"
+                  value={filters.projectKey}
+                  placeholder="All projects"
+                  onChange={(event) =>
+                    setFilters({ ...filters, projectKey: event.target.value.toUpperCase() })
+                  }
+                />
+              </div>
+              <label className="checkbox">
+                <input
+                  type="checkbox"
+                  checked={filters.ownedByMe}
+                  onChange={(event) => setFilters({ ...filters, ownedByMe: event.target.checked })}
+                />
+                Owned by me
+              </label>
               <button
                 className="button button--secondary"
-                type="button"
-                onClick={() => void loadDecisions(filters)}
+                type="submit"
+                disabled={listState.state === 'loading'}
               >
-                Try again
+                Apply filters
               </button>
-            </div>
-          )}
-          {listState.state === 'ready' && listState.decisions.length === 0 && (
-            <div className="state-panel">
-              <h2>No decisions yet</h2>
-              <p>Create the first decision or adjust the active filters.</p>
-              <button
-                className="button button--primary"
-                type="button"
-                onClick={() => setShowCreate(true)}
-              >
-                Create decision
-              </button>
-            </div>
-          )}
-          {listState.state === 'ready' && listState.decisions.length > 0 && (
-            <>
-              <DecisionList
-                decisions={listState.decisions}
-                loadingId={detailState.state === 'loading' ? detailState.decisionId : undefined}
-                onSelect={(id) => void openDetail(id)}
-              />
-              {listState.nextCursor && (
-                <button
-                  className="button button--secondary load-more"
-                  type="button"
-                  onClick={() => void loadDecisions(filters, listState.nextCursor)}
-                >
-                  Load more
-                </button>
-              )}
-            </>
-          )}
-        </div>
+            </form>
 
-        <aside className="detail-column" aria-label="Decision details">
-          {detailState.state === 'closed' && (
-            <div className="detail-placeholder">
-              <h2>Select a decision</h2>
-              <p>Review its rationale, lifecycle, ownership, and audit history.</p>
-            </div>
-          )}
-          {detailState.state === 'loading' && (
-            <div className="state-panel" role="status">
-              <span className="spinner" />
-              Loading decision…
-            </div>
-          )}
-          {detailState.state === 'error' && (
-            <div className="state-panel state-panel--error" role="alert">
-              <h2>Decision unavailable</h2>
-              <p>{detailState.message}</p>
-            </div>
-          )}
-          {detailState.state === 'ready' && (
-            <DecisionDetailPanel
-              key={`${detailState.detail.decision.id}:${detailState.detail.decision.deletionState ?? 'active'}`}
-              detail={detailState.detail}
-              showEdit={showEdit}
-              pending={pending}
-              fieldErrors={fieldErrors}
-              mutationError={mutationError}
-              onClose={() => {
-                detailRequest.current += 1;
-                setDetailState({ state: 'closed' });
-              }}
-              onStartEdit={() => {
-                setShowEdit(true);
-                setFieldErrors({});
-              }}
-              onCancelEdit={() => setShowEdit(false)}
-              onUpdate={updateDecision}
-              onTransition={(status, successorDecisionId) =>
-                void transition(status, successorDecisionId)
-              }
-              onChangeDeletionRequest={(action) => void changeDeletionRequest(action)}
-              onLoadMoreAudit={() => void loadMoreAudit()}
-            />
-          )}
-        </aside>
-      </section>
-    </main>
+            {listState.state === 'loading' && (
+              <div className="state-panel" role="status" ref={listLoading} tabIndex={-1}>
+                <span className="spinner" />
+                Loading decisions…
+              </div>
+            )}
+            {listState.state === 'error' && (
+              <div
+                className="state-panel state-panel--error"
+                role="alert"
+                ref={listError}
+                tabIndex={-1}
+              >
+                <h2>
+                  {listState.code === 'STORAGE_UNAVAILABLE'
+                    ? 'Decision storage is not enabled'
+                    : 'Decisions are unavailable'}
+                </h2>
+                <p>{listState.message}</p>
+                {listState.code === 'INTERNAL_ERROR' && (
+                  <p>
+                    This installation may require activation. Ask the ImpactLedger owner to
+                    recognize this installation and approve access. An installation link alone does
+                    not activate the app.
+                  </p>
+                )}
+                <button
+                  className="button button--secondary"
+                  type="button"
+                  onClick={() => void loadDecisions(filters)}
+                >
+                  Try again
+                </button>
+              </div>
+            )}
+            {listState.state === 'ready' && listState.decisions.length === 0 && (
+              <div className="state-panel">
+                <h2>No decisions yet</h2>
+                <p>Create the first decision or adjust the active filters.</p>
+                <button className="button button--primary" type="button" onClick={startCreate}>
+                  Create decision
+                </button>
+              </div>
+            )}
+            {listState.state === 'ready' && listState.decisions.length > 0 && (
+              <>
+                <DecisionList
+                  decisions={listState.decisions}
+                  loadingId={detailState.state === 'loading' ? detailState.decisionId : undefined}
+                  onSelect={(id, trigger) => {
+                    detailOpener.current = trigger;
+                    void openDetail(id);
+                  }}
+                />
+                {listState.nextCursor && (
+                  <button
+                    className="button button--secondary load-more"
+                    type="button"
+                    onClick={() => void loadDecisions(filters, listState.nextCursor)}
+                  >
+                    Load more
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+
+          <aside
+            hidden={screen === 'overview' || screen === 'work'}
+            className="detail-column"
+            aria-label="Decision details"
+          >
+            {detailState.state === 'closed' && (
+              <div className="detail-placeholder">
+                <h2>Select a decision</h2>
+                <p>Review its rationale, lifecycle, ownership, and audit history.</p>
+              </div>
+            )}
+            {detailState.state === 'loading' && (
+              <div className="state-panel" role="status">
+                <span className="spinner" />
+                Loading decision…
+              </div>
+            )}
+            {detailState.state === 'error' && (
+              <div className="state-panel state-panel--error" role="alert">
+                <h2>Decision unavailable</h2>
+                <p>{detailState.message}</p>
+              </div>
+            )}
+            {detailState.state === 'ready' && (
+              <DecisionDetailPanel
+                onScreen={setScreen}
+                onContextMutation={() => setOverviewRevision((v) => v + 1)}
+                initialCommitment={requestedCommitment}
+                initialConsequence={requestedConsequence}
+                key={`${detailState.detail.decision.id}:${detailState.detail.decision.deletionState ?? 'active'}`}
+                detail={detailState.detail}
+                showEdit={showEdit}
+                pending={pending}
+                fieldErrors={fieldErrors}
+                mutationError={mutationError}
+                onOpenDecision={(id, commitmentId, target) =>
+                  void openDetail(id, commitmentId, target)
+                }
+                onClose={() => {
+                  detailRequest.current += 1;
+                  setDetailState({ state: 'closed' });
+                  (detailOpener.current?.isConnected
+                    ? detailOpener.current
+                    : register.current
+                  )?.focus();
+                }}
+                onStartEdit={() => {
+                  setShowEdit(true);
+                  setFieldErrors({});
+                }}
+                onCancelEdit={() => setShowEdit(false)}
+                onUpdate={updateDecision}
+                onTransition={(status, successorDecisionId) =>
+                  void transition(status, successorDecisionId)
+                }
+                onChangeDeletionRequest={(action) => void changeDeletionRequest(action)}
+                onLoadMoreAudit={() => void loadMoreAudit()}
+              />
+            )}
+          </aside>
+        </section>
+      </main>
+    </ProductShell>
   );
 }
 
@@ -644,7 +811,16 @@ function DecisionDetailPanel({
   onTransition,
   onChangeDeletionRequest,
   onLoadMoreAudit,
+  onOpenDecision,
+  initialCommitment,
+  initialConsequence,
+  onScreen,
+  onContextMutation,
 }: {
+  onScreen: (screen: Screen) => void;
+  onContextMutation: () => void;
+  initialConsequence?: Target;
+  initialCommitment?: string;
   detail: DecisionDetail;
   showEdit: boolean;
   pending: boolean;
@@ -657,12 +833,39 @@ function DecisionDetailPanel({
   onTransition: (status: DecisionStatus, successorDecisionId?: string) => void;
   onChangeDeletionRequest: (action: 'request' | 'cancel') => void;
   onLoadMoreAudit: () => void;
+  onOpenDecision: (id: string, commitmentId?: string, target?: Target) => void;
 }) {
+  const [sourceRevision, setSourceRevision] = useState(0);
+  const [caseCandidate, setCaseCandidate] = useState<{
+    value: ResolutionCandidate;
+    revision: number;
+  }>();
+  const [caseRevision, setCaseRevision] = useState(0);
+  const [mapCase, setMapCase] = useState<string | undefined>(
+    initialConsequence?.kind === 'case' ? initialConsequence.id : initialConsequence?.caseId,
+  );
+  const [requestedProposal, setRequestedProposal] = useState<string | undefined>(
+    initialConsequence?.kind === 'proposal' ? initialConsequence.id : undefined,
+  );
+  const [requestedWorkspace, setRequestedWorkspace] = useState<string | undefined>(
+    initialConsequence?.kind === 'workspace' ? initialConsequence.id : undefined,
+  );
+  const [mapChange, setMapChange] = useState<string>();
+  const [mapCommitment, setMapCommitment] = useState<string | undefined>(initialCommitment);
   const decision = detail.decision;
   const capabilities = detail.capabilities;
   const [successorDecisionId, setSuccessorDecisionId] = useState('');
   const [confirmDeletionRequest, setConfirmDeletionRequest] = useState(false);
   const deletionPending = decision.deletionState === 'requested';
+  const editButton = useRef<HTMLButtonElement>(null);
+  const restoreEditFocus = useRef(false);
+  useEffect(() => {
+    if (!showEdit && restoreEditFocus.current) {
+      restoreEditFocus.current = false;
+      editButton.current?.focus();
+    }
+  }, [showEdit]);
+
   return (
     <section className="detail-panel">
       <div className="detail-heading">
@@ -693,22 +896,29 @@ function DecisionDetailPanel({
           and links remain stored, but mutations are frozen until review or cancellation.
         </div>
       )}
-      {showEdit ? (
-        <DecisionForm
-          initial={{
-            title: decision.title,
-            description: decision.description,
-            rationale: decision.rationale,
-            projectKey: decision.projectKey ?? '',
-          }}
-          submitLabel="Save changes"
-          pending={pending}
-          fieldErrors={fieldErrors}
-          onSubmit={onUpdate}
-          onCancel={onCancelEdit}
-        />
-      ) : (
-        <>
+      {showEdit && (
+        <Feature screens={['decisions']}>
+          <DecisionForm
+            initial={{
+              title: decision.title,
+              description: decision.description,
+              rationale: decision.rationale,
+              projectKey: decision.projectKey ?? '',
+            }}
+            submitLabel="Save changes"
+            pending={pending}
+            fieldErrors={fieldErrors}
+            onSubmit={onUpdate}
+            onCancel={() => {
+              restoreEditFocus.current = true;
+              onCancelEdit();
+            }}
+          />
+        </Feature>
+      )}
+
+      <>
+        <Feature screens={['decisions']}>
           <dl className="metadata">
             <div>
               <dt>Owner</dt>
@@ -742,8 +952,13 @@ function DecisionDetailPanel({
             <p>{decision.rationale}</p>
           </div>
           <div className="button-row">
-            {capabilities.canEditDecision && (
-              <button className="button button--secondary" type="button" onClick={onStartEdit}>
+            {!showEdit && capabilities.canEditDecision && (
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={onStartEdit}
+                ref={editButton}
+              >
                 Edit
               </button>
             )}
@@ -774,6 +989,8 @@ function DecisionDetailPanel({
               </button>
             ))}
           </div>
+        </Feature>
+        <Feature screens={['data']}>
           <section className="prose-section" aria-labelledby="privacy-controls-heading">
             <h3 id="privacy-controls-heading">Data lifecycle</h3>
             {deletionPending ? (
@@ -829,16 +1046,181 @@ function DecisionDetailPanel({
               <p className="inline-state">No data-lifecycle changes are available to you.</p>
             )}
           </section>
+          {capabilities.canExportConsequences && (
+            <ConsequenceExport
+              decisionId={decision.id}
+              version={decision.version}
+              capability={capabilities.canExportConsequences}
+            />
+          )}
+          {capabilities.canExportFollowThrough && <FollowThroughExport decisionId={decision.id} />}
           {capabilities.canExportDecision && (
             <DecisionExport key={decision.id} decisionId={decision.id} />
           )}
+        </Feature>
+        <Feature screens={['timeline']}>
+          <ConsequenceTimeline
+            decisionId={decision.id}
+            selectedCaseId={mapCase}
+            selectedWorkspaceId={requestedWorkspace}
+            revision={sourceRevision + caseRevision + decision.version}
+            onNavigate={(target) => {
+              if (target.decisionId && target.decisionId !== decision.id) {
+                onOpenDecision(
+                  target.decisionId,
+                  target.kind === 'commitment' ? target.id : undefined,
+                  target,
+                );
+                return;
+              }
+              if (target.kind === 'case') {
+                setMapCase(target.id);
+                onScreen('cases');
+              } else if (target.kind === 'proposal') {
+                setMapCase(target.caseId);
+                setRequestedProposal(target.id);
+                onScreen('cases');
+              } else if (target.kind === 'commitment') {
+                setMapCommitment(target.id);
+                onScreen('commitments');
+              } else if (target.kind === 'workspace') {
+                setRequestedWorkspace(target.id);
+                onScreen('dependencies');
+              }
+              document
+                .getElementById(
+                  target.kind === 'workspace'
+                    ? 'dependency-workspaces-heading'
+                    : target.kind === 'case' || target.kind === 'proposal'
+                      ? 'resolution-cases-heading'
+                      : 'commitments-heading',
+                )
+                ?.scrollIntoView?.();
+            }}
+          />
+        </Feature>
+        <Feature screens={['decisions', 'map', 'cases']}>
+          <Monitoring
+            decisionId={decision.id}
+            version={decision.version}
+            revision={sourceRevision + caseRevision}
+            changeId={mapChange}
+            onOpenCase={(id) => {
+              setMapCase(id);
+              onScreen('cases');
+            }}
+            onOpenCommitment={(id) => {
+              setMapCommitment(id);
+              onScreen('commitments');
+            }}
+            onSelectChange={(id) => {
+              setMapChange(id);
+              onScreen('map');
+            }}
+          />
+        </Feature>
+        <Feature screens={['decisions']}>
+          <Changes
+            decisionId={decision.id}
+            decisionVersion={decision.version}
+            onSelectChange={(id) => {
+              setMapChange(id);
+              onScreen('map');
+            }}
+          />
           <WorkLinks
             decisionId={decision.id}
             canCreate={capabilities.canCreateWorkLink}
             canRemove={capabilities.canRemoveWorkLink}
             mutationsFrozen={deletionPending}
+            onMutated={() => {
+              setSourceRevision((v) => v + 1);
+              onContextMutation();
+            }}
           />
-          <ImpactAssessmentPanel decisionId={decision.id} />
+        </Feature>
+        <Feature screens={['commitments']}>
+          <Commitments
+            key={`${decision.id}:${mapCommitment ?? ''}`}
+            decision={decision}
+            selectedCommitmentId={mapCommitment}
+            onContextChanged={() => {
+              setSourceRevision((v) => v + 1);
+              onContextMutation();
+            }}
+          />
+        </Feature>
+        <Feature screens={['cases']}>
+          <ResolutionCases
+            key={`${decision.id}:${sourceRevision}`}
+            decision={decision}
+            candidate={
+              caseCandidate?.revision === sourceRevision + caseRevision &&
+              caseCandidate.value.decisionId === decision.id &&
+              caseCandidate.value.decisionVersion === decision.version &&
+              caseCandidate.value.changeId === mapChange
+                ? caseCandidate.value
+                : undefined
+            }
+            onSelected={setMapCase}
+            selectedCaseId={mapCase}
+            selectedProposalId={requestedProposal}
+            onChanged={() => {
+              setCaseRevision((v) => v + 1);
+              onContextMutation();
+            }}
+            onClearCandidate={() => setCaseCandidate(undefined)}
+            onOpenCommitment={(id) => {
+              setMapCommitment(id);
+              onScreen('commitments');
+              document.getElementById('commitments-heading')?.scrollIntoView?.();
+            }}
+          />
+        </Feature>
+        <Feature screens={['map']}>
+          <ImpactAssessmentPanel
+            decisionId={decision.id}
+            decisionVersion={decision.version}
+            sourceRevision={sourceRevision + caseRevision}
+            changeId={mapChange}
+            onOpenCase={(id) => {
+              setMapCase(id);
+              onScreen('cases');
+            }}
+            onCandidate={(value) => {
+              setCaseCandidate({ value, revision: sourceRevision + caseRevision });
+              onScreen('cases');
+            }}
+            onOpenDecision={onOpenDecision}
+            onOpenCommitment={(id) => {
+              setMapCommitment(id);
+              onScreen('commitments');
+            }}
+          />
+        </Feature>
+        <Feature screens={['dependencies']}>
+          <DependencyWorkspaces
+            onSelected={setRequestedWorkspace}
+            selectedWorkspaceId={requestedWorkspace}
+            canManage={
+              capabilities.canCreateWorkLink ||
+              capabilities.canEditDecision ||
+              capabilities.allowedTransitions.length > 0
+            }
+            decision={decision}
+            onOpenCommitment={(parent, id) => {
+              if (parent === decision.id) {
+                setMapCommitment(id);
+                onScreen('commitments');
+              } else onOpenDecision(parent, id);
+            }}
+            onChanged={() => {
+              setCaseRevision((v) => v + 1);
+              onContextMutation();
+            }}
+          />
+        </Feature>
+        <Feature screens={['decisions']}>
           <section className="audit-section" aria-labelledby="audit-heading">
             <h3 id="audit-heading">Audit history</h3>
             {detail.auditEvents.length === 0 ? (
@@ -870,8 +1252,16 @@ function DecisionDetailPanel({
               </button>
             )}
           </section>
-        </>
-      )}
+        </Feature>
+      </>
     </section>
+  );
+}
+
+export default function App() {
+  return (
+    <ViewerBoundary>
+      {HOSTED_VERIFICATION_CLIENT_MODE ? <VerificationClient /> : <AppSession />}
+    </ViewerBoundary>
   );
 }

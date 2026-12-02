@@ -1,0 +1,146 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run src/decisions/Changes.test.tsx src/impact-assessment/OrganizationalContext.test.tsx src/impact-assessment/ImpactAssessmentPanel.test.tsx
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ❯ src/decisions/Changes.test.tsx (4 tests | 1 failed) 1133ms
+   × renders bounded history and actual before/after comparison 1077ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/decisions/Changes.test.tsx > renders bounded history and actual before/after comparison
+TestingLibraryElementError: Unable to find an element with the text: Old. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-labelledby[39m=[32m"decision-changes-heading"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mid[39m=[32m"decision-changes-heading"[39m
+      [36m>[39m
+        [0mChanges[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0mBounded observed history may have gaps. Reassessment needed is not confirmed impact. Decision export v2 and follow-through v1 exclude this category.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [0mComparison is unavailable. Retry the selected comparison.[0m
+      [36m</p>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRefresh change history[0m
+      [36m</button>[39m
+      [36m<ul>[39m
+        [36m<li>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mVersion [0m
+            [0m1[0m
+            [0m → [0m
+            [0m2[0m
+            [0m: [0m
+            [0mrevision[0m
+          [36m</button>[39m
+          [36m<p>[39m
+            [0mtitle[0m
+            [0m · [0m
+            [0m2026-11-28T12:00:00.000Z[0m
+            [0m · Recorded by [0m
+            [0mowner[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mReassessment needed[0m
+          [36m</p>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRetry selected comparison[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-labelledby[39m=[32m"decision-changes-heading"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mid[39m=[32m"decision-changes-heading"[39m
+      [36m>[39m
+        [0mChanges[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0mBounded observed history may have gaps. Reassessment needed is not confirmed impact. Decision export v2 and follow-through v1 exclude this category.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [0mComparison is unavailable. Retry the selected comparison.[0m
+      [36m</p>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRefresh change history[0m
+      [36m</button>[39m
+      [36m<ul>[39m
+        [36m<li>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mVersion [0m
+            [0m1[0m
+            [0m → [0m
+            [0m2[0m
+            [0m: [0m
+            [0mrevision[0m
+          [36m</button>[39m
+          [36m<p>[39m
+            [0mtitle[0m
+            [0m · [0m
+            [0m2026-11-28T12:00:00.000Z[0m
+            [0m · Recorded by [0m
+            [0mowner[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mReassessment needed[0m
+          [36m</p>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRetry selected comparison[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/decisions/Changes.test.tsx:35:23
+     33|   render(<Changes decisionId={id} />);
+     34|   fireEvent.click(await screen.findByRole('button', { name: 'Version 1…
+     35|   expect(await screen.findByText('Old')).toBeTruthy();
+       |                       ^
+     36|   expect(screen.getByText('New')).toBeTruthy();
+     37| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 12 passed (13)
+   Start at  20:58:45
+   Duration  1.81s (environment 45%, tests 43%, setup 7%, transform 2%, import 2%)
+

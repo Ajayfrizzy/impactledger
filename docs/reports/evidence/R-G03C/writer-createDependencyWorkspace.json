@@ -1,0 +1,148 @@
+{
+  "resolver": "createDependencyWorkspace",
+  "keys": 6,
+  "bytes": 6020,
+  "conditions": [
+    {
+      "entity": "impactledger-dependency-workspace",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-m3-audit",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-m3-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "creationToken",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "aggregateId",
+        "expectedVersion"
+      ]
+    },
+    {
+      "entity": "impactledger-dependency-consistency",
+      "kind": "set",
+      "fields": [
+        "schemaVersion",
+        "installationBinding",
+        "creationIdentity",
+        "revision"
+      ]
+    },
+    {
+      "entity": "impactledger-decision",
+      "kind": "check",
+      "fields": [
+        "version",
+        "status",
+        "ownerAccountId",
+        "createdByAccountId",
+        "deletionState"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "mode": "TEST",
+    "resolver": "createDependencyWorkspace",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 6,
+        "bytes": 6020,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-dependency-workspace",
+          "impactledger-m3-audit",
+          "impactledger-m3-mutation",
+          "impactledger-dependency-consistency",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "c15bb97c0e77692d754c80136f26bbab0b9933b65a52e93efdd62085760a9b03",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "usage": {
+      "sdkRequests": 34,
+      "readUnits": 28,
+      "writeUnits": 6,
+      "readBytes": 52111,
+      "writeBytes": 11850,
+      "computeGBMillis": 0,
+      "logBytes": 0,
+      "retainedBytes": 0
+    },
+    "control": 30,
+    "business": 16,
+    "phases": 11,
+    "projection": 1,
+    "bytes": 66017,
+    "detail": {
+      "controlReads": 74,
+      "controlBatches": 23,
+      "coReadBusiness": 6,
+      "coReadDeduplicated": 1,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 6,
+      "businessClaims": 3,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 4,
+      "businessTransactionChecks": 2,
+      "providerPhases": 0
+    },
+    "billableEstimate": {
+      "readDataBytes": 44308,
+      "writeDataBytes": 4832,
+      "emptyReads": 4,
+      "transactionConditionMetering": "not established locally"
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

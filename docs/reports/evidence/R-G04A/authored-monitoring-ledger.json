@@ -1,0 +1,18 @@
+{
+  "sdk": {
+    "gets": 11,
+    "pages": 8,
+    "rawRows": 18,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "service": {
+    "reads": 19,
+    "writes": 0,
+    "jiraCalls": 0,
+    "graphCalls": 0,
+    "limit": 1664
+  }
+}

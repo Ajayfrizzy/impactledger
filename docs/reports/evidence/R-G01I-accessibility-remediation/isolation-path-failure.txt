@@ -1,0 +1,28 @@
+Workspace: /var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '../../../../../../../private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8/production/src/App.tsx',
++   '../../../../../../../private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8/production/src/styles.css'
+-   'src/App.tsx',
+-   'src/styles.css'
+  ]
+
+    at file:///private/tmp/rg01i-verify-isolation.mjs:43:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '../../../../../../../private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8/production/src/App.tsx',
+    '../../../../../../../private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8/production/src/styles.css'
+  ],
+  expected: [ 'src/App.tsx', 'src/styles.css' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

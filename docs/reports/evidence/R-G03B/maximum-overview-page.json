@@ -1,0 +1,21 @@
+{
+  "sdk": {
+    "gets": 0,
+    "pages": 1,
+    "rawRows": 20,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "ledger": {
+    "queries": 1,
+    "directReads": 0,
+    "rawRows": 20,
+    "writes": 0,
+    "providerCalls": 0,
+    "responseBytes": 7566,
+    "operation": "overview"
+  },
+  "responseBytes": 7566
+}

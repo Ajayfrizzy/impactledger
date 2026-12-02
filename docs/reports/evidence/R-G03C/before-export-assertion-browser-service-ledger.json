@@ -1,0 +1,969 @@
+[
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 26.719334000001254
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.40087499999936
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.421041999998124
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 53.90366699999868
+  },
+  {
+    "name": "getConsequenceOverview",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 26.110208000001876
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.5223330000008
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.565167000000656
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.05766699999731
+  },
+  {
+    "name": "compareDecisionChange",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 60.35641700000269
+  },
+  {
+    "name": "generateDecisionImpactAssessment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.451874999998836
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.16687500000262
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 41.8102080000026
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 53.439416999997775
+  },
+  {
+    "name": "compareDecisionChange",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 59.644083999999566
+  },
+  {
+    "name": "generateDecisionImpactAssessment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 53.63145900000018
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 269.4493330000005
+  },
+  {
+    "name": "createImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 173.33683299999757
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 118.36662500000239
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 108.32887499999924
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 118.63354199999958
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 105.10733299999993
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 117.0498329999973
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 106.68375000000015
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 117.01266600000235
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 105.5090420000015
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 114.20108299999993
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 105.61204200000066
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 119.01066699999865
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 109.62012499999764
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 124.44558399999733
+  },
+  {
+    "name": "createImpactProposal",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 136.06345899999724
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 123.05158300000039
+  },
+  {
+    "name": "actImpactProposal",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 123.46487499999785
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 125.69824999999764
+  },
+  {
+    "name": "applyImpactProposal",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 121.48366700000042
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 117.47845899999811
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 108.97199999999793
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 122.09095800000068
+  },
+  {
+    "name": "listImpactCases",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.64791700000205
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 194.99545900000157
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.781332999998995
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.293125000000146
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.38908300000185
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.13474999999744
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.51179200000115
+  },
+  {
+    "name": "listDependencyWorkspaces",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 32.35150000000067
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 125.59591699999874
+  },
+  {
+    "name": "listDependencyHistory",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.57862500000192
+  },
+  {
+    "name": "mutateDependencyEdge",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 186.90245800000048
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 120.45158300000185
+  },
+  {
+    "name": "listDependencyHistory",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 45.21058300000004
+  },
+  {
+    "name": "mutateDependencyEdge",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 186.79716700000063
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 129.40837499999907
+  },
+  {
+    "name": "actOnDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 111.19783400000233
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 39.55070799999885
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.14345800000228
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.420874999999796
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.57429100000081
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 56.801791000001685
+  },
+  {
+    "name": "actOnDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 109.40162500000224
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.91187499999796
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 45.26625000000058
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 35.25475000000006
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 53.560042000000976
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.97691699999996
+  },
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 25.544083000000683
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.59383400000297
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.2288750000007
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.884125000000495
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.96499999999651
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 37.85941599999933
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.534749999998894
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 56.49995800000033
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.10779199999888
+  },
+  {
+    "name": "manageCommitmentParticipation",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 118.64212499999849
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 38.790124999999534
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.54691599999933
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.91725000000224
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.85362499999974
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 58.42591700000048
+  },
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 25.656041999998706
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.203459000000294
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.85908299999937
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.536624999997
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.74433299999873
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 37.1608750000014
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.26299999999901
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.03649999999834
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 56.508207999999286
+  },
+  {
+    "name": "manageCommitmentParticipation",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 109.7947920000006
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 40.02654199999961
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.23066699999981
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.62504199999603
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.455958999998984
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.36599999999453
+  },
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 24.70087500000227
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.29366700000537
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.97966599999927
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.895292000001064
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 46.42974999999569
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 35.30158300000039
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 41.05587500000547
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.22066700000141
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.91862499999843
+  },
+  {
+    "name": "manageCommitmentParticipation",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 113.64408399999957
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.19483300000138
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.92612500000541
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 36.97816600000078
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.73795799999789
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.08854199999769
+  },
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 25.456083000004583
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 69.84879199999705
+  },
+  {
+    "name": "actOnDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 181.1190409999981
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.061333000005106
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 52.81791700000031
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.75104199999623
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 38.53791700000147
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.3226250000007
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 55.73308299999917
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 57.26466600000276
+  },
+  {
+    "name": "listImpactCases",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 43.16712499999994
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 204.70579200000066
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 107.61508299999696
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 205.76591600000393
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 116.71537499999977
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 204.31466699999874
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 110.35600000000704
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 208.3812919999982
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 124.156332999999
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 208.06466699999874
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 40.241334000005736
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 243.4073750000025
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 261.7206670000014
+  },
+  {
+    "name": "listDependencyWorkspaces",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 32.47675000000163
+  },
+  {
+    "name": "getDependencyWorkspace",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 135.28041599999415
+  },
+  {
+    "name": "listMyCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 33.617958000002545
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.06870799999888
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.59716599999956
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.07612499999959
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 57.22041700000409
+  },
+  {
+    "name": "getDecisionCommitment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 38.43754199999967
+  },
+  {
+    "name": "listDecisionCommitments",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.03112500000134
+  },
+  {
+    "name": "listConsequenceTimeline",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 44.66683300000295
+  },
+  {
+    "name": "listCommitmentParticipants",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 59.06924999999319
+  },
+  {
+    "name": "listCommitmentAudit",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 53.97495899999922
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 265.35775000000285
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 266.8777090000003
+  },
+  {
+    "name": "exportDecisionData",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 95.73591599999781
+  },
+  {
+    "name": "exportDecisionFollowThrough",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 211.54983300000458
+  },
+  {
+    "name": "exportDecisionConsequences",
+    "admission": "JUDGING",
+    "ok": false,
+    "error": "INTERNAL_ERROR",
+    "milliseconds": 216.44504099999904
+  },
+  {
+    "name": "exportDecisionData",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 97.89791699999478
+  },
+  {
+    "name": "requestDecisionDeletion",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 85.20041600000695
+  },
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 30.45262499999808
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.072416000002704
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 40.26833400000032
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.841333999997005
+  },
+  {
+    "name": "cancelDecisionDeletion",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 82.79200000000128
+  },
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 25.699250000005122
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.39087499999732
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.7088750000039
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 52.93412499999977
+  }
+]

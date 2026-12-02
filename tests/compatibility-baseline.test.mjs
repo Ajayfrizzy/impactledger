@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -16,7 +17,35 @@ test('checkpoint A contract declarations retain resolver, request, error, manife
   const expected = JSON.parse(
     await readFile(new URL('./fixtures/m2.3b.16-contract.json', import.meta.url), 'utf8'),
   );
-  assert.deepEqual(await contractDeclarations(), expected);
+  const actual = await contractDeclarations();
+  // M3/R-G03A explicitly amend these three declaration files; old behavior/schema checks remain below.
+  const amended = ['manifest.yml', 'src/index.js', 'static/hello-world/src/decisions/types.ts'];
+  const accepted = JSON.parse(
+    await readFile(
+      new URL('./fixtures/rg03a-reviewed-contract-hashes.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const hosted = JSON.parse(
+    await readFile(
+      new URL('./fixtures/rg03b-reviewed-contract-hashes.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  for (const file of amended) {
+    assert.equal(
+      actual.hashes[file],
+      ['manifest.yml', 'src/index.js'].includes(file) ? hosted[file] : accepted[file],
+    );
+    actual.hashes[file] = expected.hashes[file];
+  }
+  assert.equal(actual.resolvers.length, 42);
+  assert.deepEqual(
+    actual.resolvers.filter((name) => expected.resolvers.includes(name)),
+    expected.resolvers,
+  );
+  actual.resolvers = actual.resolvers.filter((name) => expected.resolvers.includes(name));
+  assert.deepEqual(actual, expected);
 });
 
 test('checkpoint A limits and coverage compatibility remain explicit', () => {
@@ -68,19 +97,35 @@ test('checkpoint A happy export v2 and owner/viewer capability shapes match the 
     updatedAt: '2026-11-15T00:00:00.000Z',
   };
   assert.deepEqual(
-    decisionCapabilities(decision, 'owner'),
+    Object.fromEntries(
+      Object.entries(decisionCapabilities(decision, 'owner')).filter(
+        ([k]) => !['canExportFollowThrough', 'canExportConsequences'].includes(k),
+      ),
+    ),
     JSON.parse(
       await readFile(new URL('./fixtures/m2.3b.16-owner-capabilities.json', import.meta.url)),
     ),
   );
   assert.deepEqual(
-    decisionCapabilities(decision, 'viewer'),
+    Object.fromEntries(
+      Object.entries(decisionCapabilities(decision, 'viewer')).filter(
+        ([k]) => !['canExportFollowThrough', 'canExportConsequences'].includes(k),
+      ),
+    ),
     JSON.parse(
       await readFile(new URL('./fixtures/m2.3b.16-viewer-capabilities.json', import.meta.url)),
     ),
   );
+  for (const [actor, allowed] of [
+    ['owner', true],
+    ['viewer', false],
+  ]) {
+    assert.equal(decisionCapabilities(decision, actor).canExportFollowThrough, allowed);
+    assert.equal(decisionCapabilities(decision, actor).canExportConsequences, allowed);
+  }
   let reads = 0;
   const service = createDecisionExportService({
+    admission: localAdmission(),
     repository: {
       async getDecision() {
         reads += 1;

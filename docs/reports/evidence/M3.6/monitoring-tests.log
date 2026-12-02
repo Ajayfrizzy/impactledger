@@ -1,0 +1,20 @@
+✔ authored monitoring is real stored history, bounded, read-only and has no provider calls (23.999083ms)
+✔ material revision and administrative freeze/cancel are distinct immutable indicators (14.772125ms)
+✔ missing immutable audit is a historical gap, not reconstructed before-values (0.618833ms)
+✔ actual association additions/removal/reactivation invalidate freshness without parent version changes (2.37075ms)
+✔ consistency drift during observation fails closed with zero observation writes (1.236ms)
+✔ monitoring default denies before touching any dependency (0.107875ms)
+✔ explicit provider reassessment binds current viewer and consistency without observation writes (4.788458ms)
+✔ three-level upstream risk reaches both current case health and monitoring without rewriting fulfillment (29.690709ms)
+✔ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (2574.9515ms)
+✔ actual challenge, decline, terms drift and pending/stale negotiations expose specific reassessment reasons (9.2255ms)
+✔ legacy dependency observations cannot claim coherent current chain health or initialize authority (1.313958ms)
+✔ new independently fulfilled prerequisite versions do not silently replace historical dependency verification (13.958583ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2823.991375

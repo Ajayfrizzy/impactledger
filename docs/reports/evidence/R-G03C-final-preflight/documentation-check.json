@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "docs/reports/R-G03C-final-review-reconciliation.md",
+    "docs/reports/R-G03C-final-consolidation-readiness.md",
+    "docs/releases/R-G03C-release-gate-matrix.md",
+    "docs/releases/R-G03C-single-commit-verification-procedure.md",
+    "docs/releases/R-G03C-consolidation-and-release-plan.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.115,
+  "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+  "stderr": ""
+}

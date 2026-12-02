@@ -1,0 +1,42 @@
+✔ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (1059.169458ms)
+✔ R-G03C wrong/expired judging authority and unrecognized installation cannot open (1.064916ms)
+✔ R-G03C private probes do not authorize unrelated child data (854.042333ms)
+✔ R-G03C closure preserves resource allocation and unknown slots (876.798167ms)
+✔ R-G03C exact judging authority rejects actor before protected callback (895.199542ms)
+✔ R-G03C exact judging authority rejects installation before protected callback (909.23325ms)
+✔ R-G03C exact judging authority rejects release before protected callback (907.768083ms)
+✔ R-G03C exact judging authority rejects expired before protected callback (908.980166ms)
+✔ R-G03C exact judging authority rejects revoked before protected callback (906.451667ms)
+✖ R-G03C production needs exact separately reviewed synthetic grant and defaults closed (903.19875ms)
+✔ R-G03C two leases reserve atomically, third is denied and closure invalidates both (906.361875ms)
+✔ R-G03C exhausted financial allocations never reset and emergency close still works (923.716334ms)
+✔ R-G03C rate reservations span adjacent minute buckets without refund (2.268709ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10158.441542
+
+✖ failing tests:
+
+test at tests/judging-admission.test.mjs:92:1
+✖ R-G03C production needs exact separately reviewed synthetic grant and defaults closed (903.19875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/judging-admission.test.mjs:100:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

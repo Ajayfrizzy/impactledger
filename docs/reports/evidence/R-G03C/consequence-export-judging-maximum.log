@@ -1,0 +1,35 @@
+✔ populated consequence export validates real authored history,applied terms,closure and same-parent dependencies without provider data (71.350709ms)
+✔ owner and original creator remain separately authorized;unauthorized actor fails before category queries (1.654042ms)
+✔ parent disappeared during collection cannot publish an export (0.972584ms)
+✔ parent authority during collection cannot publish an export (0.934833ms)
+✔ cross-parent dependency content is excluded without granting shared-workspace export authority (37.470167ms)
+✔ whole-record deterministic pruning preserves all retained values and repairs referential integrity (27.219917ms)
+✔ missing consistency authority excludes dependencies without bootstrap;cross-installation and admission remain closed (18.185875ms)
+✖ actual512KiB export pruning handles maximum escaped/multibyte history and retained verified closures as whole records (1580.656792ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1853.420666
+
+✖ failing tests:
+
+test at tests/consequence-export.test.mjs:291:1
+✖ actual512KiB export pruning handles maximum escaped/multibyte history and retained verified closures as whole records (1580.656792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  48 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/consequence-export.test.mjs:329:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 48,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

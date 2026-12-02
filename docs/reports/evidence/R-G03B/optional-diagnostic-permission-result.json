@@ -1,0 +1,16 @@
+{
+  "command": [
+    "forge",
+    "lint",
+    "--verbose"
+  ],
+  "status": "NOT RUN",
+  "provenance": "Tool permission review,not a Forge execution",
+  "attempts": 2,
+  "reason": "Automatic permission approval review did not finish before its deadline;process creation rejected",
+  "existingEvidence": [
+    "forge-lint-final.log",
+    "forge-lint-existing-owner-environment.log"
+  ],
+  "safetyDisposition": "Timeout is not evidence the read-only diagnostic was unsafe;no credential or remote action performed by this optional command"
+}

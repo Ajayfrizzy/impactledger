@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/hosted-admission-corrections.test.mjs",
+    "tests/hosted-admission.test.mjs",
+    "tests/hosted-writers.test.mjs",
+    "tests/hosted-verification-client.test.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.743
+}

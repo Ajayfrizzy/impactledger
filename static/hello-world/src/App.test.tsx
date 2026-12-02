@@ -1,4 +1,4 @@
-import { invoke } from '@forge/bridge';
+import { invoke, view } from '@forge/bridge';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,7 +10,15 @@ import type { DecisionDataExport } from './data-export/types';
 import type { Decision, DecisionDetail } from './decisions/types';
 import type { WorkLinkView } from './work-links/types';
 
-vi.mock('@forge/bridge', () => ({ invoke: vi.fn() }));
+vi.mock('@forge/bridge', () => ({
+  invoke: vi.fn(),
+  view: {
+    getContext: vi.fn(async () => ({
+      accountId: 'account-owner',
+      cloudId: '11111111-1111-4111-8111-111111111111',
+    })),
+  },
+}));
 
 const mockedInvoke = vi.mocked(invoke);
 const decision: Decision = {
@@ -183,6 +191,11 @@ function resolverMock({
   exportFailure = false,
 }: { list?: Decision[]; exportFailure?: boolean } = {}) {
   mockedInvoke.mockImplementation((resolver) => {
+    if (resolver === 'listDecisionChanges')
+      return Promise.resolve(
+        success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+      );
+    if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
     if (resolver === 'listDecisions') return Promise.resolve(success({ values: list }));
     if (resolver === 'getDecision') return Promise.resolve(success(detail));
     if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
@@ -224,13 +237,13 @@ describe('Decision register', () => {
 
   afterEach(() => cleanup());
 
-  it('renders an accessible loading state while the register is requested', () => {
+  it('renders an accessible loading state while the register is requested', async () => {
     mockedInvoke.mockReturnValue(new Promise(() => undefined));
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Decision register' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Decision register' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Loading decisions…');
-    expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', { limit: 20 });
+    await waitFor(() => expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', { limit: 20 }));
   });
 
   it('renders the empty state and creation entry point', async () => {
@@ -270,6 +283,10 @@ describe('Decision register', () => {
         return Promise.resolve(success({ ...detail, decision: second }));
       }
       if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -310,6 +327,11 @@ describe('Decision register', () => {
     expect(await screen.findByRole('heading', { name: 'Audit history' })).toBeInTheDocument();
     expect(screen.getByText('account-owner')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Move to Proposed' })).toBeInTheDocument();
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Impact map',
+      }),
+    );
     expect(screen.getByRole('button', { name: 'Generate assessment' })).toBeInTheDocument();
     expect(mockedInvoke).toHaveBeenCalledWith('getDecision', { decisionId: decision.id });
   });
@@ -329,11 +351,20 @@ describe('Decision register', () => {
       },
     };
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(viewerDetail));
       if (resolver === 'listDecisionWorkLinks') {
         return Promise.resolve(success({ values: [workLink] }));
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
 
@@ -343,6 +374,11 @@ describe('Decision register', () => {
 
     expect(await screen.findByText('Build decision work links')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Show Jira relationships' })).toBeInTheDocument();
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Impact map',
+      }),
+    );
     expect(screen.getByRole('button', { name: 'Generate assessment' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Move to/ })).not.toBeInTheDocument();
@@ -353,12 +389,22 @@ describe('Decision register', () => {
     expect(
       screen.queryByRole('button', { name: 'Request deletion review' }),
     ).not.toBeInTheDocument();
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
     expect(screen.getByText('No data-lifecycle changes are available to you.')).toBeInTheDocument();
   });
 
   it('records and cancels a deletion request without implying immediate erasure', async () => {
     let currentDetail = detail;
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') {
         return Promise.resolve(success({ values: [currentDetail.decision] }));
       }
@@ -391,11 +437,21 @@ describe('Decision register', () => {
         currentDetail = { ...detail, decision: { ...decision, version: 3 } };
         return Promise.resolve(success({ decision: currentDetail.decision, duplicate: false }));
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
     fireEvent.click(await screen.findByRole('button', { name: 'Request deletion review' }));
 
     expect(screen.getByText(/no data will be erased automatically/i)).toBeInTheDocument();
@@ -418,6 +474,12 @@ describe('Decision register', () => {
     render(<App />);
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
     fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
 
     expect(await screen.findByText('JSON export downloaded.')).toBeInTheDocument();
@@ -438,6 +500,12 @@ describe('Decision register', () => {
     render(<App />);
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
     fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/browser could not download/i);
@@ -449,6 +517,12 @@ describe('Decision register', () => {
     render(<App />);
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
     fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Export is unavailable.');
@@ -471,13 +545,28 @@ describe('Decision register', () => {
           resolveExport = resolve;
         });
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
     await screen.findByRole('heading', { name: second.title });
     const detailButtons = screen.getAllByRole('button', { name: 'View details' });
     fireEvent.click(detailButtons[0]);
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
     fireEvent.click(await screen.findByRole('button', { name: 'Download JSON' }));
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Decisions',
+      }),
+    );
     fireEvent.click(detailButtons[1]);
     resolveExport?.(success(dataExport));
 
@@ -491,6 +580,11 @@ describe('Decision register', () => {
   it('creates a decision with trusted ownership and prevents duplicate submission', async () => {
     let resolveCreate: ((value: unknown) => void) | undefined;
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [] }));
       if (resolver === 'createDecision') {
         return new Promise((resolve) => {
@@ -499,6 +593,10 @@ describe('Decision register', () => {
       }
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -535,6 +633,11 @@ describe('Decision register', () => {
 
   it('renders backend field validation without exposing internal errors', async () => {
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [] }));
       return Promise.resolve({
         ok: false,
@@ -579,6 +682,11 @@ describe('Decision register', () => {
   it('requires and submits an approved successor when superseding', async () => {
     const approvedDecision = { ...decision, status: 'approved' as const, version: 3 };
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions')
         return Promise.resolve(success({ values: [approvedDecision] }));
       if (resolver === 'getDecision') {
@@ -603,6 +711,10 @@ describe('Decision register', () => {
           }),
         );
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -630,6 +742,11 @@ describe('Decision register', () => {
   it('loads older audit pages and surfaces pagination failures', async () => {
     let auditCalls = 0;
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') {
         return Promise.resolve(success({ ...detail, auditNextCursor: 'audit-page-2' }));
@@ -656,6 +773,10 @@ describe('Decision register', () => {
           error: { code: 'INTERNAL_ERROR', message: 'Audit history is temporarily unavailable.' },
         });
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -681,6 +802,11 @@ describe('Decision register', () => {
   it('creates a Jira work link and refreshes the visible link list', async () => {
     let linkListCalls = 0;
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
@@ -690,6 +816,10 @@ describe('Decision register', () => {
       if (resolver === 'createDecisionWorkLink') {
         return Promise.resolve(success({ ...workLink, duplicate: false }));
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -720,11 +850,20 @@ describe('Decision register', () => {
       evidence: { ...workLink.evidence, availability: 'unavailable' as const },
     };
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
         return Promise.resolve(success({ values: [restricted] }));
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -738,6 +877,11 @@ describe('Decision register', () => {
 
   it('renders deterministic Jira relationship evidence and partial-result guidance', async () => {
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
@@ -788,6 +932,10 @@ describe('Decision register', () => {
           }),
         );
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -808,6 +956,11 @@ describe('Decision register', () => {
 
   it('shows viewer-scoped coverage without a warning when returned relationships are complete', async () => {
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
@@ -828,6 +981,10 @@ describe('Decision register', () => {
           }),
         );
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -844,6 +1001,16 @@ describe('Decision register', () => {
     'renders a neutral partial state after relationship target %s',
     async () => {
       mockedInvoke.mockImplementation((resolver) => {
+        if (resolver === 'listDecisionChanges')
+          return Promise.resolve(
+            success({
+              values: [],
+              coverage: 'bounded-observation',
+              hasMore: false,
+              complete: false,
+            }),
+          );
+        if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
         if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
         if (resolver === 'getDecision') return Promise.resolve(success(detail));
         if (resolver === 'listDecisionWorkLinks') {
@@ -864,6 +1031,15 @@ describe('Decision register', () => {
             }),
           );
         }
+        if (resolver === 'listDecisionChanges')
+          return Promise.resolve(
+            success({
+              values: [],
+              coverage: 'bounded-observation',
+              hasMore: false,
+              complete: false,
+            }),
+          );
         throw new Error(`Unexpected resolver: ${resolver}`);
       });
       render(<App />);
@@ -899,11 +1075,20 @@ describe('Decision register', () => {
       },
     ];
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
         return Promise.resolve(success({ values: unavailableLinks }));
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -916,6 +1101,11 @@ describe('Decision register', () => {
 
   it('renders link-specific validation errors from the resolver', async () => {
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
@@ -929,6 +1119,10 @@ describe('Decision register', () => {
           },
         });
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -949,6 +1143,11 @@ describe('Decision register', () => {
   it('requires confirmation and sends the current link version before removal', async () => {
     let removed = false;
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
@@ -964,6 +1163,10 @@ describe('Decision register', () => {
           }),
         );
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -986,6 +1189,11 @@ describe('Decision register', () => {
 
   it('keeps a stale link visible when optimistic removal conflicts', async () => {
     mockedInvoke.mockImplementation((resolver) => {
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
+      if (resolver === 'listDecisionCommitments') return Promise.resolve(success({ values: [] }));
       if (resolver === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
       if (resolver === 'getDecision') return Promise.resolve(success(detail));
       if (resolver === 'listDecisionWorkLinks') {
@@ -1000,6 +1208,10 @@ describe('Decision register', () => {
           },
         });
       }
+      if (resolver === 'listDecisionChanges')
+        return Promise.resolve(
+          success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+        );
       throw new Error(`Unexpected resolver: ${resolver}`);
     });
     render(<App />);
@@ -1013,6 +1225,178 @@ describe('Decision register', () => {
     );
     expect(screen.getByText('Build decision work links')).toBeInTheDocument();
   });
+  for (const openerIndex of [0, 1]) {
+    it(`R-G01.I: cancelling creation restores opener ${openerIndex} without a mutation`, async () => {
+      mockedInvoke.mockResolvedValue(success({ values: [] }));
+      render(<App />);
+      await screen.findByRole('heading', { name: 'No decisions yet' });
+      const opener = screen.getAllByRole('button', { name: 'Create decision' })[openerIndex];
+      opener.focus();
+      fireEvent.click(opener);
+      expect(screen.getByLabelText('Title')).toHaveFocus();
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      await waitFor(() => expect(opener).toHaveFocus());
+      expect(mockedInvoke.mock.calls.every(([name]) => name !== 'createDecision')).toBe(true);
+    });
+  }
+
+  it('R-G01.I: cancelling editing restores the newly rendered Edit control', async () => {
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(
+        success(
+          name === 'listDecisions'
+            ? { values: [decision] }
+            : name === 'getDecision'
+              ? detail
+              : { values: [] },
+        ),
+      ),
+    );
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    const edit = await screen.findByRole('button', { name: 'Edit' });
+    edit.focus();
+    fireEvent.click(edit);
+    expect(screen.getByLabelText('Title')).toHaveFocus();
+    expect(edit).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Edit' })).toHaveFocus());
+    expect(mockedInvoke.mock.calls.every(([name]) => name !== 'updateDecision')).toBe(true);
+  });
+
+  for (const outcome of ['resolve', 'reject'] as const) {
+    it(`R-G01.I: focused retry hands off to loading then ${outcome} content`, async () => {
+      const retry = deferred<unknown>();
+      mockedInvoke
+        .mockRejectedValueOnce(new Error('Register unavailable'))
+        .mockReturnValueOnce(retry.promise);
+      render(<App />);
+      const alert = await screen.findByRole('alert');
+      const button = within(alert).getByRole('button', { name: 'Try again' });
+      button.focus();
+      fireEvent.click(button);
+      expect(screen.getByRole('status')).toHaveFocus();
+      await act(async () => {
+        if (outcome === 'resolve') retry.resolve(success({ values: [] }));
+        else retry.reject(new Error('Still unavailable'));
+      });
+      expect(
+        outcome === 'reject'
+          ? screen.getByRole('alert')
+          : screen.getByLabelText('Decision register results'),
+      ).toHaveFocus();
+      expect(mockedInvoke).toHaveBeenCalledTimes(2);
+    });
+  }
+
+  it('R-G01.I: retry completion does not steal focus after the user moves elsewhere', async () => {
+    const retry = deferred<unknown>();
+    mockedInvoke.mockRejectedValueOnce(new Error('Unavailable')).mockReturnValueOnce(retry.promise);
+    render(<App />);
+    const button = await screen.findByRole('button', { name: 'Try again' });
+    button.focus();
+    fireEvent.click(button);
+    const create = await screen.findByRole('button', { name: 'Create decision' });
+    create.focus();
+    await act(async () => retry.resolve(success({ values: [] })));
+    expect(create).toHaveFocus();
+  });
+
+  it('R-G01.I: initial loading completion does not autofocus ordinary results', async () => {
+    const first = deferred<unknown>();
+    mockedInvoke.mockReturnValue(first.promise);
+    render(<App />);
+    const create = await screen.findByRole('button', { name: 'Create decision' });
+    create.focus();
+    await act(async () => first.resolve(success({ values: [] })));
+    expect(create).toHaveFocus();
+  });
+
+  it('R-G01.I: closing decision details returns focus to its surviving list control', async () => {
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(
+        success(
+          name === 'listDecisions'
+            ? { values: [decision] }
+            : name === 'getDecision'
+              ? detail
+              : { values: [] },
+        ),
+      ),
+    );
+    render(<App />);
+    const opener = await screen.findByRole('button', { name: 'View details' });
+    opener.focus();
+    fireEvent.click(opener);
+    const close = await screen.findByRole('button', { name: 'Close decision details' });
+    close.focus();
+    fireEvent.click(close);
+    expect(opener).toHaveFocus();
+  });
+
+  for (const moveAway of [false, true]) {
+    it(`R-G01.I: successful edit focus respects user move ${moveAway}`, async () => {
+      const save = deferred<unknown>();
+      mockedInvoke.mockImplementation((name) =>
+        name === 'updateDecision'
+          ? save.promise
+          : Promise.resolve(
+              success(
+                name === 'listDecisions'
+                  ? { values: [decision] }
+                  : name === 'getDecision'
+                    ? detail
+                    : { values: [] },
+              ),
+            ),
+      );
+      render(<App />);
+      fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+      const button = screen.getByRole('button', { name: 'Save changes' });
+      button.focus();
+      fireEvent.click(button);
+      const create = screen.getByRole('button', { name: 'Create decision' });
+      if (moveAway) create.focus();
+      await act(async () =>
+        save.resolve(success({ decision: { ...decision, version: 2 }, duplicate: false })),
+      );
+      const status = await screen.findByRole('status');
+      expect(status).toHaveTextContent('Decision updated.');
+      expect(moveAway ? create : status).toHaveFocus();
+    });
+  }
+
+  it('R-G01.I: an immediately resolved edit retains its focus handoff until form removal', async () => {
+    mockedInvoke.mockImplementation((name) =>
+      Promise.resolve(
+        success(
+          name === 'listDecisions'
+            ? { values: [decision] }
+            : name === 'getDecision'
+              ? detail
+              : name === 'updateDecision'
+                ? { decision: { ...decision, version: 2 }, duplicate: false }
+                : { values: [] },
+        ),
+      ),
+    );
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    const button = screen.getByRole('button', { name: 'Save changes' });
+    button.focus();
+    fireEvent.click(button);
+    const status = await screen.findByRole('status');
+    await waitFor(() => expect(status).toHaveFocus());
+    expect(status).toHaveTextContent('Decision updated.');
+    const dismiss = screen.getByRole('button', { name: 'Dismiss notification' });
+    dismiss.focus();
+    fireEvent.click(dismiss);
+    expect(screen.getByRole('button', { name: 'Create decision' })).toHaveFocus();
+    expect(status).not.toBeInTheDocument();
+  });
+
   it('F1/F11: named pending register and detail reads prevent duplicates and recover after rejection', async () => {
     const list = deferred<unknown>();
     const detailRequest = deferred<unknown>();
@@ -1024,7 +1408,7 @@ describe('Decision register', () => {
           : Promise.resolve(success({ values: [] })),
     );
     render(<App />);
-    expect(screen.getByRole('status')).toHaveTextContent('Loading decisions');
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Loading decisions'));
     expect(screen.getByRole('button', { name: 'Apply filters' })).toBeDisabled();
     await act(async () => list.resolve(success({ values: [decision] })));
     expect(screen.getByRole('button', { name: 'Apply filters' })).toBeEnabled();
@@ -1040,7 +1424,15 @@ describe('Decision register', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Detail unavailable');
     expect(select).toBeEnabled();
     mockedInvoke.mockImplementation((name) =>
-      Promise.resolve(success(name === 'getDecision' ? detail : { values: [] })),
+      Promise.resolve(
+        success(
+          name === 'getDecision'
+            ? detail
+            : name === 'listDecisionChanges'
+              ? { values: [], coverage: 'bounded-observation', hasMore: false, complete: false }
+              : { values: [] },
+        ),
+      ),
     );
     fireEvent.click(select);
     expect(await screen.findByRole('heading', { name: 'Audit history' })).toBeInTheDocument();
@@ -1060,7 +1452,7 @@ describe('Decision register', () => {
     expect(button.tagName).toBe('BUTTON');
     expect(button).toHaveAttribute('type', 'button');
     fireEvent.click(button);
-    expect(screen.getByRole('status')).toHaveTextContent('Loading decisions');
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Loading decisions'));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     await act(async () => retry.resolve(success({ values: [] })));
     expect(screen.getByRole('heading', { name: 'No decisions yet' })).toBeInTheDocument();
@@ -1304,7 +1696,18 @@ describe('Decision register', () => {
             ? payload?.decisionId === decision.id
               ? old.promise
               : Promise.resolve(success({ ...detail, decision: second }))
-            : Promise.resolve(success({ values: [] })),
+            : Promise.resolve(
+                success(
+                  name === 'listDecisionChanges'
+                    ? {
+                        values: [],
+                        coverage: 'bounded-observation',
+                        hasMore: false,
+                        complete: false,
+                      }
+                    : { values: [] },
+                ),
+              ),
       );
       render(<App />);
       await screen.findByRole('heading', { name: second.title });
@@ -1368,5 +1771,347 @@ describe('Decision register', () => {
     expect(retry).not.toHaveAttribute('aria-hidden');
     retry.focus();
     expect(document.activeElement).toBe(retry);
+  });
+});
+
+it('R-G02C2 capability removal suppresses an outstanding valid follow-through export', async () => {
+  cleanup();
+  let allowed = true;
+  let finish: (value: unknown) => void = () => {};
+  mockedInvoke.mockImplementation((name) => {
+    if (name === 'listDecisions') return Promise.resolve(success({ values: [decision] }));
+    if (name === 'getDecision')
+      return Promise.resolve(
+        success({
+          ...detail,
+          capabilities: { ...detail.capabilities, canExportFollowThrough: allowed },
+        }),
+      );
+    if (name === 'listDecisionWorkLinks') return Promise.resolve(success({ values: [] }));
+    if (name === 'exportDecisionFollowThrough')
+      return new Promise((r) => {
+        finish = r;
+      }) as ReturnType<typeof invoke>;
+    if (name === 'listDecisionChanges')
+      return Promise.resolve(
+        success({ values: [], coverage: 'bounded-observation', hasMore: false, complete: false }),
+      );
+    throw new Error('Unexpected operation');
+  });
+  const create = vi.fn();
+  URL.createObjectURL = create;
+  render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+  await screen.findByRole('heading', { name: 'Audit history' });
+  fireEvent.click(
+    within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+      name: 'Data and lifecycle',
+    }),
+  );
+  fireEvent.click(await screen.findByRole('button', { name: 'Download follow-through JSON' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Close decision details' }));
+  allowed = false;
+  fireEvent.click(
+    within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+      name: 'Decisions',
+    }),
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'View details' }));
+  await screen.findByRole('heading', { name: 'Audit history' });
+  fireEvent.click(
+    within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+      name: 'Data and lifecycle',
+    }),
+  );
+  expect(screen.queryByRole('button', { name: 'Download follow-through JSON' })).toBeNull();
+  const { validResponse } = await import('./data-export/follow-through-fixture');
+  const old = validResponse();
+  old.data.decision.id = decision.id;
+  await act(async () => {
+    finish(old);
+    await new Promise((r) => setTimeout(r, 0));
+  });
+  expect(create).not.toHaveBeenCalled();
+  cleanup();
+});
+
+describe('R-G04A actual App viewer transition security', () => {
+  const oldContext = {
+    accountId: 'account-owner',
+    cloudId: '11111111-1111-4111-8111-111111111111',
+    environmentId: 'old-environment',
+  };
+  beforeEach(() => {
+    mockedInvoke.mockReset();
+    vi.mocked(view.getContext).mockResolvedValue(
+      oldContext as Awaited<ReturnType<typeof view.getContext>>,
+    );
+  });
+  afterEach(() => {
+    cleanup();
+    vi.mocked(view.getContext).mockResolvedValue(
+      oldContext as Awaited<ReturnType<typeof view.getContext>>,
+    );
+  });
+  for (const change of ['account', 'site', 'environment'] as const)
+    it(`pending ${change} observation gates valid old list results and clears the actual App`, async () => {
+      const list = deferred<unknown>(),
+        host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+      let lists = 0;
+      mockedInvoke.mockImplementation(((name: string) =>
+        name === 'listDecisions'
+          ? ++lists === 1
+            ? list.promise
+            : Promise.resolve(success({ values: [] }))
+          : Promise.resolve(success({ values: [] }))) as typeof invoke);
+      render(<App />);
+      await waitFor(() =>
+        expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', { limit: 20 }),
+      );
+      vi.mocked(view.getContext).mockReturnValue(host.promise);
+      fireEvent(window, new Event('focus'));
+      expect(screen.getByRole('status')).toHaveTextContent('Checking current viewer context');
+      expect(screen.queryByRole('button', { name: 'Create decision' })).not.toBeInTheDocument();
+      await act(async () => {
+        list.resolve(success({ values: [decision] }));
+      });
+      expect(screen.queryByRole('heading', { name: decision.title })).not.toBeInTheDocument();
+      const next = {
+        ...oldContext,
+        ...(change === 'account'
+          ? { accountId: 'new-viewer' }
+          : change === 'site'
+            ? { cloudId: '22222222-2222-4222-8222-222222222222' }
+            : { environmentId: 'new-environment' }),
+      };
+      await act(async () => {
+        host.resolve(next as Awaited<ReturnType<typeof view.getContext>>);
+      });
+      await screen.findByRole('heading', { name: 'No decisions yet' });
+      expect(screen.queryByRole('heading', { name: decision.title })).not.toBeInTheDocument();
+      expect(lists).toBe(2);
+    });
+  it('same-viewer pending observation hides and inerts the actual form while preserving its draft', async () => {
+    resolverMock();
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    const title = screen.getByLabelText('Title');
+    fireEvent.change(title, { target: { value: 'Same-viewer retained draft' } });
+    const host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    vi.mocked(view.getContext).mockReturnValue(host.promise);
+    fireEvent(window, new Event('focus'));
+    expect(screen.queryByRole('textbox', { name: 'Title' })).not.toBeInTheDocument();
+    expect(title.closest('[inert]')).not.toBeNull();
+    await act(async () => {
+      host.resolve(oldContext as Awaited<ReturnType<typeof view.getContext>>);
+    });
+    expect(await screen.findByLabelText('Title')).toHaveValue('Same-viewer retained draft');
+  });
+  it('valid delayed old detail cannot populate the actual App after host failure or account change', async () => {
+    const old = deferred<unknown>(),
+      host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    let reads = 0;
+    mockedInvoke.mockImplementation(((name: string) =>
+      name === 'listDecisions'
+        ? Promise.resolve(success({ values: [decision] }))
+        : name === 'getDecision'
+          ? (reads++, old.promise)
+          : Promise.resolve(success({ values: [] }))) as typeof invoke);
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    vi.mocked(view.getContext).mockReturnValue(host.promise);
+    fireEvent(window, new Event('focus'));
+    await act(async () => {
+      old.resolve(success(detail));
+    });
+    expect(screen.queryByRole('heading', { name: 'Audit history' })).not.toBeInTheDocument();
+    await act(async () => {
+      host.reject(new Error('host unavailable'));
+    });
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Previous records and drafts have been cleared',
+    );
+    expect(reads).toBe(1);
+    vi.mocked(view.getContext).mockResolvedValue({
+      ...oldContext,
+      accountId: 'new-viewer',
+    } as Awaited<ReturnType<typeof view.getContext>>);
+    fireEvent.click(screen.getByRole('button', { name: 'Retry viewer context' }));
+    await screen.findByRole('button', { name: 'View details' });
+    expect(screen.queryByRole('heading', { name: 'Audit history' })).not.toBeInTheDocument();
+  });
+  it('a valid delayed old-viewer export cannot download while host observation is pending', async () => {
+    const exportResult = deferred<unknown>(),
+      host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    resolverMock();
+    const base = mockedInvoke.getMockImplementation()!;
+    mockedInvoke.mockImplementation(((name: string, payload: unknown) =>
+      name === 'exportDecisionData'
+        ? exportResult.promise
+        : base(name, payload as never)) as typeof invoke);
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:old-viewer'),
+    });
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Download JSON' }));
+    vi.mocked(view.getContext).mockReturnValue(host.promise);
+    fireEvent(window, new Event('focus'));
+    await act(async () => {
+      exportResult.resolve(success(dataExport));
+    });
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+    await act(async () => {
+      host.resolve({ ...oldContext, accountId: 'new-viewer' } as Awaited<
+        ReturnType<typeof view.getContext>
+      >);
+    });
+    await screen.findByRole('button', { name: 'View details' });
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+  it('actual App holds a valid protected provider completion during the pending host interval', async () => {
+    const provider = deferred<unknown>(),
+      host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    resolverMock();
+    const base = mockedInvoke.getMockImplementation()!;
+    mockedInvoke.mockImplementation(((name: string, payload: unknown) =>
+      name === 'listDecisionWorkLinks'
+        ? Promise.resolve(success({ values: [workLink] }))
+        : name === 'listDecisionRelationshipEvidence'
+          ? provider.promise
+          : base(name, payload as never)) as typeof invoke);
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Show Jira relationships' }));
+    await screen.findByText('Loading Jira relationship evidence…');
+    vi.mocked(view.getContext).mockReturnValue(host.promise);
+    fireEvent(window, new Event('focus'));
+    const valid: RelationshipEvidencePage = {
+      source: {
+        id: '10001',
+        key: 'IMP-1',
+        summary: 'Fictional old viewer observation',
+        statusName: 'Open',
+        projectKey: 'IMP',
+      },
+      values: [],
+      coverage: {
+        processingState: 'complete',
+        visibilityCoverage: 'current-viewer',
+        globalCoverage: 'not-verifiable',
+      },
+      partial: false,
+      limitations: [],
+    };
+    await act(async () => {
+      provider.resolve(success(valid));
+    });
+    expect(
+      screen.queryByRole('heading', { name: 'Observed Jira relationships' }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText('Observed Jira relationships')).not.toBeInTheDocument();
+    await act(async () => {
+      host.resolve({ ...oldContext, accountId: 'new-viewer' } as Awaited<
+        ReturnType<typeof view.getContext>
+      >);
+    });
+    await screen.findByRole('button', { name: 'View details' });
+    expect(
+      screen.queryByRole('heading', { name: 'Observed Jira relationships' }),
+    ).not.toBeInTheDocument();
+  });
+  it('clears actual prepared browser retry on viewer change while same-viewer observation retains it', async () => {
+    resolverMock();
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => {
+        throw Error('Local browser failure');
+      }),
+    });
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('button', {
+        name: 'Data and lifecycle',
+      }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Download JSON' }));
+    await screen.findByRole('button', { name: 'Retry download' });
+    const host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    vi.mocked(view.getContext).mockReturnValue(host.promise);
+    fireEvent(window, new Event('focus'));
+    expect(screen.queryByRole('button', { name: 'Retry download' })).toBeNull();
+    await act(async () => host.resolve(oldContext as Awaited<ReturnType<typeof view.getContext>>));
+    expect(await screen.findByRole('button', { name: 'Retry download' })).toBeInTheDocument();
+    vi.mocked(view.getContext).mockResolvedValue({
+      ...oldContext,
+      installationId: 'different-installation',
+    } as unknown as Awaited<ReturnType<typeof view.getContext>>);
+    fireEvent(window, new Event('focus'));
+    await screen.findByRole('button', { name: 'View details' });
+    expect(screen.queryByRole('button', { name: 'Retry download' })).toBeNull();
+    expect(URL.createObjectURL).toHaveBeenCalledTimes(1);
+  });
+  it('holds old mutation feedback and clears the actual edit form on a changed viewer', async () => {
+    resolverMock();
+    const base = mockedInvoke.getMockImplementation()!;
+    const mutation = deferred<unknown>(),
+      host = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    mockedInvoke.mockImplementation(((name: string, payload: unknown) =>
+      name === 'updateDecision'
+        ? mutation.promise
+        : base(name, payload as never)) as typeof invoke);
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'View details' }));
+    await screen.findByRole('heading', { name: 'Audit history' });
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    fireEvent.change(screen.getByLabelText('Title'), {
+      target: { value: 'Prior viewer private draft' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    vi.mocked(view.getContext).mockReturnValue(host.promise);
+    fireEvent(window, new Event('focus'));
+    await act(async () =>
+      mutation.resolve({
+        ok: false,
+        error: { code: 'CONFLICT', message: 'Prior viewer mutation feedback' },
+      }),
+    );
+    expect(screen.queryByText('Prior viewer mutation feedback')).toBeNull();
+    await act(async () =>
+      host.resolve({ ...oldContext, accountId: 'different-actor' } as Awaited<
+        ReturnType<typeof view.getContext>
+      >),
+    );
+    await screen.findByRole('button', { name: 'View details' });
+    expect(screen.queryByLabelText('Title')).toBeNull();
+    expect(screen.queryByText('Prior viewer mutation feedback')).toBeNull();
+  });
+  it('ignores out-of-order host responses and clears the actual App when identity is missing', async () => {
+    resolverMock();
+    render(<App />);
+    await screen.findByRole('button', { name: 'View details' });
+    const older = deferred<Awaited<ReturnType<typeof view.getContext>>>(),
+      newer = deferred<Awaited<ReturnType<typeof view.getContext>>>();
+    vi.mocked(view.getContext)
+      .mockReturnValueOnce(older.promise)
+      .mockReturnValueOnce(newer.promise);
+    fireEvent(window, new Event('focus'));
+    fireEvent(window, new Event('focus'));
+    await act(async () => newer.resolve({} as Awaited<ReturnType<typeof view.getContext>>));
+    await screen.findByRole('alert');
+    await act(async () => older.resolve(oldContext as Awaited<ReturnType<typeof view.getContext>>));
+    expect(screen.queryByRole('button', { name: 'View details' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Retry viewer context' })).toBeInTheDocument();
   });
 });

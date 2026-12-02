@@ -1,0 +1,1569 @@
+{
+  "modules": [
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "441f2f0338694c93bcfde92bace4a1cadf6926e1c152595dc629bf9276e31d82"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/cookieConsent/getCookieConsentPreferences.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "77f932b49247b20dc64dbdcb80cc47797bc3191dfb5838a18d2c9525221e7a72"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/cookieConsent/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/cookieConsent/getCookieConsentPreferences.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "e9da9798a65fe26b5fcbbf6244b58f792e860717790e7b60548d2d5e91d6e66f"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "2cb90904112263998d441ef1f8b97b8e7e05c28326be4965c1992ce9cae89f39"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/events/events.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/events/serialiseBlob.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "a9ea894002e2e9d086f1b691dc054052bbcc83290689795ac1cbf82950fa224c"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/events/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/events/events.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "4337cb4ed42f02f50a00c8ae2bdfb279c0ddd6b2be300397add0ef68b35d3b54"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/events/serialiseBlob.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/utils/blobParser.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d2f60a5568d43c0796243d25e27034bce9355631b9b977d39d611b98f0af09e7"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/featureFlags/evaluator.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "a95b578ac31fe3b0c0fc62fdb3f569ba8ed26881e92c11eb4e85bc98241b824b"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/featureFlags/featureFlags.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/evaluator.js",
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/initFeatureFlags.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "fc045e7928f813201d0d83c618a4cd62f2dc4b2ebe4d5c1a7055cba538bcda86"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/featureFlags/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/featureFlags.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "a22192184b7a3d7fd79072ec5d63609dd872dcbea1c15641002d0f6a4e1e6446"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/featureFlags/initFeatureFlags.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/utils/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "74b57174df2931bf452289e65f9115bfc3d75042fb2e09aff0525f279d2ed813"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/fetch/fetch.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/utils/blobParser.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "22df149556f15949114fb5344a57acf41ab26167f239742a9036568852b2250d"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/fetch/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/fetch/fetch.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7e75a7232e682bccac5808cbd6356b957f475e3758a85daafa932317511a879e"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/flag/flag.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "9545738c296d4637f844531d8aea8102927529ef9e2c5c9560c51ec0fd4cc683"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/flag/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/flag/flag.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "bf6a84cd748bccb934e423aafd6d063d7a41c6e74bc56d6e5ee85a53c4008487"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/frontendCustomMetrics/frontendCustomMetrics.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d242c761cf97361beb0d422cbd3d84dcd4f6dabe1c055300f89560aad21d511f"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/frontendCustomMetrics/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/frontendCustomMetrics/frontendCustomMetrics.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "3b00ccc15c27c43b114202b810b39683a5c43ec6b6418e6bcc802db924880e72"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/i18n/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/view/index.js",
+        "[DEPENDENCIES]/@forge/i18n/out/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "37965167b1f0ebf8a1da874e1aeb50a6114d65d33c8bbfc60c73442daa133d18"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/cookieConsent/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/events/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/fetch/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/flag/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/frontendCustomMetrics/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/i18n/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/modal/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/permissions/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/realtime/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/requestTeamworkGraph/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/router/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/router/targets.js",
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/index.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "5ce3f70064acb29ed5fbcd39d0e1ad29ad095bcf5f3f2b832a5d139f1df53f14"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-remote.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-service.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "f779d4dc9dfada665d96d555851d2875594cdf0c50c8665da7807c6919f6ef2e"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-endpoint.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/utils/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7883d71e9118159cd76a9d2f5106541e3dbc0be7e740a0597ec3288c84070f9c"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-remote.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-endpoint.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "55956caf70619bf9ff0deae9f7864023ceead324815ca8ceb1d04b33e728dbe2"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-service.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-endpoint.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7e3f2a59e13c4f2490fa79c5474d28127c6f6f7a76aa01eb430db7d6e6d04635"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/invoke.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "061f8862b1207009fdfd9b28bf3ee6f0f96a4e95f2ca0d4cad390cb96937a5bd"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/invoke/invoke.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/utils/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "fe41dccb8e2e154e62a30e709a8705675b2582c689f5264c8640f24c8248097f"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/modal/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/modal/modal.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "b893c074db6a7a054c0a938958cd9ec33707dc99b59d35050c75729096fb9962"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/modal/modal.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "65b2b443bf33ec808a75d3d83fb324585fcf8ca66fc5f0212a7241f2d5cee9a4"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/deleteObjects.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "65418c7943bc5ad1ecf5f5ae177f2623e446d9bee6277bd57e7a8a9fe52100b2"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/download.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "228fbe981846a1bb835f4e15c40ee902ff24cf77dae26c75bc351c8d23680122"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/getMetadata.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "497372f67ecb173d069407737e16090a170f792cb0bf50dfa7b0a26d70407aec"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/objectStore.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/types.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "68370ec0ff54a8a9cecaece8ba605a84b48d1e0341f2444139c4bb9acb2f2b1b"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/objectStore.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/deleteObjects.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/download.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/getMetadata.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/upload.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "8fdf5ade7c4b186fa26e38ab69a29da441104c6c84956abec0cd1b757e7b08cb"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/types.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/object-store/upload.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "4304987ea30e6b3c64b78568671b8ebb09e48ac8e35b643eb2ae882c3f31f6a5"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/permissions/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/permissions/permissions.js",
+        "[DEPENDENCIES]/@forge/bridge/out/permissions/permissionsUtil.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "9212989a58c069820e0b11433b9ccf01b581bc88f5e7b7aaec6308a9dd054afb"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/permissions/permissions.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "e0e68d10ca83c7ead2bb59894dedc0e7f9079495be4a8509fec806194e8e3c1f"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/permissions/permissionsUtil.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/view/index.js",
+        "[DEPENDENCIES]/@forge/egress/out/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "4dc1076427e3322c27987dcf26aef83a440ce4fd1cba6bccdb27cba639690c26"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/realtime/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/realtime/productContext.js",
+        "[DEPENDENCIES]/@forge/bridge/out/realtime/realtime.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "067acb62c74eb79b4ac55dc165eb211b7633354bcd272710ce3e622c168756a3"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/realtime/productContext.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "63f5cbaaae5c4ea89f69b387eba7cbbc881a3e14d128f994f00589cfb04aaa09"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/realtime/realtime.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "35c0005170e7d8f6d6a7b44d5614a685ad08ca1992b8486fd6073a776fa6f816"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/requestTeamworkGraph/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "a3d0facfc65c3a2ff24ee509b4865fd3163a9522369ba0ecb29fc634ec345c64"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/router/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/router/router.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "090b98025c2050254f4358a8d583cd0985765790770f5e72432e2dd1b481c84a"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/router/router.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7369c6d3d96eef7196b8095981105c581582855aed9017c04ae05c0047c5d134"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/router/targets.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "135f93fa64b3acb192d0ced451d9858a3743b2ab41a794c8320045943224da0a"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/rovo/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/rovo.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "ad3a1930748adc7fe76340a466b27f73fd94eae29c37ec78ad13c2c1209b23de"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/rovo/isEnabled.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "62c0967e7d037a619967bda7804b0faa5c78bd7ca09d2d4fa3edc4c44e406244"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/rovo/open.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "9c7bded956cd4511a34da74b7466df059ab4d06d4cc65c1042a1393cb5d7ee39"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/rovo/rovo.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/isEnabled.js",
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/open.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "2bc615e5939f4cffd5c84b924e232af1db7e525e754e51e6a1fb0a19190ca7ce"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/utils/blobParser.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "9892587549f3e23ec102a8074921b14d68bf0b3f5f3449f9d7b403cc6f9e9123"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/utils/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "1ea4cf35dc7cd1bbc4e7844cc9054a92e91f3a3a0225b5569dfe4e53067b5556"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/adf-renderer.js",
+      "imports": [
+        "\u0000vite/preload-helper.js"
+      ],
+      "dynamic": [
+        "[DEPENDENCIES]/iframe-resizer/index.js"
+      ],
+      "sourceHash": "f07d4d9c9e76d738478b37e68e1c053ea1d6516ec54fde2d89658a0c84a2a4ed"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/changeWindowTitle.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "6f520b2ef5cb60d4b00f11fd63f033d9b30245bdab9adc8915e917e47906f2ba"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/close.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "ca10e16f6fc01f7861ea3b2380e51ebee87cf7b3a1431e9aab20265e66fe5e2c"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/createHistory.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "3c184276afb452f5fdc0e38a7732d1eaaab02b29e3c4ab23de732adbd8b5b7f8"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/emitReadyEvent.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/events/events.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/view.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "5c3ac5488dc1853c6c2986e5d7a9b8d701c6a853a70a797d179f498fd3a35814"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/getContext.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/i18n/out/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d03a136fdf0a21f767ef5ead9806bd3fc2d9d757f6ed1780d65b9ba2c55cbb83"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/getFrameDispatch.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "0916ffd0d5ca02851b79b22307fb32dc26fcb694ec6405360bc918a80360107d"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/view/view.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "ffd8541d8660b1c7aebc235da85738fd5561b920b5ae15228276c659d8bc84b4"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/onClose.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "33b5252fcd5607d65b97f8a3abf00f85eb56f51f4f67aff014f2bd5dd727948c"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/open.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "74762c18d8359f11559829bd33c1b5da9bfaf11a19120528a94b8e23b26b8763"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/refresh.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "680e6d4c795deff8573072505f621e1bb6da1e51f11c4af8ea5d9220e2cde8dc"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/submit.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "0471cd3de83971c2b04581623ad55d8172407ff835414a5bee646bf5b66da210"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/theme.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7508141ef82774df25879994ad46df55c801fafcc36f5a4e5a467ce68046be64"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/bridge/out/view/view.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/view/adf-renderer.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/changeWindowTitle.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/close.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/createHistory.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/emitReadyEvent.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/getContext.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/getFrameDispatch.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/onClose.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/open.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/refresh.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/submit.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/theme.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "638cf4f648a1f01209d70ec49f11ef3f16d78eedb68086f8a09dcc6faa1e6257"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/egress/out/egress/egress-filtering-service.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/egress/out/egress/url-parser.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/utils.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "6e6daa1b90dfab29c12ac2cdb44a69bff2411605a5ce0bc25b5236e4ccee7a4b"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/egress/out/egress/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/egress/out/egress/egress-filtering-service.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/url-parser.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/utils.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "d8eee54eba284fc0d37fc0f1ac6e06e4f88522922d1dc8efed0f1a656ccc6bd0"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/egress/out/egress/url-parser.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "c68966c2ccf735c40dd242a20d065ab216a3b5596fcdf72b7701f5a7e92af0b5"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/egress/out/egress/utils.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/egress/out/egress/url-parser.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "082e7a0181d935e9654084a657f974bd5442d92c69904e37d7747c22357fc3ab"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/egress/out/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/egress/out/egress/index.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "b627eeb514b7f69755814a0e9bf6f201cb1cfad209a88c5ad283a676a5a4b01c"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/constants.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "858ec04b3613189931e39ee8d333cf4fdb47b31a8a4f050cf4251fe8fca31628"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/ensureLocale.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/i18n/out/constants.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "6a132e4f6238329961bdc379fce78b3a6a5ea44bcd8ba88d0cecb1367e463ada"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/index.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/i18n/out/constants.js",
+        "[DEPENDENCIES]/@forge/i18n/out/ensureLocale.js",
+        "[DEPENDENCIES]/@forge/i18n/out/moduleI18nHelper.js",
+        "[DEPENDENCIES]/@forge/i18n/out/translationValueGetter.js",
+        "[DEPENDENCIES]/@forge/i18n/out/translationsGetter.js",
+        "[DEPENDENCIES]/@forge/i18n/out/translator.js",
+        "[DEPENDENCIES]/@forge/i18n/out/types.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "19fabbb34e37ae15c35333e6152c28cc3fb3c3d70964a2cbc65f2a0cb682f6ed"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/moduleI18nHelper.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "730f6e34a7e62549e1da550d9c20ece67dc7237cc48ca73740e4d29057d209d2"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/translationsGetter.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "0959b116545f44eb4505d55d1e629102ee995772557b0624a478553fe5441c13"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/translationValueGetter.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/get.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs"
+      ],
+      "dynamic": [],
+      "sourceHash": "bbb8c684a37db3f0241316e3667024bcf3166c0107a05393e5fd22f5e63412b9"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/translator.js",
+      "imports": [
+        "[DEPENDENCIES]/@forge/i18n/out/translationValueGetter.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "0a6066ab091f2198b8d81936ba2279d08d793b95d88155eba8dfacea36ba3280"
+    },
+    {
+      "id": "[DEPENDENCIES]/@forge/i18n/out/types.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+    },
+    {
+      "id": "[DEPENDENCIES]/iframe-resizer/index.js",
+      "imports": [
+        "[DEPENDENCIES]/iframe-resizer/js/iframeResizer.contentWindow.js",
+        "[DEPENDENCIES]/iframe-resizer/js/iframeResizer.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "356fb110e08c647004b9fc2268588c43c680fe0c4722e83ab1fe241efdf1e77a"
+    },
+    {
+      "id": "[DEPENDENCIES]/iframe-resizer/js/iframeResizer.contentWindow.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "74d89f7f60b41f9408e864ea3ac63e0dad0d24ea76fcd6666e67cef3cfde8c4c"
+    },
+    {
+      "id": "[DEPENDENCIES]/iframe-resizer/js/iframeResizer.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "d7843d784c900e0288b07f4fd023f58ebab28a80c5f09efd805ce7d610467cba"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_arrayMap.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "5917472b5772ba66ed65019e35da11c7a2a45737e25bc0d7e5635e3af73383bd"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_assocIndexOf.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/eq.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "f98b725ea04a2979f0ad29afff6794ec83ec420342bae041934a829244dacb96"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_baseGet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_castPath.js",
+        "[DEPENDENCIES]/lodash/_toKey.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "11058a13c346613291e77147a6a5ba47e9fce3cd81c8acaf224eafc466bdc02d"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_baseGetTag.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_Symbol.js",
+        "[DEPENDENCIES]/lodash/_getRawTag.js",
+        "[DEPENDENCIES]/lodash/_objectToString.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "c9d3dbb76eeafd3007bceca376afc743370ab0c5487d78b5c6e097a4b0f6dd9b"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_baseIsNative.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_isMasked.js",
+        "[DEPENDENCIES]/lodash/_toSource.js",
+        "[DEPENDENCIES]/lodash/isFunction.js",
+        "[DEPENDENCIES]/lodash/isObject.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "1e99406998d0b3d47f6cd1b65d5d1a46dc339adef0d58cd15d98a6e795fcc040"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_baseToString.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_Symbol.js",
+        "[DEPENDENCIES]/lodash/_arrayMap.js",
+        "[DEPENDENCIES]/lodash/isArray.js",
+        "[DEPENDENCIES]/lodash/isSymbol.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "02703516b1d594c96987c84f7d016411d0ed7825bec23280fb974e86db178fc8"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_castPath.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_isKey.js",
+        "[DEPENDENCIES]/lodash/_stringToPath.js",
+        "[DEPENDENCIES]/lodash/isArray.js",
+        "[DEPENDENCIES]/lodash/toString.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "1a0281926af5b014526f5c9def6a891e090adba86afff99fcc3a08184b90f023"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_coreJsData.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_root.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "9960c73f0dced1bc32511551e31cfece7fc2c3373b62f5e934eab7291796a8e0"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_freeGlobal.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "7931bf414180bc20cf56337b5a33e6767501b6c7f537e9bb9e79f0f6e24ca515"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_getMapData.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_isKeyable.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "65d78bb9d058f742fae2416c00840b3f40e87a6b2155d4b2ab83b8d1c48c296a"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_getNative.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_baseIsNative.js",
+        "[DEPENDENCIES]/lodash/_getValue.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7392e38f4cb3cd6e1d3e3f89a26619cf89968382e0ed72a45d52e527aec0b1d9"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_getRawTag.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_Symbol.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "3142fd97f89816f65a1b5bd17931f70c12fd9714d455c28cac4b91491901c713"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_getValue.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "102bb7520adda0718b3953d6af99838244d97aa1697a36f50fc4ab0070350f41"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_Hash.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_hashClear.js",
+        "[DEPENDENCIES]/lodash/_hashDelete.js",
+        "[DEPENDENCIES]/lodash/_hashGet.js",
+        "[DEPENDENCIES]/lodash/_hashHas.js",
+        "[DEPENDENCIES]/lodash/_hashSet.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "853c8a1c5c0b0e14fc873804db3943d3a4ba6378da6ee3793d44a12ace5871c5"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_hashClear.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_nativeCreate.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d9f799f614605335bc0e3c3426ba84ec50bc188ddbac97fcf5ed810325c537f9"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_hashDelete.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "0a65708c8770e0e34e81f53289a31394a77b2789e3ca7586a425223a24c0b3b4"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_hashGet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_nativeCreate.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "75cd024791ae12ec88871c24c82c23ca80505dd8370958ddc022e0d9efaedcae"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_hashHas.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_nativeCreate.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7ebef49fb1f8bca1c1710a045c4a4e52d0c34cbe547a95a18e2c02e7cfddebdd"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_hashSet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_nativeCreate.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "180372f66c983a5f424145fa1e2fb0d7d3ad9cc4249e2489c203cadc0e0456cc"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_isKey.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/isArray.js",
+        "[DEPENDENCIES]/lodash/isSymbol.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "0f5dce93adc9aa4b43003c2669e06e2eda1455e4167a12aa703324f578ecbfe1"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_isKeyable.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "350b0af6255491303512c1cf75a2b57cb62efcc392d9a280435dfaa04aed06cf"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_isMasked.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_coreJsData.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "bc22cc820f6dfa6a16303d9e0b2430defb8d78328a2f56a0fbf0d919c6128757"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_ListCache.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_listCacheClear.js",
+        "[DEPENDENCIES]/lodash/_listCacheDelete.js",
+        "[DEPENDENCIES]/lodash/_listCacheGet.js",
+        "[DEPENDENCIES]/lodash/_listCacheHas.js",
+        "[DEPENDENCIES]/lodash/_listCacheSet.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "2b10bf68a2e572e392f8f5b1d47c8fbd3f759d1fc80482bf57bc768596ec862c"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_listCacheClear.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "0872c1fc38da972860c5d7e9b029d60556a1132343e9c151b9446002cf5f3c35"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_listCacheDelete.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_assocIndexOf.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "a3760383a9251969424b63e0cd9cbed3e376e94b18dfe462c2a5bdbd0281568d"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_listCacheGet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_assocIndexOf.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "499002dd4ffe04bb2c270f5629b85b8c1578ace90f18b8f6ddc62fdc75a9c018"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_listCacheHas.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_assocIndexOf.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "dadbb626a3f14d58da266fd66de1b0b1d7fef13e9d6e2d1802e908f26f6a6882"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_listCacheSet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_assocIndexOf.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7557307601cff2f4071cf9d7fa9aa5316064c8974f8cf30404acb5897d5ba242"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_Map.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_getNative.js",
+        "[DEPENDENCIES]/lodash/_root.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "69ecf277dfdd5d1e16993fdc264e011927c1174fd9610648a16ca32d4a275200"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_MapCache.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_mapCacheClear.js",
+        "[DEPENDENCIES]/lodash/_mapCacheDelete.js",
+        "[DEPENDENCIES]/lodash/_mapCacheGet.js",
+        "[DEPENDENCIES]/lodash/_mapCacheHas.js",
+        "[DEPENDENCIES]/lodash/_mapCacheSet.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "5db84bcbca26aec6bceed93b1ab05c496ac2be3e1623d226ca46f39d367cc265"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_mapCacheClear.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_Hash.js",
+        "[DEPENDENCIES]/lodash/_ListCache.js",
+        "[DEPENDENCIES]/lodash/_Map.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "e83e7e069f743cda3397d56bf30bb6863046b3729730b932f67fd8cb1479b24a"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_mapCacheDelete.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_getMapData.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "63644bb7c346b74226f5cf6e5d7712a91414dc9cbd28d0733817e72f121b2f3a"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_mapCacheGet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_getMapData.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "76095488d813ea6627dff4cb3aa3033722ccec642aa4c9a596c571e509c84b9c"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_mapCacheHas.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_getMapData.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "4b41ddbc15713b24902083119ad7f45e710a26358b871a700a857b3ecd85be81"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_mapCacheSet.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_getMapData.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "464f027fa65e25a396cccd9b5e2103259f51f7fc646b72f64907a89106697bd6"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_memoizeCapped.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/memoize.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "1da7277242b79f0e2fb5261b5fb8bfe1363b6a167e1c196ffe34c7f01cc71a5e"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_nativeCreate.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_getNative.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "4271167f1b155aa72b4112e5e716837175380b3f797c4763ca102c6b48bdb69f"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_objectToString.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "81c0b42d3076882d603659f81f75883fb5ccda995f323e2423ecff8648d6e231"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_root.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_freeGlobal.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "32ea714f25057679fdd3099c2693cb6be437252e78eea3a5a7882a1282078348"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_stringToPath.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_memoizeCapped.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "59db820071a2b05418f75fd3a41a6b519a10e25fd1257355bca7240a21690ca1"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_Symbol.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_root.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "23becdb07e69dcf4555a924eb4ddfee1ce7c64ed369784fdbe01cc89de7b547e"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_toKey.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/isSymbol.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "16f6bb9f50ab65818dca375f29bb77f72e6c073bd06a804856dcc476ed224eec"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/_toSource.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "aa142c3fcb0dab692297bf7acb158e174c0667984561a02beec890f6c3c7cc2b"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/eq.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "05eddf24818a442d922f08fde9d9a9ac1edcc2e613ddfd0dc1aea5f99d40e3b8"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/get.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_baseGet.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "97c5e6d3e75bad40d57c3d0e56c28797c81aa1db5963531a7c64c0e56fb6b110"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/isArray.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "69a51a3435d6152559e524eb881a6350c76892b4d1ba83055333690533d6b4d6"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/isFunction.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_baseGetTag.js",
+        "[DEPENDENCIES]/lodash/isObject.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d20cac0bead37199613d60f4e00361d782fb7a0803050b274de0587e892417bd"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/isObject.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "1f433726569c027f308b96ff487e8906068ef78b96b4e545884e6e3468ad8d8c"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/isObjectLike.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "a913b5adff90b0c6eefe68ca6e58d9c73e318e12986299607bb129b898d7e6f1"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/isSymbol.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_baseGetTag.js",
+        "[DEPENDENCIES]/lodash/isObjectLike.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "b882116f17d051769da22a027b9f8d013ed2212449793dcc88f33f3f18a204ad"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/memoize.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_MapCache.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "6af4e4de786496fcaf4b12cd894c1da8306752b9703d72d1e4f26ba5911a6bd6"
+    },
+    {
+      "id": "[DEPENDENCIES]/lodash/toString.js",
+      "imports": [
+        "[DEPENDENCIES]/lodash/_baseToString.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "bba94dbb89a34154ce6afb46e07a6bbcfc4928053f46300ba4a9dfd7ab2a94fc"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/cjs/react-dom-client.production.js",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/index.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/scheduler/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "a319b413b7a19ee34422d9a12a8e7afd003c07846716d278ba1a0898e8cb6251"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/cjs/react-dom.production.js",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "7a05d7f7bb2b02aae84018a88d4815a2181eef48d2cb8172d403eaa2b131eefd"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/client.js",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/cjs/react-dom-client.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396"
+    },
+    {
+      "id": "[DEPENDENCIES]/react-dom/index.js",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/cjs/react-dom.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/cjs/react-jsx-runtime.production.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/cjs/react.production.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "0b5529981841afa1b58c76ba85c29bb681ff5f07cd8cde6a10b967d3915b8e1c"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/index.js",
+      "imports": [
+        "[DEPENDENCIES]/react/cjs/react.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e"
+    },
+    {
+      "id": "[DEPENDENCIES]/react/jsx-runtime.js",
+      "imports": [
+        "[DEPENDENCIES]/react/cjs/react-jsx-runtime.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc"
+    },
+    {
+      "id": "[DEPENDENCIES]/scheduler/cjs/scheduler.production.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "679adff761d31e9426604f80c0e99be44a3e6f4c6834b0218ecf0312a67c171f"
+    },
+    {
+      "id": "[DEPENDENCIES]/scheduler/index.js",
+      "imports": [
+        "[DEPENDENCIES]/scheduler/cjs/scheduler.production.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb"
+    },
+    {
+      "id": "[DEPENDENCIES]/tslib/tslib.es6.mjs",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "0929993220938091ede542d688b0fdb87dad99a7e77678e1983c32d18a503339"
+    },
+    {
+      "id": "[FRONTEND]/index.html",
+      "imports": [
+        "\u0000vite/modulepreload-polyfill.js",
+        "[FRONTEND]/src/main.tsx"
+      ],
+      "dynamic": [],
+      "sourceHash": "c0ca9a7ddf7dbd67635d9eaafcdf09ee3aae8860cf02a1e54bc62635450a8a28"
+    },
+    {
+      "id": "[FRONTEND]/src/App.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/commitments/Commitments.tsx",
+        "[FRONTEND]/src/data-export/DecisionExport.tsx",
+        "[FRONTEND]/src/decisions/api.ts",
+        "[FRONTEND]/src/impact-assessment/ImpactAssessmentPanel.tsx",
+        "[FRONTEND]/src/work-links/WorkLinks.tsx"
+      ],
+      "dynamic": [],
+      "sourceHash": "b52ccf23a9985ae7e486291fbb8dad5af6ba4544da3c7126db1ca76328567c97"
+    },
+    {
+      "id": "[FRONTEND]/src/commitments/api.ts",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/index.js",
+        "[FRONTEND]/src/decisions/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "9c23c361583b0607815a7f9d7ce9bcf6ea9baf943558d868d42a60f911e4a7d7"
+    },
+    {
+      "id": "[FRONTEND]/src/commitments/Commitments.tsx",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/index.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/commitments/PortabilityDisclosure.tsx",
+        "[FRONTEND]/src/commitments/api.ts",
+        "[FRONTEND]/src/commitments/presentation.ts",
+        "[FRONTEND]/src/decisions/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "b56fe99f5e2190d0086a7f46a6b6c4a83c10ebc8fdf0e4f812e6c0afd26c17c5"
+    },
+    {
+      "id": "[FRONTEND]/src/commitments/PortabilityDisclosure.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/jsx-runtime.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "d05300032f837df79b0511e23d0580bbbd638a75439285b77c99cb30b3730c59"
+    },
+    {
+      "id": "[FRONTEND]/src/commitments/presentation.ts",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "45619cd8eaf446513d8692bcde8d973edd9219ecdb6db7e46d32ffdff32e9d74"
+    },
+    {
+      "id": "[FRONTEND]/src/data-export/api.ts",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/index.js",
+        "[FRONTEND]/src/decisions/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "dbe03b149e14eae4e24b8b01a9ef44fcca24d15929220cf4e8fd24527bb06ea2"
+    },
+    {
+      "id": "[FRONTEND]/src/data-export/DecisionExport.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/commitments/PortabilityDisclosure.tsx",
+        "[FRONTEND]/src/data-export/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "6cef678b06542ba8f70f1992c9fb284ceee438c8de153d8be6185502e382cd7d"
+    },
+    {
+      "id": "[FRONTEND]/src/decisions/api.ts",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/index.js"
+      ],
+      "dynamic": [],
+      "sourceHash": "3c8e8c78d20f4e6b938891c816d8055e472641913c4c163dfd233a7a8aaeff64"
+    },
+    {
+      "id": "[FRONTEND]/src/impact-assessment/api.ts",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/index.js",
+        "[FRONTEND]/src/decisions/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "cb32f2ef75d23a6fb5ce3177211c28e3ef0df87b8e28aec98938f28865a91811"
+    },
+    {
+      "id": "[FRONTEND]/src/impact-assessment/ImpactAssessmentPanel.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/impact-assessment/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "b45fd1e4a59e629a4837e0a8f14ec0fe79743a0a9acec7c2826557cc8b099a17"
+    },
+    {
+      "id": "[FRONTEND]/src/main.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react-dom/client.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/App.tsx",
+        "[FRONTEND]/src/styles.css"
+      ],
+      "dynamic": [],
+      "sourceHash": "6e55c673744ce38d431e83188e972a7a919b987750cfd12026a7f99ca2526b22"
+    },
+    {
+      "id": "[FRONTEND]/src/styles.css",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": "cb6f39d443ed3b41002c898a2340d86226f1a8f45cc346b6d5239729e9f0d1dc"
+    },
+    {
+      "id": "[FRONTEND]/src/work-links/api.ts",
+      "imports": [
+        "[DEPENDENCIES]/@forge/bridge/out/index.js",
+        "[FRONTEND]/src/decisions/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "fcc9c15f2947a84c1d370def15d9712e2fbbba8482b6f4d8a56ef1d304f63f43"
+    },
+    {
+      "id": "[FRONTEND]/src/work-links/RelationshipEvidence.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/work-links/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "36b40574ecbcd95514b4c9cb8239717e1208549ba74ae38bb7b641e457395868"
+    },
+    {
+      "id": "[FRONTEND]/src/work-links/WorkLinks.tsx",
+      "imports": [
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[FRONTEND]/src/decisions/api.ts",
+        "[FRONTEND]/src/work-links/RelationshipEvidence.tsx",
+        "[FRONTEND]/src/work-links/api.ts"
+      ],
+      "dynamic": [],
+      "sourceHash": "ef08025bd512f0a1d5219a7a241aeb1a53cf7411a60dd0275977b65fd8be0052"
+    },
+    {
+      "id": "\u0000vite/modulepreload-polyfill.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": null
+    },
+    {
+      "id": "\u0000vite/preload-helper.js",
+      "imports": [],
+      "dynamic": [],
+      "sourceHash": null
+    }
+  ],
+  "chunks": [
+    {
+      "file": "assets/iframe-resizer-BV-1pUCT.js",
+      "modules": [
+        "[DEPENDENCIES]/iframe-resizer/index.js",
+        "[DEPENDENCIES]/iframe-resizer/js/iframeResizer.contentWindow.js",
+        "[DEPENDENCIES]/iframe-resizer/js/iframeResizer.js"
+      ],
+      "imports": [
+        "assets/index-DTfn-uIG.js"
+      ],
+      "dynamic": []
+    },
+    {
+      "file": "assets/index-DTfn-uIG.js",
+      "modules": [
+        "\u0000rolldown/runtime.js",
+        "\u0000vite/modulepreload-polyfill.js",
+        "\u0000vite/preload-helper.js",
+        "[DEPENDENCIES]/@forge/bridge/out/bridge.js",
+        "[DEPENDENCIES]/@forge/bridge/out/cookieConsent/getCookieConsentPreferences.js",
+        "[DEPENDENCIES]/@forge/bridge/out/cookieConsent/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/errors.js",
+        "[DEPENDENCIES]/@forge/bridge/out/events/events.js",
+        "[DEPENDENCIES]/@forge/bridge/out/events/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/events/serialiseBlob.js",
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/evaluator.js",
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/featureFlags.js",
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/featureFlags/initFeatureFlags.js",
+        "[DEPENDENCIES]/@forge/bridge/out/fetch/fetch.js",
+        "[DEPENDENCIES]/@forge/bridge/out/fetch/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/flag/flag.js",
+        "[DEPENDENCIES]/@forge/bridge/out/flag/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/frontendCustomMetrics/frontendCustomMetrics.js",
+        "[DEPENDENCIES]/@forge/bridge/out/frontendCustomMetrics/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/i18n/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-endpoint.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-remote.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke-endpoint/invoke-service.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/invoke/invoke.js",
+        "[DEPENDENCIES]/@forge/bridge/out/modal/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/modal/modal.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/deleteObjects.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/download.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/getMetadata.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/objectStore.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/types.js",
+        "[DEPENDENCIES]/@forge/bridge/out/object-store/upload.js",
+        "[DEPENDENCIES]/@forge/bridge/out/permissions/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/permissions/permissions.js",
+        "[DEPENDENCIES]/@forge/bridge/out/permissions/permissionsUtil.js",
+        "[DEPENDENCIES]/@forge/bridge/out/realtime/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/realtime/productContext.js",
+        "[DEPENDENCIES]/@forge/bridge/out/realtime/realtime.js",
+        "[DEPENDENCIES]/@forge/bridge/out/requestTeamworkGraph/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/router/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/router/router.js",
+        "[DEPENDENCIES]/@forge/bridge/out/router/targets.js",
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/isEnabled.js",
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/open.js",
+        "[DEPENDENCIES]/@forge/bridge/out/rovo/rovo.js",
+        "[DEPENDENCIES]/@forge/bridge/out/utils/blobParser.js",
+        "[DEPENDENCIES]/@forge/bridge/out/utils/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/adf-renderer.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/changeWindowTitle.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/close.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/createHistory.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/emitReadyEvent.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/getContext.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/getFrameDispatch.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/index.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/onClose.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/open.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/refresh.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/submit.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/theme.js",
+        "[DEPENDENCIES]/@forge/bridge/out/view/view.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/egress-filtering-service.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/index.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/url-parser.js",
+        "[DEPENDENCIES]/@forge/egress/out/egress/utils.js",
+        "[DEPENDENCIES]/@forge/egress/out/index.js",
+        "[DEPENDENCIES]/@forge/i18n/out/constants.js",
+        "[DEPENDENCIES]/@forge/i18n/out/ensureLocale.js",
+        "[DEPENDENCIES]/@forge/i18n/out/index.js",
+        "[DEPENDENCIES]/@forge/i18n/out/moduleI18nHelper.js",
+        "[DEPENDENCIES]/@forge/i18n/out/translationValueGetter.js",
+        "[DEPENDENCIES]/@forge/i18n/out/translationsGetter.js",
+        "[DEPENDENCIES]/@forge/i18n/out/translator.js",
+        "[DEPENDENCIES]/@forge/i18n/out/types.js",
+        "[DEPENDENCIES]/lodash/_Hash.js",
+        "[DEPENDENCIES]/lodash/_ListCache.js",
+        "[DEPENDENCIES]/lodash/_Map.js",
+        "[DEPENDENCIES]/lodash/_MapCache.js",
+        "[DEPENDENCIES]/lodash/_Symbol.js",
+        "[DEPENDENCIES]/lodash/_arrayMap.js",
+        "[DEPENDENCIES]/lodash/_assocIndexOf.js",
+        "[DEPENDENCIES]/lodash/_baseGet.js",
+        "[DEPENDENCIES]/lodash/_baseGetTag.js",
+        "[DEPENDENCIES]/lodash/_baseIsNative.js",
+        "[DEPENDENCIES]/lodash/_baseToString.js",
+        "[DEPENDENCIES]/lodash/_castPath.js",
+        "[DEPENDENCIES]/lodash/_coreJsData.js",
+        "[DEPENDENCIES]/lodash/_freeGlobal.js",
+        "[DEPENDENCIES]/lodash/_getMapData.js",
+        "[DEPENDENCIES]/lodash/_getNative.js",
+        "[DEPENDENCIES]/lodash/_getRawTag.js",
+        "[DEPENDENCIES]/lodash/_getValue.js",
+        "[DEPENDENCIES]/lodash/_hashClear.js",
+        "[DEPENDENCIES]/lodash/_hashDelete.js",
+        "[DEPENDENCIES]/lodash/_hashGet.js",
+        "[DEPENDENCIES]/lodash/_hashHas.js",
+        "[DEPENDENCIES]/lodash/_hashSet.js",
+        "[DEPENDENCIES]/lodash/_isKey.js",
+        "[DEPENDENCIES]/lodash/_isKeyable.js",
+        "[DEPENDENCIES]/lodash/_isMasked.js",
+        "[DEPENDENCIES]/lodash/_listCacheClear.js",
+        "[DEPENDENCIES]/lodash/_listCacheDelete.js",
+        "[DEPENDENCIES]/lodash/_listCacheGet.js",
+        "[DEPENDENCIES]/lodash/_listCacheHas.js",
+        "[DEPENDENCIES]/lodash/_listCacheSet.js",
+        "[DEPENDENCIES]/lodash/_mapCacheClear.js",
+        "[DEPENDENCIES]/lodash/_mapCacheDelete.js",
+        "[DEPENDENCIES]/lodash/_mapCacheGet.js",
+        "[DEPENDENCIES]/lodash/_mapCacheHas.js",
+        "[DEPENDENCIES]/lodash/_mapCacheSet.js",
+        "[DEPENDENCIES]/lodash/_memoizeCapped.js",
+        "[DEPENDENCIES]/lodash/_nativeCreate.js",
+        "[DEPENDENCIES]/lodash/_objectToString.js",
+        "[DEPENDENCIES]/lodash/_root.js",
+        "[DEPENDENCIES]/lodash/_stringToPath.js",
+        "[DEPENDENCIES]/lodash/_toKey.js",
+        "[DEPENDENCIES]/lodash/_toSource.js",
+        "[DEPENDENCIES]/lodash/eq.js",
+        "[DEPENDENCIES]/lodash/get.js",
+        "[DEPENDENCIES]/lodash/isArray.js",
+        "[DEPENDENCIES]/lodash/isFunction.js",
+        "[DEPENDENCIES]/lodash/isObject.js",
+        "[DEPENDENCIES]/lodash/isObjectLike.js",
+        "[DEPENDENCIES]/lodash/isSymbol.js",
+        "[DEPENDENCIES]/lodash/memoize.js",
+        "[DEPENDENCIES]/lodash/toString.js",
+        "[DEPENDENCIES]/react-dom/cjs/react-dom-client.production.js",
+        "[DEPENDENCIES]/react-dom/cjs/react-dom.production.js",
+        "[DEPENDENCIES]/react-dom/client.js",
+        "[DEPENDENCIES]/react-dom/index.js",
+        "[DEPENDENCIES]/react/cjs/react-jsx-runtime.production.js",
+        "[DEPENDENCIES]/react/cjs/react.production.js",
+        "[DEPENDENCIES]/react/index.js",
+        "[DEPENDENCIES]/react/jsx-runtime.js",
+        "[DEPENDENCIES]/scheduler/cjs/scheduler.production.js",
+        "[DEPENDENCIES]/scheduler/index.js",
+        "[DEPENDENCIES]/tslib/tslib.es6.mjs",
+        "[FRONTEND]/index.html",
+        "[FRONTEND]/src/App.tsx",
+        "[FRONTEND]/src/commitments/Commitments.tsx",
+        "[FRONTEND]/src/commitments/PortabilityDisclosure.tsx",
+        "[FRONTEND]/src/commitments/api.ts",
+        "[FRONTEND]/src/commitments/presentation.ts",
+        "[FRONTEND]/src/data-export/DecisionExport.tsx",
+        "[FRONTEND]/src/data-export/api.ts",
+        "[FRONTEND]/src/decisions/api.ts",
+        "[FRONTEND]/src/impact-assessment/ImpactAssessmentPanel.tsx",
+        "[FRONTEND]/src/impact-assessment/api.ts",
+        "[FRONTEND]/src/main.tsx",
+        "[FRONTEND]/src/styles.css",
+        "[FRONTEND]/src/work-links/RelationshipEvidence.tsx",
+        "[FRONTEND]/src/work-links/WorkLinks.tsx",
+        "[FRONTEND]/src/work-links/api.ts"
+      ],
+      "imports": [],
+      "dynamic": [
+        "assets/iframe-resizer-BV-1pUCT.js"
+      ]
+    }
+  ]
+}

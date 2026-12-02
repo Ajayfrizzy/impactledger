@@ -1,0 +1,339 @@
+{
+  "backend": {
+    "tests": 1371,
+    "passed": 1371,
+    "files": 44,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "frontend": {
+    "freshPassed": 79,
+    "freshFiles": 2,
+    "AppTests": 67,
+    "clientTests": 12,
+    "unaffectedNotRerun": 136,
+    "totalDiscoveredCasesWithAcceptedBaseline": 215,
+    "files": 19
+  },
+  "discovery": [
+    {
+      "path": "tests/admission.test.mjs",
+      "sha256": "a66c0f7b5236fef8a6666486dbfc022f65e732bf9e128f044073c1edfc3214d8",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/change-intelligence.test.mjs",
+      "sha256": "383625374f6d9cfe60ebc51f5b60a1a7878879ce762671a6fb98ca552d0dc289",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/commitment-deletion-integrated.test.mjs",
+      "sha256": "ecb538d239219baa08d331eaa1bbe711b0767ffc65c1d4567aa85370ab9e2eea",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/commitment-deletion-inventory.test.mjs",
+      "sha256": "36720e24802222b6ecc3f86ba883a44a25ca512d53c59532ff080c77708dd671",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/commitment-integrated-closure.test.mjs",
+      "sha256": "a6104d5c1277dae27be46c04a288012b97d5dfd05e2af06716f772bd7086853e",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/commitment-lifecycle.test.mjs",
+      "sha256": "ee8d12af66d42f7b143fea439dddc8e61b3c1737ea060a9a0d701f0fdd3c7a9f",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/commitment-observation.test.mjs",
+      "sha256": "902eb60cbe83781af16af181db650caa94a2bea91bffe15ba8ee452313d4cbbf",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/commitment-persistence.test.mjs",
+      "sha256": "e636f07dd07159d028e037db4078f7d0950772af53ba93d31c446423a0feeeab",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/compatibility-baseline.test.mjs",
+      "sha256": "ef14367a929f07104dec7e7285691da9a12a45897e80ee42e0d035aa228d4726",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/consequence-export.test.mjs",
+      "sha256": "f0ae340c19c29c1230780bbbdbe02d5f8c4ba8f842a2ac337c156e1003da497a",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/consequences.test.mjs",
+      "sha256": "dd69a722bec2b6702ed89a5074f56e76c13dd090f5b11b346afd98c4f7fbd82e",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/decision-service.test.mjs",
+      "sha256": "eb28d21d4af3d572c66467491c93b3d5f651100c9fae37f8c102593772c5864d",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/dependency-consistency.test.mjs",
+      "sha256": "8cedfdfca7badd5df1d6e56d679381497dd71f4f6ea77bcd972a724aab049ec1",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/dependency.test.mjs",
+      "sha256": "451a5596c1fcbf35217d89407d7e199304e12bf425d990bd7de0773edf90354f",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/evidence.test.mjs",
+      "sha256": "394c80b3c5e710fe1a6dbb55763302de989456e4426b7c78102337b8eb1a39db",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/export-resilience.test.mjs",
+      "sha256": "cd29164a1d4c54be5075ff51c483626ca1d5fa0fbc485bc9f8d38ae0e225e856",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/export-service.test.mjs",
+      "sha256": "3fe6b510e0e74cdcd60c3efcfd0c2e4a8f4eb343705ed5bba52e8c289cf3de3b",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/failure-fixtures.test.mjs",
+      "sha256": "0a65e42f86c16f726fcfa5d7b750fb8664606f43deb0386bed8f0d5c86d27fb7",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/failure-inventory.test.mjs",
+      "sha256": "5104bee20d488c13a9c3eb443665694831720a6789dbbe6ef44f6838c0d80276",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/follow-through-export-contract.test.mjs",
+      "sha256": "161149cdaf1fe411465ae1f6b9428f189aa8dd48e30bc3e916a5d2abe59c9855",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/follow-through-export-service.test.mjs",
+      "sha256": "2d342681ad9dda355bba578e40e4d3ed9787197e74bf56af71c3f9f6adc38574",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/forge-manifest-dependency-compatibility.test.mjs",
+      "sha256": "7ed9136bee5e109a1180b720882428ce4378fe3db7805102e69f2517dece041a",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/forge-repository.test.mjs",
+      "sha256": "f8db7024f670cb41fb8883c091782223663a3fea84ea9f80d10246ca3ca890b5",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/get-text.test.mjs",
+      "sha256": "e59f02172d4846d52245ec44b713e3bb637143cf18cb419a4e5eb6d4e1c14cca",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/hosted-admission-corrections.test.mjs",
+      "sha256": "29aaea177b1aaa26b0e85dec1a9bc9ae75a43d77166ce1fcb0912220959ae7a4",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/hosted-admission.test.mjs",
+      "sha256": "ff6e3d9a4bf146306ef8db8162a02389042a03e682143a1c8a4782d5a2a1b524",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/hosted-verification-client.test.mjs",
+      "sha256": "10f98f31dc4b3503b539759f13a0f25e5f72470926af98675ac4c4eabed1f7c7",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/hosted-writers.test.mjs",
+      "sha256": "00c0999bc3cebc098e8f054e1d6cc959a0c8b5d614dcc952cc83279f1a9ca0f1",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/impact-assessment-service.test.mjs",
+      "sha256": "c56a9a17c5fda01eac168fd7c85093a416ad9def90243f07c842ce7f4bfff9b6",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/impact-case.test.mjs",
+      "sha256": "00cf0901f73198282b3bdc7b9384b7f4689e1a0a627de8059ed48b72296a1031",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/impact-map.test.mjs",
+      "sha256": "afef09665822dba2a9552a95b514bc58aa4f4bdc666d55bc7cb2f3bb92f1c052",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/internal-diagnostics.test.mjs",
+      "sha256": "fcd8ab0e160046b054921e6184d44bdf5ae1b7a18f20b8d8d62602d750854588",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/jira-resilience.test.mjs",
+      "sha256": "62cf8cb0051d37160d990c53506aeec340923abd5d2406d265a4d9a73063ad29",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/jira-work-item-provider.test.mjs",
+      "sha256": "eae9e0ef6c3d6d91a62fb7a6eac5812f80c21b76826b254c42611cd0e05a5ff4",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/lifecycle-planner.test.mjs",
+      "sha256": "c506cd3dec3a2ddcc9c4fd1ceb2db6094a1a79b68e1a8e27ec1463e166b36e3a",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/m35-safeguards.test.mjs",
+      "sha256": "e43558b46c7dc58b17bbe2285303031b1073a870e3cd10bd8971dfb298bdff17",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/monitoring.test.mjs",
+      "sha256": "306a5c56c677139f276320c4751ba396a2501a446e5dc85ecbf08fd41f8d0a76",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/negotiation.test.mjs",
+      "sha256": "bc7992623885a39934879ee4a59144031372742cdc5bf0412672e25c0a76413b",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/product-journey.test.mjs",
+      "sha256": "6507c1a7e4de48831a4e807febec91fc8a7512b898576cc1367edd6ab03f7009",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/project-authorizer.test.mjs",
+      "sha256": "cc5d899ae85b62d02a0bcbf5132e54d7256716d67e67bb381b6837e583a2717d",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/rg03a-hardening.test.mjs",
+      "sha256": "d6a964fe9889a4da086e069473347ab3365faf3220b6dab85d73202991238bd0",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/storage-resilience.test.mjs",
+      "sha256": "b1eca9f855618eaa5cb88e486d7e356ffc6ebe5459a30820f606b73ba42f0880",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/teamwork-graph.test.mjs",
+      "sha256": "66effebf041405ca921cfbd924f58d9e255ea9c6928b5aeafe37c10b7af5181b",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "tests/work-link-service.test.mjs",
+      "sha256": "78c3e5332fe2794c80e5d4879f5a0a7a30ef0433b5291fe5bae6a9070e547930",
+      "status": "PASS LOCAL"
+    },
+    {
+      "path": "static/hello-world/src/App.test.tsx",
+      "sha256": "4a872007a387f57d3a91251074d22a538e9806ea055a6c1b361809028ceabc03",
+      "status": "PASS LOCAL",
+      "tests": 67
+    },
+    {
+      "path": "static/hello-world/src/cases/Negotiation.test.tsx",
+      "sha256": "2390cb2f9b0cbb6bd8a97662f92d9298409d4b97cf6d4e91a7d99f14d8cbfb9f",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/cases/ResolutionCases.test.tsx",
+      "sha256": "1a87e658c75b57fb0b4fcb51d21320d7d62324c0663832e9391339fae1fb108c",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/commitments/Commitments.test.tsx",
+      "sha256": "f754c3b35aabd1441fbe4aba605c19989f7989f70be30105a06706809e06e9ca",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/consequences/AppNavigation.test.tsx",
+      "sha256": "d175bd701a9ddaa33cb727bd82a1af7d480a148b2fe5002eabd22523a2e55456",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/consequences/Consequences.test.tsx",
+      "sha256": "30575e39a395c16b3b1c0ec2bf96b3fa2fe8d00914e0160f6e378957bfe91ff8",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/data-export/ConsequenceExport.test.tsx",
+      "sha256": "6bd41234f7d22c7589057d0586b85d29519b8d31bca01726ef08262b228745d4",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/data-export/FollowThroughExport.test.tsx",
+      "sha256": "45952e95b93df6a9c405bd7bc03aa6c6bffe6c2ce494fce12999b81f95446d65",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/data-export/follow-through-validation.test.ts",
+      "sha256": "6f6085e4a598971ef512fa03ddc49f7d81377a4cd6549493abc47aac38974689",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/decisions/Changes.test.tsx",
+      "sha256": "5d173d11349672397e880883c869983cb3a89bea92c5680e43734c0f1fef046d",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/dependencies/DependencyWorkspaces.test.tsx",
+      "sha256": "e7607b1e1bc7e40385847e3561429038f3689b6e64a2de7a544483c5fd0046da",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/ImpactAssessmentPanel.test.tsx",
+      "sha256": "4fdfe6e8ccaceea7f12b8beac683ec0a9a66df5b5c3c73137b39dc22f822ed75",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/ImpactMap.test.tsx",
+      "sha256": "6ac12e2db260795702c32853c2af480a0b932991caaf37eb399bc763210e5663",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/OrganizationalContext.test.tsx",
+      "sha256": "4a82e596eac211d49663c9f7b7f378900c79b4f6bf69ae4fe4eed55c0c6ab6a7",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/monitoring/Monitoring.test.tsx",
+      "sha256": "7f151cb960413e2069307872f298f242efb7caa861d0d37077b464e4fea5eb1e",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/monitoring/Reassessment.test.tsx",
+      "sha256": "da3e29fa9a256424ffe878f001c8c99fd6c9fb769de317bbf7c8f591f0968635",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/shell/ProductShell.test.tsx",
+      "sha256": "9683b7c95d737c27fa118edbbf78b36d6003c31a7ef1f9ee5a0adc7ea69b6229",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/shell/ViewerBoundary.test.tsx",
+      "sha256": "96991ea491394b942676668cd1882e47f106a31236f4086f19def86cec515f8d",
+      "status": "NOT RUN in R-G03B.1;accepted R-G03B evidence retained"
+    },
+    {
+      "path": "static/hello-world/src/verification/client.test.tsx",
+      "sha256": "d33ccc240817a7818c0dac05e774c1224bef61c47172756120b233403f94918a",
+      "status": "PASS LOCAL",
+      "tests": 12
+    }
+  ]
+}

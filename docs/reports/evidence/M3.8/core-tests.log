@@ -1,0 +1,127 @@
+✔ populated consequence export validates real authored history,applied terms,closure and same-parent dependencies without provider data (92.341125ms)
+✔ owner and original creator remain separately authorized;unauthorized actor fails before category queries (2.420084ms)
+✔ parent disappeared during collection cannot publish an export (0.924875ms)
+✔ parent authority during collection cannot publish an export (0.856333ms)
+✔ cross-parent dependency content is excluded without granting shared-workspace export authority (59.736458ms)
+✔ whole-record deterministic pruning preserves all retained values and repairs referential integrity (24.165292ms)
+✔ missing consistency authority excludes dependencies without bootstrap;cross-installation and admission remain closed (18.643833ms)
+✔ actual512KiB export pruning handles maximum escaped/multibyte history and retained verified closures as whole records (145.81425ms)
+✔ all overview panels are one raw bounded query with zero hidden hydration, writes or provider calls (44.296542ms)
+✔ accepted-but-unapplied proposals come from authoritative outstanding case refs,not historical accepted states (6.636917ms)
+✔ overview historical verification is not current verified health;direct health requires explicit drill-down (19.417084ms)
+✔ timeline source pages retain actor,time,version and stable distinct event identity at equal timestamps (19.688917ms)
+✔ read-only consequence methods default deny before any storage dependency callback (0.276583ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ dependency timeline uses exact authorized workspace aggregate and retains bilateral history (7.142417ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ timeline source continuation retains all raw pages and category-empty pages never skip later history (31.120208ms)
+✔ timeline historical gaps never fabricate current before-values and conflicting actual keys fail (0.791042ms)
+✔ overdue semantics use validated authored dueDate strictly before UTC today and never count fulfilled or cancelled (3.726583ms)
+✔ observed page metrics and unsupported filters never imply installation totals or perform scans (4.903083ms)
+✔ cross-installation roots and foreign source aggregates cannot disclose events (3.473667ms)
+✔ four actual outstanding proposal targets fit the explicit five-read decision-filtered overview plan (31.82475ms)
+✔ full20-row overview bounds raw candidates without health hydration and preserves explicit continuation (12.539958ms)
+✔ timeline distinguishes participation request and manager approval from self consent (2.962542ms)
+✔ timeline malformed/foreign parent events are gaps and never expose protected/private payloads (3.879083ms)
+✔ maximum change timeline verifies20immutable source audits in exactly21direct reads plus1query (5.653375ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum scoped M3 timeline directly validates20distinct immutable proposal kinds without confusing historical states (42.5725ms)
+✔ selected case timeline still rejects a valid-shaped event with a foreign decision binding (1.09025ms)
+✔ cross-parent dependency history retains actual authored parent instead of relabeling it as the viewer root (2.405583ms)
+✔ required self-response filters use actual authored duty and never treat acknowledgement as execution consent (3.950583ms)
+✔ M3.8 maximum multibyte and escaped events navigate at pageSize1 without truncation or undisclosed cursor advance (15.578833ms)
+✔ actual-key quiescent initialization, competing initializers and foreign/malformed records (10.081542ms)
+✔ fenced maximum closure succeeds with four shared prerequisites (formerly31 items) (95.722166ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fenced maximum closure succeeds with 12 distinct prerequisites across three workspaces (111.83825ms)
+✔ concurrent upstream reopening after collection aborts closure atomically (62.734334ms)
+✔ revision drift before-dependency-collection cannot be attached to stale closure evidence (59.313167ms)
+✔ revision drift before-finalization cannot be attached to stale closure evidence (55.959083ms)
+✔ enrolled participant/lifecycle commands advance once and completed replay never advances (5.172083ms)
+✔ every decision update/deletion freeze/cancel advances even without dependency index participation (0.966667ms)
+✔ lost closure acknowledgement recovers equivalent immutable history without a second transaction (52.989459ms)
+✔ a prerequisite parent freeze in a distinct workspace invalidates the captured fence (79.124ms)
+✔ concurrent dependency activate prevents false verified closure (52.333ms)
+✔ concurrent dependency remove prevents false verified closure (53.287083ms)
+✔ M3.4 enrolled amendment application advances the fence in its combined transaction (8.359084ms)
+✔ eight retained dependency closures keep exact historical proofs within explicit record and wire allocations (293.139042ms)
+✔ actual full-capacity workspace detail reads 32 children, 32 memberships, six parents and 64 edges (283.222041ms)
+✔ A reopened after B fulfillment exposes indirect risk to C without changing direct policy or history (16.444167ms)
+✔ all enrolled participant and independent fulfillment transactions advance atomically;maximum completion uses21 native SDK keys (33.439958ms)
+✔ M3.4 combined application racing closure invalidates its captured revision (55.808291ms)
+✔ legacy ordinary closure retains exact marker absence against real concurrent enrollment (9.371416ms)
+✔ M3.8 large retained closure histories remain navigable as exact single-event timeline evidence (329.282208ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1793.892875

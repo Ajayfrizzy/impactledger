@@ -1,0 +1,15 @@
+✔ populated consequence export validates real authored history,applied terms,closure and same-parent dependencies without provider data (96.785125ms)
+✔ owner and original creator remain separately authorized;unauthorized actor fails before category queries (1.6875ms)
+✔ parent disappeared during collection cannot publish an export (0.840125ms)
+✔ parent authority during collection cannot publish an export (0.893167ms)
+✔ cross-parent dependency content is excluded without granting shared-workspace export authority (37.275792ms)
+✔ whole-record deterministic pruning preserves all retained values and repairs referential integrity (36.663667ms)
+✔ missing consistency authority excludes dependencies without bootstrap;cross-installation and admission remain closed (19.268542ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.386708

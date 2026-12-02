@@ -1,0 +1,94 @@
+{
+  "procedure": "R-G01.K-post-merge-v1",
+  "status": "PASS",
+  "verifiedAt": "2026-11-21T22:14:58.265Z",
+  "baseline": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "tree": "146a8d03ea69b1fb9e6638e598f081fa09043fcc",
+  "node": "v24.22.1",
+  "workspace": "/private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01k-isolation-hIcLIO",
+  "dependencies": "Same existing physical node_modules for all three builds; no install",
+  "sourceInputs": {
+    ".gitignore": "9eb59a8deb49b924221dd3c5663b8e8b67cb0488cf89644ebf57a2ee67722cfc",
+    "eslint.config.js": "54a548cfecd26ca11c47379e688cc60715e334fa7d1e69a5b20317733d41a00f",
+    "index.html": "c0ca9a7ddf7dbd67635d9eaafcdf09ee3aae8860cf02a1e54bc62635450a8a28",
+    "package-lock.json": "05cc6a94691e805b365abc50993ea4cc06a954e6a223859661930a2b75194fec",
+    "package.json": "b0c4bfd424a795f34a0ad756f9e404b254f8353009fbe2b5dd295e2490e6b1fc",
+    "scripts/verify-build.mjs": "88c879c84ff58f6bf61a2487b77fd9d2855dbe4350e7146b43665339c1b4d996",
+    "src/App.test.tsx": "79e6a1af373327f4dc65951d695da5ca2f0590606d040c9002f8e1a0a99d9755",
+    "src/App.tsx": "b52ccf23a9985ae7e486291fbb8dad5af6ba4544da3c7126db1ca76328567c97",
+    "src/commitments/Commitments.test.tsx": "1039a782d1ba81737cc2bf725bb756b94a04b9562bd5d485863c47c3931493a1",
+    "src/commitments/Commitments.tsx": "b56fe99f5e2190d0086a7f46a6b6c4a83c10ebc8fdf0e4f812e6c0afd26c17c5",
+    "src/commitments/PortabilityDisclosure.tsx": "d05300032f837df79b0511e23d0580bbbd638a75439285b77c99cb30b3730c59",
+    "src/commitments/api.ts": "9c23c361583b0607815a7f9d7ce9bcf6ea9baf943558d868d42a60f911e4a7d7",
+    "src/commitments/presentation.ts": "45619cd8eaf446513d8692bcde8d973edd9219ecdb6db7e46d32ffdff32e9d74",
+    "src/commitments/types.ts": "a5e278ebd044396d7bdbe3d054850f38fa0c7accce6d2ca5a20719983c81d9ce",
+    "src/data-export/DecisionExport.tsx": "6cef678b06542ba8f70f1992c9fb284ceee438c8de153d8be6185502e382cd7d",
+    "src/data-export/api.ts": "dbe03b149e14eae4e24b8b01a9ef44fcca24d15929220cf4e8fd24527bb06ea2",
+    "src/data-export/types.ts": "82d643409ce88546af39ef884321365328b924d79a9658b335ad811a99f8a0c1",
+    "src/decisions/api.ts": "3c8e8c78d20f4e6b938891c816d8055e472641913c4c163dfd233a7a8aaeff64",
+    "src/decisions/types.ts": "35c03cc09fc1152c8c3f1df8c653e2979c220a129bd6890dc58444a5df18b465",
+    "src/impact-assessment/ImpactAssessmentPanel.test.tsx": "4fdfe6e8ccaceea7f12b8beac683ec0a9a66df5b5c3c73137b39dc22f822ed75",
+    "src/impact-assessment/ImpactAssessmentPanel.tsx": "b45fd1e4a59e629a4837e0a8f14ec0fe79743a0a9acec7c2826557cc8b099a17",
+    "src/impact-assessment/api.ts": "cb32f2ef75d23a6fb5ce3177211c28e3ef0df87b8e28aec98938f28865a91811",
+    "src/impact-assessment/types.ts": "798d8264e562f1f018912276b0cdcb8898b2e07af8c73c23d301da6a2bf0db4b",
+    "src/main.tsx": "6e55c673744ce38d431e83188e972a7a919b987750cfd12026a7f99ca2526b22",
+    "src/styles.css": "cb6f39d443ed3b41002c898a2340d86226f1a8f45cc346b6d5239729e9f0d1dc",
+    "src/test-setup.ts": "91a3c8962a0edcb956206a501d943fe99e1c78c6d4d8b5c9a948a3362c75978c",
+    "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "src/work-links/RelationshipEvidence.tsx": "36b40574ecbcd95514b4c9cb8239717e1208549ba74ae38bb7b641e457395868",
+    "src/work-links/WorkLinks.tsx": "ef08025bd512f0a1d5219a7a241aeb1a53cf7411a60dd0275977b65fd8be0052",
+    "src/work-links/api.ts": "fcc9c15f2947a84c1d370def15d9712e2fbbba8482b6f4d8a56ef1d304f63f43",
+    "src/work-links/types.ts": "680143ff2af31809ab7978f5af15f4ebfef8677c5d8e1b384e14ac3b7c42214f",
+    "tsconfig.app.json": "ba158a678c61d303fd5f1548c74f44f6075612831acd726317833e1dcf4a5451",
+    "tsconfig.json": "e8d6f7b50828db3953e21c7e92584f9206b3cd2551b4012507372afbb7fe9ce3",
+    "tsconfig.node.json": "3bca14cc8dae052062bfe52f61495f5874fe533503f323da189628e87405f8d1",
+    "vite.config.ts": "c365274e274972c94f79883c392dcc93560dd080303b3eeeb88135c1c908beb6"
+  },
+  "fixtureHashes": {
+    "index.html": "d2a9e0fd7c59e6307f348aad79cdfe0042024456722b53e9e8b4c75b27f74e4e",
+    "main.tsx": "3ddad40566e096f342de6e85b413e451fa5f55e62102ac4ce5f465b33eb4cdf8",
+    "vite.config.ts": "be9933bdf35400e6d3d9d82683a84c428086c6c8fd8671e291d530ba6d355938",
+    "bridge.ts": "b08cff17c018714f02750d8213d6ca5110c9e146efb5b09707f53123656a0587",
+    "scenarios.ts": "766b34396c700b11b9a50c3fc0da2b996aeb6dafd7f6944d779049ec59357740",
+    "controller.ts": "fb59980751aa4ba14d3f7fd9eb6fe81e60cefe1e7a1776296d9aa722d86d737e",
+    "validation.ts": "6fc75ae46a4a0a73752308a2e9af73084898bebf1b48476abe8ea2faa635bb55",
+    "contract-check.mjs": "9a6862a094e4371c4398296050657d485cc4d93bd51e15e87e85c7271a5b7db8",
+    "browser-check.mjs": "02c0d4c537d973af3d1f47d721d8e28f5b347a3eacb40ac1c3de21e35e5268ae",
+    "verify-isolation.mjs": "43619032d3f461c52ecf449cd950022ffc04a10792360128b75f8d49beae472b"
+  },
+  "harnessIdentity": "fa55d6361547c03a5f74a5e3e9967bd41c91c883994577c0e538a2cb13697269",
+  "verifierHash": "1123a8a374bc6d246120d6099ab847aeebbac63158465dc30f4e8041cfc3395b",
+  "artifacts": {
+    "assets/iframe-resizer-BV-1pUCT.js": "16e0871ddb0d0644733eeb82c2e9fdb91feaffa6fa82179bbe1dcf7766c7c0ef",
+    "assets/index-BTlFxcy6.css": "22a1d29a59c0030949f728ef741ae3840fb420465f578ec52b00bc911921390a",
+    "assets/index-DTfn-uIG.js": "2f41fc34b8db18ed9474dce5101c3008ec6b907c5df43ddf9bc2cae73a065f91",
+    "index.html": "fd0acb57297580ae6ad0c0a24554394f226a9913bcccdcdaf40b482333945b04"
+  },
+  "harnessArtifacts": {
+    "assets/index-BTlFxcy6.css": "22a1d29a59c0030949f728ef741ae3840fb420465f578ec52b00bc911921390a",
+    "assets/index-DmSuIuiR.js": "d96ea4bca044885156e8a0d7ab4d1bb092b821d46e517e414a4d151de0123bda",
+    "index.html": "10591b5feffd68f1bde8a0052468b61e38e63f952e6e33d2dce927a0e626a1ec"
+  },
+  "graphs": {
+    "baseline": {
+      "modules": 161,
+      "chunks": 2,
+      "sha256": "35936dfcbee111a4221fd77d0a1029ce59cfbdc99ac954f81b2c7361f31cfac2"
+    },
+    "production": {
+      "modules": 161,
+      "chunks": 2,
+      "sha256": "35936dfcbee111a4221fd77d0a1029ce59cfbdc99ac954f81b2c7361f31cfac2"
+    },
+    "harness": {
+      "modules": 31,
+      "chunks": 1,
+      "sha256": "20d41e58c2a08b8684715709b6c73400a5d2c150c25216e99a7a6f4cb7b8a99b"
+    }
+  },
+  "limitations": [
+    "Installed dependency authenticity and complete browser-wide network isolation are not established.",
+    "Fictional fixtures do not establish backend authorization, lifecycle or persistence security.",
+    "No human keyboard, screen-reader, zoom or hosted accessibility evidence is generated."
+  ]
+}

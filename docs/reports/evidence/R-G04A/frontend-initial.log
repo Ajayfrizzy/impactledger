@@ -1,0 +1,1591 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+stderr | src/App.test.tsx > Decision register > does not let an older detail response replace the latest selection
+An error occurred in the <Selected> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | src/App.test.tsx > Decision register > ignores a stale export response after another decision is selected
+An error occurred in the <Selected> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+stderr | src/App.test.tsx > R-G02C2 capability removal suppresses an outstanding valid follow-through export
+An error occurred in the <Selected> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+ ❯ src/App.test.tsx (57 tests | 12 failed) 8176ms
+   ❯ Decision register (56)
+     × renders an accessible loading state while the register is requested 264ms
+     × does not let an older detail response replace the latest selection 289ms
+     × downloads a permission-minimized JSON export and reports bounded completeness 1045ms
+     × keeps a prepared export available when the browser download fails 1021ms
+     × shows a retryable error when export preparation fails 1025ms
+     × ignores a stale export response after another decision is selected 1040ms
+     × R-G01.I: cancelling editing restores the newly rendered Edit control 31ms
+     × R-G01.I: initial loading completion does not autofocus ordinary results 1ms
+     × F1/F11: named pending register and detail reads prevent duplicates and recover after rejection 1ms
+     × F5: late resolve detail completion cannot replace the selected decision 37ms
+     × F5: late reject detail completion cannot replace the selected decision 38ms
+   × R-G02C2 capability removal suppresses an outstanding valid follow-through export 1018ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > Decision register > renders an accessible loading state while the register is requested
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Decision register"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main />[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mLoading current viewer context…[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:244:19
+    242|     render(<App />);
+    243|
+    244|     expect(screen.getByRole('heading', { name: 'Decision register' }))…
+       |                   ^
+    245|     expect(screen.getByRole('status')).toHaveTextContent('Loading deci…
+    246|     expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', { limit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > does not let an older detail response replace the latest selection
+Error: expect(element).toBeInTheDocument()
+
+element could not be found in the document
+ ❯ src/App.test.tsx:294:81
+    292|     fireEvent.click(detailButtons[1]);
+    293|     const details = screen.getByLabelText('Decision details');
+    294|     expect(await within(details).findByRole('heading', { name: second.…
+       |                                                                                 ^
+    295|     resolveFirst?.(success(detail));
+    296|     await waitFor(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > downloads a permission-minimized JSON export and reports bounded completeness
+TestingLibraryElementError: Unable to find role="button" and name "Download JSON"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m [0m
+                [0m/ [0m
+                [0mAdopt a decision register[0m
+                [0m · v[0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m [0m
+                [0m/ [0m
+                [0mAdopt a decision register[0m
+                [0m · v[0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:465:34
+    463|     await screen.findByRole('heading', { name: decision.title });
+    464|     fireEvent.click(screen.getByRole('button', { name: 'View details' …
+    465|     fireEvent.click(await screen.findByRole('button', { name: 'Downloa…
+       |                                  ^
+    466|
+    467|     expect(await screen.findByText('JSON export downloaded.')).toBeInT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > keeps a prepared export available when the browser download fails
+TestingLibraryElementError: Unable to find role="button" and name "Download JSON"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m [0m
+                [0m/ [0m
+                [0mAdopt a decision register[0m
+                [0m · v[0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m [0m
+                [0m/ [0m
+                [0mAdopt a decision register[0m
+                [0m · v[0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:485:34
+    483|     await screen.findByRole('heading', { name: decision.title });
+    484|     fireEvent.click(screen.getByRole('button', { name: 'View details' …
+    485|     fireEvent.click(await screen.findByRole('button', { name: 'Downloa…
+       |                                  ^
+    486|
+    487|     expect(await screen.findByRole('alert')).toHaveTextContent(/browse…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > shows a retryable error when export preparation fails
+TestingLibraryElementError: Unable to find role="button" and name "Download JSON"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m [0m
+                [0m/ [0m
+                [0mAdopt a decision register[0m
+                [0m · v[0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"product-shell"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"skip-link"[39m
+          [33mhref[39m=[32m"#product-page-heading"[39m
+        [36m>[39m
+          [0mSkip to page content[0m
+        [36m</a>[39m
+        [36m<aside[39m
+          [33mclass[39m=[32m"product-sidebar"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"product-brand"[39m
+          [36m>[39m
+            [0mImpactLedger[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mDecision consequences, owned.[0m
+          [36m</p>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Primary navigation"[39m
+            [33mclass[39m=[32m"desktop-navigation"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mOverview[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mImpact map[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mResolution cases[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCommitments[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mDependency workspaces[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMy work[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mConsequence timeline[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mData and lifecycle[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mobile-navigation"[39m
+          [36m>[39m
+            [36m<summary>[39m
+              [0mNavigate ImpactLedger[0m
+            [36m</summary>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Mobile navigation"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mOverview[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecisions[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mImpact map[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mResolution cases[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCommitments[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDependency workspaces[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mMy work[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mConsequence timeline[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mData and lifecycle[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</details>[39m
+        [36m</aside>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"product-content"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"product-heading"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Breadcrumb"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDecision register[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m [0m
+                [0m/ [0m
+                [0mAdopt a decision register[0m
+                [0m · v[0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0m / [0m
+                [0mDecisions[0m
+              [36m</span>[39m
+            [36m</nav>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"product-page-heading"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mDecisions[0m
+            [36m</h1>[39m
+            [36m<label>[39m
+              [0mSelected decision[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mSelect an observed decision[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"decision_11111111111111111111111111111111"[39m
+                [36m>[39m
+                  [0mAdopt a decision register[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"app-shell"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"page-header"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"eyebrow"[39m
+                  [36m>[39m
+                    [0mImpactLedger[0m
+                  [36m</p>[39m
+                  [36m<h1>[39m
+                    [0mDecision register[0m
+                  [36m</h1>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"summary"[39m
+                  [...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:496:34
+    494|     await screen.findByRole('heading', { name: decision.title });
+    495|     fireEvent.click(screen.getByRole('button', { name: 'View details' …
+    496|     fireEvent.click(await screen.findByRole('button', { name: 'Downloa…
+       |                                  ^
+    497|
+    498|     expect(await screen.findByRole('alert')).toHaveTextContent('Export…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > ignores a stale export response after another decision is selected
+TestingLibraryElementError: Unable to find role="button" and name "Download JSON"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:524:34
+    522|     const detailButtons = screen.getAllByRole('button', { name: 'View …
+    523|     fireEvent.click(detailButtons[0]);
+    524|     fireEvent.click(await screen.findByRole('button', { name: 'Downloa…
+       |                                  ^
+    525|     fireEvent.click(detailButtons[1]);
+    526|     resolveExport?.(success(dataExport));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: cancelling editing restores the newly rendered Edit control
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <button
+  class="button button--secondary"
+  type="button"
+>
+  Edit
+</button> instead
+ ❯ src/App.test.tsx:1163:22
+    1161|     fireEvent.click(edit);
+    1162|     expect(screen.getByLabelText('Title')).toHaveFocus();
+    1163|     expect(edit).not.toBeInTheDocument();
+       |                      ^
+    1164|     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    1165|     await waitFor(() => expect(screen.getByRole('button', { name: 'Edi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: initial loading completion does not autofocus ordinary results
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Create decision"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main />[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mLoading current viewer context…[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:1211:27
+    1209|     mockedInvoke.mockReturnValue(first.promise);
+    1210|     render(<App />);
+    1211|     const create = screen.getByRole('button', { name: 'Create decision…
+       |                           ^
+    1212|     create.focus();
+    1213|     await act(async () => first.resolve(success({ values: [] })));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > F1/F11: named pending register and detail reads prevent duplicates and recover after rejection
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Loading decisions
+Received:
+  Loading current viewer context…
+ ❯ src/App.test.tsx:1313:40
+    1311|     );
+    1312|     render(<App />);
+    1313|     expect(screen.getByRole('status')).toHaveTextContent('Loading deci…
+       |                                        ^
+    1314|     expect(screen.getByRole('button', { name: 'Apply filters' })).toBe…
+    1315|     await act(async () => list.resolve(success({ values: [decision] })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  src/App.test.tsx > Decision register > F5: late resolve detail completion cannot replace the selected decision
+ FAIL  src/App.test.tsx > Decision register > F5: late reject detail completion cannot replace the selected decision
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <p
+  role="alert"
+>
+  Change history is unavailable. Try again.
+</p> instead
+ ❯ src/App.test.tsx:1607:54
+    1605|       });
+    1606|       expect(within(panel).getByRole('heading', { name: second.title }…
+    1607|       expect(within(panel).queryByRole('alert')).not.toBeInTheDocument…
+       |                                                      ^
+    1608|       expect(
+    1609|         within(panel).queryByRole('heading', { name: decision.title }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  src/App.test.tsx > R-G02C2 capability removal suppresses an outstanding valid follow-through export
+TestingLibraryElementError: Unable to find role="button" and name "Download follow-through JSON"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:1684:32
+    1682|   render(<App />);
+    1683|   fireEvent.click(await screen.findByRole('button', { name: 'View deta…
+    1684|   fireEvent.click(await screen.findByRole('button', { name: 'Download …
+       |                                ^
+    1685|   fireEvent.click(screen.getByRole('button', { name: 'Close decision d…
+    1686|   allowed = false;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Unexpected resolver: listDecisionChanges
+ ❯ src/App.test.tsx:286:13
+    284|       }
+    285|       if (resolver === 'listDecisionWorkLinks') return Promise.resolve…
+    286|       throw new Error(`Unexpected resolver: ${resolver}`);
+       |             ^
+    287|     });
+    288|     render(<App />);
+ ❯ Mock node_modules/vitest/dist/chunks/spy.DDMXghXv.js:353:40
+ ❯ src/decisions/Changes.tsx:42:10
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28656:20
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ commitHookEffectListMount node_modules/react-dom/cjs/react-dom-client.development.js:13748:29
+ ❯ commitHookPassiveMountEffects node_modules/react-dom/cjs/react-dom-client.development.js:13835:11
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:16906:13
+ ❯ recursivelyTraversePassiveMountEffects node_modules/react-dom/cjs/react-dom-client.development.js:16851:13
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:16898:11
+
+This error originated in "src/App.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "does not let an older detail response replace the latest selection". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Unexpected resolver: listDecisionChanges
+ ❯ src/App.test.tsx:518:13
+    516|         });
+    517|       }
+    518|       throw new Error(`Unexpected resolver: ${resolver}`);
+       |             ^
+    519|     });
+    520|     render(<App />);
+ ❯ Mock node_modules/vitest/dist/chunks/spy.DDMXghXv.js:353:40
+ ❯ src/decisions/Changes.tsx:42:10
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28656:20
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ commitHookEffectListMount node_modules/react-dom/cjs/react-dom-client.development.js:13748:29
+ ❯ commitHookPassiveMountEffects node_modules/react-dom/cjs/react-dom-client.development.js:13835:11
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:16906:13
+ ❯ recursivelyTraversePassiveMountEffects node_modules/react-dom/cjs/react-dom-client.development.js:16851:13
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:16898:11
+
+This error originated in "src/App.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ignores a stale export response after another decision is selected". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Unexpected operation
+ ❯ src/App.test.tsx:1678:11
+    1676|         finish = r;
+    1677|       }) as ReturnType<typeof invoke>;
+    1678|     throw new Error('Unexpected operation');
+       |           ^
+    1679|   });
+    1680|   const create = vi.fn();
+ ❯ Mock node_modules/vitest/dist/chunks/spy.DDMXghXv.js:353:40
+ ❯ src/decisions/Changes.tsx:42:10
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28656:20
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ commitHookEffectListMount node_modules/react-dom/cjs/react-dom-client.development.js:13748:29
+ ❯ commitHookPassiveMountEffects node_modules/react-dom/cjs/react-dom-client.development.js:13835:11
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:16906:13
+ ❯ recursivelyTraversePassiveMountEffects node_modules/react-dom/cjs/react-dom-client.development.js:16851:13
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom-client.development.js:16898:11
+
+This error originated in "src/App.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "R-G02C2 capability removal suppresses an outstanding valid follow-through export". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  12 failed | 181 passed (193)
+     Errors  3 errors
+   Start at  20:46:36
+   Duration  10.56s (environment 44%, tests 44%, setup 5%, import 4%, transform 3%)
+
+Environment  jsdom was created 18 times · 20.41s total, 44% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

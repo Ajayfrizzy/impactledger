@@ -1,0 +1,140 @@
+{
+  "resolver": "updateDecisionCommitment",
+  "keys": 5,
+  "bytes": 5631,
+  "conditions": [
+    {
+      "entity": "impactledger-commitment",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint",
+        "version",
+        "decisionId",
+        "dependencyWorkspaceId"
+      ]
+    },
+    {
+      "entity": "impactledger-commitment-audit",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-commitment-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "creationToken",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "commitmentId",
+        "expectedVersion",
+        "parentDecisionVersion"
+      ]
+    },
+    {
+      "entity": "impactledger-decision",
+      "kind": "check",
+      "fields": [
+        "version",
+        "status",
+        "deletionState"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "mode": "TEST",
+    "resolver": "updateDecisionCommitment",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 5,
+        "bytes": 5631,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-commitment",
+          "impactledger-commitment-audit",
+          "impactledger-commitment-mutation",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "deb49a87cb30343df064c9d18d541ac16ba5eac4cd66fac54caf37d15f9cb7c2",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "usage": {
+      "sdkRequests": 25,
+      "readUnits": 20,
+      "writeUnits": 5,
+      "readBytes": 35374,
+      "writeBytes": 11090,
+      "computeGBMillis": 0,
+      "logBytes": 0,
+      "retainedBytes": 0
+    },
+    "control": 22,
+    "business": 11,
+    "phases": 7,
+    "projection": 1,
+    "bytes": 45973,
+    "detail": {
+      "controlReads": 50,
+      "controlBatches": 15,
+      "coReadBusiness": 3,
+      "coReadDeduplicated": 0,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 3,
+      "businessClaims": 2,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 3,
+      "businessTransactionChecks": 2,
+      "providerPhases": 0
+    },
+    "billableEstimate": {
+      "readDataBytes": 28767,
+      "writeDataBytes": 4487,
+      "emptyReads": 1,
+      "transactionConditionMetering": "not established locally"
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

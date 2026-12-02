@@ -1,0 +1,20 @@
+{
+  "fixture": "three cases,three distinct linked-child workspaces each,nine32-node64-edge6-parent workspaces",
+  "sdk": {
+    "gets": 1301,
+    "pages": 14,
+    "rawRows": 1346,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "service": {
+    "reads": 1315,
+    "writes": 0,
+    "jiraCalls": 0,
+    "graphCalls": 0,
+    "limit": 1664
+  },
+  "responseBytes": 9859
+}

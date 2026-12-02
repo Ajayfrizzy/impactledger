@@ -1,0 +1,11 @@
+✔ R-G03C JUDGING actual maximum distinct closure retains all20 original SDK keys plus one admission condition (1894.047833ms)
+✔ R-G03C JUDGING actual four-prerequisite independent fulfillment retains21 SDK keys plus one admission condition (1266.735292ms)
+✔ tests/monitoring.test.mjs (93.992917ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3267.279125

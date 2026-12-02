@@ -1,0 +1,69 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B/frontend-release-final-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/cases/Negotiation.test.tsx (5 tests) 1017ms
+   ✓ submits genuine immutable authored alternative then accepts without showing applied success 561ms
+ ✓ src/impact-assessment/ImpactAssessmentPanel.test.tsx (7 tests) 1073ms
+   ✓ Impact assessment panel (7)
+     ✓ renders explicit evidence, review candidates, project groups, and uncertainty 550ms
+ ✓ src/shell/ProductShell.test.tsx (2 tests) 1147ms
+   ✓ all nine screens have explicit navigation,selected context and owned focus;drafts survive cross-feature navigation without fan-out 1027ms
+ ✓ src/consequences/AppNavigation.test.tsx (1 test) 1248ms
+   ✓ overview navigates to the actual decision and selected proposal through existing case controls without provider or monitoring fan-out 1247ms
+ ✓ src/consequences/Consequences.test.tsx (8 tests) 1602ms
+   ✓ overview explicitly loads one selected queue,labels observed metrics and navigates real case/proposal targets 537ms
+   ✓ timeline preserves independent source continuation,attribution and explicit authored navigation 355ms
+ ✓ src/cases/ResolutionCases.test.tsx (8 tests) 1747ms
+   ✓ creates only explicitly authored assessment through the actual candidate command 473ms
+   ✓ links an actual existing commitment with exact observed child and case versions 449ms
+stderr | src/dependencies/DependencyWorkspaces.test.tsx > activates an approved dependency and removes it only after explicit approval round
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ✓ src/impact-assessment/ImpactMap.test.tsx (7 tests) 1816ms
+   ✓ renders SVG selection, actual viewport controls and equal list inspection/candidate flow 1210ms
+ ✓ src/dependencies/DependencyWorkspaces.test.tsx (7 tests) 1896ms
+   ✓ creates an authored workspace only after server confirmation with no initial provider calls 466ms
+   ✓ enrolls actual existing commitment at exact child and workspace versions 323ms
+   ✓ renders genuine directed SVG/list parity and current blocked health with safe navigation 312ms
+   ✓ activates an approved dependency and removes it only after explicit approval round 442ms
+ ✓ src/shell/ViewerBoundary.test.tsx (4 tests) 469ms
+   ✓ genuine account change remounts independently owned features and rejects valid delayed old export/queue results 385ms
+ ✓ src/impact-assessment/OrganizationalContext.test.tsx (3 tests) 471ms
+   ✓ renders normalized current-user context only after explicit action 358ms
+ ✓ src/monitoring/Reassessment.test.tsx (2 tests) 490ms
+   ✓ compares only previous transient observations and never infers deletion from bounded omission 450ms
+ ✓ src/data-export/FollowThroughExport.test.tsx (6 tests) 391ms
+   ✓ shows bounded disclosures and explicit preparation retry 312ms
+ ✓ src/data-export/follow-through-validation.test.ts (3 tests) 10ms
+ ✓ src/data-export/ConsequenceExport.test.tsx (4 tests) 217ms
+ ✓ src/decisions/Changes.test.tsx (4 tests) 319ms
+ ✓ src/monitoring/Monitoring.test.tsx (4 tests) 156ms
+ ✓ src/commitments/Commitments.test.tsx (61 tests) 4124ms
+   ✓ M24-39/41: mutation, errors and focus (5)
+     ✓ focuses the loaded detail heading and uses labelled semantic controls 576ms
+     ✓ retains a completion note and focuses safe error feedback on a stale submission 417ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ✓ src/App.test.tsx (67 tests) 6536ms
+   ✓ Decision register (56)
+     ✓ renders an accessible loading state while the register is requested 442ms
+     ✓ renders the empty state and creation entry point 420ms
+     ✓ moves focus into creation and link forms 553ms
+     ✓ uses server-derived capabilities to keep a non-owner detail view read-only 347ms
+     ✓ records and cancels a deletion request without implying immediate erasure 571ms
+
+ Test Files  18 passed (18)
+      Tests  203 passed (203)
+   Start at  14:17:54
+   Duration  8.25s (tests 52%, environment 39%, setup 4%, import 3%, transform 2%)
+
+Environment  jsdom was created 18 times · 18.26s total, 39% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B/frontend-release-final-results.json

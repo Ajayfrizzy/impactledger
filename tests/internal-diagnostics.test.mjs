@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -120,6 +121,7 @@ describe('privacy-safe internal diagnostics', () => {
   test('classifies an unexpected Jira project authorizer failure through the create path', async () => {
     const records = [];
     const service = createDecisionService({
+      admission: localAdmission(),
       repository: {
         async getMutation() {
           return undefined;

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "format"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 2.55
+}

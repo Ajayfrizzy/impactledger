@@ -1,0 +1,87 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ multiple workspaces enroll exact authoritative member with private marker and unchanged public child version (10.16675ms)
+✔ ordinary lifecycle writers preserve marker and condition its absence/presence against enrollment races (5.083125ms)
+✔ edge requires explicit manager approvals and full graph rejects direct/indirect cycles (10.264459ms)
+✔ four verified prerequisites enforce ordinary independent dependent fulfillment and later health (29.037041ms)
+✔ blocked or cancelled prerequisite cannot pass independent fulfillment (13.280083ms)
+✔ concurrent enrollment into conflicting workspaces claims one actual key (1.896333ms)
+✔ stale approvals and foreign workspace nodes cannot activate (5.1635ms)
+✔ workspace cycle and capacity validation is full bounded direct graph (0.837667ms)
+✔ all dependency resolver methods default deny before storage callbacks (0.235666ms)
+Maximum dependency-aware fulfillment {"items":20,"bytes":17435}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum four-prerequisite fulfillment measures20 distinct SDK operations with actual independent proofs (27.7315ms)
+✔ cross-installation lookup is denied and independently managed endpoints must both approve (6.613ms)
+✔ concurrent opposite activations cannot create a cycle (7.176167ms)
+✔ authorized removal is explicit and retains prior approvals and rationale (7.417166ms)
+✔ prerequisite reopen and concurrent edge removal cannot bypass dependent fulfillment (26.768709ms)
+✔ enrollment and non-enrolled fulfillment race on private marker despite unchanged public version (3.141417ms)
+✔ enrollment loses to concurrent ordinary mutation and leaves no public false membership (1.348ms)
+✔ owned interrupted membership and ambiguous final acknowledgement recover exactly;foreign claims survive (3.498334ms)
+✔ M3.4 exact application preserves enrollment marker and keeps it out of receipts (10.036ms)
+✔ case historical closure remains immutable while reopened prerequisite requires reassessment (13.420416ms)
+✔ 64-edge maximum is usable;65edges or a seventh parent are rejected before writes (0.843208ms)
+✔ three linked children with four shared prerequisites stop safely when case closure exceeds25items (50.314208ms)
+✔ M35-A1 exact child version protected in proposal acceptance transaction (17.665875ms)
+✔ M35-A2 challenge from agreed preserves submitted and resulting generations (9.3895ms)
+✔ M35-A2 decline from agreed preserves submitted and resulting generations (3.914458ms)
+✔ M35-A2 withdraw from agreed preserves submitted and resulting generations (3.376167ms)
+✔ M35-A2 challenge from executing preserves submitted and resulting generations (5.023375ms)
+✔ M35-A2 decline from executing preserves submitted and resulting generations (5.281667ms)
+✔ M35-A2 withdraw from executing preserves submitted and resulting generations (4.948792ms)
+✔ M35-A3 maximum multibyte and JSON escaped terms retain full exact history with wire metadata (12.046792ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 315.96575

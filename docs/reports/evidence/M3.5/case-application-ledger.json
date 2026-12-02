@@ -1,0 +1,50 @@
+{
+  "fictionalLocalFixture": true,
+  "sdk": {
+    "gets": 6,
+    "pages": 0,
+    "rawRows": 3,
+    "claimAttempts": 2,
+    "transactions": 1,
+    "transactionSets": 4,
+    "transactionChecks": 1
+  },
+  "service": {
+    "storageReads": 6,
+    "claims": 2,
+    "transaction": {
+      "items": 5
+    }
+  },
+  "transaction": {
+    "operations": 5,
+    "bytes": 10363,
+    "keys": [
+      {
+        "entity": "impactledger-decision",
+        "key": "decision_c63703202f66c589878f7e06a80dde7a",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-m3-case",
+        "key": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-proposal",
+        "key": "impactproposal_792133ad9d7ca9b64047d0c2bb0fe11b",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-audit",
+        "key": "m3audit_8ea01feaf96a230a77a5016eb66088de",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-mutation",
+        "key": "m3mutation_82b420f9c244881bd6b3e42a128fe3c5",
+        "operation": "set"
+      }
+    ]
+  }
+}

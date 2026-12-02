@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
 import { payload, trustedContext } from '../decisions/service.mjs';
 import { decisionId, rejectUnknownFields } from '../decisions/validation.mjs';
@@ -111,13 +112,18 @@ function groupProjects(explicitAssociations, relatedWorkItems) {
 }
 
 export function createImpactAssessmentService({
+  admission,
   repository,
   workItemProvider,
   now = () => new Date().toISOString(),
 }) {
+  [repository, workItemProvider] = protectDependencies('impact', admission, [
+    repository,
+    workItemProvider,
+  ]);
   if (!workItemProvider) throw new Error('A server-side Jira work-item provider is required.');
 
-  return {
+  const service = {
     generateImpactAssessment(request) {
       return toResolverResult(async () => {
         const { installationKey } = trustedContext(request);
@@ -259,4 +265,5 @@ export function createImpactAssessmentService({
       });
     },
   };
+  return protectService('impact', service, admission);
 }

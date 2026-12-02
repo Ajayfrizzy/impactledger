@@ -1,0 +1,63 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.createImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.createImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ case proposal requires explicit acceptance and applies atomically with renewed consent (13.554542ms)
+✔ unrelated request does not disrupt agreed terms or occupy required slots (5.052625ms)
+✔ exact commitment amendment uses existing policy and one combined transaction (9.072917ms)
+✔ challenge decline and withdrawn required responses remain blocking until explicit manager decision (3.53075ms)
+✔ counterproposal preserves immutable earlier terms and authoritative outstanding replacement (4.007666ms)
+✔ required manager and affected assignee accept individually; unrelated or stale actors cannot accept (10.390042ms)
+✔ outstanding accepted proposal blocks agreement and stale terms after material edit cannot apply (5.087292ms)
+✔ lost acknowledgement and interrupted proposal ownership recover exact equivalent result (6.156542ms)
+✔ foreign actual proposal reservation survives without overwrite (2.695209ms)
+✔ proposal creation and concurrent case closure cannot both commit from one case version (8.924417ms)
+✔ application is atomic under freeze/child races; unrelated later edits cannot fabricate application (12.24625ms)
+✔ case terms audit retains exact before/after rather than reconstructed current terms (2.854334ms)
+✔ atomic commitment application measures exact installed SDK operation shape and historical recovery (13.377ms)
+✔ stale target and consent cycles deny application and preserve independent-review restrictions (15.9345ms)
+✔ five negotiation endpoints default deny before all storage dependencies (0.21325ms)
+✔ concurrent accepted applications and altered terms cannot both succeed (4.404875ms)
+✔ manager nomination is never self consent; removed challenge remains attributable while nonvacuous approval required (4.612583ms)
+✔ legacy responses remain readable but cannot invent historical nomination for new agreement (3.009375ms)
+✔ maximum supported authored terms retain exact edit history without growing ordinary audit budgets (3.317458ms)
+✔ independent assignee and selected reviewer must both explicitly accept commitment amendments (8.411083ms)
+✔ authoritative outstanding capacity is four and equivalent target conflict is explicit (8.085709ms)
+✔ rejection and withdrawal preserve history and current pending-set correctness (2.824209ms)
+✔ cross-installation and unlinked child references deny before negotiation claims (2.366542ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.applyImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.applyImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fresh case application measures actual SDK counts and independent inventory categories (5.700042ms)
+✔ completed application survives unrelated child edits but never derives application from them (5.849459ms)
+✔ interrupted legacy application claims require equivalent recovery and never partially amend (12.874167ms)
+✔ manager cannot accept amendment on behalf of actual separately assigned worker (7.969583ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.811209

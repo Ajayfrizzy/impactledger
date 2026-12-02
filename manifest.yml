@@ -15,6 +15,10 @@ permissions:
   scopes:
     - read:jira-work
     - storage:app
+    - read:graph:issue:jira
+    - read:graph:goal:atlassian
+    - read:graph:project:jira
+    - read:graph:team:atlassian
 app:
   runtime:
     name: nodejs24.x
@@ -23,8 +27,120 @@ app:
   id: ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f
   storage:
     entities:
+      - name: impactledger-admission-control
+        attributes:
+          release:
+            type: string
+          configurationDigest:
+            type: string
+          schemaVersion:
+            type: integer
+          binding:
+            type: string
+          authority:
+            type: string
+          generation:
+            type: integer
+          revision:
+            type: integer
+          state:
+            type: string
+          openedAt:
+            type: string
+          expiresAt:
+            type: string
+          data:
+            type: string
+      - name: impactledger-admission-lease
+        attributes:
+          schemaVersion:
+            type: integer
+          binding:
+            type: string
+          authority:
+            type: string
+          slot:
+            type: integer
+          revision:
+            type: integer
+          state:
+            type: string
+          generation:
+            type: integer
+          invocation:
+            type: string
+          token:
+            type: string
+          data:
+            type: string
+      - name: impactledger-dependency-consistency
+        attributes:
+          schemaVersion:
+            type: integer
+          installationBinding:
+            type: string
+          creationIdentity:
+            type: string
+          revision:
+            type: integer
+      - name: impactledger-decision-change
+        attributes:
+          decisionId:
+            type: string
+          mutationId:
+            type: string
+          actorAccountId:
+            type: string
+          operation:
+            type: string
+          fingerprint:
+            type: string
+          fromVersion:
+            type: integer
+          toVersion:
+            type: integer
+          kind:
+            type: string
+          changedFields:
+            type: any
+          auditId:
+            type: string
+          evidenceDigest:
+            type: string
+          occurredAt:
+            type: string
+          baseline:
+            type: any
+          successor:
+            type: any
+          predecessor:
+            type: any
+          successorId:
+            type: string
+          successorVersion:
+            type: integer
+          intentDigest:
+            type: string
+          state:
+            type: string
+          token:
+            type: string
+        indexes:
+          - name: by-decision-version
+            partition:
+              - decisionId
+            range:
+              - toVersion
       - name: impactledger-decision
         attributes:
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
           title:
             type: string
           description:
@@ -74,6 +190,14 @@ app:
               - updatedAt
       - name: impactledger-audit-event
         attributes:
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
           decisionId:
             type: string
           action:
@@ -98,6 +222,12 @@ app:
               - occurredAt
       - name: impactledger-mutation
         attributes:
+          auditIdentityVersion:
+            type: integer
+          creationToken:
+            type: string
+          changeEvidenceVersion:
+            type: integer
           fingerprint:
             type: string
           actorAccountId:
@@ -166,3 +296,526 @@ app:
               - status
             range:
               - updatedAt
+      - name: impactledger-commitment
+        attributes:
+          decisionId:
+            type: string
+          title:
+            type: string
+          description:
+            type: string
+          assigneeAccountId:
+            type: string
+          createdByAccountId:
+            type: string
+          reviewerAccountId:
+            type: string
+          status:
+            type: string
+          cancellationDisposition:
+            type: string
+          dueDate:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          completionNote:
+            type: string
+          evidenceWorkLinkId:
+            type: string
+          submittedByAccountId:
+            type: string
+          submittedAt:
+            type: string
+          reviewedByAccountId:
+            type: string
+          reviewedAt:
+            type: string
+          lastReason:
+            type: string
+          version:
+            type: integer
+          assigneeConsentCycle:
+            type: integer
+          reviewerConsentCycle:
+            type: integer
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          dependencyWorkspaceId:
+            type: string
+          dependencyReviewProof:
+            type: any
+        indexes:
+          - name: by-decision-updated
+            partition:
+              - decisionId
+            range:
+              - updatedAt
+          - name: by-decision-status-updated
+            partition:
+              - decisionId
+              - status
+            range:
+              - updatedAt
+          - name: by-assignee-updated
+            partition:
+              - assigneeAccountId
+            range:
+              - updatedAt
+          - name: by-due-date
+            range:
+              - dueDate
+      - name: impactledger-commitment-audit
+        attributes:
+          decisionId:
+            type: string
+          commitmentId:
+            type: string
+          action:
+            type: string
+          actorAccountId:
+            type: string
+          occurredAt:
+            type: string
+          commitmentVersion:
+            type: integer
+          parentDecisionVersion:
+            type: integer
+          changes:
+            type: any
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+        indexes:
+          - name: by-decision-time
+            partition:
+              - decisionId
+            range:
+              - occurredAt
+          - name: by-commitment-time
+            partition:
+              - commitmentId
+            range:
+              - occurredAt
+      - name: impactledger-commitment-mutation
+        attributes:
+          decisionId:
+            type: string
+          commitmentId:
+            type: string
+          actorAccountId:
+            type: string
+          operation:
+            type: string
+          fingerprint:
+            type: string
+          state:
+            type: string
+          createdAt:
+            type: string
+          completedAt:
+            type: string
+          expectedVersion:
+            type: integer
+          parentDecisionVersion:
+            type: integer
+          resultCommitment:
+            type: any
+          resultParticipation:
+            type: any
+          creationToken:
+            type: string
+        indexes:
+          - name: by-decision-state-created
+            partition:
+              - decisionId
+              - state
+            range:
+              - createdAt
+      - name: impactledger-commitment-participant
+        attributes:
+          decisionId:
+            type: string
+          commitmentId:
+            type: string
+          accountId:
+            type: string
+          role:
+            type: string
+          state:
+            type: string
+          confirmedByAccountId:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          version:
+            type: integer
+          consentCycle:
+            type: integer
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+        indexes:
+          - name: by-commitment-updated
+            partition:
+              - commitmentId
+            range:
+              - updatedAt
+      - name: impactledger-m3-case
+        attributes:
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          decisionId:
+            type: string
+          changeId:
+            type: string
+          findingSignature:
+            type: string
+          provenance:
+            type: string
+          title:
+            type: string
+          description:
+            type: string
+          proposedResolution:
+            type: string
+          ownerAccountId:
+            type: string
+          state:
+            type: string
+          reviewStatus:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          createdByAccountId:
+            type: string
+          lastReason:
+            type: string
+          version:
+            type: integer
+          changeVersion:
+            type: integer
+          consentGeneration:
+            type: integer
+          evidenceRef:
+            type: any
+          participants:
+            type: any
+          commitmentRefs:
+            type: any
+          closureHistory:
+            type: any
+          outstandingProposals:
+            type: any
+        indexes:
+          - name: by-decision-updated
+            partition:
+              - decisionId
+            range:
+              - updatedAt
+          - name: by-updated
+            range:
+              - updatedAt
+      - name: impactledger-m3-audit
+        attributes:
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          decisionId:
+            type: string
+          aggregateId:
+            type: string
+          actorAccountId:
+            type: string
+          action:
+            type: string
+          occurredAt:
+            type: string
+          aggregateVersion:
+            type: integer
+          changes:
+            type: any
+        indexes:
+          - name: by-aggregate-time
+            partition:
+              - aggregateId
+            range:
+              - occurredAt
+          - name: by-decision-time
+            partition:
+              - decisionId
+            range:
+              - occurredAt
+      - name: impactledger-m3-mutation
+        attributes:
+          decisionId:
+            type: string
+          aggregateId:
+            type: string
+          actorAccountId:
+            type: string
+          operation:
+            type: string
+          fingerprint:
+            type: string
+          state:
+            type: string
+          createdAt:
+            type: string
+          creationToken:
+            type: string
+          completedAt:
+            type: string
+          expectedVersion:
+            type: integer
+          parentDecisionVersion:
+            type: integer
+          result:
+            type: any
+          proposalResult:
+            type: any
+        indexes:
+          - name: by-decision-state-created
+            partition:
+              - decisionId
+              - state
+            range:
+              - createdAt
+      - name: impactledger-m3-case-membership
+        attributes:
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          decisionId:
+            type: string
+          caseId:
+            type: string
+          commitmentId:
+            type: string
+          createdAt:
+            type: string
+          linkedVersion:
+            type: integer
+        indexes:
+          - name: by-decision-created
+            partition:
+              - decisionId
+            range:
+              - createdAt
+      - name: impactledger-m3-proposal
+        attributes:
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          decisionId:
+            type: string
+          caseId:
+            type: string
+          kind:
+            type: string
+          state:
+            type: string
+          createdByAccountId:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          targetId:
+            type: string
+          termsDigest:
+            type: string
+          predecessorId:
+            type: string
+          reason:
+            type: string
+          version:
+            type: integer
+          caseGeneration:
+            type: integer
+          caseVersion:
+            type: integer
+          targetVersion:
+            type: integer
+          terms:
+            type: any
+          before:
+            type: any
+          parties:
+            type: any
+          acceptances:
+            type: any
+          application:
+            type: any
+        indexes:
+          - name: by-case-created
+            partition:
+              - caseId
+            range:
+              - createdAt
+          - name: by-decision-created
+            partition:
+              - decisionId
+            range:
+              - createdAt
+      - name: impactledger-dependency-workspace
+        attributes:
+          installationBinding:
+            type: string
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          title:
+            type: string
+          description:
+            type: string
+          createdByAccountId:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          version:
+            type: integer
+          nodes:
+            type: any
+          edges:
+            type: any
+          pending:
+            type: any
+        indexes:
+          - name: by-updated
+            range:
+              - updatedAt
+      - name: impactledger-dependency-membership
+        attributes:
+          installationBinding:
+            type: string
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          workspaceId:
+            type: string
+          commitmentId:
+            type: string
+          decisionId:
+            type: string
+          createdAt:
+            type: string
+          version:
+            type: integer
+        indexes:
+          - name: by-workspace-created
+            partition:
+              - workspaceId
+            range:
+              - createdAt
+      - name: impactledger-dependency-edge
+        attributes:
+          installationBinding:
+            type: string
+          creationState:
+            type: string
+          creationToken:
+            type: string
+          creationReceiptId:
+            type: string
+          creationFingerprint:
+            type: string
+          workspaceId:
+            type: string
+          decisionId:
+            type: string
+          prerequisiteId:
+            type: string
+          dependentId:
+            type: string
+          prerequisiteDecisionId:
+            type: string
+          dependentDecisionId:
+            type: string
+          rationale:
+            type: string
+          state:
+            type: string
+          createdByAccountId:
+            type: string
+          createdAt:
+            type: string
+          updatedAt:
+            type: string
+          reason:
+            type: string
+          version:
+            type: integer
+          bindings:
+            type: any
+          approvals:
+            type: any
+          removal:
+            type: any
+          removalHistory:
+            type: any
+        indexes:
+          - name: by-workspace-created
+            partition:
+              - workspaceId
+            range:
+              - createdAt
+          - name: by-decision-created
+            partition:
+              - decisionId
+            range:
+              - createdAt

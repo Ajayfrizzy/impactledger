@@ -1,0 +1,24 @@
+✔ M24-13/26/30/37/45/49/50/53 E1: real B/C/D adapters compose with legacy decision, link and export services (25.139542ms)
+✔ M24-08/21/30/51 E2: actual archived transition preserves children and permits only explicit resolution (3.694833ms)
+✔ M24-08/21/30/51 E2: actual superseded transition preserves children and permits only explicit resolution (3.853875ms)
+✔ M24-15/16/21/23/35/48/52 E3: interrupted actual-key claims survive freeze and cannot rebase recovery (1.603166ms)
+✔ M24-46 E4: prior legacy omission corrected by bounded observation, never a complete erasure inventory (2.417541ms)
+✔ M24-05 E5: reason length 0 through the real lifecycle boundary (0.952584ms)
+✔ M24-05 E5: reason length 1 through the real lifecycle boundary (1.587958ms)
+✔ M24-05 E5: reason length 1000 through the real lifecycle boundary (1.058291ms)
+✔ M24-05 E5: reason length 1001 through the real lifecycle boundary (0.831ms)
+✔ M24-05 E5: completionNote length 0 through the real lifecycle boundary (1.383375ms)
+✔ M24-05 E5: completionNote length 1 through the real lifecycle boundary (1.455417ms)
+✔ M24-05 E5: completionNote length 2000 through the real lifecycle boundary (1.236833ms)
+✔ M24-05 E5: completionNote length 2001 through the real lifecycle boundary (1.261083ms)
+✔ M24-34/49 E6: commitment version overflow cannot publish a new cycle or event (0.864416ms)
+✔ M24-34/49 E6: participant version overflow cannot publish a new cycle or event (0.86025ms)
+✔ M24-34/49 E6: consent cycle overflow cannot publish a new cycle or event (0.881584ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.954208

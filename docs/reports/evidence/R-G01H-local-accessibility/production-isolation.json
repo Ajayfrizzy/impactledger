@@ -1,0 +1,10 @@
+{
+  "workspace": "/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/impactledger-harness-rgXCDH",
+  "artifacts": {
+    "index.html": "fa0ee468137f887aca124d65aec90701a9af77667214481da39cf9d720b18470",
+    "assets/iframe-resizer-BqZYCrgo.js": "739c27ddf748ceb310df1493fdbfc20532d84740e7dc080f48dfb61d1f1d8286",
+    "assets/index-Bp9f87kq.js": "bf058675365a70533da5585b35003153ba4d5398288f187d58dedecf44e66d31",
+    "assets/index-gASdVB2i.css": "985c6a3b14f2f66ef658560b7b9e63fe11f71fcaffbe0e66e037a4b29f641f7b"
+  },
+  "status": "PASS"
+}

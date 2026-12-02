@@ -1,0 +1,37 @@
+✔ R-G03B default disabled artifact denies every protected registration with zero storage/business callbacks (0.887041ms)
+✔ R-G03B maintenance verifies actual21/22-key primitives and initializes exact bound consistency before TEST (18.695625ms)
+✔ R-G03B malformed/production configuration denies before storage {"operators":[]} (0.2385ms)
+✔ R-G03B malformed/production configuration denies before storage {"release":"wrong"} (0.11475ms)
+✔ R-G03B malformed/production configuration denies before storage {"financial":{"digest":"unapproved"}} (0.142ms)
+✔ R-G03B malformed/production configuration denies before storage {"identity":{"environmentType":"PRODUCTION"}} (0.10925ms)
+✔ R-G03B missing/wrong actor intruder denies operator (0.246125ms)
+✔ R-G03B missing/wrong actor  denies operator (0.174459ms)
+✔ R-G03B missing/wrong actor undefined denies operator (0.199875ms)
+✔ R-G03B forged,missing and contradictory runtime identities deny before initialization (0.285959ms)
+✔ R-G03B unapproved approvalDigest cannot open (0.253625ms)
+✔ R-G03B unapproved financeDigest cannot open (0.201958ms)
+✔ R-G03B unapproved drainEvidenceDigest cannot open (0.172458ms)
+✔ R-G03B unapproved testPlanDigest cannot open (0.191042ms)
+✔ R-G03B transition replay is exact;reordered intent and stale generation cannot overwrite (0.462541ms)
+✔ R-G03B concurrent initialization/opening has one positively conditioned winner (0.795042ms)
+✔ R-G03B foreign/malformed control is never overwritten (0.188708ms)
+✔ R-G03B foreign/malformed lease is never overwritten (0.258958ms)
+
+Interrupted while running:
+
+⚠ tests/hosted-admission.test.mjs (tests/hosted-admission.test.mjs:1:1)
+✖ tests/hosted-admission.test.mjs (81881.973375ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81887.07175
+
+✖ failing tests:
+
+test at tests/hosted-admission.test.mjs:1:1
+✖ tests/hosted-admission.test.mjs (81881.973375ms)
+  'Promise resolution is still pending but the event loop has already resolved'

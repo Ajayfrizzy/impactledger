@@ -1,0 +1,4 @@
+PASS: ZIP integrity and per-file SHA-256 checks.
+PASS: credential/dependency/build-directory exclusion checks.
+PASS: cumulative tracked diff and additive patches reconstruct all packaged repository files exactly from approved baseline.
+PASS: historical M3.2B evidence preserved unchanged, including Buffer lint failure.

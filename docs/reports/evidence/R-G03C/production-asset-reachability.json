@@ -1,0 +1,55 @@
+{
+  "assets": [
+    {
+      "path": "static/hello-world/build/assets/iframe-resizer-DFUeYfan.js",
+      "bytes": 29186,
+      "sha256": "468f7d0ea0a7373293395f35da7ccc5cce0f8aa10fb495f1ca7d540180fcd49e",
+      "editorMarkerCounts": {
+        "prosemirror-view": 0,
+        "ProseMirror": 0,
+        "clipboardParser": 0,
+        "EditorView": 0,
+        "DOMParser.fromSchema": 0
+      }
+    },
+    {
+      "path": "static/hello-world/build/assets/index-DFPcU49Y.js",
+      "bytes": 519623,
+      "sha256": "80aef6453b034f5a8c850697077bb731383b6332d3d044eaed3198f244673d1a",
+      "editorMarkerCounts": {
+        "prosemirror-view": 0,
+        "ProseMirror": 0,
+        "clipboardParser": 0,
+        "EditorView": 0,
+        "DOMParser.fromSchema": 0
+      }
+    },
+    {
+      "path": "static/hello-world/build/assets/index-nXcBaq_G.css",
+      "bytes": 19819,
+      "sha256": "4493cd31e0257a3b127fb9933827e482f252b9cf5be5d135e8681d7b58c8fec9",
+      "editorMarkerCounts": {
+        "prosemirror-view": 0,
+        "ProseMirror": 0,
+        "clipboardParser": 0,
+        "EditorView": 0,
+        "DOMParser.fromSchema": 0
+      }
+    },
+    {
+      "path": "static/hello-world/build/index.html",
+      "bytes": 519,
+      "sha256": "170ee9d77063b1e5598e05ed92d95d388277fcd79c08323846952b413e86f0b9",
+      "editorMarkerCounts": {
+        "prosemirror-view": 0,
+        "ProseMirror": 0,
+        "clipboardParser": 0,
+        "EditorView": 0,
+        "DOMParser.fromSchema": 0
+      }
+    }
+  ],
+  "sourceImports": "No maintained frontend source imports ProseMirror/editor or uses dangerouslySetInnerHTML/contentEditable;React runtime DOM internals are not evidence of an application-mounted editor",
+  "meaning": "Absence of markers is supporting reachability evidence only,not vulnerability remediation or a host/Bridge security guarantee",
+  "buildWarning": "One main minified chunk exceeds500kB;retained,not suppressed"
+}

@@ -1,0 +1,16 @@
+Workspace: /var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8
+Copy/build: production
+Copy/build: repeat
+Copy/build: harness
+node:internal/fs/promises:1342
+  path = getValidatedPath(path);
+         ^
+
+TypeError [ERR_INVALID_ARG_VALUE]: The argument 'path' must be a string, Uint8Array, or URL without null bytes. Received '\x00vite/modulepreload-polyfill.js'
+    at open (node:internal/fs/promises:1342:10)
+    at readFile (node:internal/fs/promises:2003:20)
+    at file:///private/tmp/rg01i-verify-isolation.mjs:38:38 {
+  code: 'ERR_INVALID_ARG_VALUE'
+}
+
+Node.js v24.22.1

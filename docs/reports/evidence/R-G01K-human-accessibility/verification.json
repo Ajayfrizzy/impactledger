@@ -1,0 +1,183 @@
+[
+  {
+    "name": "historical-isolation",
+    "command": [
+      "node",
+      "tests/accessibility-harness/verify-isolation.mjs"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger",
+    "exit": 1
+  },
+  {
+    "name": "format",
+    "command": [
+      "npm",
+      "run",
+      "format:check"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger",
+    "exit": 0
+  },
+  {
+    "name": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger",
+    "exit": 0
+  },
+  {
+    "name": "harness-typecheck",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--ignoreConfig",
+      "--noEmit",
+      "--skipLibCheck",
+      "--jsx",
+      "react-jsx",
+      "--moduleResolution",
+      "bundler",
+      "--module",
+      "esnext",
+      "--target",
+      "es2022",
+      "--esModuleInterop",
+      "main.tsx",
+      "bridge.ts",
+      "controller.ts",
+      "scenarios.ts",
+      "validation.ts",
+      "vite.config.ts"
+    ],
+    "cwd": "/private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01k-isolation-hIcLIO/harness",
+    "exit": 0
+  },
+  {
+    "name": "backend",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger",
+    "exit": 0,
+    "tests": 1020,
+    "suites": 15,
+    "passed": 1020,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+  },
+  {
+    "name": "frontend",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+    "exit": 0,
+    "tests": 124,
+    "files": 3,
+    "passed": 124
+  },
+  {
+    "name": "frontend-lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+    "exit": 0
+  },
+  {
+    "name": "frontend-typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+    "exit": 0
+  },
+  {
+    "name": "frontend-build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+    "exit": 0
+  },
+  {
+    "name": "release-config",
+    "command": [
+      "npm",
+      "run",
+      "verify:release-config"
+    ],
+    "cwd": "/Users/oluwaseun/Desktop/impactledger",
+    "exit": 0
+  },
+  {
+    "name": "contract",
+    "command": [
+      "node",
+      "tests/accessibility-harness/contract-check.mjs"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "post-merge-isolation",
+    "command": [
+      "node",
+      "tests/accessibility-harness/verify-isolation-post-merge.mjs"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "existing-browser-smoke",
+    "command": [
+      "node",
+      "tests/accessibility-harness/browser-check.mjs",
+      "http://127.0.0.1:5173"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "static-smoke",
+    "command": [
+      "node",
+      "static-smoke-driver.mjs",
+      "http://127.0.0.1:5173"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "forge-lint",
+    "command": [
+      "forge",
+      "lint"
+    ],
+    "exit": 1,
+    "finding": "MAJOR_VERSION_RULE;0 errors;0 warnings;1 approval"
+  },
+  {
+    "name": "handoff-hygiene",
+    "formatCheckExit": 0,
+    "documentationLinks": "PASS",
+    "trackedWhitespaceExit": 0,
+    "newFileWhitespaceExit": 1,
+    "newFileWhitespaceDiagnostics": "empty; difference only",
+    "positiveControlWhitespaceExit": 3,
+    "independentTrailingWhitespaceScan": "PASS",
+    "newFiles": 25,
+    "protectedFilesUnchanged": 130,
+    "humanGroupsNotExecuted": 20,
+    "stagingIndex": "empty"
+  }
+]

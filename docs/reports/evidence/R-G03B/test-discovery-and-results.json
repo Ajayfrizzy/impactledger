@@ -1,0 +1,626 @@
+{
+  "backend": {
+    "files": 42,
+    "tests": 1352,
+    "passed": 1352,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "log": "backend-release-final.log"
+  },
+  "frontend": {
+    "files": 18,
+    "tests": 203,
+    "passed": 203,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "AppTests": 67,
+    "log": "frontend-release-final.log"
+  },
+  "discovery": [
+    {
+      "path": "static/hello-world/src/App.test.tsx",
+      "sha256": "4a872007a387f57d3a91251074d22a538e9806ea055a6c1b361809028ceabc03",
+      "bytes": 93276,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 67,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/cases/Negotiation.test.tsx",
+      "sha256": "2390cb2f9b0cbb6bd8a97662f92d9298409d4b97cf6d4e91a7d99f14d8cbfb9f",
+      "bytes": 7441,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/cases/ResolutionCases.test.tsx",
+      "sha256": "1a87e658c75b57fb0b4fcb51d21320d7d62324c0663832e9391339fae1fb108c",
+      "bytes": 9741,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/commitments/Commitments.test.tsx",
+      "sha256": "f754c3b35aabd1441fbe4aba605c19989f7989f70be30105a06706809e06e9ca",
+      "bytes": 36738,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 61,
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/consequences/AppNavigation.test.tsx",
+      "sha256": "d175bd701a9ddaa33cb727bd82a1af7d480a148b2fe5002eabd22523a2e55456",
+      "bytes": 3513,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/consequences/Consequences.test.tsx",
+      "sha256": "30575e39a395c16b3b1c0ec2bf96b3fa2fe8d00914e0160f6e378957bfe91ff8",
+      "bytes": 9258,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/data-export/ConsequenceExport.test.tsx",
+      "sha256": "6bd41234f7d22c7589057d0586b85d29519b8d31bca01726ef08262b228745d4",
+      "bytes": 4145,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/data-export/FollowThroughExport.test.tsx",
+      "sha256": "45952e95b93df6a9c405bd7bc03aa6c6bffe6c2ce494fce12999b81f95446d65",
+      "bytes": 5349,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/data-export/follow-through-validation.test.ts",
+      "sha256": "6f6085e4a598971ef512fa03ddc49f7d81377a4cd6549493abc47aac38974689",
+      "bytes": 2441,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/decisions/Changes.test.tsx",
+      "sha256": "5d173d11349672397e880883c869983cb3a89bea92c5680e43734c0f1fef046d",
+      "bytes": 4228,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/dependencies/DependencyWorkspaces.test.tsx",
+      "sha256": "e7607b1e1bc7e40385847e3561429038f3689b6e64a2de7a544483c5fd0046da",
+      "bytes": 11224,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/ImpactAssessmentPanel.test.tsx",
+      "sha256": "4fdfe6e8ccaceea7f12b8beac683ec0a9a66df5b5c3c73137b39dc22f822ed75",
+      "bytes": 12666,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/ImpactMap.test.tsx",
+      "sha256": "6ac12e2db260795702c32853c2af480a0b932991caaf37eb399bc763210e5663",
+      "bytes": 8050,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/OrganizationalContext.test.tsx",
+      "sha256": "4a82e596eac211d49663c9f7b7f378900c79b4f6bf69ae4fe4eed55c0c6ab6a7",
+      "bytes": 2682,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/monitoring/Monitoring.test.tsx",
+      "sha256": "7f151cb960413e2069307872f298f242efb7caa861d0d37077b464e4fea5eb1e",
+      "bytes": 3549,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/monitoring/Reassessment.test.tsx",
+      "sha256": "da3e29fa9a256424ffe878f001c8c99fd6c9fb769de317bbf7c8f591f0968635",
+      "bytes": 2209,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/shell/ProductShell.test.tsx",
+      "sha256": "9683b7c95d737c27fa118edbbf78b36d6003c31a7ef1f9ee5a0adc7ea69b6229",
+      "bytes": 3606,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/shell/ViewerBoundary.test.tsx",
+      "sha256": "96991ea491394b942676668cd1882e47f106a31236f4086f19def86cec515f8d",
+      "bytes": 6782,
+      "scope": "frontend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "tests/admission.test.mjs",
+      "sha256": "a66c0f7b5236fef8a6666486dbfc022f65e732bf9e128f044073c1edfc3214d8",
+      "bytes": 24870,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/change-intelligence.test.mjs",
+      "sha256": "383625374f6d9cfe60ebc51f5b60a1a7878879ce762671a6fb98ca552d0dc289",
+      "bytes": 17045,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/commitment-deletion-integrated.test.mjs",
+      "sha256": "ecb538d239219baa08d331eaa1bbe711b0767ffc65c1d4567aa85370ab9e2eea",
+      "bytes": 30901,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/commitment-deletion-inventory.test.mjs",
+      "sha256": "36720e24802222b6ecc3f86ba883a44a25ca512d53c59532ff080c77708dd671",
+      "bytes": 38342,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/commitment-integrated-closure.test.mjs",
+      "sha256": "a6104d5c1277dae27be46c04a288012b97d5dfd05e2af06716f772bd7086853e",
+      "bytes": 21462,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/commitment-lifecycle.test.mjs",
+      "sha256": "ee8d12af66d42f7b143fea439dddc8e61b3c1737ea060a9a0d701f0fdd3c7a9f",
+      "bytes": 41531,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/commitment-observation.test.mjs",
+      "sha256": "902eb60cbe83781af16af181db650caa94a2bea91bffe15ba8ee452313d4cbbf",
+      "bytes": 27716,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/commitment-persistence.test.mjs",
+      "sha256": "e636f07dd07159d028e037db4078f7d0950772af53ba93d31c446423a0feeeab",
+      "bytes": 46494,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/compatibility-baseline.test.mjs",
+      "sha256": "ef14367a929f07104dec7e7285691da9a12a45897e80ee42e0d035aa228d4726",
+      "bytes": 5557,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/consequence-export.test.mjs",
+      "sha256": "d605f1d49f0e52f8fb08aa0e7a06abbf4f0c999cecd92ed3c720fd8fad842b58",
+      "bytes": 11435,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/consequences.test.mjs",
+      "sha256": "aff3c620488c37537c90a9328d77957f73e09c63b11d7552eef2c379e16d9bfd",
+      "bytes": 28110,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/decision-service.test.mjs",
+      "sha256": "eb28d21d4af3d572c66467491c93b3d5f651100c9fae37f8c102593772c5864d",
+      "bytes": 32106,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/dependency-consistency.test.mjs",
+      "sha256": "35e8453fd530455fd2f00276801b0efae2ddf0115ebcfcd24cfaefe15a162128",
+      "bytes": 29068,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/dependency.test.mjs",
+      "sha256": "d2945cba3e4e45aa52a7f589ba420937a56289c3784fa8fa444b7df89ea0fd08",
+      "bytes": 30837,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/evidence.test.mjs",
+      "sha256": "394c80b3c5e710fe1a6dbb55763302de989456e4426b7c78102337b8eb1a39db",
+      "bytes": 2060,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/export-resilience.test.mjs",
+      "sha256": "cd29164a1d4c54be5075ff51c483626ca1d5fa0fbc485bc9f8d38ae0e225e856",
+      "bytes": 20560,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/export-service.test.mjs",
+      "sha256": "3fe6b510e0e74cdcd60c3efcfd0c2e4a8f4eb343705ed5bba52e8c289cf3de3b",
+      "bytes": 23241,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/failure-fixtures.test.mjs",
+      "sha256": "0a65e42f86c16f726fcfa5d7b750fb8664606f43deb0386bed8f0d5c86d27fb7",
+      "bytes": 6755,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/failure-inventory.test.mjs",
+      "sha256": "5104bee20d488c13a9c3eb443665694831720a6789dbbe6ef44f6838c0d80276",
+      "bytes": 1596,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/follow-through-export-contract.test.mjs",
+      "sha256": "161149cdaf1fe411465ae1f6b9428f189aa8dd48e30bc3e916a5d2abe59c9855",
+      "bytes": 1824,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/follow-through-export-service.test.mjs",
+      "sha256": "2d342681ad9dda355bba578e40e4d3ed9787197e74bf56af71c3f9f6adc38574",
+      "bytes": 11310,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/forge-manifest-dependency-compatibility.test.mjs",
+      "sha256": "7ed9136bee5e109a1180b720882428ce4378fe3db7805102e69f2517dece041a",
+      "bytes": 2174,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/forge-repository.test.mjs",
+      "sha256": "f8db7024f670cb41fb8883c091782223663a3fea84ea9f80d10246ca3ca890b5",
+      "bytes": 22565,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/get-text.test.mjs",
+      "sha256": "e59f02172d4846d52245ec44b713e3bb637143cf18cb419a4e5eb6d4e1c14cca",
+      "bytes": 351,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/hosted-admission.test.mjs",
+      "sha256": "56c20228146b1d7133b2bc4ff4913a87578fc336932072190300a5386884c136",
+      "bytes": 32064,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/hosted-writers.test.mjs",
+      "sha256": "d428139e81d7804a92a2a9718a33742538a807043b144dc8ceeba063ec8cf07c",
+      "bytes": 11999,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/impact-assessment-service.test.mjs",
+      "sha256": "c56a9a17c5fda01eac168fd7c85093a416ad9def90243f07c842ce7f4bfff9b6",
+      "bytes": 17240,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/impact-case.test.mjs",
+      "sha256": "21f12aa0b79b71dc994797d717e0df368b0133d8e3dd0889fd71be28d3590d26",
+      "bytes": 31413,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/impact-map.test.mjs",
+      "sha256": "afef09665822dba2a9552a95b514bc58aa4f4bdc666d55bc7cb2f3bb92f1c052",
+      "bytes": 7848,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/internal-diagnostics.test.mjs",
+      "sha256": "fcd8ab0e160046b054921e6184d44bdf5ae1b7a18f20b8d8d62602d750854588",
+      "bytes": 5567,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/jira-resilience.test.mjs",
+      "sha256": "62cf8cb0051d37160d990c53506aeec340923abd5d2406d265a4d9a73063ad29",
+      "bytes": 26520,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/jira-work-item-provider.test.mjs",
+      "sha256": "eae9e0ef6c3d6d91a62fb7a6eac5812f80c21b76826b254c42611cd0e05a5ff4",
+      "bytes": 14453,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/lifecycle-planner.test.mjs",
+      "sha256": "c506cd3dec3a2ddcc9c4fd1ceb2db6094a1a79b68e1a8e27ec1463e166b36e3a",
+      "bytes": 4924,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/m35-safeguards.test.mjs",
+      "sha256": "6d75ce6cf796083d90d32dc2a5799c1e9c02e8d559daa83cfb752696596fd7e0",
+      "bytes": 5112,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/monitoring.test.mjs",
+      "sha256": "1b77cd9da73aec802d3330f5121250d142583caaef944d79dacb4da666cf2004",
+      "bytes": 21903,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/negotiation.test.mjs",
+      "sha256": "edb626fcb8632e0e0abbeb568b66016d91eb288af801c4760c532f00011f937a",
+      "bytes": 32926,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/product-journey.test.mjs",
+      "sha256": "6507c1a7e4de48831a4e807febec91fc8a7512b898576cc1367edd6ab03f7009",
+      "bytes": 16123,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/project-authorizer.test.mjs",
+      "sha256": "cc5d899ae85b62d02a0bcbf5132e54d7256716d67e67bb381b6837e583a2717d",
+      "bytes": 1569,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/rg03a-hardening.test.mjs",
+      "sha256": "2679e81e0ceb35122dd0f5448961626933b4336b97b699bf16ff3aa6e39df0ca",
+      "bytes": 20151,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/storage-resilience.test.mjs",
+      "sha256": "b1eca9f855618eaa5cb88e486d7e356ffc6ebe5459a30820f606b73ba42f0880",
+      "bytes": 25592,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/teamwork-graph.test.mjs",
+      "sha256": "66effebf041405ca921cfbd924f58d9e255ea9c6928b5aeafe37c10b7af5181b",
+      "bytes": 11603,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    },
+    {
+      "path": "tests/work-link-service.test.mjs",
+      "sha256": "78c3e5332fe2794c80e5d4879f5a0a7a30ef0433b5291fe5bae6a9070e547930",
+      "bytes": 36177,
+      "scope": "backend",
+      "discovered": true,
+      "result": "PASS LOCAL",
+      "countNote": "Spec reporter supplies exact aggregate count and test names;no fabricated per-file count."
+    }
+  ],
+  "reconciliation": [
+    "Accepted R-G04A backend1266/frontend193+10=203 retained;all67App tests included.",
+    "R-G03B adds59hosted-capability cases,24writer-family cases,2maximum-admission cases and1operator classification iteration:86new backend cases,1352total.",
+    "No test-name/file selection in complete suites,no skipped/deleted family.",
+    "Targeted/repeated runs overlap and are not summed. Initial failures and one terminated new-test synchronization attempt are preserved.",
+    "Backend fixture generation completed before frontend typecheck/build."
+  ]
+}

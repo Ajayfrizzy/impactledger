@@ -1,0 +1,386 @@
+(node:84792) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/oluwaseun/Desktop/impactledger/src/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/oluwaseun/Desktop/impactledger/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ EG02-01/25: classification equals actual31 registrations, every domain method covered, new registration fails equality (2.415292ms)
+✔ EG02-02/05/06/23/26: missing control denies purely (0.172333ms)
+✔ EG02-02/05/06/23/26: null control denies purely (0.057625ms)
+✔ EG02-02/05/06/23/26: string control denies purely (0.056041ms)
+✔ EG02-02/05/06/23/26: schema2 denies purely (0.049666ms)
+✔ EG02-02/05/06/23/26: string schema denies purely (0.04075ms)
+✔ EG02-02/05/06/23/26: BLOCKED denies purely (0.046291ms)
+✔ EG02-02/05/06/23/26: OBSERVE denies purely (0.038583ms)
+✔ EG02-02/05/06/23/26: unknown mode denies purely (0.0525ms)
+✔ EG02-02/05/06/23/26: extra control denies purely (0.08375ms)
+✔ EG02-02/05/06/23/26: wrong app denies purely (0.058708ms)
+✔ EG02-02/05/06/23/26: wrong context app denies purely (0.043541ms)
+✔ EG02-02/05/06/23/26: missing context denies purely (0.032667ms)
+✔ EG02-02/05/06/23/26: missing environment denies purely (0.038ms)
+✔ EG02-02/05/06/23/26: unknown environment denies purely (0.086042ms)
+✔ EG02-02/05/06/23/26: lowercase environment denies purely (0.030042ms)
+✔ EG02-02/05/06/23/26: wrong environment id denies purely (0.047291ms)
+✔ EG02-02/05/06/23/26: unsupported environment scope denies purely (0.053ms)
+✔ EG02-02/05/06/23/26: wrong environment type denies purely (0.02875ms)
+✔ EG02-02/05/06/23/26: extra environment field denies purely (1.18825ms)
+✔ EG02-02/05/06/23/26: empty environment id denies purely (0.060166ms)
+✔ EG02-02/05/06/23/26: mismatched build denies purely (0.044667ms)
+✔ EG02-02/05/06/23/26: empty build denies purely (0.036625ms)
+✔ EG02-02/05/06/23/26: unknown approval denies purely (0.053834ms)
+✔ EG02-02/05/06/23/26: nonlocal approval scope denies purely (0.035417ms)
+✔ EG02-02/05/06/23/26: empty approval ref denies purely (0.035042ms)
+✔ EG02-02/05/06/23/26: empty evidence ref denies purely (0.043333ms)
+✔ EG02-02/05/06/23/26: control reference chars denies purely (0.033875ms)
+✔ EG02-02/05/06/23/26: invalid approval time denies purely (1.2665ms)
+✔ EG02-02/05/06/23/26: noncanonical time denies purely (0.157459ms)
+✔ EG02-02/05/06/23/26: invalid calendar time denies purely (0.086375ms)
+✔ EG02-02/05/06/23/26: expired denies purely (0.089542ms)
+✔ EG02-02/05/06/23/26: not begun denies purely (0.109208ms)
+✔ EG02-02/05/06/23/26: inverted window denies purely (0.089417ms)
+✔ EG02-02/05/06/23/26: ALL installation denies purely (0.06725ms)
+✔ EG02-02/05/06/23/26: empty installation denies purely (0.059875ms)
+✔ EG02-02/05/06/23/26: duplicate installation denies purely (0.066791ms)
+✔ EG02-02/05/06/23/26: foreign installation denies purely (0.064083ms)
+✔ EG02-02/05/06/23/26: invalid installation denies purely (0.060458ms)
+✔ EG02-02/05/06/23/26: extra scope denies purely (0.06ms)
+✔ EG02-02/05/06/23/26: huge installation list denies purely (0.065708ms)
+✔ EG02-02/05/06/23/26: array extra field denies purely (0.065167ms)
+✔ EG02-02/05/06/23/26: array hole denies purely (0.069791ms)
+✔ EG02-02/05/06/23/26: missing app version denies purely (0.062208ms)
+✔ EG02-02/05/06/23/26: unknown identity field denies purely (0.060541ms)
+✔ EG02-02/05/06/23/26: symbol control denies purely (0.060958ms)
+✔ EG02-02/05/06/23/26: prototype control denies purely (0.07175ms)
+✔ EG02-06: canonical inclusive start and exclusive expiry with explicit local data only (0.136875ms)
+✔ EG02-02/18: accessors, throwing clock and cyclic/hostile configuration never grant admission (0.719583ms)
+✔ EG02-05/26: real SDK identity projection shape, exact UUID/type checks and production always BLOCKED (1.555125ms)
+✔ EG02-03/09/18/21: production getDecisionGraphContext rejects forged selectors with zero domain IO or denial logs (4.535333ms)
+✔ EG02-03/09/18/21: production listDecisionChanges rejects forged selectors with zero domain IO or denial logs (0.13275ms)
+✔ EG02-03/09/18/21: production compareDecisionChange rejects forged selectors with zero domain IO or denial logs (0.128917ms)
+✔ EG02-03/09/18/21: production exportDecisionFollowThrough rejects forged selectors with zero domain IO or denial logs (0.120875ms)
+✔ EG02-03/09/18/21: production createDecision rejects forged selectors with zero domain IO or denial logs (0.106ms)
+✔ EG02-03/09/18/21: production listDecisions rejects forged selectors with zero domain IO or denial logs (0.092791ms)
+✔ EG02-03/09/18/21: production getDecision rejects forged selectors with zero domain IO or denial logs (0.0855ms)
+✔ EG02-03/09/18/21: production listDecisionAudit rejects forged selectors with zero domain IO or denial logs (0.1485ms)
+✔ EG02-03/09/18/21: production updateDecision rejects forged selectors with zero domain IO or denial logs (0.10075ms)
+✔ EG02-03/09/18/21: production transitionDecision rejects forged selectors with zero domain IO or denial logs (0.087917ms)
+✔ EG02-03/09/18/21: production requestDecisionDeletion rejects forged selectors with zero domain IO or denial logs (0.086709ms)
+✔ EG02-03/09/18/21: production cancelDecisionDeletion rejects forged selectors with zero domain IO or denial logs (0.079ms)
+✔ EG02-03/09/18/21: production createDecisionWorkLink rejects forged selectors with zero domain IO or denial logs (0.077792ms)
+✔ EG02-03/09/18/21: production listDecisionWorkLinks rejects forged selectors with zero domain IO or denial logs (0.076041ms)
+✔ EG02-03/09/18/21: production getDecisionWorkLink rejects forged selectors with zero domain IO or denial logs (0.076375ms)
+✔ EG02-03/09/18/21: production listDecisionRelationshipEvidence rejects forged selectors with zero domain IO or denial logs (0.084083ms)
+✔ EG02-03/09/18/21: production removeDecisionWorkLink rejects forged selectors with zero domain IO or denial logs (0.074875ms)
+✔ EG02-03/09/18/21: production generateDecisionImpactAssessment rejects forged selectors with zero domain IO or denial logs (0.073875ms)
+✔ EG02-03/09/18/21: production exportDecisionData rejects forged selectors with zero domain IO or denial logs (0.081625ms)
+✔ EG02-03/09/18/21: production createDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.09525ms)
+✔ EG02-03/09/18/21: production listDecisionCommitments rejects forged selectors with zero domain IO or denial logs (0.0765ms)
+✔ EG02-03/09/18/21: production listMyCommitments rejects forged selectors with zero domain IO or denial logs (1.013625ms)
+✔ EG02-03/09/18/21: production getDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.086625ms)
+✔ EG02-03/09/18/21: production listCommitmentAudit rejects forged selectors with zero domain IO or denial logs (0.072458ms)
+✔ EG02-03/09/18/21: production listCommitmentParticipants rejects forged selectors with zero domain IO or denial logs (0.064041ms)
+✔ EG02-03/09/18/21: production updateDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.073375ms)
+✔ EG02-03/09/18/21: production actOnDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.064542ms)
+✔ EG02-03/09/18/21: production manageCommitmentParticipation rejects forged selectors with zero domain IO or denial logs (0.069292ms)
+✔ EG02-03/09/18/21: production getDecisionCommitmentProgress rejects forged selectors with zero domain IO or denial logs (0.072625ms)
+✔ EG02-03/09/18/21: production getCommitmentJiraEvidence rejects forged selectors with zero domain IO or denial logs (0.06375ms)
+✔ EG02-04: actual production getText stays literal and facade cannot replace it with data handler (0.10675ms)
+✔ EG02-01/07: unknown resolver/service names and unbranded objects/callbacks cannot delegate (0.14125ms)
+✔ EG02-07/20: direct decision.createDecision defaults BLOCKED before dependencies (0.071958ms)
+✔ EG02-07/20: direct decision.listDecisions defaults BLOCKED before dependencies (0.029167ms)
+✔ EG02-07/20: direct decision.getDecision defaults BLOCKED before dependencies (0.027125ms)
+✔ EG02-07/20: direct decision.listDecisionAudit defaults BLOCKED before dependencies (0.029916ms)
+✔ EG02-07/20: direct decision.updateDecision defaults BLOCKED before dependencies (0.026791ms)
+✔ EG02-07/20: direct decision.transitionDecision defaults BLOCKED before dependencies (0.025834ms)
+✔ EG02-07/20: direct decision.requestDecisionDeletion defaults BLOCKED before dependencies (0.025209ms)
+✔ EG02-07/20: direct decision.cancelDecisionDeletion defaults BLOCKED before dependencies (0.029916ms)
+✔ EG02-07/20: direct commitment.createDecisionCommitment defaults BLOCKED before dependencies (0.031916ms)
+✔ EG02-07/20: direct commitment.listDecisionCommitments defaults BLOCKED before dependencies (0.028583ms)
+✔ EG02-07/20: direct commitment.listMyCommitments defaults BLOCKED before dependencies (0.02825ms)
+✔ EG02-07/20: direct commitment.getDecisionCommitment defaults BLOCKED before dependencies (0.027667ms)
+✔ EG02-07/20: direct commitment.listCommitmentAudit defaults BLOCKED before dependencies (0.024042ms)
+✔ EG02-07/20: direct commitment.listCommitmentParticipants defaults BLOCKED before dependencies (0.024083ms)
+✔ EG02-07/20: direct lifecycle.updateDecisionCommitment defaults BLOCKED before dependencies (0.027833ms)
+✔ EG02-07/20: direct lifecycle.actOnDecisionCommitment defaults BLOCKED before dependencies (0.024875ms)
+✔ EG02-07/20: direct lifecycle.manageCommitmentParticipation defaults BLOCKED before dependencies (0.029375ms)
+✔ EG02-07/20: direct observation.getDecisionCommitmentProgress defaults BLOCKED before dependencies (0.026584ms)
+✔ EG02-07/20: direct observation.getCommitmentJiraEvidence defaults BLOCKED before dependencies (0.060291ms)
+✔ EG02-07/20: direct workLink.createWorkLink defaults BLOCKED before dependencies (0.158791ms)
+✔ EG02-07/20: direct workLink.listWorkLinks defaults BLOCKED before dependencies (0.0535ms)
+✔ EG02-07/20: direct workLink.getWorkLink defaults BLOCKED before dependencies (0.042709ms)
+✔ EG02-07/20: direct workLink.listRelationshipEvidence defaults BLOCKED before dependencies (0.028792ms)
+✔ EG02-07/20: direct workLink.removeWorkLink defaults BLOCKED before dependencies (0.028209ms)
+✔ EG02-07/20: direct impact.generateImpactAssessment defaults BLOCKED before dependencies (0.028209ms)
+✔ EG02-07/20: direct export.exportDecision defaults BLOCKED before dependencies (0.028834ms)
+✔ EG02-07/20: direct inventory.planDecisionDeletion defaults BLOCKED before dependencies (0.2635ms)
+✔ EG02-08/09/19: isolated ACTIVE/BLOCKED fixtures never share mutable authority or domain data (3.629417ms)
+✔ EG02-15/17/24: real B01 partial ownership remains byte-identical under BLOCKED even after historical completion (3.039709ms)
+✔ EG02-16: prior ACTIVE atomic invocation can finish while later BLOCKED calls deny without cleanup (3.753208ms)
+✔ EG02-06/23: clock expiry affects subsequent admission, not global shared state or monthly counters (0.106166ms)
+✔ EG02-22/26: application has no local ACTIVE fixture imports/calls, runtime setter, remote flag or billing dependency (2.0805ms)
+✔ EG02-15: expiry after impactledger-commitment-mutation claim stops before atomic finalization and preserves original claims (1.11925ms)
+✔ EG02-15: expiry after impactledger-commitment claim stops before atomic finalization and preserves original claims (0.995667ms)
+✔ EG02-15: expiry after impactledger-commitment-participant claim stops before atomic finalization and preserves original claims (1.205167ms)
+✔ EG02-15: expiry after impactledger-commitment-audit claim stops before atomic finalization and preserves original claims (0.867083ms)
+✔ EG02-08/20: explicit local resolver facade preserves ACTIVE validation/results and one-query ceiling (0.749167ms)
+✔ EG02-16/24: expired admission after lost commit acknowledgement preserves completed history for explicit later replay (1.828583ms)
+✔ EG02-01/03: unclassified dispatch denies before SDK lookup even without a registration (0.052042ms)
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3627 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 243905 operations 4
+change record bytes 60968
+actual SDK wire bytes 93554 operations 4
+actual SDK wire bytes 213905 operations 4
+change record bytes 30968
+actual SDK wire bytes 63554 operations 4
+actual SDK wire bytes 203905 operations 4
+change record bytes 20968
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3496 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3496 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3505 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3505 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3493 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 245011 operations 5
+max supersession comparison envelope bytes 120894
+max supersession record bytes 121377
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 183554 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 123608 operations 4
+actual SDK wire bytes 123614 operations 4
+actual SDK wire bytes 245011 operations 5
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3517 operations 4
+actual SDK wire bytes 3517 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3508 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3596 operations 4
+actual SDK wire bytes 3544 operations 4
+actual SDK wire bytes 3544 operations 4
+actual SDK wire bytes 3596 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'change.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ baseline and compact revision commit atomically and compare exact audit values (11.333125ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (9.792708ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (3.128333ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (2.598625ms)
+✔ lost acknowledgement recovers committed evidence without another success (1.532292ms)
+✔ future evidence read remains default denied before dependencies (0.31525ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (17.283416ms)
+✔ concurrent same-version requests commit exactly one complete aggregate (0.763416ms)
+✔ deletion freeze racing final revision prevents all four final writes (0.510041ms)
+✔ unavailable historical interval is explicitly observational (0.40075ms)
+✔ local history adapter isolates installations with identical public decision IDs (1.481042ms)
+✔ M3 receipt marker prevents missing evidence replay; historical legacy receipt remains compatible (0.401125ms)
+✔ same-request concurrent finalization returns one success and equivalent replay (0.917333ms)
+✔ explicit pages navigate bounded local history and selected ID compares outside latest page (2.389791ms)
+✔ malformed snapshot or mismatched mutation key is not publicly projected (0.371583ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.audit.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.deletion.request',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+▶ decision validation and identity
+  ✔ derives export capability from stored owner or creator identity (1.602958ms)
+  ✔ creates a draft owned by the trusted resolver actor and appends an audit event (3.4865ms)
+  ✔ rejects unknown, malformed, and oversized input (0.344375ms)
+  ✔ requires a trusted authenticated account (0.11075ms)
+  ✔ uses a deterministic idempotency key for duplicate creation (0.484292ms)
+  ✔ fails closed when the user cannot browse an associated Jira project (0.208ms)
+✔ decision validation and identity (7.047167ms)
+▶ decision authorization and installation isolation
+  ✔ allows authenticated installation users to read site-wide decisions (1.6195ms)
+  ✔ derives viewer capabilities from trusted identity and current lifecycle state (10.999583ms)
+  ✔ prevents unrelated users from editing or transitioning a decision (1.25425ms)
+  ✔ does not accept a payload tenant selector and isolates installations (0.729292ms)
+✔ decision authorization and installation isolation (14.884667ms)
+▶ decision lifecycle, concurrency, and failure handling
+  ✔ enforces the allowed lifecycle and records material events (1.233833ms)
+  ✔ edits permitted fields but keeps owner and status outside the patch contract (0.96825ms)
+  ✔ rejects stale updates and handles duplicate mutations once (1.163333ms)
+  ✔ returns the original result when an older request is retried after later mutations (0.904458ms)
+  ✔ resumes a matching reserved mutation after a simulated transaction failure (1.056834ms)
+  ✔ handles a duplicate transition once and keeps approved content immutable (0.4125ms)
+  ✔ requires an approved, authorized successor when superseding (0.690334ms)
+  ✔ uses the secure default of requiring mutation access to a cross-team successor (0.548667ms)
+  ✔ maps storage failures without leaking internal details (0.261208ms)
+  ✔ returns the explicit billing-gate error from the deployed repository boundary (0.106166ms)
+✔ decision lifecycle, concurrency, and failure handling (7.619ms)
+▶ decision list pagination and filtering
+  ✔ paginates and filters by status, project, and current owner (0.622334ms)
+  ✔ paginates audit history and maps page failures safely (0.458166ms)
+✔ decision list pagination and filtering (1.122334ms)
+▶ decision deletion-request lifecycle
+  ✔ records, freezes, and cancels an owner-authorized request transactionally (0.499875ms)
+  ✔ rejects unauthorized, cross-installation, malformed, and stale requests (0.32ms)
+  ✔ keeps an interrupted request resumable without a partial audit (0.368792ms)
+  ✔ allows only one concurrent deletion request to freeze the decision (0.294625ms)
+✔ decision deletion-request lifecycle (1.545667ms)
+✔ E1/E2: audit duplicate cursor pages deduplicate sort and terminate without looping (11.578083ms)
+✔ E1/E2: active duplicate cursor pages deduplicate sort and terminate without looping (1.91525ms)
+✔ E1/E2: removed duplicate cursor pages deduplicate sort and terminate without looping (2.354458ms)
+✔ E1/E2: empty progressing pages retain later records and alternating cursors cannot loop (1.240334ms)
+✔ E3: audit null missing and non-array values never return a partial document (0.97425ms)
+✔ E3: active null missing and non-array values never return a partial document (0.626959ms)
+✔ E3: removed null missing and non-array values never return a partial document (1.247125ms)
+✔ E4: audit partial final page is retained at the exact page bound (1.01175ms)
+✔ E4: active partial final page is retained at the exact page bound (0.76875ms)
+✔ E4: removed partial final page is retained at the exact page bound (1.996917ms)
+✔ E5/E6: denied and provider-failed Jira exports omit link and audit provenance without writes or retries (4.812708ms)
+✔ E7/E8: final decision drift is truthful while disappearance and authority loss return no document (0.523625ms)
+✔ E8/E10: initial denial stops before audit link and Jira reads; original creator retains authority (0.49875ms)
+✔ E11: audit storage rejection returns one safe internal result and no document (0.241042ms)
+✔ E11: active storage rejection returns one safe internal result and no document (0.153ms)
+✔ E11: removed storage rejection returns one safe internal result and no document (0.194ms)
+✔ E11: final storage rejection returns one safe internal result and no document (0.178916ms)
+✔ E12: repeated exports recheck current Jira permissions without receipts reservations or audit writes (0.41825ms)
+✔ E4/E9: maximum export measures 13 storage reads 60 Jira checks and three concurrent requests (6.167709ms)
+✔ E9: multibyte payload truncation is deterministic and an irreducible document fails safely (11.197833ms)
+✔ E9: full resolver envelope fits 512 KiB even at the exact document boundary (1.736334ms)
+✔ E8/E10: genuine local installation isolation denies export before collection reads (1.696667ms)
+✔ E6/E12: gated Jira permission loss during hydration omits that link and its audit provenance (0.336208ms)
+✔ E9: oversized hydrated links are removed deterministically when no audit records remain (1.089791ms)
+▶ decision data export service (local simulation)
+  ✔ exports an owner-authorized decision without internal mutation data (12.296125ms)
+  ✔ rejects non-owners, forged identity fields, and cross-installation access (0.810125ms)
+  ✔ rejects a non-owner before Jira hydration or any persistent export side effect (2.235833ms)
+  ✔ allows export while deletion review is pending without claiming erasure (1.744125ms)
+  ✔ reads audit histories across pages and reports bounded truncation honestly (5.485541ms)
+  ✔ reports concurrent decision changes and non-progressing cursors as partial (0.915209ms)
+  ✔ bounds the serialized payload and reports records removed by that bound (7.241375ms)
+  ✔ suppresses hidden Jira references, link IDs, audit provenance, and internal secrets (0.505584ms)
+  ✔ emits identical export records, counts, and warnings for Jira 403 and 404 (0.598ms)
+  ✔ filters mixed active and removed links with user-scoped Jira authorization (0.961125ms)
+  ✔ reflects permission changes and provider failures on every export request (0.504958ms)
+  ✔ is read-only and safely repeatable for the same bounded view (0.291167ms)
+✔ decision data export service (local simulation) (34.718458ms)
+▶ Forge decision repository (simulated SDK)
+  ✔ reserves a create key and commits decision, audit, and receipt transactionally (1.701667ms)
+  ✔ stores schema-declared values while reconstructing domain ids from entity keys (0.527958ms)
+  ✔ allows only one concurrent first-create transaction to win (1.016375ms)
+  ✔ keeps a reservation resumable when the transaction fails (1.017333ms)
+  ✔ rejects reuse of a historical request ID with different content (0.310708ms)
+  ✔ enforces optimistic concurrency and retains an older mutation result (2.032375ms)
+  ✔ applies indexed and residual filters to simulated query results (10.774791ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (1.76025ms)
+  ✔ atomically commits a reserved work link, audit event, and durable receipt (0.434375ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.286208ms)
+  ✔ fails a work-link update atomically when the parent freezes before commit (0.237375ms)
+  ✔ allows only one concurrent transaction for the same reserved work link (0.2595ms)
+  ✔ leaves a failed link transaction resumable without a partial audit (0.249875ms)
+  ✔ allows a logically equivalent request to recover an abandoned link reservation (0.265417ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.227667ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.174834ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.192375ms)
+  ✔ filters and paginates work links through the compound index (0.13175ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.079666ms)
+✔ Forge decision repository (simulated SDK) (22.649792ms)
+Saturated normalized fixture {"nodes":80,"edges":79,"paths":79,"bytes":337363}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'context.teamwork-graph',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'context.teamwork-graph',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ canonical provider identities unify only exact trusted site identifiers (0.529833ms)
+✔ map keeps actual project connections and alternative routes to shared goals (7.652583ms)
+✔ projection rejects forged provider combinations, foreign endpoints and conflicting evidence IDs (0.267291ms)
+✔ node allocation discloses truncation and reserves authored context at saturation (3.123584ms)
+✔ source association drift invalidates observation without a decision version change (1.558583ms)
+✔ current viewer source permission loss discards all earlier labels (0.472375ms)
+✔ cumulative oversized Graph consumption stops later traversal (0.258166ms)
+✔ failed Graph branches retain authorized Jira without calling it Graph success (0.467583ms)
+Graph synthetic allocation {"graphCalls":5,"jiraCalls":0,"graphBytes":4764,"rawNodes":35}
+Combined synthetic allocation {"storageReads":6,"jiraCalls":4,"graphCalls":5,"rawNodes":35,"graphBytes":4764,"writes":0,"responseBytes":107998}
+✔ genuine SDK asUser static curated method, all three paths and full raw allocation (3.45225ms)
+✔ empty scope ambiguity, errored partial GraphQL data and HTTP failures (0.430292ms)
+✔ combined operation derives sources on server and stays read-only/bounded (13.452792ms)
+✔ default deny and unavailable trusted site do not call graph provider (0.674875ms)
+✔ unsupported/mixed/foreign nodes are excluded and raw count is before filtering (0.331292ms)
+✔ oversized/malformed branches fail closed and share cumulative byte budget (0.7575ms)
+✔ unauthorized sources never start Graph and decision drift discards all findings (1.368ms)
+✔ cross-installation missing parent denies before source/provider access (0.198875ms)
+✔ duplicate provider paths are collapsed without transferring team authority (0.685333ms)
+ℹ tests 234
+ℹ suites 7
+ℹ pass 234
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.801375

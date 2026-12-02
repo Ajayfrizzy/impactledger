@@ -1,0 +1,11 @@
+✔ R-G03C JUDGING actual removeDecisionWorkLink writer is admission-fenced and historical replay remains valid (1020.158709ms)
+✔ R-G03C JUDGING actual work-association equivalent-receipt-only SDK branch is fenced (1007.068709ms)
+✔ R-G03C JUDGING actual work-association reactivation SDK branch is fenced (1033.056667ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3206.945

@@ -1,0 +1,162 @@
+{
+  "resolver": "cancelDecisionDeletion",
+  "keys": 6,
+  "bytes": 7030,
+  "conditions": [
+    {
+      "entity": "impactledger-decision",
+      "kind": "set",
+      "fields": [
+        "version",
+        "ownerAccountId",
+        "createdByAccountId",
+        "status",
+        "deletionState",
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-audit-event",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "changeEvidenceVersion",
+        "creationToken"
+      ]
+    },
+    {
+      "entity": "impactledger-decision-change",
+      "kind": "set",
+      "fields": [
+        "state",
+        "token",
+        "fingerprint",
+        "intentDigest"
+      ]
+    },
+    {
+      "entity": "impactledger-dependency-consistency",
+      "kind": "set",
+      "fields": [
+        "schemaVersion",
+        "installationBinding",
+        "creationIdentity",
+        "revision"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "mode": "JUDGING",
+    "resolver": "cancelDecisionDeletion",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 6,
+        "bytes": 7030,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-audit-event",
+          "impactledger-mutation",
+          "impactledger-decision-change",
+          "impactledger-dependency-consistency",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "1e5e40999226868729b6924cd69acbf20dab8727cd164f7d28a8be16ab8e2559",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "usage": {
+      "sdkRequests": 27,
+      "readUnits": 21,
+      "writeUnits": 6,
+      "readBytes": 44811,
+      "writeBytes": 13684,
+      "computeGBMillis": 0,
+      "logBytes": 0,
+      "retainedBytes": 0
+    },
+    "control": 23,
+    "business": 15,
+    "phases": 3,
+    "projection": 1,
+    "bytes": 59302,
+    "detail": {
+      "controlReads": 51,
+      "controlBatches": 15,
+      "coReadBusiness": 5,
+      "coReadDeduplicated": 1,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 5,
+      "businessClaims": 3,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 5,
+      "businessTransactionChecks": 1,
+      "providerPhases": 0
+    },
+    "billableEstimate": {
+      "readDataBytes": 39088,
+      "writeDataBytes": 6230,
+      "emptyReads": 2,
+      "transactionConditionMetering": "not established locally"
+    },
+    "resourceReservation": {
+      "sdkRequests": 1024,
+      "readUnits": 1536,
+      "writeUnits": 128,
+      "readBytes": 8000000,
+      "writeBytes": 128000,
+      "computeGBMillis": 16000,
+      "logBytes": 204800,
+      "retainedBytes": 128000
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

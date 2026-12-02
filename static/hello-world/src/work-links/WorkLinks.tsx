@@ -38,11 +38,13 @@ export function WorkLinks({
   canCreate,
   canRemove,
   mutationsFrozen = false,
+  onMutated,
 }: {
   decisionId: string;
   canCreate: boolean;
   canRemove: boolean;
   mutationsFrozen?: boolean;
+  onMutated?: () => void;
 }) {
   const [state, setState] = useState<LinksState>({ state: 'loading' });
   const [showForm, setShowForm] = useState(false);
@@ -122,6 +124,7 @@ export function WorkLinks({
       setJiraIssue('');
       setCreateRequestId(globalThis.crypto.randomUUID());
       setNotice(result.duplicate ? 'This link was already saved.' : 'Jira work item linked.');
+      onMutated?.();
       await load();
     } catch (caught) {
       if (caught instanceof DecisionApiError) setFieldErrors(caught.fieldErrors ?? {});
@@ -145,6 +148,7 @@ export function WorkLinks({
       setConfirming(undefined);
       setRemoveRequestId(undefined);
       setNotice('Jira work-item link removed.');
+      onMutated?.();
       await load();
     } catch (caught) {
       setError(messageFrom(caught));
@@ -275,6 +279,9 @@ export function WorkLinks({
                     {link.workItem.availability === 'available' ? (
                       <>
                         <strong>{link.workItem.key}</strong>
+                        <p>
+                          Evidence work-link ID: <code>{link.link.id}</code>
+                        </p>
                         <p>{link.workItem.summary}</p>
                         <span>
                           {link.workItem.projectKey} · {link.workItem.statusName}

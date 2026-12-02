@@ -1,0 +1,262 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "requests": [
+    "http://127.0.0.1:5173/",
+    "http://127.0.0.1:5173/@vite/client",
+    "http://127.0.0.1:5173/main.tsx",
+    "http://127.0.0.1:5173/@react-refresh",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=00c81a11",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=4e43b08b",
+    "http://127.0.0.1:5173/app/App.tsx",
+    "http://127.0.0.1:5173/app/styles.css",
+    "http://127.0.0.1:5173/controller.ts",
+    "http://127.0.0.1:5173/scenarios.ts",
+    "http://127.0.0.1:5173/bridge.ts",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=00c81a11",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-BOpKO4w0.js?v=6d6046f0",
+    "http://127.0.0.1:5173/app/decisions/api.ts",
+    "http://127.0.0.1:5173/app/data-export/DecisionExport.tsx",
+    "http://127.0.0.1:5173/app/impact-assessment/ImpactAssessmentPanel.tsx",
+    "http://127.0.0.1:5173/app/commitments/Commitments.tsx",
+    "http://127.0.0.1:5173/app/work-links/WorkLinks.tsx",
+    "http://127.0.0.1:5173/validation.ts",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CZVzN1oO.js?v=6d6046f0",
+    "http://127.0.0.1:5173/app/work-links/api.ts",
+    "http://127.0.0.1:5173/app/work-links/RelationshipEvidence.tsx",
+    "http://127.0.0.1:5173/app/impact-assessment/api.ts",
+    "http://127.0.0.1:5173/app/commitments/PortabilityDisclosure.tsx",
+    "http://127.0.0.1:5173/app/data-export/api.ts",
+    "http://127.0.0.1:5173/app/commitments/api.ts",
+    "http://127.0.0.1:5173/app/commitments/presentation.ts",
+    "http://127.0.0.1:5173/@fs/Users/oluwaseun/Desktop/impactledger/static/hello-world/node_modules/vite/dist/client/env.mjs",
+    "http://127.0.0.1:5173/favicon.ico"
+  ],
+  "blocked": [],
+  "rendered": true,
+  "journeys": [
+    {
+      "scenario": "review",
+      "status": "fulfilled",
+      "acceptanceVisible": true,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "actOnDecisionCommitment",
+        "listDecisionCommitments"
+      ]
+    },
+    {
+      "scenario": "review-revoked",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-old-cycle",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-replaced",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-wrong-role",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-not-independent",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-frozen",
+      "status": "submitted",
+      "acceptanceVisible": true,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "review-withdrawn",
+      "status": "submitted",
+      "acceptanceVisible": false,
+      "requests": [
+        "listDecisions",
+        "listDecisions",
+        "getDecision",
+        "listDecisionWorkLinks",
+        "listDecisionWorkLinks",
+        "listDecisionCommitments",
+        "listDecisionCommitments",
+        "getDecision",
+        "getDecisionCommitment",
+        "getDecision",
+        "getDecisionCommitment",
+        "listCommitmentParticipants",
+        "listCommitmentAudit",
+        "listCommitmentParticipants",
+        "listCommitmentAudit"
+      ]
+    },
+    {
+      "scenario": "draft-edit",
+      "decisionStatus": "draft",
+      "version": 2,
+      "auditCount": 1,
+      "editVisible": true
+    },
+    {
+      "scenario": "proposed-edit",
+      "decisionStatus": "proposed",
+      "version": 2,
+      "auditCount": 1,
+      "editVisible": true
+    },
+    {
+      "scenario": "populated",
+      "decisionStatus": "approved",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    },
+    {
+      "scenario": "immutable-superseded",
+      "decisionStatus": "superseded",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    },
+    {
+      "scenario": "immutable-archived",
+      "decisionStatus": "archived",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    },
+    {
+      "scenario": "draft-edit-unauthorized",
+      "decisionStatus": "draft",
+      "version": 1,
+      "auditCount": 0,
+      "editVisible": false
+    }
+  ]
+}

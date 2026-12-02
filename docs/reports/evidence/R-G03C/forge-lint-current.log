@@ -1,0 +1,8 @@
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.0.0 to 16.0.0.
+
+
+Error: Keytar error detected: An unknown error occurred.
+Something went wrong while accessing Keychain Access. Try locking and unlocking the login keychain.
+
+Rerunning the command with --verbose may give more details.

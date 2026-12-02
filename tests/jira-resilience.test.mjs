@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
@@ -310,6 +311,7 @@ test('J2: target 403 and 404 have identical neutral pages and evidence resolver 
       jiraHttpFailure(status),
     ]);
     const result = await createWorkLinkService({
+      admission: localAdmission(),
       repository: h.repository,
       workItemProvider: provider(resolverFixture),
       now: () => TIME,
@@ -349,10 +351,14 @@ test('J10/I6: mixed pages expose only independently checked evidence across prov
       now: () => TIME,
     };
     const result = assessment
-      ? await createImpactAssessmentService(service).generateImpactAssessment(request())
-      : await createWorkLinkService(service).listRelationshipEvidence(
-          request({ workLinkId: h.links[0].id }),
-        );
+      ? await createImpactAssessmentService({
+          ...service,
+          admission: localAdmission(),
+        }).generateImpactAssessment(request())
+      : await createWorkLinkService({
+          ...service,
+          admission: localAdmission(),
+        }).listRelationshipEvidence(request({ workLinkId: h.links[0].id }));
     const protectedEvidenceIds = ['denied', 'missing', 'failure'].flatMap((id) => {
       const reference = stableId('jira-relationship', h.links[0].id, `PRIVATE_relationship-${id}`);
       const target =
@@ -402,6 +408,7 @@ test('J11/J12/I6: source denial preserves exactly authorized link fields and sep
     const h = harness();
     const fixture = jiraSequence([jiraHttpFailure(status)]);
     const result = await createImpactAssessmentService({
+      admission: localAdmission(),
       repository: h.repository,
       workItemProvider: provider(fixture),
       now: () => TIME,
@@ -472,6 +479,7 @@ test('I1/I6: each provider failure retains authorized findings from another sour
       jiraResponse(issue('visible')),
     ]);
     const result = await createImpactAssessmentService({
+      admission: localAdmission(),
       repository: h.repository,
       workItemProvider: provider(fixture),
       now: () => TIME,
@@ -528,6 +536,7 @@ test('J14/I7: empty and visible-subset assessments are processing-complete and g
     }
     const fixture = makeFixture();
     const result = await createImpactAssessmentService({
+      admission: localAdmission(),
       repository: h.repository,
       workItemProvider: provider(fixture),
       now: () => TIME,
@@ -585,6 +594,7 @@ test('J16: two opaque cursor pages return twelve unique evidence IDs in stable o
     const fixture = makeFixture();
     const h = harness();
     const service = createWorkLinkService({
+      admission: localAdmission(),
       repository: h.repository,
       workItemProvider: provider(fixture),
       now: () => TIME,
@@ -679,6 +689,7 @@ test('I2/I3/I4/I5: five real-provider sources enforce one page, 40 findings and 
   let maximumSources = 0;
   const h = harness(6);
   const service = createImpactAssessmentService({
+    admission: localAdmission(),
     repository: h.repository,
     workItemProvider: {
       async listVisibleRelationships(...args) {

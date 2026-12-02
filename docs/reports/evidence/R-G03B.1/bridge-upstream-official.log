@@ -1,0 +1,17 @@
+{
+  "version": "7.4.0",
+  "dependencies": {
+    "@forge/i18n": "1.0.2",
+    "@forge/egress": "^3.0.1",
+    "@types/history": "^4.7.11",
+    "iframe-resizer": "^4.4.5",
+    "@forge/manifest": "13.9.1",
+    "@forge/resolver": "2.0.2",
+    "@atlaskit/tokens": "^1.58.0",
+    "@atlaskit/adf-schema": "^56.7.0",
+    "@types/iframe-resizer": "^3.5.8"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0.0"
+  }
+}

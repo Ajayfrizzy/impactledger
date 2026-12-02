@@ -1,0 +1,25 @@
+✔ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (1062.803084ms)
+✔ R-G03C wrong/expired judging authority and unrecognized installation cannot open (1.037458ms)
+✔ R-G03C private probes do not authorize unrelated child data (918.90475ms)
+✔ R-G03C closure preserves resource allocation and unknown slots (940.9185ms)
+✔ R-G03C exact judging authority rejects actor before protected callback (931.236625ms)
+✔ R-G03C exact judging authority rejects installation before protected callback (916.657542ms)
+✔ R-G03C exact judging authority rejects release before protected callback (927.880375ms)
+✔ R-G03C exact judging authority rejects expired before protected callback (919.577375ms)
+✔ R-G03C exact judging authority rejects revoked before protected callback (884.617792ms)
+✔ R-G03C production needs exact separately reviewed synthetic grant and defaults closed (877.682583ms)
+✔ R-G03C two leases reserve atomically, third is denied and closure invalidates both (883.442666ms)
+✔ R-G03C exhausted financial allocations never reset and emergency close still works (890.188292ms)
+✔ R-G03C rate reservations span adjacent minute buckets without refund (3.03625ms)
+✔ R-G03C personal queries bind actor and public lists suppress private/malformed rows (988.674709ms)
+✔ R-G03C compatible handoff preserves authority,counters,consistency and immutable data (919.647166ms)
+✔ R-G03C query continuations cannot cross actor,query input or admission generation (1012.992917ms)
+✔ R-G03C aggregate profiles cannot multiply the app-wide financial allocation (7.35625ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13232.257708

@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { Buffer } from 'node:buffer';
 
 import { DecisionError, toResolverResult } from '../decisions/errors.mjs';
@@ -218,13 +219,18 @@ function enforceResponseBudget(result) {
 }
 
 export function createDecisionExportService({
+  admission,
   repository,
   workItemProvider,
   now = () => new Date().toISOString(),
 }) {
+  [repository, workItemProvider] = protectDependencies('export', admission, [
+    repository,
+    workItemProvider,
+  ]);
   if (!workItemProvider) throw new Error('A server-side Jira work-item provider is required.');
 
-  return {
+  const service = {
     exportDecision(request) {
       return toResolverResult(async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
@@ -388,4 +394,5 @@ export function createDecisionExportService({
       });
     },
   };
+  return protectService('export', service, admission);
 }

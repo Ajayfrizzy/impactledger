@@ -1,0 +1,6 @@
+
+> impactledger-forge-app@1.1.21 verify:release-config
+> node scripts/verify-release-config.mjs
+
+Verified release configuration: 20 entities, 28 indexes, 53 resolvers, 2 relative assets, and no ProseMirror/editor bundle marker.
+Verified admission release identity 8bb9156d1ead594700eef071adf0c98e9def6b3d8b08961f43bf5166fd19dd26

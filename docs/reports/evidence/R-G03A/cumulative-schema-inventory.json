@@ -1,0 +1,400 @@
+{
+  "entities": 18,
+  "indexes": 28,
+  "resolvers": 52,
+  "rows": [
+    {
+      "entity": "impactledger-dependency-consistency",
+      "attributeCount": 4,
+      "attributes": {
+        "schemaVersion": "integer",
+        "installationBinding": "string",
+        "creationIdentity": "string",
+        "revision": "integer"
+      }
+    },
+    {
+      "entity": "impactledger-decision-change",
+      "attributeCount": 20,
+      "attributes": {
+        "decisionId": "string",
+        "mutationId": "string",
+        "actorAccountId": "string",
+        "operation": "string",
+        "fingerprint": "string",
+        "fromVersion": "integer",
+        "toVersion": "integer",
+        "kind": "string",
+        "changedFields": "any",
+        "auditId": "string",
+        "evidenceDigest": "string",
+        "occurredAt": "string",
+        "baseline": "any",
+        "successor": "any",
+        "predecessor": "any",
+        "successorId": "string",
+        "successorVersion": "integer",
+        "intentDigest": "string",
+        "state": "string",
+        "token": "string"
+      }
+    },
+    {
+      "entity": "impactledger-decision",
+      "attributeCount": 18,
+      "attributes": {
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "title": "string",
+        "description": "string",
+        "rationale": "string",
+        "projectKey": "string",
+        "status": "string",
+        "ownerAccountId": "string",
+        "createdByAccountId": "string",
+        "version": "integer",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "supersededByDecisionId": "string",
+        "deletionState": "string",
+        "deletionRequestedAt": "string",
+        "deletionRequestedByAccountId": "string"
+      }
+    },
+    {
+      "entity": "impactledger-audit-event",
+      "attributeCount": 12,
+      "attributes": {
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "decisionId": "string",
+        "action": "string",
+        "actorAccountId": "string",
+        "occurredAt": "string",
+        "decisionVersion": "integer",
+        "changes": "any",
+        "workLinkId": "string",
+        "workLinkVersion": "integer"
+      }
+    },
+    {
+      "entity": "impactledger-mutation",
+      "attributeCount": 12,
+      "attributes": {
+        "auditIdentityVersion": "integer",
+        "creationToken": "string",
+        "changeEvidenceVersion": "integer",
+        "fingerprint": "string",
+        "actorAccountId": "string",
+        "operation": "string",
+        "decisionId": "string",
+        "state": "string",
+        "createdAt": "string",
+        "completedAt": "string",
+        "resultDecision": "any",
+        "resultWorkLink": "any"
+      }
+    },
+    {
+      "entity": "impactledger-work-link",
+      "attributeCount": 17,
+      "attributes": {
+        "decisionId": "string",
+        "jiraIssueId": "string",
+        "jiraIssueKey": "string",
+        "relationshipIntent": "string",
+        "creatorAccountId": "string",
+        "status": "string",
+        "version": "integer",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "removedAt": "string",
+        "removedByAccountId": "string",
+        "reservationMutationId": "string",
+        "reservationFingerprint": "string",
+        "reservationActorAccountId": "string",
+        "reservationVersion": "integer",
+        "creationFingerprint": "string",
+        "creationActorAccountId": "string"
+      }
+    },
+    {
+      "entity": "impactledger-commitment",
+      "attributeCount": 27,
+      "attributes": {
+        "decisionId": "string",
+        "title": "string",
+        "description": "string",
+        "assigneeAccountId": "string",
+        "createdByAccountId": "string",
+        "reviewerAccountId": "string",
+        "status": "string",
+        "cancellationDisposition": "string",
+        "dueDate": "string",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "completionNote": "string",
+        "evidenceWorkLinkId": "string",
+        "submittedByAccountId": "string",
+        "submittedAt": "string",
+        "reviewedByAccountId": "string",
+        "reviewedAt": "string",
+        "lastReason": "string",
+        "version": "integer",
+        "assigneeConsentCycle": "integer",
+        "reviewerConsentCycle": "integer",
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "dependencyWorkspaceId": "string",
+        "dependencyReviewProof": "any"
+      }
+    },
+    {
+      "entity": "impactledger-commitment-audit",
+      "attributeCount": 12,
+      "attributes": {
+        "decisionId": "string",
+        "commitmentId": "string",
+        "action": "string",
+        "actorAccountId": "string",
+        "occurredAt": "string",
+        "commitmentVersion": "integer",
+        "parentDecisionVersion": "integer",
+        "changes": "any",
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string"
+      }
+    },
+    {
+      "entity": "impactledger-commitment-mutation",
+      "attributeCount": 13,
+      "attributes": {
+        "decisionId": "string",
+        "commitmentId": "string",
+        "actorAccountId": "string",
+        "operation": "string",
+        "fingerprint": "string",
+        "state": "string",
+        "createdAt": "string",
+        "completedAt": "string",
+        "expectedVersion": "integer",
+        "parentDecisionVersion": "integer",
+        "resultCommitment": "any",
+        "resultParticipation": "any",
+        "creationToken": "string"
+      }
+    },
+    {
+      "entity": "impactledger-commitment-participant",
+      "attributeCount": 14,
+      "attributes": {
+        "decisionId": "string",
+        "commitmentId": "string",
+        "accountId": "string",
+        "role": "string",
+        "state": "string",
+        "confirmedByAccountId": "string",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "version": "integer",
+        "consentCycle": "integer",
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string"
+      }
+    },
+    {
+      "entity": "impactledger-m3-case",
+      "attributeCount": 26,
+      "attributes": {
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "decisionId": "string",
+        "changeId": "string",
+        "findingSignature": "string",
+        "provenance": "string",
+        "title": "string",
+        "description": "string",
+        "proposedResolution": "string",
+        "ownerAccountId": "string",
+        "state": "string",
+        "reviewStatus": "string",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "createdByAccountId": "string",
+        "lastReason": "string",
+        "version": "integer",
+        "changeVersion": "integer",
+        "consentGeneration": "integer",
+        "evidenceRef": "any",
+        "participants": "any",
+        "commitmentRefs": "any",
+        "closureHistory": "any",
+        "outstandingProposals": "any"
+      }
+    },
+    {
+      "entity": "impactledger-m3-audit",
+      "attributeCount": 11,
+      "attributes": {
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "decisionId": "string",
+        "aggregateId": "string",
+        "actorAccountId": "string",
+        "action": "string",
+        "occurredAt": "string",
+        "aggregateVersion": "integer",
+        "changes": "any"
+      }
+    },
+    {
+      "entity": "impactledger-m3-mutation",
+      "attributeCount": 13,
+      "attributes": {
+        "decisionId": "string",
+        "aggregateId": "string",
+        "actorAccountId": "string",
+        "operation": "string",
+        "fingerprint": "string",
+        "state": "string",
+        "createdAt": "string",
+        "creationToken": "string",
+        "completedAt": "string",
+        "expectedVersion": "integer",
+        "parentDecisionVersion": "integer",
+        "result": "any",
+        "proposalResult": "any"
+      }
+    },
+    {
+      "entity": "impactledger-m3-case-membership",
+      "attributeCount": 9,
+      "attributes": {
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "decisionId": "string",
+        "caseId": "string",
+        "commitmentId": "string",
+        "createdAt": "string",
+        "linkedVersion": "integer"
+      }
+    },
+    {
+      "entity": "impactledger-m3-proposal",
+      "attributeCount": 24,
+      "attributes": {
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "decisionId": "string",
+        "caseId": "string",
+        "kind": "string",
+        "state": "string",
+        "createdByAccountId": "string",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "targetId": "string",
+        "termsDigest": "string",
+        "predecessorId": "string",
+        "reason": "string",
+        "version": "integer",
+        "caseGeneration": "integer",
+        "caseVersion": "integer",
+        "targetVersion": "integer",
+        "terms": "any",
+        "before": "any",
+        "parties": "any",
+        "acceptances": "any",
+        "application": "any"
+      }
+    },
+    {
+      "entity": "impactledger-dependency-workspace",
+      "attributeCount": 14,
+      "attributes": {
+        "installationBinding": "string",
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "title": "string",
+        "description": "string",
+        "createdByAccountId": "string",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "version": "integer",
+        "nodes": "any",
+        "edges": "any",
+        "pending": "any"
+      }
+    },
+    {
+      "entity": "impactledger-dependency-membership",
+      "attributeCount": 10,
+      "attributes": {
+        "installationBinding": "string",
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "workspaceId": "string",
+        "commitmentId": "string",
+        "decisionId": "string",
+        "createdAt": "string",
+        "version": "integer"
+      }
+    },
+    {
+      "entity": "impactledger-dependency-edge",
+      "attributeCount": 22,
+      "attributes": {
+        "installationBinding": "string",
+        "creationState": "string",
+        "creationToken": "string",
+        "creationReceiptId": "string",
+        "creationFingerprint": "string",
+        "workspaceId": "string",
+        "decisionId": "string",
+        "prerequisiteId": "string",
+        "dependentId": "string",
+        "prerequisiteDecisionId": "string",
+        "dependentDecisionId": "string",
+        "rationale": "string",
+        "state": "string",
+        "createdByAccountId": "string",
+        "createdAt": "string",
+        "updatedAt": "string",
+        "reason": "string",
+        "version": "integer",
+        "bindings": "any",
+        "approvals": "any",
+        "removal": "any",
+        "removalHistory": "any"
+      }
+    }
+  ],
+  "scopeChanges": false,
+  "newEntitiesIndexesResolvers": 0,
+  "privateAttributeAdditions": {
+    "impactledger-decision": 4,
+    "impactledger-audit-event": 4,
+    "impactledger-mutation": 2
+  }
+}

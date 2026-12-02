@@ -25,9 +25,11 @@ export function stateSummary(snapshot) {
   const values = (entity) => snapshot[entity].map(([id, value]) => ({ ...value, id }));
   const receipts = values(MUTATION_ENTITY);
   return {
-    decisions: values(DECISION_ENTITY),
+    decisions: values(DECISION_ENTITY).filter((v) => v.creationState !== 'reserved'),
+    reservedDecisions: values(DECISION_ENTITY).filter((v) => v.creationState === 'reserved'),
     links: values(WORK_LINK_ENTITY),
-    audit: values(AUDIT_ENTITY),
+    audit: values(AUDIT_ENTITY).filter((v) => v.creationState !== 'reserved'),
+    reservedAudit: values(AUDIT_ENTITY).filter((v) => v.creationState === 'reserved'),
     reservedReceipts: receipts.filter((value) => value.state === 'reserved'),
     completedReceipts: receipts.filter((value) => value.state === 'completed'),
     linkReservations: values(WORK_LINK_ENTITY).filter((value) => value.status === 'reserved'),

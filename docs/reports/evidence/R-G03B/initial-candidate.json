@@ -1,0 +1,10 @@
+{
+  "acceptedArchivePath": "/tmp/impactledger-rg04a-review.zip",
+  "acceptedArchiveSha256": "bb0861731b161543eae08bc97f192a397176d284ad1fb14e2c384921cc757b88",
+  "acceptedSourceMatches": true,
+  "locks": {
+    "package-lock.json": "78ed416b6aa8a9bfe987a38c6332f9ef78c0b2ab01f12f1d48bfbdef8e15ff88",
+    "static/hello-world/package-lock.json": "05cc6a94691e805b365abc50993ea4cc06a954e6a223859661930a2b75194fec"
+  },
+  "node": "v24.22.1"
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/bridge.test.ts",
+    "src/monitoring/continuation.test.tsx",
+    "src/verification/client.test.tsx"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 1.706
+}

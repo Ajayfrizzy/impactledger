@@ -1,0 +1,62 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-complete-verified-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/shell/ProductShell.test.tsx (2 tests) 908ms
+   ✓ all nine screens have explicit navigation,selected context and owned focus;drafts survive cross-feature navigation without fan-out 835ms
+ ✓ src/cases/Negotiation.test.tsx (5 tests) 941ms
+   ✓ submits genuine immutable authored alternative then accepts without showing applied success 622ms
+ ✓ src/impact-assessment/ImpactAssessmentPanel.test.tsx (7 tests) 944ms
+   ✓ Impact assessment panel (7)
+     ✓ renders explicit evidence, review candidates, project groups, and uncertainty 642ms
+ ✓ src/consequences/AppNavigation.test.tsx (1 test) 1013ms
+   ✓ overview navigates to the actual decision and selected proposal through existing case controls without provider or monitoring fan-out 1011ms
+ ✓ src/impact-assessment/ImpactMap.test.tsx (7 tests) 1831ms
+   ✓ renders SVG selection, actual viewport controls and equal list inspection/candidate flow 1227ms
+   ✓ keeps distinct Jira relationship types individually inspectable with distinct candidates 314ms
+ ✓ src/consequences/Consequences.test.tsx (8 tests) 1250ms
+   ✓ overview explicitly loads one selected queue,labels observed metrics and navigates real case/proposal targets 479ms
+ ✓ src/cases/ResolutionCases.test.tsx (8 tests) 1419ms
+   ✓ creates only explicitly authored assessment through the actual candidate command 337ms
+stderr | src/dependencies/DependencyWorkspaces.test.tsx > activates an approved dependency and removes it only after explicit approval round
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ✓ src/dependencies/DependencyWorkspaces.test.tsx (7 tests) 1546ms
+   ✓ creates an authored workspace only after server confirmation with no initial provider calls 441ms
+   ✓ activates an approved dependency and removes it only after explicit approval round 381ms
+ ✓ src/monitoring/Monitoring.test.tsx (4 tests) 151ms
+ ✓ src/data-export/FollowThroughExport.test.tsx (6 tests) 278ms
+ ✓ src/data-export/follow-through-validation.test.ts (3 tests) 14ms
+ ✓ src/decisions/Changes.test.tsx (4 tests) 290ms
+ ✓ src/monitoring/Reassessment.test.tsx (2 tests) 426ms
+   ✓ compares only previous transient observations and never infers deletion from bounded omission 301ms
+ ✓ src/impact-assessment/OrganizationalContext.test.tsx (3 tests) 354ms
+   ✓ renders normalized current-user context only after explicit action 317ms
+ ✓ src/shell/ViewerBoundary.test.tsx (4 tests) 336ms
+ ✓ src/data-export/ConsequenceExport.test.tsx (4 tests) 264ms
+ ✓ src/commitments/Commitments.test.tsx (61 tests) 3636ms
+   ✓ M24-39/41: mutation, errors and focus (5)
+     ✓ focuses the loaded detail heading and uses labelled semantic controls 573ms
+     ✓ announces completed historical replay separately and refreshes server state 304ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ✓ src/App.test.tsx (67 tests) 5374ms
+   ✓ Decision register (56)
+     ✓ renders an accessible loading state while the register is requested 410ms
+     ✓ moves focus into creation and link forms 442ms
+     ✓ records and cancels a deletion request without implying immediate erasure 424ms
+
+ Test Files  18 passed (18)
+      Tests  203 passed (203)
+   Start at  23:02:06
+   Duration  7.96s (environment 46%, tests 42%, transform 4%, setup 4%, import 3%)
+
+Environment  jsdom was created 18 times · 23.24s total, 46% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-complete-verified-results.json

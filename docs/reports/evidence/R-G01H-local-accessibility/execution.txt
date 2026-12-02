@@ -1,0 +1,23 @@
+Observation: automated-tab-order
+Observation: enter-opens-decision
+Observation: escape-on-nonmodal-decision
+Observation: space-opens-commitment-focus
+Observation: commitment-escape-restoration
+Observation: empty-form-native-validation
+Observation: scripted-validation-rejection
+Observation: corrected-input-not-submitted
+Observation: create-cancel-focus
+Observation: loading-status
+Observation: loading-explicit-release
+Observation: permission-error
+Observation: permission-explicit-retry
+Observation: stale-retry-visible-state
+Observation: evidence-progress-loading
+Observation: evidence-progress-released
+Observation: rendered-color-contrast
+Observation: error-color-sample
+Observation: reflow-draft-edit-640
+Observation: reflow-review-640
+Observation: reflow-draft-edit-320
+Observation: reflow-review-320
+/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G01H-local-accessibility

@@ -1,0 +1,184 @@
+{
+  "scope": "Actual current React App + real local services/FakeStorage;Jira/Graph explicitly simulated;no human/hosted accessibility claim",
+  "screens": [
+    {
+      "screen": "Overview",
+      "heading": "Overview",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Decisions",
+      "heading": "Decisions",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Impact map",
+      "heading": "Impact map",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Resolution cases",
+      "heading": "Resolution cases",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Commitments",
+      "heading": "Commitments",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Dependency workspaces",
+      "heading": "Dependency workspaces",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "My work",
+      "heading": "My work",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Consequence timeline",
+      "heading": "Consequence timeline",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Data and lifecycle",
+      "heading": "Data and lifecycle",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    }
+  ],
+  "viewports": [],
+  "journeys": [
+    {
+      "step": "Overview review queue -> actual proposed decision -> historical comparison -> explicit Jira assessment",
+      "status": "PASS LOCAL",
+      "provider": "SIMULATED"
+    },
+    {
+      "step": "Explicit Jira impact assessment",
+      "text": "Skip to page content\n\nImpactLedger\n\nDecision consequences, owned.\n\nOverview\nDecisions\nImpact map\nResolution cases\nCommitments\nDependency workspaces\nMy work\nConsequence timeline\nData and lifecycle\nDecision register\n/ Fictional credential migration · v1\n/ Impact map\nImpact map\nSelected decision\nSelect an observed decision\nFictional credential migration\nReviewable browser decision\nDRAFT\nFictional credential migration\n×\nChange monitoring and reassessment\n\nRead-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.\n\nReview authored changes\n\nAuthored dependencies use a separately bounded dependency workspace observation;they are observed separately from this22-read provider assessment.\n\nOrganizational context\n\nExplicit current-user Teamwork Graph observations. Empty results may reflect withheld scopes or permissions, not organizational absence. Associations do not confirm impact or team-member responsibility.\n\nDiscover organizational context\nImpact map\n\nDiscover organizational context to assess the current bounded map. Refresh after source associations or permissions change.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nRefresh assessment\n\nGenerated Nov 29, 2026, 1:00 PM\n\nResults reflect the Jira relationships available to your current account. Jira permissions may limit what appears, so the absence of a relationship does not guarantee that none exists.\nJira relationships may identify work to review. They do not establish that this decision caused a downstream change.\nExplicit associations\nEXPLICIT ASSOCIATION\nIMP-1\n\nSimulated Jira migration work\n\nThis decision is explicitly associated with IMP-1 using the “implements” intent.\n\nSource: ImpactLedger work link · implements\nWork that may warrant review\n\nNo visible first-degree Jira relationships were found.\n\nVisible Jira projects\n\nProject keys group visible work; they do not identify a team or imply ownership.\n\nIMP\nIMP-1 — Simulated Jira migration work",
+      "provider": "SIMULATED"
+    },
+    {
+      "step": "Simulated Graph finding -> server-revalidated case -> challenge/decline -> proposal acceptance and atomic application",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Actual case selection and protected evidence inspection",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Actual linked commitment detail and consent controls",
+      "status": "PASS LOCAL"
+    },
+    {
+      "step": "Actual case-linked commitment -> workspace -> current endpoint approval -> dependency activation before dependent independent fulfillment",
+      "status": "PASS LOCAL"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5194/",
+    "http://127.0.0.1:5194/assets/index-DhmEnL8Q.js",
+    "http://127.0.0.1:5194/assets/index-nXcBaq_G.css",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/favicon.ico",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/fixture-viewer?actor=reviewer",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke"
+  ],
+  "blocked": [],
+  "errors": [],
+  "status": "FAIL",
+  "failure": "Error: Error: Wait failed: document.body.innerText.includes('Participation and reviewer consent')\n    at <anonymous>:1:193\n    at evaluate (file:///Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/browser.mjs:128:13)\n    at async switchActor (file:///Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/browser.mjs:409:5)\n    at async file:///Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/browser.mjs:412:3"
+}

@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Changed harness asset: assets/index-BTlFxcy6.css
++ actual - expected
+
++ '22a1d29a59c0030949f728ef741ae3840fb420465f578ec52b00bc911921390a'
+- '0000000000000000000000000000000000000000000000000000000000000000'
+
+    at file:///Users/oluwaseun/Desktop/impactledger/tests/accessibility-harness/serve-human-session.mjs:36:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '22a1d29a59c0030949f728ef741ae3840fb420465f578ec52b00bc911921390a',
+  expected: '0000000000000000000000000000000000000000000000000000000000000000',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

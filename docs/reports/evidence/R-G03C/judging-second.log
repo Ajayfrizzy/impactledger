@@ -1,0 +1,12 @@
+✔ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (40.777ms)
+✔ R-G03C wrong/expired judging authority and unrecognized installation cannot open (0.898917ms)
+✔ R-G03C private probes do not authorize unrelated child data (14.39325ms)
+✔ R-G03C closure preserves resource allocation and unknown slots (13.793167ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.407083

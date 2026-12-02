@@ -1,0 +1,51 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-viewer-complete-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/shell/ProductShell.test.tsx (2 tests) 551ms
+   ✓ all nine screens have explicit navigation,selected context and owned focus;drafts survive cross-feature navigation without fan-out 438ms
+ ✓ src/impact-assessment/ImpactAssessmentPanel.test.tsx (7 tests) 633ms
+ ✓ src/cases/Negotiation.test.tsx (5 tests) 708ms
+   ✓ submits genuine immutable authored alternative then accepts without showing applied success 377ms
+ ✓ src/consequences/AppNavigation.test.tsx (1 test) 769ms
+   ✓ overview navigates to the actual decision and selected proposal through existing case controls without provider or monitoring fan-out 766ms
+ ✓ src/consequences/Consequences.test.tsx (8 tests) 897ms
+ ✓ src/impact-assessment/ImpactMap.test.tsx (7 tests) 996ms
+   ✓ renders SVG selection, actual viewport controls and equal list inspection/candidate flow 746ms
+ ✓ src/cases/ResolutionCases.test.tsx (8 tests) 1015ms
+stderr | src/dependencies/DependencyWorkspaces.test.tsx > activates an approved dependency and removes it only after explicit approval round
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ✓ src/dependencies/DependencyWorkspaces.test.tsx (7 tests) 1091ms
+   ✓ enrolls actual existing commitment at exact child and workspace versions 347ms
+ ✓ src/monitoring/Monitoring.test.tsx (4 tests) 177ms
+ ✓ src/shell/ViewerBoundary.test.tsx (4 tests) 255ms
+ ✓ src/monitoring/Reassessment.test.tsx (2 tests) 291ms
+ ✓ src/data-export/follow-through-validation.test.ts (3 tests) 15ms
+ ✓ src/data-export/ConsequenceExport.test.tsx (4 tests) 124ms
+ ✓ src/decisions/Changes.test.tsx (4 tests) 200ms
+ ✓ src/impact-assessment/OrganizationalContext.test.tsx (3 tests) 154ms
+ ✓ src/data-export/FollowThroughExport.test.tsx (6 tests) 143ms
+ ✓ src/commitments/Commitments.test.tsx (61 tests) 2363ms
+   ✓ M24-39/41: mutation, errors and focus (5)
+     ✓ focuses the loaded detail heading and uses labelled semantic controls 361ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ✓ src/App.test.tsx (67 tests) 3886ms
+   ✓ Decision register (56)
+     ✓ renders an accessible loading state while the register is requested 441ms
+
+ Test Files  18 passed (18)
+      Tests  203 passed (203)
+   Start at  22:24:03
+   Duration  5.30s (tests 47%, environment 39%, setup 6%, transform 4%, import 4%)
+
+Environment  jsdom was created 18 times · 11.78s total, 39% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-viewer-complete-results.json

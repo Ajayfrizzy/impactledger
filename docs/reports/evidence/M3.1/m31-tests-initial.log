@@ -1,0 +1,186 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.audit.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.deletion.request',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+▶ decision validation and identity
+  ✔ derives export capability from stored owner or creator identity (0.390334ms)
+  ✔ creates a draft owned by the trusted resolver actor and appends an audit event (3.464708ms)
+  ✔ rejects unknown, malformed, and oversized input (0.322083ms)
+  ✔ requires a trusted authenticated account (0.123083ms)
+  ✔ uses a deterministic idempotency key for duplicate creation (0.486209ms)
+  ✔ fails closed when the user cannot browse an associated Jira project (0.32075ms)
+✔ decision validation and identity (5.791875ms)
+▶ decision authorization and installation isolation
+  ✔ allows authenticated installation users to read site-wide decisions (0.373417ms)
+  ✔ derives viewer capabilities from trusted identity and current lifecycle state (7.211416ms)
+  ✔ prevents unrelated users from editing or transitioning a decision (0.548417ms)
+  ✔ does not accept a payload tenant selector and isolates installations (0.419708ms)
+✔ decision authorization and installation isolation (8.713333ms)
+▶ decision lifecycle, concurrency, and failure handling
+  ✔ enforces the allowed lifecycle and records material events (0.552167ms)
+  ✔ edits permitted fields but keeps owner and status outside the patch contract (0.337917ms)
+  ✔ rejects stale updates and handles duplicate mutations once (0.496125ms)
+  ✔ returns the original result when an older request is retried after later mutations (0.641958ms)
+  ✔ resumes a matching reserved mutation after a simulated transaction failure (1.022708ms)
+  ✔ handles a duplicate transition once and keeps approved content immutable (0.411875ms)
+  ✔ requires an approved, authorized successor when superseding (0.621958ms)
+  ✔ uses the secure default of requiring mutation access to a cross-team successor (0.498042ms)
+  ✔ maps storage failures without leaking internal details (0.2535ms)
+  ✔ returns the explicit billing-gate error from the deployed repository boundary (0.1035ms)
+✔ decision lifecycle, concurrency, and failure handling (5.108125ms)
+▶ decision list pagination and filtering
+  ✔ paginates and filters by status, project, and current owner (0.591167ms)
+  ✔ paginates audit history and maps page failures safely (0.452542ms)
+✔ decision list pagination and filtering (1.0835ms)
+▶ decision deletion-request lifecycle
+  ✔ records, freezes, and cancels an owner-authorized request transactionally (0.479917ms)
+  ✔ rejects unauthorized, cross-installation, malformed, and stale requests (0.318625ms)
+  ✔ keeps an interrupted request resumable without a partial audit (0.354583ms)
+  ✔ allows only one concurrent deletion request to freeze the decision (0.286833ms)
+✔ decision deletion-request lifecycle (1.499667ms)
+✔ E1/E2: audit duplicate cursor pages deduplicate sort and terminate without looping (9.723792ms)
+✔ E1/E2: active duplicate cursor pages deduplicate sort and terminate without looping (0.851875ms)
+✔ E1/E2: removed duplicate cursor pages deduplicate sort and terminate without looping (0.967ms)
+✔ E1/E2: empty progressing pages retain later records and alternating cursors cannot loop (0.720875ms)
+✔ E3: audit null missing and non-array values never return a partial document (1.338834ms)
+✔ E3: active null missing and non-array values never return a partial document (0.7325ms)
+✔ E3: removed null missing and non-array values never return a partial document (1.010792ms)
+✔ E4: audit partial final page is retained at the exact page bound (1.04025ms)
+✔ E4: active partial final page is retained at the exact page bound (0.772916ms)
+✔ E4: removed partial final page is retained at the exact page bound (0.83275ms)
+✔ E5/E6: denied and provider-failed Jira exports omit link and audit provenance without writes or retries (1.8725ms)
+✔ E7/E8: final decision drift is truthful while disappearance and authority loss return no document (0.733334ms)
+✔ E8/E10: initial denial stops before audit link and Jira reads; original creator retains authority (0.412458ms)
+✔ E11: audit storage rejection returns one safe internal result and no document (0.218291ms)
+✔ E11: active storage rejection returns one safe internal result and no document (0.130417ms)
+✔ E11: removed storage rejection returns one safe internal result and no document (0.150375ms)
+✔ E11: final storage rejection returns one safe internal result and no document (0.155166ms)
+✔ E12: repeated exports recheck current Jira permissions without receipts reservations or audit writes (0.326334ms)
+✔ E4/E9: maximum export measures 13 storage reads 60 Jira checks and three concurrent requests (6.017583ms)
+✔ E9: multibyte payload truncation is deterministic and an irreducible document fails safely (9.665833ms)
+✔ E9: full resolver envelope fits 512 KiB even at the exact document boundary (1.248917ms)
+✔ E8/E10: genuine local installation isolation denies export before collection reads (1.396292ms)
+✔ E6/E12: gated Jira permission loss during hydration omits that link and its audit provenance (0.279792ms)
+✔ E9: oversized hydrated links are removed deterministically when no audit records remain (1.11125ms)
+▶ decision data export service (local simulation)
+  ✔ exports an owner-authorized decision without internal mutation data (10.068916ms)
+  ✔ rejects non-owners, forged identity fields, and cross-installation access (0.651ms)
+  ✔ rejects a non-owner before Jira hydration or any persistent export side effect (0.967625ms)
+  ✔ allows export while deletion review is pending without claiming erasure (0.719ms)
+  ✔ reads audit histories across pages and reports bounded truncation honestly (2.532667ms)
+  ✔ reports concurrent decision changes and non-progressing cursors as partial (0.525708ms)
+  ✔ bounds the serialized payload and reports records removed by that bound (4.913958ms)
+  ✔ suppresses hidden Jira references, link IDs, audit provenance, and internal secrets (0.426792ms)
+  ✔ emits identical export records, counts, and warnings for Jira 403 and 404 (0.549792ms)
+  ✔ filters mixed active and removed links with user-scoped Jira authorization (0.918875ms)
+  ✔ reflects permission changes and provider failures on every export request (0.468708ms)
+  ✔ is read-only and safely repeatable for the same bounded view (0.266208ms)
+✔ decision data export service (local simulation) (23.826083ms)
+▶ Forge decision repository (simulated SDK)
+  ✔ reserves a create key and commits decision, audit, and receipt transactionally (4.650417ms)
+  ✔ stores schema-declared values while reconstructing domain ids from entity keys (0.58875ms)
+  ✔ allows only one concurrent first-create transaction to win (0.575958ms)
+  ✖ keeps a reservation resumable when the transaction fails (1.423334ms)
+  ✔ rejects reuse of a historical request ID with different content (0.385417ms)
+  ✖ enforces optimistic concurrency and retains an older mutation result (0.546708ms)
+  ✔ applies indexed and residual filters to simulated query results (15.74475ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (4.074792ms)
+  ✔ atomically commits a reserved work link, audit event, and durable receipt (0.641917ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.459917ms)
+  ✔ fails a work-link update atomically when the parent freezes before commit (0.533084ms)
+  ✔ allows only one concurrent transaction for the same reserved work link (0.492458ms)
+  ✔ leaves a failed link transaction resumable without a partial audit (0.262417ms)
+  ✔ allows a logically equivalent request to recover an abandoned link reservation (0.273208ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.216583ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.145667ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.184958ms)
+  ✔ filters and paginates work links through the compound index (0.137208ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.081708ms)
+✖ Forge decision repository (simulated SDK) (32.5055ms)
+ℹ tests 81
+ℹ suites 7
+ℹ pass 79
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.545042
+
+✖ failing tests:
+
+test at tests/forge-repository.test.mjs:159:3
+✖ keeps a reservation resumable when the transaction fails (1.423334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   name: 'Error'
+  -   name: 'InternalOperationError',
+  -   stage: 'storage.decision.create.transaction'
+    }
+  
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:166:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: transaction failed
+        at Object.execute (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/fake-storage.mjs:168:17)
+        at async finalizeChange (file:///Users/oluwaseun/Desktop/impactledger/src/changes/atomic.mjs:147:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:166:5)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: { name: 'InternalOperationError', stage: 'storage.decision.create.transaction' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/forge-repository.test.mjs:204:3
+✖ enforces optimistic concurrency and retains an older mutation result (0.546708ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: condition failed
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:236:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: condition failed
+        at Object.execute (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/fake-storage.mjs:186:21)
+        at async finalizeChange (file:///Users/oluwaseun/Desktop/impactledger/src/changes/atomic.mjs:147:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:236:5)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }

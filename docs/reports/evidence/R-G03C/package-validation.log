@@ -1,0 +1,3 @@
+Packaging only;no application tests rerun.
+Actual baseline reconstruction,ZIP CRC and per-file SHA-256 results are recorded in review/R-G03C/package-verification.json.
+Accepted unique historical repository evidence is compared byte-for-byte;previous review metadata trees and ZIPs are excluded.

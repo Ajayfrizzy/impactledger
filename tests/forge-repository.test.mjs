@@ -1,3 +1,5 @@
+import { stableId } from '../src/decisions/service.mjs';
+import { auditIdentity } from '../src/decisions/ownership.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { FakeStorage } from './helpers/fake-storage.mjs';
@@ -41,7 +43,7 @@ function audit(record, overrides = {}) {
 
 function mutation(record, overrides = {}) {
   return {
-    id: '11111111-1111-4111-8111-111111111111',
+    id: stableId('mutation', '11111111-1111-4111-8111-111111111111'),
     fingerprint: 'fingerprint-one',
     actorAccountId: 'owner',
     operation: 'decision.create',
@@ -70,7 +72,7 @@ function workLink(overrides = {}) {
 
 function linkMutation(link, overrides = {}) {
   return mutation(link, {
-    id: '77777777-7777-4777-8777-777777777777',
+    id: stableId('mutation', '77777777-7777-4777-8777-777777777777'),
     operation: 'decision.work-link.create',
     decisionId: link.decisionId,
     ...overrides,
@@ -116,7 +118,13 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(storage.entities.get(AUDIT_ENTITY).size, 1);
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(mutation(record).id).state, 'completed');
     assert.equal(Object.hasOwn(storage.entities.get(DECISION_ENTITY).get(record.id), 'id'), false);
-    assert.equal(Object.hasOwn(storage.entities.get(AUDIT_ENTITY).get(event.id), 'id'), false);
+    assert.equal(
+      Object.hasOwn(
+        storage.entities.get(AUDIT_ENTITY).get(auditIdentity(mutation(record).id, event.action)),
+        'id',
+      ),
+      false,
+    );
     assert.equal(
       Object.hasOwn(storage.entities.get(MUTATION_ENTITY).get(mutation(record).id), 'id'),
       false,
@@ -136,7 +144,10 @@ describe('Forge decision repository (simulated SDK)', () => {
     assert.equal(created.decision.id, record.id);
     assert.equal((await repository.getDecision('ignored', record.id)).id, record.id);
     assert.equal((await repository.getMutation('ignored', request.id)).id, request.id);
-    assert.equal((await repository.listAuditEvents('ignored', record.id)).values[0].id, event.id);
+    assert.equal(
+      (await repository.listAuditEvents('ignored', record.id)).values[0].id,
+      auditIdentity(request.id, event.action),
+    );
   });
 
   test('allows only one concurrent first-create transaction to win', async () => {
@@ -170,8 +181,17 @@ describe('Forge decision repository (simulated SDK)', () => {
         stage: 'storage.decision.create.transaction',
       },
     );
-    assert.equal(storage.entities.get(DECISION_ENTITY).size, 0);
-    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
+    assert.equal(
+      [...storage.entities.get(DECISION_ENTITY).values()].filter(
+        (v) => v.creationState !== 'reserved',
+      ).length,
+      0,
+    );
+    assert.equal(
+      [...storage.entities.get(AUDIT_ENTITY).values()].filter((v) => v.creationState !== 'reserved')
+        .length,
+      0,
+    );
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
 
     const retried = await repository.createDecisionWithAudit(
@@ -325,7 +345,10 @@ describe('Forge decision repository (simulated SDK)', () => {
 
     assert.equal(result.duplicate, false);
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'active');
-    assert.equal(storage.entities.get(AUDIT_ENTITY).has(linkAudit(link).id), true);
+    assert.equal(
+      storage.entities.get(AUDIT_ENTITY).has(auditIdentity(request.id, linkAudit(link).action)),
+      true,
+    );
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'completed');
   });
 
@@ -354,7 +377,11 @@ describe('Forge decision repository (simulated SDK)', () => {
 
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'reserved');
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
-    assert.equal(storage.entities.get(AUDIT_ENTITY).has(linkAudit(link).id), false);
+    assert.equal(
+      storage.entities.get(AUDIT_ENTITY).get(auditIdentity(request.id, linkAudit(link).action))
+        ?.creationState,
+      'reserved',
+    );
   });
 
   test('fails a work-link update atomically when the parent freezes before commit', async () => {
@@ -388,7 +415,11 @@ describe('Forge decision repository (simulated SDK)', () => {
 
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(active.id).status, 'active');
     assert.equal(storage.entities.get(MUTATION_ENTITY).get(request.id).state, 'reserved');
-    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
+    assert.equal(
+      [...storage.entities.get(AUDIT_ENTITY).values()].filter((v) => v.creationState !== 'reserved')
+        .length,
+      0,
+    );
   });
 
   test('allows only one concurrent transaction for the same reserved work link', async () => {
@@ -440,7 +471,11 @@ describe('Forge decision repository (simulated SDK)', () => {
       /transaction failed/,
     );
     assert.equal(storage.entities.get(WORK_LINK_ENTITY).get(link.id).status, 'reserved');
-    assert.equal(storage.entities.get(AUDIT_ENTITY).size, 0);
+    assert.equal(
+      [...storage.entities.get(AUDIT_ENTITY).values()].filter((v) => v.creationState !== 'reserved')
+        .length,
+      0,
+    );
 
     const retry = await repository.createWorkLinkWithAudit(
       'ignored',
@@ -471,7 +506,9 @@ describe('Forge decision repository (simulated SDK)', () => {
       /transaction failed/,
     );
 
-    const recovery = linkMutation(link, { id: '88888888-8888-4888-8888-888888888888' });
+    const recovery = linkMutation(link, {
+      id: stableId('mutation', '88888888-8888-4888-8888-888888888888'),
+    });
     const result = await repository.createWorkLinkWithAudit(
       'ignored',
       link,

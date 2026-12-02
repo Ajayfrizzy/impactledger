@@ -1,3 +1,19 @@
+import { scopeStorage } from '../admission/scoped-storage.mjs';
+import { randomBytes } from 'node:crypto';
+import { digest } from '../changes/records.mjs';
+import {
+  committedValue,
+  committedDecision,
+  committedAudit,
+  auditIdentity,
+  reservation,
+  claimActual,
+  ownedCondition,
+  validAuditIdentity,
+} from './ownership.mjs';
+import { readConsistency, consistencyOperation } from '../dependencies/consistency.mjs';
+import { CHANGE_ENTITY, changeKey, validCommitted, validatedAudit } from '../changes/records.mjs';
+import { finalizeChange } from '../changes/atomic.mjs';
 import { Filter, FilterConditions, Sort, kvs } from '@forge/kvs';
 
 import { DecisionError, withInternalStage } from './errors.mjs';
@@ -50,18 +66,109 @@ function assertMatchingMutation(existing, mutation) {
  * Forge adapter. Forge namespaces all operations by app installation, so the
  * installation key used by local tests is intentionally ignored here.
  */
+async function executeWithConsistency(storage, tenant, transaction) {
+  const revision = await readConsistency(storage, tenant);
+  if (revision) {
+    const op = consistencyOperation(tenant, revision, true);
+    transaction.set(op.key, op.value, { entityName: op.entityName, conditions: op.conditions });
+  }
+  await transaction.execute();
+}
+
 export class ForgeDecisionRepository extends DecisionRepository {
   constructor({ storage = kvs, FilterClass = Filter, conditions = FilterConditions } = {}) {
     super();
-    this.storage = storage;
+    this.storage = scopeStorage(storage);
     this.FilterClass = FilterClass;
     this.conditions = conditions;
   }
 
+  async dependencyConsistency(tenant) {
+    return readConsistency(this.storage, tenant);
+  }
   async getMutation(_installationKey, id) {
-    return withInternalStage('storage.receipt.read', async () =>
-      entityValue(await this.storage.entity(MUTATION_ENTITY).get(id), id),
-    );
+    return withInternalStage('storage.receipt.read', async () => {
+      const receipt = entityValue(await this.storage.entity(MUTATION_ENTITY).get(id), id);
+      if (receipt?.state === 'completed' && receipt.auditIdentityVersion === 2) {
+        const action =
+          receipt.operation === 'decision.work-link.remove'
+            ? 'decision.work-link.removed'
+            : 'decision.work-link.created';
+        const key = auditIdentity(id, action),
+          audit = await this.storage.entity(AUDIT_ENTITY).get(key);
+        const link = receipt.resultWorkLink;
+        if (
+          !validAuditIdentity(audit, key) ||
+          audit.creationToken !== receipt.creationToken ||
+          audit.creationReceiptId !== id ||
+          audit.workLinkId !== link?.id ||
+          audit.workLinkVersion !== link.version ||
+          audit.actorAccountId !== receipt.actorAccountId ||
+          audit.decisionId !== receipt.decisionId ||
+          audit.action !== action
+        )
+          throw new DecisionError(
+            'IDEMPOTENCY_CONFLICT',
+            'Historical audit ownership is inconsistent.',
+          );
+        const stableLink = { ...link };
+        delete stableLink.createdAt;
+        delete stableLink.updatedAt;
+        const fingerprint = digest({
+          event: { ...committedValue(audit), id: key, occurredAt: undefined },
+          link: stableLink,
+          fingerprint: receipt.fingerprint,
+          actor: receipt.actorAccountId,
+          operation: receipt.operation,
+        });
+        if (audit.creationFingerprint !== fingerprint)
+          throw new DecisionError(
+            'IDEMPOTENCY_CONFLICT',
+            'Historical audit intent is inconsistent.',
+          );
+      }
+      return receipt;
+    });
+  }
+
+  async verifyChangeReplay(_tenant, mutation, receipt) {
+    const value = await this.storage.entity(CHANGE_ENTITY).get(changeKey(mutation.id));
+    if (
+      receipt.changeEvidenceVersion !== undefined &&
+      ![1, 2].includes(receipt.changeEvidenceVersion)
+    )
+      throw new DecisionError('IDEMPOTENCY_CONFLICT', 'Unsupported change evidence marker.');
+    if ([1, 2].includes(receipt.changeEvidenceVersion) && !value)
+      throw new DecisionError('IDEMPOTENCY_CONFLICT', 'Historical change evidence is missing.');
+    if (
+      value &&
+      (!validCommitted(value) ||
+        value.mutationId !== mutation.id ||
+        value.fingerprint !== mutation.fingerprint ||
+        value.actorAccountId !== mutation.actorAccountId ||
+        value.operation !== mutation.operation ||
+        value.decisionId !== mutation.decisionId ||
+        value.toVersion !== receipt.resultDecision.version)
+    )
+      throw new DecisionError(
+        'IDEMPOTENCY_CONFLICT',
+        'Historical change evidence is inconsistent.',
+      );
+    if (receipt.changeEvidenceVersion === 2 && value) {
+      if (typeof receipt.creationToken !== 'string' || receipt.creationToken !== value.token)
+        throw new DecisionError(
+          'IDEMPOTENCY_CONFLICT',
+          'Historical receipt ownership is inconsistent.',
+        );
+      const audit = await this.storage.entity(AUDIT_ENTITY).get(value.auditId);
+      validatedAudit(value, audit);
+      if (
+        audit?.creationToken !== value.token ||
+        audit.creationReceiptId !== mutation.id ||
+        audit.creationFingerprint !== value.intentDigest
+      )
+        throw new DecisionError('IDEMPOTENCY_CONFLICT', 'Historical ownership is inconsistent.');
+    }
   }
 
   async listMutations(_installationKey, filters) {
@@ -82,37 +189,20 @@ export class ForgeDecisionRepository extends DecisionRepository {
   }
 
   async createDecisionWithAudit(_installationKey, decision, auditEvent, mutation) {
-    const existing = await this.#reserveMutation(mutation);
-    if (existing?.state === 'completed') {
-      return { decision: clone(existing.resultDecision), duplicate: true };
-    }
-
-    try {
-      await this.storage
-        .transact()
-        .set(decision.id, storedEntityValue(decision), { entityName: DECISION_ENTITY })
-        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
-        .set(
-          mutation.id,
-          storedEntityValue(this.#completedMutation(mutation, decision, auditEvent.occurredAt)),
-          {
-            entityName: MUTATION_ENTITY,
-            conditions: this.#reservationCondition(mutation),
-          },
-        )
-        .execute();
-      return { decision: clone(decision), duplicate: false };
-    } catch (error) {
-      const completed = await this.#recoverCompletedMutation(mutation);
-      if (completed) return { decision: clone(completed.resultDecision), duplicate: true };
-      throw await withInternalStage('storage.decision.create.transaction', async () => {
-        throw error;
-      });
-    }
+    return finalizeChange({
+      storage: this.storage,
+      tenant: _installationKey,
+      decision,
+      event: auditEvent,
+      mutation,
+      expectedVersion: 0,
+      reserve: (m) => this.#reserveMutation(m),
+      completed: (m, d, t) => this.#completedMutation(m, d, t),
+    });
   }
 
   async getDecision(_installationKey, id) {
-    return entityValue(await this.storage.entity(DECISION_ENTITY).get(id), id);
+    return entityValue(committedDecision(await this.storage.entity(DECISION_ENTITY).get(id)), id);
   }
 
   async listDecisions(_installationKey, filters) {
@@ -152,52 +242,33 @@ export class ForgeDecisionRepository extends DecisionRepository {
 
     const page = await query.getMany();
     return {
-      values: page.results.map(queryEntityValue),
+      values: page.results.flatMap((row) => {
+        const value = committedDecision(row.value);
+        return value ? [{ ...value, id: row.key }] : [];
+      }),
       nextCursor: page.nextCursor,
     };
   }
 
-  async updateDecisionWithAudit(_installationKey, decision, auditEvent, expectedVersion, mutation) {
-    const existing = await this.#reserveMutation(mutation);
-    if (existing?.state === 'completed') {
-      return { decision: clone(existing.resultDecision), duplicate: true };
-    }
-
-    const versionCondition = new this.FilterClass().and(
-      'version',
-      this.conditions.equalTo(expectedVersion),
-    );
-    try {
-      await this.storage
-        .transact()
-        .set(decision.id, storedEntityValue(decision), {
-          entityName: DECISION_ENTITY,
-          conditions: versionCondition,
-        })
-        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
-        .set(
-          mutation.id,
-          storedEntityValue(this.#completedMutation(mutation, decision, auditEvent.occurredAt)),
-          {
-            entityName: MUTATION_ENTITY,
-            conditions: this.#reservationCondition(mutation),
-          },
-        )
-        .execute();
-      return { decision: clone(decision), duplicate: false };
-    } catch (error) {
-      const completed = await this.#recoverCompletedMutation(mutation);
-      if (completed) return { decision: clone(completed.resultDecision), duplicate: true };
-      const current = await this.getDecision(undefined, decision.id);
-      if (!current) throw new DecisionError('NOT_FOUND', 'Decision not found.');
-      if (current.version !== expectedVersion) {
-        throw new DecisionError(
-          'CONFLICT',
-          'This decision changed. Reload it before trying again.',
-        );
-      }
-      throw error;
-    }
+  async updateDecisionWithAudit(
+    _installationKey,
+    decision,
+    auditEvent,
+    expectedVersion,
+    mutation,
+    successor,
+  ) {
+    return finalizeChange({
+      storage: this.storage,
+      tenant: _installationKey,
+      decision,
+      event: auditEvent,
+      mutation,
+      expectedVersion,
+      successor,
+      reserve: (m) => this.#reserveMutation(m),
+      completed: (m, d, t) => this.#completedMutation(m, d, t),
+    });
   }
 
   async listAuditEvents(_installationKey, decisionId, { cursor, limit = 50 } = {}) {
@@ -210,7 +281,10 @@ export class ForgeDecisionRepository extends DecisionRepository {
     if (cursor) query = query.cursor(cursor);
     const page = await query.getMany();
     return {
-      values: page.results.map(queryEntityValue),
+      values: page.results.flatMap((row) => {
+        const value = committedAudit(row.value);
+        return value ? [{ ...value, id: row.key }] : [];
+      }),
       nextCursor: page.nextCursor,
     };
   }
@@ -222,9 +296,18 @@ export class ForgeDecisionRepository extends DecisionRepository {
     mutation,
     parentDecisionGuard,
   ) {
+    mutation = {
+      ...mutation,
+      auditIdentityVersion: 2,
+      creationToken: randomBytes(32).toString('hex'),
+    };
     const existingMutation = await this.#reserveMutation(mutation);
     if (existingMutation?.state === 'completed') {
       return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
+    }
+    if (existingMutation) {
+      this.#validateAuditReceipt(existingMutation, mutation);
+      mutation = existingMutation;
     }
 
     const reservation = await this.#reserveWorkLink(workLink, mutation);
@@ -243,10 +326,14 @@ export class ForgeDecisionRepository extends DecisionRepository {
         : await this.#requireEquivalentReservedMutation(reservation, mutation);
     const committedLink = {
       ...clone(workLink),
+      createdAt: owningMutation.createdAt,
+      updatedAt: owningMutation.createdAt,
       creationFingerprint: mutation.fingerprint,
       creationActorAccountId: mutation.actorAccountId,
     };
     try {
+      const auditOwner = await this.#claimAudit(auditEvent, owningMutation, committedLink);
+      auditEvent = auditOwner.event;
       let transaction = this.storage
         .transact()
         .check(parentDecisionGuard.decisionId, {
@@ -257,7 +344,11 @@ export class ForgeDecisionRepository extends DecisionRepository {
           entityName: WORK_LINK_ENTITY,
           conditions: this.#workLinkReservationCondition(mutation),
         })
-        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(
+          auditEvent.id,
+          { ...storedEntityValue(auditEvent), ...auditOwner.marker, creationState: 'committed' },
+          { entityName: AUDIT_ENTITY, conditions: ownedCondition(auditOwner.marker) },
+        )
         .set(
           owningMutation.id,
           storedEntityValue(
@@ -272,7 +363,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
         transaction = transaction.set(
           mutation.id,
           storedEntityValue(
-            this.#completedWorkLinkMutation(mutation, committedLink, auditEvent.occurredAt),
+            this.#completedWorkLinkMutation(mutation, committedLink, auditEvent.occurredAt, true),
           ),
           {
             entityName: MUTATION_ENTITY,
@@ -280,7 +371,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
           },
         );
       }
-      await transaction.execute();
+      await executeWithConsistency(this.storage, _installationKey, transaction);
       return { workLink: clone(committedLink), duplicate: owningMutation.id !== mutation.id };
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);
@@ -335,9 +426,18 @@ export class ForgeDecisionRepository extends DecisionRepository {
     mutation,
     parentDecisionGuard,
   ) {
+    mutation = {
+      ...mutation,
+      auditIdentityVersion: 2,
+      creationToken: randomBytes(32).toString('hex'),
+    };
     const existingMutation = await this.#reserveMutation(mutation);
     if (existingMutation?.state === 'completed') {
       return { workLink: clone(existingMutation.resultWorkLink), duplicate: true };
+    }
+    if (existingMutation) {
+      this.#validateAuditReceipt(existingMutation, mutation);
+      mutation = existingMutation;
     }
 
     const expectedStatus = workLink.status === 'removed' ? 'active' : 'removed';
@@ -345,7 +445,9 @@ export class ForgeDecisionRepository extends DecisionRepository {
       .and('version', this.conditions.equalTo(expectedVersion))
       .and('status', this.conditions.equalTo(expectedStatus));
     try {
-      await this.storage
+      const auditOwner = await this.#claimAudit(auditEvent, existingMutation ?? mutation, workLink);
+      auditEvent = auditOwner.event;
+      const transaction = this.storage
         .transact()
         .check(parentDecisionGuard.decisionId, {
           entityName: DECISION_ENTITY,
@@ -355,7 +457,11 @@ export class ForgeDecisionRepository extends DecisionRepository {
           entityName: WORK_LINK_ENTITY,
           conditions: linkCondition,
         })
-        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+        .set(
+          auditEvent.id,
+          { ...storedEntityValue(auditEvent), ...auditOwner.marker, creationState: 'committed' },
+          { entityName: AUDIT_ENTITY, conditions: ownedCondition(auditOwner.marker) },
+        )
         .set(
           mutation.id,
           storedEntityValue(
@@ -365,8 +471,8 @@ export class ForgeDecisionRepository extends DecisionRepository {
             entityName: MUTATION_ENTITY,
             conditions: this.#reservationCondition(mutation),
           },
-        )
-        .execute();
+        );
+      await executeWithConsistency(this.storage, _installationKey, transaction);
       return { workLink: clone(workLink), duplicate: false };
     } catch (error) {
       const completed = await this.#recoverCompletedMutation(mutation);
@@ -384,6 +490,54 @@ export class ForgeDecisionRepository extends DecisionRepository {
       }
       throw error;
     }
+  }
+
+  #validateAuditReceipt(actual, expected) {
+    const keys = [
+      'id',
+      'fingerprint',
+      'actorAccountId',
+      'operation',
+      'decisionId',
+      'state',
+      'createdAt',
+      'auditIdentityVersion',
+      'creationToken',
+    ];
+    if (
+      actual.state !== 'reserved' ||
+      actual.auditIdentityVersion !== 2 ||
+      typeof actual.creationToken !== 'string' ||
+      !/^[a-f0-9]{64}$/.test(actual.creationToken) ||
+      Object.keys(actual).sort().join() !== keys.sort().join() ||
+      !Number.isFinite(Date.parse(actual.createdAt)) ||
+      new Date(actual.createdAt).toISOString() !== actual.createdAt
+    )
+      throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This interrupted audit requires review.');
+    assertMatchingMutation(actual, expected);
+  }
+
+  async #claimAudit(event, mutation, link) {
+    const normalized = {
+      ...event,
+      id: auditIdentity(mutation.id, event.action),
+      occurredAt: mutation.createdAt,
+    };
+    const stableLink = { ...link };
+    delete stableLink.createdAt;
+    delete stableLink.updatedAt;
+    const fingerprint = digest({
+      event: { ...normalized, occurredAt: undefined },
+      link: stableLink,
+      fingerprint: mutation.fingerprint,
+      actor: mutation.actorAccountId,
+      operation: mutation.operation,
+    });
+    this.#validateAuditReceipt(mutation, mutation);
+    const marker = reservation(mutation, fingerprint, mutation.creationToken);
+    // A committed or malformed value can never be treated as a fresh creation target.
+    await claimActual(this.storage, AUDIT_ENTITY, normalized.id, marker);
+    return { event: normalized, marker };
   }
 
   async #reserveMutation(mutation) {
@@ -463,6 +617,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
       ...mutation,
       id: owningMutation.id,
     });
+    this.#validateAuditReceipt(owningMutation, { ...mutation, id: owningMutation.id });
     return owningMutation;
   }
 
@@ -490,7 +645,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
         .check(workLink.id, { entityName: WORK_LINK_ENTITY, conditions: condition })
         .set(
           mutation.id,
-          storedEntityValue(this.#completedWorkLinkMutation(mutation, workLink, completedAt)),
+          storedEntityValue(this.#completedWorkLinkMutation(mutation, workLink, completedAt, true)),
           {
             entityName: MUTATION_ENTITY,
             conditions: this.#reservationCondition(mutation),
@@ -507,9 +662,17 @@ export class ForgeDecisionRepository extends DecisionRepository {
   }
 
   #reservationCondition(mutation) {
-    return new this.FilterClass()
+    let filter = new this.FilterClass()
       .and('state', this.conditions.equalTo('reserved'))
-      .and('fingerprint', this.conditions.equalTo(mutation.fingerprint));
+      .and('fingerprint', this.conditions.equalTo(mutation.fingerprint))
+      .and('actorAccountId', this.conditions.equalTo(mutation.actorAccountId))
+      .and('operation', this.conditions.equalTo(mutation.operation))
+      .and('decisionId', this.conditions.equalTo(mutation.decisionId));
+    if (mutation.auditIdentityVersion === 2)
+      filter = filter
+        .and('auditIdentityVersion', this.conditions.equalTo(2))
+        .and('creationToken', this.conditions.equalTo(mutation.creationToken));
+    return filter;
   }
 
   #workLinkReservationCondition(mutation) {
@@ -551,12 +714,13 @@ export class ForgeDecisionRepository extends DecisionRepository {
     };
   }
 
-  #completedWorkLinkMutation(mutation, workLink, completedAt) {
+  #completedWorkLinkMutation(mutation, workLink, completedAt, receiptOnly = false) {
     return {
       ...clone(mutation),
       state: 'completed',
       completedAt,
       resultWorkLink: clone(workLink),
+      ...(receiptOnly && mutation.auditIdentityVersion === 2 ? { auditIdentityVersion: 0 } : {}),
     };
   }
 }

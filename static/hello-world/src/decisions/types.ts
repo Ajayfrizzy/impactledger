@@ -61,6 +61,8 @@ export interface DecisionCapabilities {
   canEditDecision: boolean;
   allowedTransitions: DecisionStatus[];
   canExportDecision: boolean;
+  canExportFollowThrough?: boolean;
+  canExportConsequences?: boolean;
   canCreateWorkLink: boolean;
   canRemoveWorkLink: boolean;
   canReactivateWorkLink: boolean;

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "JUDGING actual|maximum monitoring",
+    "tests/dependency-consistency.test.mjs",
+    "tests/monitoring.test.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 3.303
+}

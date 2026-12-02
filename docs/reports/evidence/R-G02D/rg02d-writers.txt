@@ -1,0 +1,42 @@
+src/lifecycle/inventory-validation.mjs:278:    seen.set(key, digest);
+src/commitments/lifecycle-repository.mjs:143:          .set(target.id, marker, { keyPolicy: 'FAIL_IF_EXISTS' });
+src/commitments/lifecycle-repository.mjs:154:      if (Object.hasOwn(op, 'value')) tx.set(op.key, op.value, entity);
+src/commitments/lifecycle-repository.mjs:157:    await tx.execute();
+src/lifecycle/forge-commitment-inventory.mjs:29:        .index(index, { partition })
+src/lifecycle/forge-commitment-inventory.mjs:33:      const page = await query.getMany();
+src/commitments/forge-repository.mjs:37:      .set(receipt.id, stored(receipt), { keyPolicy: 'FAIL_IF_EXISTS' });
+src/commitments/forge-repository.mjs:61:        await this.storage.entity(entity).set(target.id, marker, { keyPolicy: 'FAIL_IF_EXISTS' });
+src/commitments/forge-repository.mjs:143:      if (Object.hasOwn(op, 'value')) tx.set(op.key, op.value, entity);
+src/commitments/forge-repository.mjs:146:    await tx.execute();
+src/commitments/forge-repository.mjs:152:      .index(index, { partition })
+src/commitments/forge-repository.mjs:157:    const page = await query.getMany();
+src/decisions/forge-repository.mjs:71:      .index('by-decision-state-created', {
+src/decisions/forge-repository.mjs:77:    const page = await query.getMany();
+src/decisions/forge-repository.mjs:93:        .set(decision.id, storedEntityValue(decision), { entityName: DECISION_ENTITY })
+src/decisions/forge-repository.mjs:94:        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+src/decisions/forge-repository.mjs:95:        .set(
+src/decisions/forge-repository.mjs:103:        .execute();
+src/decisions/forge-repository.mjs:134:      .index(indexed.name, indexed.partition ? { partition: indexed.partition } : undefined)
+src/decisions/forge-repository.mjs:153:    const page = await query.getMany();
+src/decisions/forge-repository.mjs:173:        .set(decision.id, storedEntityValue(decision), {
+src/decisions/forge-repository.mjs:177:        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+src/decisions/forge-repository.mjs:178:        .set(
+src/decisions/forge-repository.mjs:186:        .execute();
+src/decisions/forge-repository.mjs:207:      .index('by-decision-time', { partition: [decisionId] })
+src/decisions/forge-repository.mjs:211:    const page = await query.getMany();
+src/decisions/forge-repository.mjs:256:        .set(workLink.id, storedEntityValue(committedLink), {
+src/decisions/forge-repository.mjs:260:        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+src/decisions/forge-repository.mjs:261:        .set(
+src/decisions/forge-repository.mjs:272:        transaction = transaction.set(
+src/decisions/forge-repository.mjs:283:      await transaction.execute();
+src/decisions/forge-repository.mjs:317:      .index('by-decision-status-updated', {
+src/decisions/forge-repository.mjs:323:    const page = await query.getMany();
+src/decisions/forge-repository.mjs:354:        .set(workLink.id, storedEntityValue(workLink), {
+src/decisions/forge-repository.mjs:358:        .set(auditEvent.id, storedEntityValue(auditEvent), { entityName: AUDIT_ENTITY })
+src/decisions/forge-repository.mjs:359:        .set(
+src/decisions/forge-repository.mjs:369:        .execute();
+src/decisions/forge-repository.mjs:393:        .set(mutation.id, storedEntityValue(mutation), { keyPolicy: 'FAIL_IF_EXISTS' });
+src/decisions/forge-repository.mjs:424:      await this.storage.entity(WORK_LINK_ENTITY).set(workLink.id, storedEntityValue(reservation), {
+src/decisions/forge-repository.mjs:491:        .set(
+src/decisions/forge-repository.mjs:499:        .execute();
+src/lifecycle/planner.mjs:198:              } else seen.set(value.id, group);

@@ -1,0 +1,143 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Impact map
+Impact map
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Change monitoring and reassessment
+
+Read-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.
+
+Review authored changes
+
+Authored dependencies use a separately bounded dependency workspace observation;they are observed separately from this22-read provider assessment.
+
+Organizational context
+
+Explicit current-user Teamwork Graph observations. Empty results may reflect withheld scopes or permissions, not organizational absence. Associations do not confirm impact or team-member responsibility.
+
+Discover organizational context
+
+Last successful observation 2026-11-29T12:00:00.000Z. Bounded, non-transactional coverage.
+
+First transient authorized observation. This is not durable historical evidence.
+
+Reassess current-user providers
+Impact map
+
+Observed 2026-11-29T12:00:00.000Z. Potential consequences, not confirmed causation. Transient map observations are not historical export snapshots.
+
+Search observed nodes
+Node category
+All categories
+decision
+work-item
+space
+team
+goal
+commitment
+case
+Evidence provider
+All providers
+authored
+jira-rest
+teamwork-graph
+Use visual map
+Clear map filters
+
+Legend: authored records · Jira REST observations · Teamwork Graph context. Arrow labels describe associations. Source, relationship and team branches are sampled; unavailable evidence is omitted.
+
+Coverage limitations
+Observed records
+Inspect commitment: Prerequisite reviewed work
+Inspect commitment: Dependent migration work
+Inspect decision: Fictional credential migration
+Inspect case: Assess service migration
+Inspect goal: Visible goal
+Inspect work-item: API-1 · Authorized current issue
+Inspect work-item: API-2 · Authorized current issue
+Inspect space: API · Gateway
+Inspect space: Visible project
+Inspect team: Visible team
+Observed relationships
+Inspect relationship commitment: Fictional credential migration → Dependent migration work · authored
+Inspect relationship space team: API · Gateway → Visible team · teamwork-graph
+Inspect relationship commitment: Fictional credential migration → Prerequisite reviewed work · authored
+Inspect relationship team space: Visible team → Visible project · teamwork-graph
+Inspect relationship relates: API-1 · Authorized current issue → API-2 · Authorized current issue · jira-rest
+Inspect relationship blocks: API-1 · Authorized current issue → API-2 · Authorized current issue · jira-rest
+Inspect relationship case-origin: Fictional credential migration → Assess service migration · authored
+Inspect relationship issue goal: API-1 · Authorized current issue → Visible goal · teamwork-graph
+Inspect relationship explicit link: Fictional credential migration → API-1 · Authorized current issue · jira-rest
+Inspect relationship issue project: API-1 · Authorized current issue → API · Gateway · jira-rest
+Inspect relationship issue project: API-2 · Authorized current issue → API · Gateway · jira-rest
+Evidence inspector
+
+Select an observed node or relationship.
+
+goals: observed
+
+teams: observed
+
+spaces: observed
+
+Connected goals
+Visible goal — teamwork-graph · observed
+Associated teams
+Visible team — teamwork-graph · observed
+Connected Jira spaces
+Visible project — teamwork-graph · observed
+Jira explicit associations
+API-1 · Authorized current issue — jira-rest · observed
+Jira relationship observations
+API-2 · Authorized current issue — jira-rest · observed
+API-2 · Authorized current issue — jira-rest · observed
+Impact assessment
+
+Review bounded, permission-checked Jira evidence without assuming causation.
+
+Refresh assessment
+
+Generated Nov 29, 2026, 1:00 PM
+
+Results reflect the Jira relationships available to your current account. Jira permissions may limit what appears, so the absence of a relationship does not guarantee that none exists.
+Jira relationships may identify work to review. They do not establish that this decision caused a downstream change.
+Explicit associations
+EXPLICIT ASSOCIATION
+IMP-1
+
+Simulated Jira migration work
+
+This decision is explicitly associated with IMP-1 using the “implements” intent.
+
+Source: ImpactLedger work link · implements
+Work that may warrant review
+
+No visible first-degree Jira relationships were found.
+
+Visible Jira projects
+
+Project keys group visible work; they do not identify a team or imply ownership.
+
+IMP
+IMP-1 — Simulated Jira migration work

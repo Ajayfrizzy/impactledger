@@ -1,0 +1,9 @@
+
+> impactledger-custom-ui@0.1.83 build
+> tsc -b && vite build && node scripts/verify-build.mjs
+
+src/consequences/Consequences.test.tsx(41,42): error TS2339: Property 'first' does not exist on type '{}'.
+src/consequences/Consequences.test.tsx(42,42): error TS2339: Property 'second' does not exist on type '{}'.
+src/consequences/Consequences.test.tsx(53,27): error TS2339: Property 'first' does not exist on type '{}'.
+src/consequences/Consequences.test.tsx(156,42): error TS2339: Property 'first' does not exist on type '{}'.
+src/consequences/Consequences.test.tsx(171,32): error TS2339: Property 'first' does not exist on type '{}'.

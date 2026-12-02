@@ -1,0 +1,1894 @@
+
+> impactledger-forge-app@1.1.21 test
+> node --test tests/*.test.mjs
+
+(node:14433) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/oluwaseun/Desktop/impactledger/src/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/oluwaseun/Desktop/impactledger/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ EG02-01/25: classification equals actual53 registrations, every domain method covered, new registration fails equality (2.910042ms)
+✔ EG02-02/05/06/23/26: missing control denies purely (0.185834ms)
+✔ EG02-02/05/06/23/26: null control denies purely (0.052042ms)
+✔ EG02-02/05/06/23/26: string control denies purely (0.060666ms)
+✔ EG02-02/05/06/23/26: schema2 denies purely (0.050667ms)
+✔ EG02-02/05/06/23/26: string schema denies purely (0.043667ms)
+✔ EG02-02/05/06/23/26: BLOCKED denies purely (0.049ms)
+✔ EG02-02/05/06/23/26: OBSERVE denies purely (0.039375ms)
+✔ EG02-02/05/06/23/26: unknown mode denies purely (0.058ms)
+✔ EG02-02/05/06/23/26: extra control denies purely (0.094ms)
+✔ EG02-02/05/06/23/26: wrong app denies purely (0.056708ms)
+✔ EG02-02/05/06/23/26: wrong context app denies purely (0.046292ms)
+✔ EG02-02/05/06/23/26: missing context denies purely (0.044625ms)
+✔ EG02-02/05/06/23/26: missing environment denies purely (0.036083ms)
+✔ EG02-02/05/06/23/26: unknown environment denies purely (0.094833ms)
+✔ EG02-02/05/06/23/26: lowercase environment denies purely (0.033667ms)
+✔ EG02-02/05/06/23/26: wrong environment id denies purely (0.054667ms)
+✔ EG02-02/05/06/23/26: unsupported environment scope denies purely (0.045834ms)
+✔ EG02-02/05/06/23/26: wrong environment type denies purely (0.03ms)
+✔ EG02-02/05/06/23/26: extra environment field denies purely (0.03325ms)
+✔ EG02-02/05/06/23/26: empty environment id denies purely (0.028458ms)
+✔ EG02-02/05/06/23/26: mismatched build denies purely (0.030791ms)
+✔ EG02-02/05/06/23/26: empty build denies purely (0.030125ms)
+✔ EG02-02/05/06/23/26: unknown approval denies purely (0.053916ms)
+✔ EG02-02/05/06/23/26: nonlocal approval scope denies purely (0.038125ms)
+✔ EG02-02/05/06/23/26: empty approval ref denies purely (0.036792ms)
+✔ EG02-02/05/06/23/26: empty evidence ref denies purely (0.040875ms)
+✔ EG02-02/05/06/23/26: control reference chars denies purely (0.036459ms)
+✔ EG02-02/05/06/23/26: invalid approval time denies purely (1.297208ms)
+✔ EG02-02/05/06/23/26: noncanonical time denies purely (0.053ms)
+✔ EG02-02/05/06/23/26: invalid calendar time denies purely (0.03875ms)
+✔ EG02-02/05/06/23/26: expired denies purely (0.033667ms)
+✔ EG02-02/05/06/23/26: not begun denies purely (0.047625ms)
+✔ EG02-02/05/06/23/26: inverted window denies purely (0.029416ms)
+✔ EG02-02/05/06/23/26: ALL installation denies purely (0.023625ms)
+✔ EG02-02/05/06/23/26: empty installation denies purely (0.024875ms)
+✔ EG02-02/05/06/23/26: duplicate installation denies purely (0.02575ms)
+✔ EG02-02/05/06/23/26: foreign installation denies purely (0.025375ms)
+✔ EG02-02/05/06/23/26: invalid installation denies purely (0.025041ms)
+✔ EG02-02/05/06/23/26: extra scope denies purely (0.024541ms)
+✔ EG02-02/05/06/23/26: huge installation list denies purely (0.026625ms)
+✔ EG02-02/05/06/23/26: array extra field denies purely (0.02475ms)
+✔ EG02-02/05/06/23/26: array hole denies purely (0.026125ms)
+✔ EG02-02/05/06/23/26: missing app version denies purely (0.026416ms)
+✔ EG02-02/05/06/23/26: unknown identity field denies purely (0.021209ms)
+✔ EG02-02/05/06/23/26: symbol control denies purely (0.023375ms)
+✔ EG02-02/05/06/23/26: prototype control denies purely (0.025584ms)
+✔ EG02-06: canonical inclusive start and exclusive expiry with explicit local data only (0.056292ms)
+✔ EG02-02/18: accessors, throwing clock and cyclic/hostile configuration never grant admission (0.357334ms)
+✔ EG02-05/26: real SDK identity projection shape, exact UUID/type checks and production always BLOCKED (0.579584ms)
+✔ EG02-03/09/18/21: production exportDecisionConsequences rejects forged selectors with zero domain IO or denial logs (23.526167ms)
+✔ EG02-03/09/18/21: production getConsequenceOverview rejects forged selectors with zero domain IO or denial logs (2.192042ms)
+✔ EG02-03/09/18/21: production listConsequenceTimeline rejects forged selectors with zero domain IO or denial logs (0.16125ms)
+✔ EG02-03/09/18/21: production getDecisionMonitoring rejects forged selectors with zero domain IO or denial logs (0.120833ms)
+✔ EG02-03/09/18/21: production admissionOperator rejects forged selectors with zero domain IO or denial logs (0.26925ms)
+✔ EG02-03/09/18/21: production createDependencyWorkspace rejects forged selectors with zero domain IO or denial logs (0.103791ms)
+✔ EG02-03/09/18/21: production listDependencyWorkspaces rejects forged selectors with zero domain IO or denial logs (0.087208ms)
+✔ EG02-03/09/18/21: production getDependencyWorkspace rejects forged selectors with zero domain IO or denial logs (0.082375ms)
+✔ EG02-03/09/18/21: production enrollDependencyCommitment rejects forged selectors with zero domain IO or denial logs (0.078625ms)
+✔ EG02-03/09/18/21: production mutateDependencyEdge rejects forged selectors with zero domain IO or denial logs (0.078416ms)
+✔ EG02-03/09/18/21: production listDependencyHistory rejects forged selectors with zero domain IO or denial logs (0.083709ms)
+✔ EG02-03/09/18/21: production createImpactProposal rejects forged selectors with zero domain IO or denial logs (0.07975ms)
+✔ EG02-03/09/18/21: production getImpactProposal rejects forged selectors with zero domain IO or denial logs (0.079125ms)
+✔ EG02-03/09/18/21: production listImpactProposals rejects forged selectors with zero domain IO or denial logs (0.081042ms)
+✔ EG02-03/09/18/21: production actImpactProposal rejects forged selectors with zero domain IO or denial logs (0.080083ms)
+✔ EG02-03/09/18/21: production applyImpactProposal rejects forged selectors with zero domain IO or denial logs (0.075959ms)
+✔ EG02-03/09/18/21: production createImpactCase rejects forged selectors with zero domain IO or denial logs (0.0855ms)
+✔ EG02-03/09/18/21: production listImpactCases rejects forged selectors with zero domain IO or denial logs (0.094042ms)
+✔ EG02-03/09/18/21: production getImpactCase rejects forged selectors with zero domain IO or denial logs (0.08425ms)
+✔ EG02-03/09/18/21: production actImpactCase rejects forged selectors with zero domain IO or denial logs (0.073334ms)
+✔ EG02-03/09/18/21: production linkImpactCaseCommitment rejects forged selectors with zero domain IO or denial logs (0.074333ms)
+✔ EG02-03/09/18/21: production listImpactCaseAudit rejects forged selectors with zero domain IO or denial logs (0.074875ms)
+✔ EG02-03/09/18/21: production getDecisionGraphContext rejects forged selectors with zero domain IO or denial logs (0.071375ms)
+✔ EG02-03/09/18/21: production listDecisionChanges rejects forged selectors with zero domain IO or denial logs (0.914292ms)
+✔ EG02-03/09/18/21: production compareDecisionChange rejects forged selectors with zero domain IO or denial logs (0.067667ms)
+✔ EG02-03/09/18/21: production exportDecisionFollowThrough rejects forged selectors with zero domain IO or denial logs (0.062541ms)
+✔ EG02-03/09/18/21: production createDecision rejects forged selectors with zero domain IO or denial logs (0.061375ms)
+✔ EG02-03/09/18/21: production listDecisions rejects forged selectors with zero domain IO or denial logs (0.061709ms)
+✔ EG02-03/09/18/21: production getDecision rejects forged selectors with zero domain IO or denial logs (0.060958ms)
+✔ EG02-03/09/18/21: production listDecisionAudit rejects forged selectors with zero domain IO or denial logs (0.0605ms)
+✔ EG02-03/09/18/21: production updateDecision rejects forged selectors with zero domain IO or denial logs (0.060125ms)
+✔ EG02-03/09/18/21: production transitionDecision rejects forged selectors with zero domain IO or denial logs (0.0605ms)
+✔ EG02-03/09/18/21: production requestDecisionDeletion rejects forged selectors with zero domain IO or denial logs (0.064084ms)
+✔ EG02-03/09/18/21: production cancelDecisionDeletion rejects forged selectors with zero domain IO or denial logs (0.060958ms)
+✔ EG02-03/09/18/21: production createDecisionWorkLink rejects forged selectors with zero domain IO or denial logs (0.060542ms)
+✔ EG02-03/09/18/21: production listDecisionWorkLinks rejects forged selectors with zero domain IO or denial logs (0.062625ms)
+✔ EG02-03/09/18/21: production getDecisionWorkLink rejects forged selectors with zero domain IO or denial logs (0.060042ms)
+✔ EG02-03/09/18/21: production listDecisionRelationshipEvidence rejects forged selectors with zero domain IO or denial logs (0.060291ms)
+✔ EG02-03/09/18/21: production removeDecisionWorkLink rejects forged selectors with zero domain IO or denial logs (0.064542ms)
+✔ EG02-03/09/18/21: production generateDecisionImpactAssessment rejects forged selectors with zero domain IO or denial logs (0.060667ms)
+✔ EG02-03/09/18/21: production exportDecisionData rejects forged selectors with zero domain IO or denial logs (0.061ms)
+✔ EG02-03/09/18/21: production createDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.06ms)
+✔ EG02-03/09/18/21: production listDecisionCommitments rejects forged selectors with zero domain IO or denial logs (0.061875ms)
+✔ EG02-03/09/18/21: production listMyCommitments rejects forged selectors with zero domain IO or denial logs (0.061667ms)
+✔ EG02-03/09/18/21: production getDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.060041ms)
+✔ EG02-03/09/18/21: production listCommitmentAudit rejects forged selectors with zero domain IO or denial logs (0.061458ms)
+✔ EG02-03/09/18/21: production listCommitmentParticipants rejects forged selectors with zero domain IO or denial logs (0.065333ms)
+✔ EG02-03/09/18/21: production updateDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.067958ms)
+✔ EG02-03/09/18/21: production actOnDecisionCommitment rejects forged selectors with zero domain IO or denial logs (0.065667ms)
+✔ EG02-03/09/18/21: production manageCommitmentParticipation rejects forged selectors with zero domain IO or denial logs (0.065792ms)
+✔ EG02-03/09/18/21: production getDecisionCommitmentProgress rejects forged selectors with zero domain IO or denial logs (0.1235ms)
+✔ EG02-03/09/18/21: production getCommitmentJiraEvidence rejects forged selectors with zero domain IO or denial logs (0.067709ms)
+✔ EG02-04: actual production getText stays literal and facade cannot replace it with data handler (0.087875ms)
+✔ EG02-01/07: unknown resolver/service names and unbranded objects/callbacks cannot delegate (0.167291ms)
+✔ EG02-07/20: direct decision.createDecision defaults BLOCKED before dependencies (0.066333ms)
+✔ EG02-07/20: direct decision.listDecisions defaults BLOCKED before dependencies (0.029958ms)
+✔ EG02-07/20: direct decision.getDecision defaults BLOCKED before dependencies (0.027167ms)
+✔ EG02-07/20: direct decision.listDecisionAudit defaults BLOCKED before dependencies (0.028375ms)
+✔ EG02-07/20: direct decision.updateDecision defaults BLOCKED before dependencies (0.026125ms)
+✔ EG02-07/20: direct decision.transitionDecision defaults BLOCKED before dependencies (0.0255ms)
+✔ EG02-07/20: direct decision.requestDecisionDeletion defaults BLOCKED before dependencies (0.026792ms)
+✔ EG02-07/20: direct decision.cancelDecisionDeletion defaults BLOCKED before dependencies (0.027375ms)
+✔ EG02-07/20: direct commitment.createDecisionCommitment defaults BLOCKED before dependencies (0.029083ms)
+✔ EG02-07/20: direct commitment.listDecisionCommitments defaults BLOCKED before dependencies (0.02975ms)
+✔ EG02-07/20: direct commitment.listMyCommitments defaults BLOCKED before dependencies (0.026958ms)
+✔ EG02-07/20: direct commitment.getDecisionCommitment defaults BLOCKED before dependencies (0.025083ms)
+✔ EG02-07/20: direct commitment.listCommitmentAudit defaults BLOCKED before dependencies (0.024291ms)
+✔ EG02-07/20: direct commitment.listCommitmentParticipants defaults BLOCKED before dependencies (0.024625ms)
+✔ EG02-07/20: direct lifecycle.updateDecisionCommitment defaults BLOCKED before dependencies (0.026583ms)
+✔ EG02-07/20: direct lifecycle.actOnDecisionCommitment defaults BLOCKED before dependencies (0.025666ms)
+✔ EG02-07/20: direct lifecycle.manageCommitmentParticipation defaults BLOCKED before dependencies (0.028333ms)
+✔ EG02-07/20: direct observation.getDecisionCommitmentProgress defaults BLOCKED before dependencies (0.023875ms)
+✔ EG02-07/20: direct observation.getCommitmentJiraEvidence defaults BLOCKED before dependencies (0.022333ms)
+✔ EG02-07/20: direct workLink.createWorkLink defaults BLOCKED before dependencies (0.029167ms)
+✔ EG02-07/20: direct workLink.listWorkLinks defaults BLOCKED before dependencies (0.022541ms)
+✔ EG02-07/20: direct workLink.getWorkLink defaults BLOCKED before dependencies (0.022292ms)
+✔ EG02-07/20: direct workLink.listRelationshipEvidence defaults BLOCKED before dependencies (0.022459ms)
+✔ EG02-07/20: direct workLink.removeWorkLink defaults BLOCKED before dependencies (0.024541ms)
+✔ EG02-07/20: direct impact.generateImpactAssessment defaults BLOCKED before dependencies (0.023667ms)
+✔ EG02-07/20: direct export.exportDecision defaults BLOCKED before dependencies (0.023792ms)
+✔ EG02-07/20: direct inventory.planDecisionDeletion defaults BLOCKED before dependencies (0.229542ms)
+✔ EG02-08/09/19: isolated ACTIVE/BLOCKED fixtures never share mutable authority or domain data (5.128667ms)
+✔ EG02-15/17/24: real B01 partial ownership remains byte-identical under BLOCKED even after historical completion (36.828209ms)
+✔ EG02-16: prior ACTIVE atomic invocation can finish while later BLOCKED calls deny without cleanup (3.307875ms)
+✔ EG02-06/23: clock expiry affects subsequent admission, not global shared state or monthly counters (0.099958ms)
+✔ EG02-22/26: application has no local ACTIVE fixture imports/calls, runtime setter, remote flag or billing dependency (6.312458ms)
+✔ EG02-15: expiry after impactledger-commitment-mutation claim stops before atomic finalization and preserves original claims (1.539834ms)
+✔ EG02-15: expiry after impactledger-commitment claim stops before atomic finalization and preserves original claims (1.224667ms)
+✔ EG02-15: expiry after impactledger-commitment-participant claim stops before atomic finalization and preserves original claims (1.039ms)
+✔ EG02-15: expiry after impactledger-commitment-audit claim stops before atomic finalization and preserves original claims (2.468333ms)
+✔ EG02-08/20: explicit local resolver facade preserves ACTIVE validation/results and one-query ceiling (0.984334ms)
+✔ EG02-16/24: expired admission after lost commit acknowledgement preserves completed history for explicit later replay (2.206208ms)
+✔ EG02-01/03: unclassified dispatch denies before SDK lookup even without a registration (0.065875ms)
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5507 operations 4
+actual SDK wire bytes 185415 operations 4
+actual SDK wire bytes 245785 operations 4
+change record bytes 60968
+actual SDK wire bytes 95415 operations 4
+actual SDK wire bytes 215785 operations 4
+change record bytes 30968
+actual SDK wire bytes 65415 operations 4
+actual SDK wire bytes 205785 operations 4
+change record bytes 20968
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5376 operations 4
+actual SDK wire bytes 5376 operations 4
+actual SDK wire bytes 5457 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5385 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5385 operations 4
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5373 operations 4
+actual SDK wire bytes 185415 operations 4
+actual SDK wire bytes 185415 operations 4
+actual SDK wire bytes 125492 operations 4
+actual SDK wire bytes 125498 operations 4
+actual SDK wire bytes 125492 operations 4
+actual SDK wire bytes 125498 operations 4
+actual SDK wire bytes 246895 operations 5
+max supersession comparison envelope bytes 120894
+max supersession record bytes 121377
+actual SDK wire bytes 185415 operations 4
+actual SDK wire bytes 185415 operations 4
+actual SDK wire bytes 125492 operations 4
+actual SDK wire bytes 125498 operations 4
+actual SDK wire bytes 125492 operations 4
+actual SDK wire bytes 125498 operations 4
+actual SDK wire bytes 246895 operations 5
+actual SDK wire bytes 5457 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5397 operations 4
+actual SDK wire bytes 5397 operations 4
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5388 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5457 operations 4
+actual SDK wire bytes 5424 operations 4
+actual SDK wire bytes 5424 operations 4
+actual SDK wire bytes 5457 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'change.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ baseline and compact revision commit atomically and compare exact audit values (16.537292ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (11.729166ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (1.61075ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (3.889375ms)
+✔ lost acknowledgement recovers committed evidence without another success (0.792042ms)
+✔ future evidence read remains default denied before dependencies (0.127709ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (18.79225ms)
+✔ concurrent same-version requests commit exactly one complete aggregate (0.956083ms)
+✔ deletion freeze racing final revision prevents all four final writes (0.632083ms)
+✔ unavailable historical interval is explicitly observational (0.455541ms)
+✔ local history adapter isolates installations with identical public decision IDs (1.986083ms)
+✔ M3 receipt marker prevents missing evidence replay; historical legacy receipt remains compatible (0.962083ms)
+✔ same-request concurrent finalization returns one success and equivalent replay (0.852458ms)
+✔ explicit pages navigate bounded local history and selected ID compares outside latest page (4.756ms)
+✔ malformed snapshot or mismatched mutation key is not publicly projected (1.34675ms)
+EG01C_MEMORY {"mode":"valid","calls":14,"pages":12,"rows":600,"validatedRows":350,"materializedBytes":15672501,"resultBytes":129336,"elapsedMs":131,"startRssBytes":64552960,"endRssBytes":104726528,"maxRssBytes":104726528,"sampledPeakHeapBytes":26199272,"heapLimitSettingMiB":128,"limitations":["m35a-installation-consistency-identity-and-fenced-historical-proofs-unverified","m35-workspace-membership-and-private-enrollment-markers-unverified","m35-cross-decision-inbound-dependencies-unverified","m35-edge-review-proof-reservations-and-shared-receipts-unverified","m34-proposals-participation-requests-and-reservations-unverified","m34-acceptance-application-and-shared-receipt-references-unverified","m3-case-records-and-reservations-unverified","m3-case-audits-unverified","m3-case-receipts-and-reservations-unverified","m3-case-membership-and-reservations-unverified","raw-unindexed-records-unverified","inbound-references-unverified","index-consistency-unverified","non-atomic-observation","retention-policy-unresolved"]}
+EG01C_MEMORY {"mode":"caps","calls":14,"pages":12,"rows":600,"validatedRows":0,"materializedBytes":73622501,"resultBytes":61282,"elapsedMs":290,"startRssBytes":64438272,"endRssBytes":212254720,"maxRssBytes":212254720,"sampledPeakHeapBytes":110256776,"heapLimitSettingMiB":128,"limitations":["m35a-installation-consistency-identity-and-fenced-historical-proofs-unverified","m35-workspace-membership-and-private-enrollment-markers-unverified","m35-cross-decision-inbound-dependencies-unverified","m35-edge-review-proof-reservations-and-shared-receipts-unverified","m34-proposals-participation-requests-and-reservations-unverified","m34-acceptance-application-and-shared-receipt-references-unverified","m3-case-records-and-reservations-unverified","m3-case-audits-unverified","m3-case-receipts-and-reservations-unverified","m3-case-membership-and-reservations-unverified","raw-unindexed-records-unverified","inbound-references-unverified","index-consistency-unverified","non-atomic-observation","retention-policy-unresolved"]}
+EG01C_MEMORY {"mode":"oversized","calls":14,"pages":12,"rows":600,"validatedRows":0,"materializedBytes":149398501,"resultBytes":61282,"elapsedMs":503,"startRssBytes":64634880,"endRssBytes":193200128,"maxRssBytes":242253824,"sampledPeakHeapBytes":93170600,"heapLimitSettingMiB":128,"limitations":["m35a-installation-consistency-identity-and-fenced-historical-proofs-unverified","m35-workspace-membership-and-private-enrollment-markers-unverified","m35-cross-decision-inbound-dependencies-unverified","m35-edge-review-proof-reservations-and-shared-receipts-unverified","m34-proposals-participation-requests-and-reservations-unverified","m34-acceptance-application-and-shared-receipt-references-unverified","m3-case-records-and-reservations-unverified","m3-case-audits-unverified","m3-case-receipts-and-reservations-unverified","m3-case-membership-and-reservations-unverified","raw-unindexed-records-unverified","inbound-references-unverified","index-consistency-unverified","non-atomic-observation","retention-policy-unresolved"]}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ C1 / EG01-46-01/06/19: actual approved decision, consent, independent review, freeze and inventory (67.271209ms)
+✔ C2 / EG01-46-15: child-first real competing lifecycle and deletion transactions (15.802667ms)
+✔ C2 / EG01-46-15: freeze-first real competing lifecycle and deletion transactions (5.865125ms)
+✔ C3 / EG01-46-07/17: receipt interruption, real B01 recovery and frozen history (3.476709ms)
+✔ C3 / EG01-46-07/17: commitment interruption, real B01 recovery and frozen history (8.571875ms)
+✔ C3 / EG01-46-07/17: participant interruption, real B01 recovery and frozen history (2.937667ms)
+✔ C3 / EG01-46-07/17: audit interruption, real B01 recovery and frozen history (4.369625ms)
+✔ C3 / EG01-46-07/17: final-before interruption, real B01 recovery and frozen history (6.419292ms)
+✔ C3 / EG01-46-07/17: final-after interruption, real B01 recovery and frozen history (2.452916ms)
+✔ C3 / EG01-46-07/17/18/20: impactledger-commitment abandoned claims never expire, transfer or rebase (5.843917ms)
+✔ C3 / EG01-46-07/17/18/20: impactledger-commitment-participant abandoned claims never expire, transfer or rebase (2.670667ms)
+✔ C3 / EG01-46-07/17/18/20: impactledger-commitment-audit abandoned claims never expire, transfer or rebase (5.412167ms)
+✔ C2/C4 / EG01-46-16: cancel-rerequest during actual indexed observation (14.707792ms)
+✔ C2/C4 / EG01-46-16: version during actual indexed observation (2.088792ms)
+✔ C2/C4 / EG01-46-16: metadata during actual indexed observation (8.805042ms)
+✔ C2/C4 / EG01-46-16: disappearance during actual indexed observation (9.7675ms)
+✔ C4 / EG01-46-19/20: real archived resolution, unverified closure and frozen observation (29.063666ms)
+✔ C4 / EG01-46-19/20: real superseded resolution, unverified closure and frozen observation (15.047625ms)
+✔ C4 / EG01-46-09/19: reassignment requires fresh consent and inventory reports the current cycle (7.894417ms)
+✔ C4/C7 / EG01-46-09/12: four actual children, three selected pages, omitted participants never absence (19.813292ms)
+✔ C5 / EG01-46-05/08/10/11/15: missing-index below actual repository adapters (6.613084ms)
+✔ C5 / EG01-46-05/08/10/11/15: rejected-read below actual repository adapters (1.485917ms)
+✔ C5 / EG01-46-05/08/10/11/15: malformed-envelope below actual repository adapters (1.505458ms)
+✔ C5 / EG01-46-05/08/10/11/15: invalid-cursor below actual repository adapters (4.098208ms)
+✔ C5 / EG01-46-05/08/10/11/15: empty-cursor below actual repository adapters (2.7885ms)
+✔ C5 / EG01-46-05/08/10/11/15: stale-index below actual repository adapters (5.843833ms)
+✔ C5 / EG01-46-05/08/10/11/15: malformed-record below actual repository adapters (2.112875ms)
+✔ C5 / EG01-46-05/08/10/11/15: indexed-placeholder below actual repository adapters (1.729542ms)
+✔ C5 / EG01-46-05/08/10/11/15: duplicate below actual repository adapters (5.191916ms)
+✔ C5 / EG01-46-05/08/10/11/15: cross-parent below actual repository adapters (2.880625ms)
+✔ C5 / EG01-46-05/08/10/11/15: wrong-child below actual repository adapters (1.805667ms)
+✔ C6 / EG01-46-02/14: denied cannot read through actual adapters (15.274ms)
+✔ C6 / EG01-46-02/14: false cannot read through actual adapters (13.508875ms)
+✔ C6 / EG01-46-02/14: role-spoof cannot read through actual adapters (2.104542ms)
+✔ C6 / EG01-46-02/14: account-spoof cannot read through actual adapters (1.20575ms)
+✔ C6 / EG01-46-14/18: equal deterministic keys in installation-scoped adapters never cross-read (3.928833ms)
+✔ C7 / EG01-46-12/13: repeat valid maximum materialization profile without raised budgets (237.40925ms)
+✔ C7 / EG01-46-12/13: repeat caps maximum materialization profile without raised budgets (391.932875ms)
+✔ C7 / EG01-46-12/13: repeat oversized maximum materialization profile without raised budgets (631.950042ms)
+✔ C8 / EG01-46-19/20: original 53 IDs, private registration and schema remain compatibility gates (1.219334ms)
+✔ C3 / EG01-46-17: completed lifecycle replay interleaved with planning adds only reads (3.081958ms)
+✔ C3 / EG01-46-17: interrupted lifecycle receipt cannot resume after actual freeze cancellation (2.856542ms)
+✔ C6 / EG01-46-14: foreign cursor text cannot select another installation namespace (4.520416ms)
+✔ C1/C8 / EG01-46-01/19: actual active/removed work links and reserved/completed legacy receipts survive inventory (5.337ms)
+✔ C8 / EG01-46-20: absent retention/erasure/manager recovery authority never becomes deletion eligibility (2.849875ms)
+✔ EG01-46-01: all legacy and additive categories retain exact metadata projections with no writes (15.97ms)
+✔ EG01-46-02: actor missing fails before storage (0.946667ms)
+✔ EG01-46-02: installation missing fails before storage (0.668417ms)
+✔ EG01-46-02: manager is not admin fails before storage (0.56ms)
+✔ EG01-46-02: other installation fails before storage (0.515792ms)
+✔ EG01-46-02: forged role fails before storage (0.487042ms)
+✔ EG01-46-02: missing trusted authorizer is rejected without a replacement role mechanism (0.480333ms)
+✔ EG01-46-03: missing stops before dependency pages (0.635875ms)
+✔ EG01-46-03: malformed version stops before dependency pages (0.604125ms)
+✔ EG01-46-03: malformed status stops before dependency pages (2.469916ms)
+✔ EG01-46-03: malformed owner stops before dependency pages (1.860667ms)
+✔ EG01-46-03: missing freeze stops before dependency pages (1.490084ms)
+✔ EG01-46-03: unknown marker stops before dependency pages (1.601125ms)
+✔ EG01-46-03: no requester stops before dependency pages (0.722833ms)
+✔ EG01-46-03: bad timestamp stops before dependency pages (0.541334ms)
+✔ EG01-46-03: contradictory timestamp stops before dependency pages (0.522416ms)
+✔ EG01-46-03: contradictory identity stops before dependency pages (0.477667ms)
+✔ EG01-46-04: every indexed category empty retains fixed limitations and never proves absence (0.921834ms)
+✔ EG01-46-05: reserved is classified without raw disclosure or ownership inference (5.55475ms)
+✔ EG01-46-05: missing marker is classified without raw disclosure or ownership inference (0.914917ms)
+✔ EG01-46-05: foreign marker is classified without raw disclosure or ownership inference (0.991875ms)
+✔ EG01-46-05: extra field is classified without raw disclosure or ownership inference (2.234167ms)
+✔ EG01-46-05: missing version is classified without raw disclosure or ownership inference (4.991708ms)
+✔ EG01-46-05: array value is classified without raw disclosure or ownership inference (1.131125ms)
+✔ EG01-46-05: null value is classified without raw disclosure or ownership inference (1.060916ms)
+✔ EG01-46-05: invalid key is classified without raw disclosure or ownership inference (0.686167ms)
+✔ EG01-46-05: unexpected envelope is classified without raw disclosure or ownership inference (0.657ms)
+✔ EG01-46-06: reserved receipts validate full private shape then expose metadata only (0.909542ms)
+✔ EG01-46-06: completed receipts validate full private shape then expose metadata only (0.770375ms)
+✔ EG01-46-06: malformed completed receipt state is not treated as valid or replayed (0.715167ms)
+✔ EG01-46-06: malformed completed receipt fingerprint is not treated as valid or replayed (7.597333ms)
+✔ EG01-46-06: malformed completed receipt creationToken is not treated as valid or replayed (0.785375ms)
+✔ EG01-46-06: malformed completed receipt resultCommitment is not treated as valid or replayed (0.651709ms)
+✔ EG01-46-06: malformed completed receipt unknown is not treated as valid or replayed (0.612333ms)
+✔ EG01-46-07: exact B01 placeholders with no index fields stay unobserved, not proven absent (0.766583ms)
+✔ EG01-46-08: empty continuation pages preserve original cursors, one page each even if token text repeats (0.579209ms)
+✔ EG01-46-09: only first three unique valid committed children get participant pages (1.213208ms)
+✔ EG01-46-10: commitments cross-parent candidates are omitted and never followed (0.689834ms)
+✔ EG01-46-10: audit cross-parent candidates are omitted and never followed (0.588ms)
+✔ EG01-46-10: receipts cross-parent candidates are omitted and never followed (0.602458ms)
+✔ EG01-46-10: participants cross-parent candidates are omitted and never followed (0.588459ms)
+✔ EG01-46-10: contradictory valid duplicates are blocked and excluded from child authority/selection (0.63475ms)
+✔ EG01-46-11: missing listDecisionCommitmentCandidates fails before any storage read (0.362792ms)
+✔ EG01-46-11: missing listDecisionCommitmentAuditCandidates fails before any storage read (0.353ms)
+✔ EG01-46-11: missing listDecisionCommitmentReceiptCandidates fails before any storage read (3.277792ms)
+✔ EG01-46-11: missing listCommitmentParticipantCandidates fails before any storage read (0.339ms)
+✔ EG01-46-11: malformed page envelope undefined fails safely without retries (0.470959ms)
+✔ EG01-46-11: malformed page envelope null fails safely without retries (0.419459ms)
+✔ EG01-46-11: malformed page envelope {} fails safely without retries (0.430541ms)
+✔ EG01-46-11: malformed page envelope {"values":null} fails safely without retries (0.408958ms)
+✔ EG01-46-11: malformed page envelope {"values":[],"nextCursor":""} fails safely without retries (0.507375ms)
+✔ EG01-46-11: malformed page envelope {"values":[],"nextCursor":"xxxxxxxxxxxxx fails safely without retries (0.41175ms)
+✔ EG01-46-11: malformed page envelope {"values":[],"nextCursor":"bad\nPRIVATE_ fails safely without retries (0.717583ms)
+✔ EG01-46-11: malformed page envelope {"values":[],"unknown":"PRIVATE_RESPONSE fails safely without retries (0.427708ms)
+✔ EG01-46-11: malformed page envelope {"values":[null,null,null,null,null,null fails safely without retries (0.432792ms)
+✔ EG01-46-11: storage failure at call 1 is generic, bounded and never retried (0.490292ms)
+✔ EG01-46-11: storage failure at call 2 is generic, bounded and never retried (1.085583ms)
+✔ EG01-46-11: storage failure at call 3 is generic, bounded and never retried (0.500625ms)
+✔ EG01-46-11: storage failure at call 4 is generic, bounded and never retried (0.443208ms)
+✔ EG01-46-11: storage failure at call 5 is generic, bounded and never retried (0.575125ms)
+✔ EG01-46-11: storage failure at call 6 is generic, bounded and never retried (0.550541ms)
+✔ EG01-46-11: storage failure at call 7 is generic, bounded and never retried (0.498125ms)
+✔ EG01-46-11: storage failure at call 8 is generic, bounded and never retried (8.5865ms)
+✔ EG01-46-11: storage failure at call 9 is generic, bounded and never retried (0.782459ms)
+✔ EG01-46-11: storage failure at call 10 is generic, bounded and never retried (0.646916ms)
+✔ EG01-46-11: storage failure at call 11 is generic, bounded and never retried (0.658292ms)
+✔ EG01-46-11: storage failure at call 12 is generic, bounded and never retried (0.642958ms)
+✔ EG01-46-11: storage failure at call 13 is generic, bounded and never retried (0.659583ms)
+✔ EG01-46-11: storage failure at call 14 is generic, bounded and never retried (1.026583ms)
+✔ EG01-46-12: all categories at limit 25 enforce exact 14 reads and 300 raw rows (30.0105ms)
+✔ EG01-46-12: all categories at limit 50 enforce exact 14 reads and 600 raw rows (14.256625ms)
+✔ EG01-46-12: invalid page limit 0 fails pre-storage (0.51725ms)
+✔ EG01-46-12: invalid page limit 51 fails pre-storage (0.350209ms)
+✔ EG01-46-12: invalid page limit -1 fails pre-storage (0.577167ms)
+✔ EG01-46-12: invalid page limit 1.5 fails pre-storage (0.334792ms)
+✔ EG01-46-12: invalid page limit 50 fails pre-storage (0.306ms)
+✔ EG01-46-12: invalid page limit null fails pre-storage (0.305417ms)
+✔ EG01-46-13: oversized/malformed value 32768 bytes stays private, bounded by one candidate page (0.726208ms)
+✔ EG01-46-13: oversized/malformed value 262144 bytes stays private, bounded by one candidate page (0.786208ms)
+✔ EG01-46-13: oversized/malformed value 1048576 bytes stays private, bounded by one candidate page (1.349292ms)
+✔ EG01-46-13: complete envelope byte cap accepts boundary and rejects over-limit without stripping blockers (7.373ms)
+✔ EG01-46-14: separate installation fixtures with equal keys retain isolation and fixed-partition authority (1.657375ms)
+✔ EG01-46-16: delayed version drift never creates an inventory certificate (0.671833ms)
+✔ EG01-46-16: delayed status drift never creates an inventory certificate (0.580959ms)
+✔ EG01-46-16: delayed ownerAccountId drift never creates an inventory certificate (0.596875ms)
+✔ EG01-46-16: delayed createdByAccountId drift never creates an inventory certificate (0.594ms)
+✔ EG01-46-16: delayed deletionState drift never creates an inventory certificate (1.545416ms)
+✔ EG01-46-16: delayed deletionRequestedAt drift never creates an inventory certificate (0.663666ms)
+✔ EG01-46-16: delayed deletionRequestedByAccountId drift never creates an inventory certificate (0.587208ms)
+✔ EG01-46-16: delayed missing drift never creates an inventory certificate (0.54625ms)
+✔ EG01-46-16: delayed cancel-re-request drift never creates an inventory certificate (0.559709ms)
+✔ EG01-46-17/18/20: planning never completes or erases reserved claims, snapshots or unresolved policy (0.711708ms)
+✔ EG01-46-19: planner/adapter remain unregistered with no schema, public API or mutation capability (44.355417ms)
+✔ EG01-46-01/08: listDecisionCommitmentCandidates decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa uses supported exact index, no filter and one original cursor (0.241041ms)
+✔ EG01-46-01/08: listDecisionCommitmentAuditCandidates decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa uses supported exact index, no filter and one original cursor (0.039833ms)
+✔ EG01-46-01/08: listDecisionCommitmentReceiptCandidates reserved uses supported exact index, no filter and one original cursor (0.031834ms)
+✔ EG01-46-01/08: listDecisionCommitmentReceiptCandidates completed uses supported exact index, no filter and one original cursor (0.209833ms)
+✔ EG01-46-01/08: listCommitmentParticipantCandidates commitment_00000000000000000000000000000001 uses supported exact index, no filter and one original cursor (0.044167ms)
+✔ EG01-46-15: index lag can hide a child that committed before freeze, never certify absence (1.013375ms)
+✔ EG01-46-15/17: a winning freeze still blocks reserved recovery; planner never publishes it (2.734ms)
+✔ EG01-46-10/11: malformed legacy auditEvents candidate is blocked, never exposed as an empty verified category (1.947417ms)
+✔ EG01-46-10/11: malformed legacy activeWorkLinks candidate is blocked, never exposed as an empty verified category (0.809291ms)
+✔ EG01-46-10/11: malformed legacy removedWorkLinks candidate is blocked, never exposed as an empty verified category (0.685958ms)
+✔ EG01-46-10/11: malformed legacy reservedMutations candidate is blocked, never exposed as an empty verified category (2.465417ms)
+✔ EG01-46-10/11: malformed legacy completedMutations candidate is blocked, never exposed as an empty verified category (0.874666ms)
+✔ EG01-46-13: valid transport materialization and projection in a constrained fresh process (243.563209ms)
+✔ EG01-46-13: caps transport materialization and projection in a constrained fresh process (448.135417ms)
+✔ EG01-46-13: oversized transport materialization and projection in a constrained fresh process (620.517417ms)
+✔ EG01-46-11/12: adapter rejects malformed options {"limit":0} before storage (0.150917ms)
+✔ EG01-46-11/12: adapter rejects malformed options {"limit":51} before storage (0.047625ms)
+✔ EG01-46-11/12: adapter rejects malformed options {"cursor":"bad\nPRIVATE_CURSOR"} before storage (0.044666ms)
+✔ EG01-46-11/12: adapter rejects malformed options {"cursor":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxx before storage (0.036583ms)
+✔ EG01-46-11/12: adapter rejects malformed options {"role":"admin"} before storage (0.034833ms)
+✔ EG01-46-11/12: adapter rejects malformed options null before storage (0.032042ms)
+✔ EG01-46-11/12: adapter rejects malformed options "invalid" before storage (0.031625ms)
+✔ EG01-46-02: explicit false authorization is not treated as permission (0.650917ms)
+✔ EG01-46-11: missing legacy getDecision cannot produce a partial successful plan (0.420333ms)
+✔ EG01-46-11: missing legacy listAuditEvents cannot produce a partial successful plan (0.34775ms)
+✔ EG01-46-11: missing legacy listWorkLinks cannot produce a partial successful plan (0.366916ms)
+✔ EG01-46-11: missing legacy listMutations cannot produce a partial successful plan (0.316791ms)
+✔ EG01-46-16: final parent identity mismatch is drift, never a new selected parent (0.709541ms)
+✔ EG01-46-05: exact raw audit reservation remains unverified and private (1.0345ms)
+✔ EG01-46-05: exact raw participant reservation remains unverified and private (0.617667ms)
+✔ EG01-46-09/10: a participant associated with another child cannot populate the selected child page (0.593875ms)
+✔ EG01-46-11: malformed SDK query result fails generically with no invented fallback (0.084125ms)
+✔ EG01-46-11: malformed SDK query result fails generically with no invented fallback (0.031958ms)
+✔ EG01-46-11: malformed SDK query result fails generically with no invented fallback (0.027958ms)
+✔ EG01-46-11: malformed SDK query result fails generically with no invented fallback (0.025041ms)
+✔ EG01-46-11: malformed SDK query result fails generically with no invented fallback (0.030208ms)
+✔ EG01-46-06/10: one receipt observed in both state partitions is explicit inconsistency, not repair authority (0.673583ms)
+✔ M24-13/26/30/37/45/49/50/53 E1: real B/C/D adapters compose with legacy decision, link and export services (69.671375ms)
+✔ M24-08/21/30/51 E2: actual archived transition preserves children and permits only explicit resolution (4.743166ms)
+✔ M24-08/21/30/51 E2: actual superseded transition preserves children and permits only explicit resolution (20.983042ms)
+✔ M24-15/16/21/23/35/48/52 E3: interrupted actual-key claims survive freeze and cannot rebase recovery (7.194167ms)
+✔ M24-46 E4: prior legacy omission corrected by bounded observation, never a complete erasure inventory (6.420292ms)
+✔ M24-05 E5: reason length 0 through the real lifecycle boundary (1.4205ms)
+✔ M24-05 E5: reason length 1 through the real lifecycle boundary (1.404292ms)
+✔ M24-05 E5: reason length 1000 through the real lifecycle boundary (11.887917ms)
+✔ M24-05 E5: reason length 1001 through the real lifecycle boundary (2.022042ms)
+✔ M24-05 E5: completionNote length 0 through the real lifecycle boundary (1.787125ms)
+✔ M24-05 E5: completionNote length 1 through the real lifecycle boundary (15.518458ms)
+✔ M24-05 E5: completionNote length 2000 through the real lifecycle boundary (1.8465ms)
+✔ M24-05 E5: completionNote length 2001 through the real lifecycle boundary (1.813459ms)
+✔ M24-34/49 E6: commitment version overflow cannot publish a new cycle or event (1.16475ms)
+✔ M24-34/49 E6: participant version overflow cannot publish a new cycle or event (1.149291ms)
+✔ M24-34/49 E6: consent cycle overflow cannot publish a new cycle or event (5.089208ms)
+✔ M24-03/11/50: independent reviewer resolves owner=creator work with explicit consent and no self-review (51.993709ms)
+✔ M24-05/06/50: structured unverified closure preserves submission and reopening resets consent (3.853375ms)
+✔ M24-03/05: distinct original creator may reject then independently accept completion (5.311292ms)
+✔ M24-07/19/49: cross-account reassignment requires self-enrollment, manager confirmation and fresh acceptance (7.554667ms)
+✔ M24-49/50: reviewer replacement atomically revokes old cycle with at most two effects and fresh consent (6.195208ms)
+✔ M24-04/11/49 table assignee/absent/offer/participant (1.114917ms)
+✔ M24-04/11/49 table assignee/absent/offer/manager (1.08425ms)
+✔ M24-04/11/49 table assignee/absent/offer/reader (0.875875ms)
+✔ M24-04/11/49 table assignee/absent/confirm/participant (0.553334ms)
+✔ M24-04/11/49 table assignee/absent/confirm/manager (0.566708ms)
+✔ M24-04/11/49 table assignee/absent/confirm/reader (0.441875ms)
+✔ M24-04/11/49 table assignee/absent/accept-review/participant (0.838708ms)
+✔ M24-04/11/49 table assignee/absent/accept-review/manager (0.413459ms)
+✔ M24-04/11/49 table assignee/absent/accept-review/reader (0.394875ms)
+✔ M24-04/11/49 table assignee/absent/withdraw/participant (0.419875ms)
+✔ M24-04/11/49 table assignee/absent/withdraw/manager (0.381833ms)
+✔ M24-04/11/49 table assignee/absent/withdraw/reader (0.36925ms)
+✔ M24-04/11/49 table assignee/absent/revoke/participant (0.370666ms)
+✔ M24-04/11/49 table assignee/absent/revoke/manager (0.364292ms)
+✔ M24-04/11/49 table assignee/absent/revoke/reader (0.363958ms)
+✔ M24-04/11/49 table assignee/offered/offer/participant (0.576291ms)
+✔ M24-04/11/49 table assignee/offered/offer/manager (4.528667ms)
+✔ M24-04/11/49 table assignee/offered/offer/reader (2.287708ms)
+✔ M24-04/11/49 table assignee/offered/confirm/participant (1.529875ms)
+✔ M24-04/11/49 table assignee/offered/confirm/manager (2.047208ms)
+✔ M24-04/11/49 table assignee/offered/confirm/reader (9.16475ms)
+✔ M24-04/11/49 table assignee/offered/accept-review/participant (0.571833ms)
+✔ M24-04/11/49 table assignee/offered/accept-review/manager (0.430542ms)
+✔ M24-04/11/49 table assignee/offered/accept-review/reader (9.015792ms)
+✔ M24-04/11/49 table assignee/offered/withdraw/participant (8.534209ms)
+✔ M24-04/11/49 table assignee/offered/withdraw/manager (2.76575ms)
+✔ M24-04/11/49 table assignee/offered/withdraw/reader (0.451042ms)
+✔ M24-04/11/49 table assignee/offered/revoke/participant (0.538583ms)
+✔ M24-04/11/49 table assignee/offered/revoke/manager (0.734333ms)
+✔ M24-04/11/49 table assignee/offered/revoke/reader (0.488542ms)
+✔ M24-04/11/49 table assignee/confirmed/offer/participant (2.5025ms)
+✔ M24-04/11/49 table assignee/confirmed/offer/manager (0.931042ms)
+✔ M24-04/11/49 table assignee/confirmed/offer/reader (1.740375ms)
+✔ M24-04/11/49 table assignee/confirmed/confirm/participant (1.505209ms)
+✔ M24-04/11/49 table assignee/confirmed/confirm/manager (1.3925ms)
+✔ M24-04/11/49 table assignee/confirmed/confirm/reader (1.313833ms)
+✔ M24-04/11/49 table assignee/confirmed/accept-review/participant (1.423875ms)
+✔ M24-04/11/49 table assignee/confirmed/accept-review/manager (1.108667ms)
+✔ M24-04/11/49 table assignee/confirmed/accept-review/reader (1.464584ms)
+✔ M24-04/11/49 table assignee/confirmed/withdraw/participant (1.906458ms)
+✔ M24-04/11/49 table assignee/confirmed/withdraw/manager (0.547208ms)
+✔ M24-04/11/49 table assignee/confirmed/withdraw/reader (18.352083ms)
+✔ M24-04/11/49 table assignee/confirmed/revoke/participant (0.642958ms)
+✔ M24-04/11/49 table assignee/confirmed/revoke/manager (0.857542ms)
+✔ M24-04/11/49 table assignee/confirmed/revoke/reader (0.527542ms)
+✔ M24-04/11/49 table assignee/accepted/offer/participant (0.523792ms)
+✔ M24-04/11/49 table assignee/accepted/offer/manager (3.310125ms)
+✔ M24-04/11/49 table assignee/accepted/offer/reader (0.916542ms)
+✔ M24-04/11/49 table assignee/accepted/confirm/participant (0.560375ms)
+✔ M24-04/11/49 table assignee/accepted/confirm/manager (0.492959ms)
+✔ M24-04/11/49 table assignee/accepted/confirm/reader (2.028666ms)
+✔ M24-04/11/49 table assignee/accepted/accept-review/participant (0.498958ms)
+✔ M24-04/11/49 table assignee/accepted/accept-review/manager (0.416542ms)
+✔ M24-04/11/49 table assignee/accepted/accept-review/reader (0.372375ms)
+✔ M24-04/11/49 table assignee/accepted/withdraw/participant (0.779375ms)
+✔ M24-04/11/49 table assignee/accepted/withdraw/manager (0.403459ms)
+✔ M24-04/11/49 table assignee/accepted/withdraw/reader (0.406917ms)
+✔ M24-04/11/49 table assignee/accepted/revoke/participant (0.493625ms)
+✔ M24-04/11/49 table assignee/accepted/revoke/manager (0.794125ms)
+✔ M24-04/11/49 table assignee/accepted/revoke/reader (0.498834ms)
+✔ M24-04/11/49 table assignee/withdrawn/offer/participant (0.700541ms)
+✔ M24-04/11/49 table assignee/withdrawn/offer/manager (12.279959ms)
+✔ M24-04/11/49 table assignee/withdrawn/offer/reader (0.757375ms)
+✔ M24-04/11/49 table assignee/withdrawn/confirm/participant (0.558667ms)
+✔ M24-04/11/49 table assignee/withdrawn/confirm/manager (0.900458ms)
+✔ M24-04/11/49 table assignee/withdrawn/confirm/reader (0.504125ms)
+✔ M24-04/11/49 table assignee/withdrawn/accept-review/participant (0.482416ms)
+✔ M24-04/11/49 table assignee/withdrawn/accept-review/manager (0.382166ms)
+✔ M24-04/11/49 table assignee/withdrawn/accept-review/reader (0.354ms)
+✔ M24-04/11/49 table assignee/withdrawn/withdraw/participant (0.448791ms)
+✔ M24-04/11/49 table assignee/withdrawn/withdraw/manager (0.345333ms)
+✔ M24-04/11/49 table assignee/withdrawn/withdraw/reader (0.344583ms)
+✔ M24-04/11/49 table assignee/withdrawn/revoke/participant (0.848625ms)
+✔ M24-04/11/49 table assignee/withdrawn/revoke/manager (0.582916ms)
+✔ M24-04/11/49 table assignee/withdrawn/revoke/reader (0.504084ms)
+✔ M24-04/11/49 table assignee/revoked/offer/participant (0.785166ms)
+✔ M24-04/11/49 table assignee/revoked/offer/manager (7.73175ms)
+✔ M24-04/11/49 table assignee/revoked/offer/reader (7.387292ms)
+✔ M24-04/11/49 table assignee/revoked/confirm/participant (1.949875ms)
+✔ M24-04/11/49 table assignee/revoked/confirm/manager (2.586417ms)
+✔ M24-04/11/49 table assignee/revoked/confirm/reader (1.6535ms)
+✔ M24-04/11/49 table assignee/revoked/accept-review/participant (2.551792ms)
+✔ M24-04/11/49 table assignee/revoked/accept-review/manager (1.132291ms)
+✔ M24-04/11/49 table assignee/revoked/accept-review/reader (0.522083ms)
+✔ M24-04/11/49 table assignee/revoked/withdraw/participant (0.510875ms)
+✔ M24-04/11/49 table assignee/revoked/withdraw/manager (0.388916ms)
+✔ M24-04/11/49 table assignee/revoked/withdraw/reader (2.615042ms)
+✔ M24-04/11/49 table assignee/revoked/revoke/participant (1.161917ms)
+✔ M24-04/11/49 table assignee/revoked/revoke/manager (0.725667ms)
+✔ M24-04/11/49 table assignee/revoked/revoke/reader (0.516583ms)
+✔ M24-04/11/49 table reviewer/absent/offer/participant (2.463292ms)
+✔ M24-04/11/49 table reviewer/absent/offer/manager (0.975416ms)
+✔ M24-04/11/49 table reviewer/absent/offer/reader (4.723208ms)
+✔ M24-04/11/49 table reviewer/absent/confirm/participant (0.537667ms)
+✔ M24-04/11/49 table reviewer/absent/confirm/manager (0.383792ms)
+✔ M24-04/11/49 table reviewer/absent/confirm/reader (0.361ms)
+✔ M24-04/11/49 table reviewer/absent/accept-review/participant (0.338542ms)
+✔ M24-04/11/49 table reviewer/absent/accept-review/manager (0.470875ms)
+✔ M24-04/11/49 table reviewer/absent/accept-review/reader (1.248125ms)
+✔ M24-04/11/49 table reviewer/absent/withdraw/participant (1.010291ms)
+✔ M24-04/11/49 table reviewer/absent/withdraw/manager (0.412458ms)
+✔ M24-04/11/49 table reviewer/absent/withdraw/reader (0.365208ms)
+✔ M24-04/11/49 table reviewer/absent/revoke/participant (0.373208ms)
+✔ M24-04/11/49 table reviewer/absent/revoke/manager (0.347875ms)
+✔ M24-04/11/49 table reviewer/absent/revoke/reader (0.339125ms)
+✔ M24-04/11/49 table reviewer/offered/offer/participant (0.487375ms)
+✔ M24-04/11/49 table reviewer/offered/offer/manager (0.684291ms)
+✔ M24-04/11/49 table reviewer/offered/offer/reader (3.226042ms)
+✔ M24-04/11/49 table reviewer/offered/confirm/participant (1.751042ms)
+✔ M24-04/11/49 table reviewer/offered/confirm/manager (1.482958ms)
+✔ M24-04/11/49 table reviewer/offered/confirm/reader (0.470458ms)
+✔ M24-04/11/49 table reviewer/offered/accept-review/participant (0.43725ms)
+✔ M24-04/11/49 table reviewer/offered/accept-review/manager (0.337584ms)
+✔ M24-04/11/49 table reviewer/offered/accept-review/reader (0.328875ms)
+✔ M24-04/11/49 table reviewer/offered/withdraw/participant (0.674166ms)
+✔ M24-04/11/49 table reviewer/offered/withdraw/manager (0.344958ms)
+✔ M24-04/11/49 table reviewer/offered/withdraw/reader (0.334042ms)
+✔ M24-04/11/49 table reviewer/offered/revoke/participant (0.426834ms)
+✔ M24-04/11/49 table reviewer/offered/revoke/manager (0.649083ms)
+✔ M24-04/11/49 table reviewer/offered/revoke/reader (0.430208ms)
+✔ M24-04/11/49 table reviewer/confirmed/offer/participant (0.425625ms)
+✔ M24-04/11/49 table reviewer/confirmed/offer/manager (0.609958ms)
+✔ M24-04/11/49 table reviewer/confirmed/offer/reader (0.63525ms)
+✔ M24-04/11/49 table reviewer/confirmed/confirm/participant (13.7755ms)
+✔ M24-04/11/49 table reviewer/confirmed/confirm/manager (1.88125ms)
+✔ M24-04/11/49 table reviewer/confirmed/confirm/reader (0.514584ms)
+✔ M24-04/11/49 table reviewer/confirmed/accept-review/participant (0.674666ms)
+✔ M24-04/11/49 table reviewer/confirmed/accept-review/manager (0.382125ms)
+✔ M24-04/11/49 table reviewer/confirmed/accept-review/reader (0.339792ms)
+✔ M24-04/11/49 table reviewer/confirmed/withdraw/participant (0.668708ms)
+✔ M24-04/11/49 table reviewer/confirmed/withdraw/manager (5.792042ms)
+✔ M24-04/11/49 table reviewer/confirmed/withdraw/reader (3.309125ms)
+✔ M24-04/11/49 table reviewer/confirmed/revoke/participant (0.56825ms)
+✔ M24-04/11/49 table reviewer/confirmed/revoke/manager (6.558916ms)
+✔ M24-04/11/49 table reviewer/confirmed/revoke/reader (0.959417ms)
+✔ M24-04/11/49 table reviewer/accepted/offer/participant (2.539958ms)
+✔ M24-04/11/49 table reviewer/accepted/offer/manager (1.501292ms)
+✔ M24-04/11/49 table reviewer/accepted/offer/reader (1.023ms)
+✔ M24-04/11/49 table reviewer/accepted/confirm/participant (1.027708ms)
+✔ M24-04/11/49 table reviewer/accepted/confirm/manager (0.842042ms)
+✔ M24-04/11/49 table reviewer/accepted/confirm/reader (0.602792ms)
+✔ M24-04/11/49 table reviewer/accepted/accept-review/participant (0.558875ms)
+✔ M24-04/11/49 table reviewer/accepted/accept-review/manager (0.393084ms)
+✔ M24-04/11/49 table reviewer/accepted/accept-review/reader (0.537583ms)
+✔ M24-04/11/49 table reviewer/accepted/withdraw/participant (1.31375ms)
+✔ M24-04/11/49 table reviewer/accepted/withdraw/manager (0.405375ms)
+✔ M24-04/11/49 table reviewer/accepted/withdraw/reader (1.068666ms)
+✔ M24-04/11/49 table reviewer/accepted/revoke/participant (0.544833ms)
+✔ M24-04/11/49 table reviewer/accepted/revoke/manager (0.74425ms)
+✔ M24-04/11/49 table reviewer/accepted/revoke/reader (0.467666ms)
+✔ M24-04/11/49 table reviewer/withdrawn/offer/participant (1.702167ms)
+✔ M24-04/11/49 table reviewer/withdrawn/offer/manager (3.448125ms)
+✔ M24-04/11/49 table reviewer/withdrawn/offer/reader (0.903125ms)
+✔ M24-04/11/49 table reviewer/withdrawn/confirm/participant (0.511125ms)
+✔ M24-04/11/49 table reviewer/withdrawn/confirm/manager (0.473458ms)
+✔ M24-04/11/49 table reviewer/withdrawn/confirm/reader (0.457083ms)
+✔ M24-04/11/49 table reviewer/withdrawn/accept-review/participant (0.435292ms)
+✔ M24-04/11/49 table reviewer/withdrawn/accept-review/manager (0.346542ms)
+✔ M24-04/11/49 table reviewer/withdrawn/accept-review/reader (0.341ms)
+✔ M24-04/11/49 table reviewer/withdrawn/withdraw/participant (0.433375ms)
+✔ M24-04/11/49 table reviewer/withdrawn/withdraw/manager (0.336083ms)
+✔ M24-04/11/49 table reviewer/withdrawn/withdraw/reader (0.33325ms)
+✔ M24-04/11/49 table reviewer/withdrawn/revoke/participant (1.18825ms)
+✔ M24-04/11/49 table reviewer/withdrawn/revoke/manager (0.433209ms)
+✔ M24-04/11/49 table reviewer/withdrawn/revoke/reader (0.431042ms)
+✔ M24-04/11/49 table reviewer/revoked/offer/participant (0.728792ms)
+✔ M24-04/11/49 table reviewer/revoked/offer/manager (0.666667ms)
+✔ M24-04/11/49 table reviewer/revoked/offer/reader (0.633083ms)
+✔ M24-04/11/49 table reviewer/revoked/confirm/participant (0.447709ms)
+✔ M24-04/11/49 table reviewer/revoked/confirm/manager (0.42775ms)
+✔ M24-04/11/49 table reviewer/revoked/confirm/reader (7.043292ms)
+✔ M24-04/11/49 table reviewer/revoked/accept-review/participant (2.161791ms)
+✔ M24-04/11/49 table reviewer/revoked/accept-review/manager (0.456458ms)
+✔ M24-04/11/49 table reviewer/revoked/accept-review/reader (0.388833ms)
+✔ M24-04/11/49 table reviewer/revoked/withdraw/participant (0.48175ms)
+✔ M24-04/11/49 table reviewer/revoked/withdraw/manager (0.356875ms)
+✔ M24-04/11/49 table reviewer/revoked/withdraw/reader (0.938916ms)
+✔ M24-04/11/49 table reviewer/revoked/revoke/participant (0.606667ms)
+✔ M24-04/11/49 table reviewer/revoked/revoke/manager (3.458042ms)
+✔ M24-04/11/49 table reviewer/revoked/revoke/reader (0.525542ms)
+✔ M24-03/04/05 lifecycle assigned/accept (0.811541ms)
+✔ M24-03/04/05 lifecycle assigned/decline (0.729292ms)
+✔ M24-03/04/05 lifecycle assigned/reassign (4.971084ms)
+✔ M24-03/04/05 lifecycle assigned/submit (5.118375ms)
+✔ M24-03/04/05 lifecycle assigned/accept-completion (13.761291ms)
+✔ M24-03/04/05 lifecycle assigned/reject-completion (23.573625ms)
+✔ M24-03/04/05 lifecycle assigned/cancel (0.783375ms)
+✔ M24-03/04/05 lifecycle assigned/reopen (0.513458ms)
+✔ M24-03/04/05 lifecycle open/accept (0.476083ms)
+✔ M24-03/04/05 lifecycle open/decline (0.468708ms)
+✔ M24-03/04/05 lifecycle open/reassign (0.711916ms)
+✔ M24-03/04/05 lifecycle open/submit (0.654875ms)
+✔ M24-03/04/05 lifecycle open/accept-completion (5.035792ms)
+✔ M24-03/04/05 lifecycle open/reject-completion (0.515083ms)
+✔ M24-03/04/05 lifecycle open/cancel (8.11925ms)
+✔ M24-03/04/05 lifecycle open/reopen (2.179167ms)
+✔ M24-03/04/05 lifecycle submitted/accept (1.453334ms)
+✔ M24-03/04/05 lifecycle submitted/decline (0.532458ms)
+✔ M24-03/04/05 lifecycle submitted/reassign (0.439875ms)
+✔ M24-03/04/05 lifecycle submitted/submit (0.440625ms)
+✔ M24-03/04/05 lifecycle submitted/accept-completion (0.680291ms)
+✔ M24-03/04/05 lifecycle submitted/reject-completion (0.585667ms)
+✔ M24-03/04/05 lifecycle submitted/cancel (0.584042ms)
+✔ M24-03/04/05 lifecycle submitted/reopen (0.445ms)
+✔ M24-03/04/05 lifecycle fulfilled/accept (0.386417ms)
+✔ M24-03/04/05 lifecycle fulfilled/decline (0.410208ms)
+✔ M24-03/04/05 lifecycle fulfilled/reassign (0.413208ms)
+✔ M24-03/04/05 lifecycle fulfilled/submit (0.384542ms)
+✔ M24-03/04/05 lifecycle fulfilled/accept-completion (3.044417ms)
+✔ M24-03/04/05 lifecycle fulfilled/reject-completion (0.677ms)
+✔ M24-03/04/05 lifecycle fulfilled/cancel (0.990958ms)
+✔ M24-03/04/05 lifecycle fulfilled/reopen (1.696625ms)
+✔ M24-03/04/05 lifecycle cancelled/accept (0.548209ms)
+✔ M24-03/04/05 lifecycle cancelled/decline (0.747625ms)
+✔ M24-03/04/05 lifecycle cancelled/reassign (2.33575ms)
+✔ M24-03/04/05 lifecycle cancelled/submit (0.628834ms)
+✔ M24-03/04/05 lifecycle cancelled/accept-completion (0.441334ms)
+✔ M24-03/04/05 lifecycle cancelled/reject-completion (1.015625ms)
+✔ M24-03/04/05 lifecycle cancelled/cancel (4.689292ms)
+✔ M24-03/04/05 lifecycle cancelled/reopen (10.506166ms)
+✔ M24-06/49 fresh assignee offer after reset from offered cannot inherit consent (2.105125ms)
+✔ M24-06/49 fresh assignee offer after reset from confirmed cannot inherit consent (2.9115ms)
+✔ M24-06/49 fresh assignee offer after reset from accepted cannot inherit consent (7.868292ms)
+✔ M24-06/49 fresh reviewer offer after reset from offered cannot inherit consent (2.688333ms)
+✔ M24-06/49 fresh reviewer offer after reset from confirmed cannot inherit consent (4.440083ms)
+✔ M24-06/49 fresh reviewer offer after reset from accepted cannot inherit consent (1.216208ms)
+✔ M24-05 reason/shape validation decline (0.546625ms)
+✔ M24-05 reason/shape validation reassign (0.395292ms)
+✔ M24-05 reason/shape validation reject-completion (0.35675ms)
+✔ M24-05 reason/shape validation cancel (18.585875ms)
+✔ M24-05 reason/shape validation reopen (4.144291ms)
+✔ M24-05/11 forged identity, unknown fields and cross-parent participant references fail without writes (11.684833ms)
+✔ M24-03/11 update only by manager with exact patch fields, omitted optionals and no-op rejection (3.199208ms)
+✔ M24-08/51 archived allows resolution and reviewer consent, forbids new work (9.569417ms)
+✔ M24-08/51 superseded allows resolution and reviewer consent, forbids new work (8.903583ms)
+✔ M24-15/17/52 reservation.before atomic failure or historical recovery (5.413291ms)
+✔ M24-15/17/52 reservation.after atomic failure or historical recovery (7.08825ms)
+✔ M24-15/17/52 transaction.before atomic failure or historical recovery (9.447625ms)
+✔ M24-15/17/52 condition atomic failure or historical recovery (2.433458ms)
+✔ M24-15/17/52 transaction.commit atomic failure or historical recovery (3.498458ms)
+✔ M24-15/17/52 transaction.after atomic failure or historical recovery (3.163875ms)
+✔ M24-17/52 completed replay after reassignment, archive and freeze is read-only and sanitized (11.955958ms)
+✔ M24-18/19 concurrent scope changes and reassignment/submission preserve one winner (4.916584ms)
+✔ M24-20/21/51 atomic parent version guard (1.088292ms)
+✔ M24-20/21/51 atomic parent status guard (1.160834ms)
+✔ M24-20/21/51 atomic parent deletionState guard (0.948541ms)
+✔ M24-06/49 reopening by other manager leaves binding absent until a new assignee offer/confirmation (5.218ms)
+✔ M24-15/49/52 withdraw invalidates an old consenting assignee request permanently (4.492542ms)
+✔ M24-15/49/52 revoke invalidates an old consenting assignee request permanently (3.874792ms)
+✔ M24-23 deletion cancellation cannot revive old reserved command (6.537291ms)
+✔ M24-22 child transaction ordered before freeze remains historical and no later command mutates (1.386833ms)
+✔ M24-15/17/49 participant claim reservation.before leaves no partial cycle and explicit retry only (2.895125ms)
+✔ M24-15/17/49 participant claim reservation.after leaves no partial cycle and explicit retry only (2.53475ms)
+✔ M24-49/52 malformed audit missing collision cannot be overwritten (6.612708ms)
+✔ M24-49/52 malformed audit foreign collision cannot be overwritten (1.340083ms)
+✔ M24-49/52 malformed audit extra collision cannot be overwritten (1.216875ms)
+✔ M24-49/52 malformed participant missing collision cannot be overwritten (0.931833ms)
+✔ M24-49/52 malformed participant foreign collision cannot be overwritten (1.079209ms)
+✔ M24-49/52 malformed participant extra collision cannot be overwritten (0.876167ms)
+✔ M24-17/49/52 compound reviewer recovery with lost acknowledgement stays within nine reads and six unique keys (6.54ms)
+✔ M24-18/49 reviewer replacement race preserves exactly one nominated consenting generation (10.234084ms)
+✔ M24-17/52 equal-intent simultaneous completion and changed-intent UUID reuse are isolated (1.381625ms)
+✔ M24-35/51 submit evidence is locally guarded without Jira provider calls or completion inference (3.63025ms)
+✔ M24-35 positive ownership and exact participant version/cycle guards prevent races without altering marker identity (2.746ms)
+✔ M24-21 deletion freeze blocks act before any reservation (1.101417ms)
+✔ M24-21 deletion freeze blocks update before any reservation (0.479ms)
+✔ M24-21 deletion freeze blocks participation before any reservation (0.42625ms)
+✔ M24-08 decision draft stays unchanged through child mutation (0.766875ms)
+✔ M24-08 decision proposed stays unchanged through child mutation (0.620792ms)
+✔ M24-08 decision approved stays unchanged through child mutation (1.253792ms)
+✔ M24-15/49/52 previous nominee version is fingerprint-bound and cannot change on reserved retry (9.821792ms)
+✔ M24-35 evidence removal races submission and inclusive preflight budgets reject before claims (3.671542ms)
+✔ M24-06/49 reopen self-offer from participant absent requires renewed consent (11.219792ms)
+✔ M24-06/49 reopen self-offer from participant offered requires renewed consent (2.38275ms)
+✔ M24-06/49 reopen self-offer from participant confirmed requires renewed consent (1.002791ms)
+✔ M24-06/49 reopen self-offer from participant accepted requires renewed consent (1.809125ms)
+✔ M24-06/49 reopen self-offer from participant withdrawn requires renewed consent (6.293042ms)
+✔ M24-06/49 reopen self-offer from participant revoked requires renewed consent (2.985458ms)
+✔ M24-49 replacement confirmed/offered revokes one cycle and confirms another (2.429625ms)
+✔ M24-49 replacement confirmed/confirmed revokes one cycle and confirms another (2.184625ms)
+✔ M24-49 replacement confirmed/accepted revokes one cycle and confirms another (2.415458ms)
+✔ M24-49 replacement accepted/offered revokes one cycle and confirms another (1.330209ms)
+✔ M24-49 replacement accepted/confirmed revokes one cycle and confirms another (0.845333ms)
+✔ M24-49 replacement accepted/accepted revokes one cycle and confirms another (0.758875ms)
+✔ M24-07/35 reassign accepted target with prior reviewer retains identity and binds previous version (1.435125ms)
+✔ M24-05/49 initial confirmation cannot smuggle replacement-only reason changes into audit (6.509708ms)
+✔ M24-25: 403 returns identical neutral evidence with no protected fields (6.216709ms)
+✔ M24-25: 404 returns identical neutral evidence with no protected fields (1.791542ms)
+✔ M24-25: 429 fails closed (0.859083ms)
+✔ M24-25: 500 fails closed (0.684542ms)
+✔ M24-25: 502 fails closed (0.68225ms)
+✔ M24-25: 503 fails closed (0.683ms)
+✔ M24-25: malformed provider payload undefined is redacted (0.695542ms)
+✔ M24-25: malformed provider payload null is redacted (0.57375ms)
+✔ M24-25: malformed provider payload {} is redacted (2.228625ms)
+✔ M24-25: malformed provider payload [] is redacted (2.207541ms)
+✔ M24-25: malformed provider payload {"id":"12345","fields":{}} is redacted (0.596375ms)
+✔ M24-25: malformed provider payload {"id":"12345","key":"SECRET-1","fields":{"summary":"Protected canary","status":{},"project":{"key":"SECRET"}}} is redacted (0.49275ms)
+✔ M24-25: network exception contains no raw text (1.431042ms)
+✔ M24-25: json exception contains no raw text (0.66975ms)
+✔ M24-26/36: Done evidence is one current-user call, six reads and zero writes (0.736417ms)
+✔ M24-26: permission revocation discards former evidence without undoing authored fulfillment (0.785875ms)
+✔ M24-27: frozen parent (requested) performs zero Jira calls (0.818417ms)
+✔ M24-27: frozen parent (unknown) performs zero Jira calls (0.387166ms)
+✔ M24-27: frozen parent (null) performs zero Jira calls (0.362083ms)
+✔ M24-27/53: delayed parent version discards all evidence (0.818ms)
+✔ M24-27/53: delayed parent status discards all evidence (0.580833ms)
+✔ M24-27/53: delayed parent freeze discards all evidence (0.52625ms)
+✔ M24-27/53: delayed parent missing discards all evidence (0.500042ms)
+✔ M24-27/53: delayed commitment missing discards all evidence (0.511375ms)
+✔ M24-27/53: delayed reassignment discards all evidence (1.729208ms)
+✔ M24-27/53: delayed reviewer replacement discards all evidence (0.5305ms)
+✔ M24-27/53: delayed consent cycle discards all evidence (0.505583ms)
+✔ M24-27/53: delayed lifecycle discards all evidence (0.44675ms)
+✔ M24-27/53: delayed link removal discards all evidence (0.483167ms)
+✔ M24-27/53: delayed link missing discards all evidence (0.44775ms)
+✔ M24-27/53: delayed link version discards all evidence (0.444167ms)
+✔ M24-27/53: delayed link association discards all evidence (0.435709ms)
+✔ M24-27/53: delayed link target discards all evidence (0.434083ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.692666ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.372833ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.375333ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.355916ms)
+✔ M24-36: getCommitmentJiraEvidence missing actor denies before provider (0.402792ms)
+✔ M24-36: getCommitmentJiraEvidence spoofed authority denies before provider (0.358708ms)
+✔ M24-36: getCommitmentJiraEvidence missing parent denies before provider (0.339833ms)
+✔ M24-36: getDecisionCommitmentProgress missing actor denies before provider (0.439ms)
+✔ M24-36: getDecisionCommitmentProgress spoofed authority denies before provider (1.251458ms)
+✔ M24-36: getDecisionCommitmentProgress missing parent denies before provider (1.101ms)
+✔ M24-27: cross-parent and malformed child are unavailable with no provider call (1.53775ms)
+✔ M24-36: initial parent storage exception is safe and bounded (0.496875ms)
+✔ M24-36: child storage exception is safe and bounded (0.666083ms)
+✔ M24-36: link storage exception is safe and bounded (0.431458ms)
+✔ M24-36: final parent storage exception is safe and bounded (0.487292ms)
+✔ M24-36: final child storage exception is safe and bounded (0.485458ms)
+✔ M24-36: final link storage exception is safe and bounded (0.498666ms)
+✔ M24-30: empty observed progress (0.832334ms)
+✔ M24-30: mixed observed progress (16.599584ms)
+✔ M24-30: cancelled only observed progress (1.633084ms)
+✔ M24-30: fulfilled only observed progress (1.54675ms)
+✔ M24-30: unfinished observed progress (1.564459ms)
+✔ M24-31: 151 records stops at three pages, 150 records and five storage calls (43.15775ms)
+✔ M24-31: raw reserved/malformed rows consume a page without a fill loop or false exactness (0.835208ms)
+✔ M24-31: duplicate IDs and repeated cursors remain bounded (0.521416ms)
+✔ M24-31: duplicate IDs and empty continuing cursors remain bounded (0.426292ms)
+✔ M24-31: parent drift is explicitly reported even for complete observed page (0.463667ms)
+✔ M24-31/36: oversized adapter page is processed at most 50, never a hidden fill loop (0.599625ms)
+✔ M24-29: authored history, lists, participants and completed replay redact evidence/ownership (5.331375ms)
+✔ M24-28: submission link guard rejects removed link without provider calls (1.655917ms)
+✔ M24-36: exactly two additive read-only registrations compose with unchanged 25 B/C/legacy definitions (32.813584ms)
+✔ M24-37/53: existing export v2 document and query plan are identical with new follow-through data (3.587292ms)
+✔ M24-31: progress final parent removed retains only bounded drift-labelled observation (0.458084ms)
+✔ M24-31: progress final parent frozen retains only bounded drift-labelled observation (0.380166ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.400375ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.332708ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.352792ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.31975ms)
+✔ M24-30: ordinary and unverified closures are counted independently, never as fulfillment (0.41125ms)
+✔ M24-31: duplicate, cross-parent and malformed rows never inflate observed progress (0.422458ms)
+✔ M24-25: a syntactically valid provider response for the wrong issue fails closed (2.001792ms)
+✔ M24-36: progress initial parent failure keeps diagnostics private and calls bounded (0.77425ms)
+✔ M24-36: progress page failure keeps diagnostics private and calls bounded (0.357333ms)
+✔ M24-36: progress final parent failure keeps diagnostics private and calls bounded (0.395791ms)
+✔ M24-44: exact additive schema, types, indexes and legacy manifest section are preserved (41.277708ms)
+✔ M24-02/24/49 foundation: create assigned self-offer, one audit, exact cycles and no presumed consent (4.89325ms)
+✔ M24-02/17/52: completed replay stays historical and immutable after freeze, reassignment and archive (1.277791ms)
+✔ M24-14: changed normalized intent conflicts {"title":"Different"} (0.788666ms)
+✔ M24-14: changed normalized intent conflicts {"expectedDecisionVersion":2} (0.601708ms)
+✔ M24-14: changed normalized intent conflicts {"description":"New scope"} (0.600209ms)
+✔ M24-14: changed normalized intent conflicts {"assigneeAccountId":"someone"} (1.646417ms)
+✔ M24-14: changed normalized intent conflicts {"decisionId":"decision_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"} (7.394709ms)
+✔ M24-01/09/13: reject invalid or forged create {"title":""} (0.220959ms)
+✔ M24-01/09/13: reject invalid or forged create {"title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (0.176542ms)
+✔ M24-01/09/13: reject invalid or forged create {"description":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (0.137ms)
+✔ M24-01/09/13: reject invalid or forged create {"dueDate":"2026-02-29"} (0.121084ms)
+✔ M24-01/09/13: reject invalid or forged create {"dueDate":"2026-13-01"} (0.096ms)
+✔ M24-01/09/13: reject invalid or forged create {"dueDate":"1999-12-31"} (0.081875ms)
+✔ M24-01/09/13: reject invalid or forged create {"expectedDecisionVersion":2147483648} (0.076333ms)
+✔ M24-01/09/13: reject invalid or forged create {"expectedDecisionVersion":0} (0.0765ms)
+✔ M24-01/09/13: reject invalid or forged create {"clientRequestId":"invalid"} (0.083ms)
+✔ M24-01/09/13: reject invalid or forged create {"actorAccountId":"manager"} (0.080916ms)
+✔ M24-01/09/13: reject invalid or forged create {"tenantId":"other"} (0.0805ms)
+✔ M24-01/09/13: reject invalid or forged create {"createdAt":"2020"} (0.091959ms)
+✔ M24-01/09/13: reject invalid or forged create {"status":"fulfilled"} (0.08ms)
+✔ M24-01/09/13: reject invalid or forged create {"description":null} (0.079708ms)
+✔ M24-01/09/13: reject invalid or forged create {"assigneeAccountId":"other"} (0.135708ms)
+✔ M24-09: unauthenticated and non-manager requests do not reserve (0.152291ms)
+✔ M24-15/44: parent create guard {"deletionState":"requested"} (0.129958ms)
+✔ M24-15/44: parent create guard {"deletionState":"unexpected"} (0.103ms)
+✔ M24-15/44: parent create guard {"version":2} (0.107542ms)
+✔ M24-15/44: parent create guard {"status":"archived"} (0.123125ms)
+✔ M24-15/44: parent create guard {"status":"superseded"} (0.853583ms)
+✔ M24-15/16/24: fault reservation.before leaves at most reservation, explicit equivalent retry only (1.055084ms)
+✔ M24-15/16/24: fault reservation.after leaves at most reservation, explicit equivalent retry only (0.734125ms)
+✔ M24-15/16/24: fault transaction.before leaves at most reservation, explicit equivalent retry only (0.774667ms)
+✔ M24-15/16/24: fault condition leaves at most reservation, explicit equivalent retry only (3.874625ms)
+✔ M24-15/16/24: fault transaction.commit leaves at most reservation, explicit equivalent retry only (0.667458ms)
+✔ M24-17: ambiguous transaction acknowledgement recovers only completed receipt (0.469791ms)
+✔ M24-15/35: racing deletion condition prevents all aggregate writes; retry cannot resume frozen reservation (0.429375ms)
+✔ M24-16/35: simultaneous equivalent creates commit exactly once (0.577833ms)
+✔ M24-12/33/44: bounded parent, actor, history and participant query paths with legacy empty state (1.709542ms)
+✔ M24-10: installation namespaces with equal IDs cannot leak records or receipts (1.053375ms)
+✔ M24-24/35: evidence is private, active same-parent guarded locally, no Jira provider exists (0.620542ms)
+✔ M24-34/49: UTF-8 budgets and positive consent-cycle versions enforce strict boundaries (7.249209ms)
+✔ M24-01: blank optional description is omitted and normalized UUID/title replay deterministically (0.694791ms)
+✔ M24-44: six B resolver contracts preserved alongside exactly three reviewed C commands (21.5595ms)
+✔ M24-16/24: failing impactledger-commitment condition leaves no partial aggregate (0.782917ms)
+✔ M24-16/24: failing impactledger-commitment-participant condition leaves no partial aggregate (0.387208ms)
+✔ M24-16/24: failing impactledger-commitment-audit condition leaves no partial aggregate (0.347292ms)
+✔ M24-16/24: failing impactledger-commitment-mutation condition leaves no partial aggregate (0.324208ms)
+✔ M24-15/52: reserved request cannot resume after stale parent change or manager revocation (0.486375ms)
+✔ M24-17/52: missing child or failed receipt read cannot cause completed execution replay (0.546959ms)
+✔ M24-14/52: foreign actor does not obtain another actor receipt, UUID domain is isolated (0.703666ms)
+✔ M24-33: cross-parent cursor never changes query partition and nextCursor is preserved (5.9885ms)
+✔ M24-34: full response byte limit fails safely instead of returning or truncating authored data (24.5995ms)
+✔ M24-12/35: invalid evidence association rejects before reservation undefined (0.347ms)
+✔ M24-12/35: invalid evidence association rejects before reservation {"decisionId":"decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","status":"removed","version":1} (0.166084ms)
+✔ M24-12/35: invalid evidence association rejects before reservation {"decisionId":"decision_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","status":"active","version":1} (0.142542ms)
+✔ M24-35: removal racing evidence-associated create cannot commit (0.517208ms)
+✔ M24-01: valid maximum text, calendar edges and IDs; invalid field shapes have no writes (1.2355ms)
+✔ M24-34: pure transaction preflight fails before any durable reservation (0.410042ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision no-fields is never overwritten (0.906375ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-state is never overwritten (0.824667ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-token is never overwritten (0.768ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-receipt is never overwritten (2.842041ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-fingerprint is never overwritten (7.997208ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision wrong-token is never overwritten (0.88625ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision wrong-receipt is never overwritten (0.724584ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision wrong-fingerprint is never overwritten (0.69375ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision unexpected is never overwritten (0.699666ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision already-committed is never overwritten (0.696667ms)
+✔ M24-16 B02: fresh impactledger-commitment pre-existing malformed deterministic key cannot be claimed (0.795ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision no-fields is never overwritten (0.816917ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-state is never overwritten (0.749416ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-token is never overwritten (1.819458ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-receipt is never overwritten (0.904125ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-fingerprint is never overwritten (0.824583ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision wrong-token is never overwritten (1.314833ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision wrong-receipt is never overwritten (0.6585ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision wrong-fingerprint is never overwritten (0.647833ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision unexpected is never overwritten (0.655833ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision already-committed is never overwritten (0.636375ms)
+✔ M24-16 B02: fresh impactledger-commitment-participant pre-existing malformed deterministic key cannot be claimed (7.177417ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision no-fields is never overwritten (3.135458ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-state is never overwritten (3.126459ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-token is never overwritten (8.079917ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-receipt is never overwritten (0.852166ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-fingerprint is never overwritten (0.722042ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision wrong-token is never overwritten (0.726333ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision wrong-receipt is never overwritten (3.961958ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision wrong-fingerprint is never overwritten (0.702041ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision unexpected is never overwritten (5.696042ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision already-committed is never overwritten (3.862792ms)
+✔ M24-16 B02: fresh impactledger-commitment-audit pre-existing malformed deterministic key cannot be claimed (0.8475ms)
+✔ M24-15/16/17 B02: impactledger-commitment-mutation reservation.before stops, explicit retry retains winning identity (0.621292ms)
+✔ M24-15/16/17 B02: impactledger-commitment-mutation reservation.after stops, explicit retry retains winning identity (0.525375ms)
+✔ M24-15/16/17 B02: impactledger-commitment reservation.before stops, explicit retry retains winning identity (0.504375ms)
+✔ M24-15/16/17 B02: impactledger-commitment reservation.after stops, explicit retry retains winning identity (0.505167ms)
+✔ M24-15/16/17 B02: impactledger-commitment-participant reservation.before stops, explicit retry retains winning identity (0.517333ms)
+✔ M24-15/16/17 B02: impactledger-commitment-participant reservation.after stops, explicit retry retains winning identity (0.502042ms)
+✔ M24-15/16/17 B02: impactledger-commitment-audit reservation.before stops, explicit retry retains winning identity (0.584916ms)
+✔ M24-15/16/17 B02: impactledger-commitment-audit reservation.after stops, explicit retry retains winning identity (0.487916ms)
+✔ M24-16/35 B02: freeze during impactledger-commitment claim retains hidden claims without final publication (0.450292ms)
+✔ M24-16/35 B02: freeze during impactledger-commitment-participant claim retains hidden claims without final publication (1.007875ms)
+✔ M24-16/35 B02: freeze during impactledger-commitment-audit claim retains hidden claims without final publication (0.384709ms)
+✔ M24-35 B02: positive ownership guards and write/read counts for fresh and recovered finalization (0.873667ms)
+✔ M24-33 B02: reserved raw index rows yield empty filtered pages with nextCursor, no fill loop (7.239875ms)
+✔ M24-12/33/52 B02: reserved and malformed records are excluded from every B read and historical replay (19.620291ms)
+✔ M24-24/49 B02: all public responses and logs omit marker identity, even historical replay (1.200167ms)
+✔ M24-14/16 B02: conflicting concurrent request cannot alter winning receipt or aggregate (19.592375ms)
+✔ M24-15/52 B02: malformed durable receipt creationToken cannot authorize recovery (5.46175ms)
+✔ M24-15/52 B02: malformed durable receipt fingerprint cannot authorize recovery (1.408834ms)
+✔ M24-15/52 B02: malformed durable receipt state cannot authorize recovery (2.974708ms)
+✔ M24-15/52 B02: malformed durable receipt createdAt cannot authorize recovery (0.49475ms)
+✔ M24-15/52 B02: malformed durable receipt extra cannot authorize recovery (0.421542ms)
+✔ M24-15/52 B02: malformed durable receipt resultCommitment cannot authorize recovery (0.404292ms)
+✔ M24-52 B02: malformed completed snapshot fails rather than disclosing or executing (0.441459ms)
+✔ M24-35 B02: impactledger-commitment positive creationState guard rejects changed ownership at finalization (6.001125ms)
+✔ M24-35 B02: impactledger-commitment positive creationToken guard rejects changed ownership at finalization (0.414708ms)
+✔ M24-35 B02: impactledger-commitment positive creationReceiptId guard rejects changed ownership at finalization (0.32775ms)
+✔ M24-35 B02: impactledger-commitment positive creationFingerprint guard rejects changed ownership at finalization (0.314459ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationState guard rejects changed ownership at finalization (0.301ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationToken guard rejects changed ownership at finalization (0.314667ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationReceiptId guard rejects changed ownership at finalization (0.293833ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationFingerprint guard rejects changed ownership at finalization (0.294292ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationState guard rejects changed ownership at finalization (0.316375ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationToken guard rejects changed ownership at finalization (0.299375ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationReceiptId guard rejects changed ownership at finalization (0.633458ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationFingerprint guard rejects changed ownership at finalization (0.613834ms)
+✔ M24-35 B02: fresh budgets are two/three reads and exactly four claims, no target probes (0.732917ms)
+✔ M24-33 B02: stale reserved and malformed audit/participant pages preserve cursors and exclude metadata (0.682084ms)
+✔ M24-16/17 B02: two equivalent recovery transactions race and commit one creation event (0.944084ms)
+✔ M24-35 B02: installed SDK serializes supported positive conditions and no transaction keyPolicy (1.080208ms)
+✔ M24-10 B02: reserved ownership cannot be recovered across local installation namespaces (0.797375ms)
+✔ M24-33 B02: fake storage NOT_EXISTS is attribute absence, not an invented key guard (1.077ms)
+✔ checkpoint A contract declarations retain resolver, request, error, manifest and response types (64.437791ms)
+✔ checkpoint A limits and coverage compatibility remain explicit (0.386167ms)
+✔ checkpoint A happy export v2 and owner/viewer capability shapes match the recorded baseline (6.042917ms)
+✔ populated consequence export validates real authored history,applied terms,closure and same-parent dependencies without provider data (207.72375ms)
+✔ owner and original creator remain separately authorized;unauthorized actor fails before category queries (1.833417ms)
+✔ parent disappeared during collection cannot publish an export (1.426584ms)
+✔ parent authority during collection cannot publish an export (0.76975ms)
+✔ cross-parent dependency content is excluded without granting shared-workspace export authority (92.475917ms)
+✔ whole-record deterministic pruning preserves all retained values and repairs referential integrity (70.686791ms)
+✔ missing consistency authority excludes dependencies without bootstrap;cross-installation and admission remain closed (76.761042ms)
+✔ actual512KiB export pruning handles maximum escaped/multibyte history and retained verified closures as whole records (362.928666ms)
+✔ all overview panels are one raw bounded query with zero hidden hydration, writes or provider calls (64.287791ms)
+✔ accepted-but-unapplied proposals come from authoritative outstanding case refs,not historical accepted states (12.465709ms)
+✔ overview historical verification is not current verified health;direct health requires explicit drill-down (47.848125ms)
+✔ timeline source pages retain actor,time,version and stable distinct event identity at equal timestamps (75.256208ms)
+✔ read-only consequence methods default deny before any storage dependency callback (6.405167ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ dependency timeline uses exact authorized workspace aggregate and retains bilateral history (33.218958ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ timeline source continuation retains all raw pages and category-empty pages never skip later history (99.551666ms)
+✔ timeline historical gaps never fabricate current before-values and conflicting actual keys fail (0.824292ms)
+✔ overdue semantics use validated authored dueDate strictly before UTC today and never count fulfilled or cancelled (3.282708ms)
+✔ observed page metrics and unsupported filters never imply installation totals or perform scans (16.158833ms)
+✔ cross-installation roots and foreign source aggregates cannot disclose events (17.177541ms)
+✔ four actual outstanding proposal targets fit the explicit five-read decision-filtered overview plan (219.923959ms)
+✔ full20-row overview bounds raw candidates without health hydration and preserves explicit continuation (36.056041ms)
+✔ timeline distinguishes participation request and manager approval from self consent (9.049625ms)
+✔ timeline malformed/foreign parent events are gaps and never expose protected/private payloads (12.697125ms)
+✔ maximum change timeline verifies20immutable source audits in exactly21direct reads plus1query (18.05425ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum scoped M3 timeline directly validates20distinct immutable proposal kinds without confusing historical states (147.023584ms)
+✔ selected case timeline still rejects a valid-shaped event with a foreign decision binding (2.310875ms)
+✔ cross-parent dependency history retains actual authored parent instead of relabeling it as the viewer root (8.429709ms)
+✔ required self-response filters use actual authored duty and never treat acknowledgement as execution consent (5.363ms)
+✔ M3.8 maximum multibyte and escaped events navigate at pageSize1 without truncation or undisclosed cursor advance (32.084833ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.audit.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.deletion.request',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+▶ decision validation and identity
+  ✔ derives export capability from stored owner or creator identity (0.370542ms)
+  ✔ creates a draft owned by the trusted resolver actor and appends an audit event (4.407375ms)
+  ✔ rejects unknown, malformed, and oversized input (0.735416ms)
+  ✔ requires a trusted authenticated account (0.292417ms)
+  ✔ uses a deterministic idempotency key for duplicate creation (1.221167ms)
+  ✔ fails closed when the user cannot browse an associated Jira project (0.570708ms)
+✔ decision validation and identity (8.34975ms)
+▶ decision authorization and installation isolation
+  ✔ allows authenticated installation users to read site-wide decisions (1.594709ms)
+  ✔ derives viewer capabilities from trusted identity and current lifecycle state (7.712ms)
+  ✔ prevents unrelated users from editing or transitioning a decision (0.587083ms)
+  ✔ does not accept a payload tenant selector and isolates installations (0.3145ms)
+✔ decision authorization and installation isolation (10.391708ms)
+▶ decision lifecycle, concurrency, and failure handling
+  ✔ enforces the allowed lifecycle and records material events (1.873708ms)
+  ✔ edits permitted fields but keeps owner and status outside the patch contract (2.096458ms)
+  ✔ rejects stale updates and handles duplicate mutations once (1.218583ms)
+  ✔ returns the original result when an older request is retried after later mutations (1.0945ms)
+  ✔ resumes a matching reserved mutation after a simulated transaction failure (1.880542ms)
+  ✔ handles a duplicate transition once and keeps approved content immutable (1.178209ms)
+  ✔ requires an approved, authorized successor when superseding (1.866333ms)
+  ✔ uses the secure default of requiring mutation access to a cross-team successor (16.43725ms)
+  ✔ maps storage failures without leaking internal details (1.864791ms)
+  ✔ returns the explicit billing-gate error from the deployed repository boundary (0.424708ms)
+✔ decision lifecycle, concurrency, and failure handling (30.491ms)
+▶ decision list pagination and filtering
+  ✔ paginates and filters by status, project, and current owner (2.727542ms)
+  ✔ paginates audit history and maps page failures safely (0.759666ms)
+✔ decision list pagination and filtering (3.583458ms)
+▶ decision deletion-request lifecycle
+  ✔ records, freezes, and cancels an owner-authorized request transactionally (0.601583ms)
+  ✔ rejects unauthorized, cross-installation, malformed, and stale requests (0.713791ms)
+  ✔ keeps an interrupted request resumable without a partial audit (0.415041ms)
+  ✔ allows only one concurrent deletion request to freeze the decision (0.309834ms)
+✔ decision deletion-request lifecycle (2.126792ms)
+✔ actual-key quiescent initialization, competing initializers and foreign/malformed records (17.637417ms)
+✔ fenced maximum closure succeeds with four shared prerequisites (formerly31 items) (280.522875ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fenced maximum closure succeeds with 12 distinct prerequisites across three workspaces (311.9545ms)
+✔ concurrent upstream reopening after collection aborts closure atomically (197.636166ms)
+✔ revision drift before-dependency-collection cannot be attached to stale closure evidence (145.89825ms)
+✔ revision drift before-finalization cannot be attached to stale closure evidence (144.742708ms)
+✔ enrolled participant/lifecycle commands advance once and completed replay never advances (13.024834ms)
+✔ every decision update/deletion freeze/cancel advances even without dependency index participation (3.031625ms)
+✔ lost closure acknowledgement recovers equivalent immutable history without a second transaction (140.20425ms)
+✔ a prerequisite parent freeze in a distinct workspace invalidates the captured fence (149.331292ms)
+✔ concurrent dependency activate prevents false verified closure (70.623125ms)
+✔ concurrent dependency remove prevents false verified closure (58.376292ms)
+✔ M3.4 enrolled amendment application advances the fence in its combined transaction (8.648917ms)
+✔ eight retained dependency closures keep exact historical proofs within explicit record and wire allocations (307.439ms)
+✔ actual full-capacity workspace detail reads 32 children, 32 memberships, six parents and 64 edges (288.673ms)
+✔ A reopened after B fulfillment exposes indirect risk to C without changing direct policy or history (17.116625ms)
+✔ all enrolled participant and independent fulfillment transactions advance atomically;maximum completion uses21 native SDK keys (38.643083ms)
+✔ M3.4 combined application racing closure invalidates its captured revision (61.269625ms)
+✔ legacy ordinary closure retains exact marker absence against real concurrent enrollment (11.217375ms)
+✔ M3.8 large retained closure histories remain navigable as exact single-event timeline evidence (354.005459ms)
+✔ R-G03B actual maximum distinct closure retains all20 original SDK keys plus one admission condition (107.702834ms)
+✔ R-G03B actual four-prerequisite independent fulfillment retains21 SDK keys plus one admission condition (36.919125ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ multiple workspaces enroll exact authoritative member with private marker and unchanged public child version (17.7015ms)
+✔ ordinary lifecycle writers preserve marker and condition its absence/presence against enrollment races (6.737083ms)
+✔ edge requires explicit manager approvals and full graph rejects direct/indirect cycles (13.245875ms)
+✔ four verified prerequisites enforce ordinary independent dependent fulfillment and later health (62.507334ms)
+✔ blocked or cancelled prerequisite cannot pass independent fulfillment (92.186792ms)
+✔ concurrent enrollment into conflicting workspaces claims one actual key (10.884209ms)
+✔ stale approvals and foreign workspace nodes cannot activate (26.686625ms)
+✔ workspace cycle and capacity validation is full bounded direct graph (3.385042ms)
+✔ all dependency resolver methods default deny before storage callbacks (0.87575ms)
+Maximum dependency-aware fulfillment {"items":20,"bytes":17435}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'dependencies.enrollDependencyCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum four-prerequisite fulfillment measures20 distinct SDK operations with actual independent proofs (102.310458ms)
+✔ cross-installation lookup is denied and independently managed endpoints must both approve (15.67375ms)
+✔ concurrent opposite activations cannot create a cycle (14.665125ms)
+✔ authorized removal is explicit and retains prior approvals and rationale (30.706ms)
+✔ prerequisite reopen and concurrent edge removal cannot bypass dependent fulfillment (48.410083ms)
+✔ enrollment and non-enrolled fulfillment race on private marker despite unchanged public version (10.837667ms)
+✔ enrollment loses to concurrent ordinary mutation and leaves no public false membership (4.676ms)
+✔ owned interrupted membership and ambiguous final acknowledgement recover exactly;foreign claims survive (10.68275ms)
+✔ M3.4 exact application preserves enrollment marker and keeps it out of receipts (30.10225ms)
+✔ case historical closure remains immutable while reopened prerequisite requires reassessment (49.366541ms)
+✔ 64-edge maximum is usable;65edges or a seventh parent are rejected before writes (3.565041ms)
+✔ three linked children with four shared prerequisites stop safely when case closure exceeds25items (188.682208ms)
+✔ enrollment and explicit authored observation expose exact SDK ledgers without provider calls (4.658209ms)
+✔ deletion-freeze races and legacy prerequisites without attestations fail safely (23.2795ms)
+▶ Impact evidence contract
+  ✔ classifies observed Jira relationships without claiming confirmed impact (1.276625ms)
+  ✔ always marks inferred candidates as requiring confirmation (0.133333ms)
+  ✔ refuses to create observed evidence for an unavailable relationship target (0.266625ms)
+✔ Impact evidence contract (2.694084ms)
+✔ E1/E2: audit duplicate cursor pages deduplicate sort and terminate without looping (14.715041ms)
+✔ E1/E2: active duplicate cursor pages deduplicate sort and terminate without looping (0.917791ms)
+✔ E1/E2: removed duplicate cursor pages deduplicate sort and terminate without looping (0.538958ms)
+✔ E1/E2: empty progressing pages retain later records and alternating cursors cannot loop (0.783042ms)
+✔ E3: audit null missing and non-array values never return a partial document (0.991ms)
+✔ E3: active null missing and non-array values never return a partial document (2.612375ms)
+✔ E3: removed null missing and non-array values never return a partial document (1.6565ms)
+✔ E4: audit partial final page is retained at the exact page bound (2.991ms)
+✔ E4: active partial final page is retained at the exact page bound (2.120959ms)
+✔ E4: removed partial final page is retained at the exact page bound (2.924209ms)
+✔ E5/E6: denied and provider-failed Jira exports omit link and audit provenance without writes or retries (12.0245ms)
+✔ E7/E8: final decision drift is truthful while disappearance and authority loss return no document (0.483791ms)
+✔ E8/E10: initial denial stops before audit link and Jira reads; original creator retains authority (0.520125ms)
+✔ E11: audit storage rejection returns one safe internal result and no document (0.257041ms)
+✔ E11: active storage rejection returns one safe internal result and no document (0.173ms)
+✔ E11: removed storage rejection returns one safe internal result and no document (0.181125ms)
+✔ E11: final storage rejection returns one safe internal result and no document (0.180333ms)
+✔ E12: repeated exports recheck current Jira permissions without receipts reservations or audit writes (0.392333ms)
+✔ E4/E9: maximum export measures 13 storage reads 60 Jira checks and three concurrent requests (13.344416ms)
+✔ E9: multibyte payload truncation is deterministic and an irreducible document fails safely (34.713709ms)
+✔ E9: full resolver envelope fits 512 KiB even at the exact document boundary (3.561625ms)
+✔ E8/E10: genuine local installation isolation denies export before collection reads (4.925417ms)
+✔ E6/E12: gated Jira permission loss during hydration omits that link and its audit provenance (0.497334ms)
+✔ E9: oversized hydrated links are removed deterministically when no audit records remain (3.078458ms)
+▶ decision data export service (local simulation)
+  ✔ exports an owner-authorized decision without internal mutation data (15.036292ms)
+  ✔ rejects non-owners, forged identity fields, and cross-installation access (1.355916ms)
+  ✔ rejects a non-owner before Jira hydration or any persistent export side effect (0.961ms)
+  ✔ allows export while deletion review is pending without claiming erasure (0.679292ms)
+  ✔ reads audit histories across pages and reports bounded truncation honestly (4.03475ms)
+  ✔ reports concurrent decision changes and non-progressing cursors as partial (0.62525ms)
+  ✔ bounds the serialized payload and reports records removed by that bound (9.30725ms)
+  ✔ suppresses hidden Jira references, link IDs, audit provenance, and internal secrets (0.681292ms)
+  ✔ emits identical export records, counts, and warnings for Jira 403 and 404 (1.476584ms)
+  ✔ filters mixed active and removed links with user-scoped Jira authorization (1.025208ms)
+  ✔ reflects permission changes and provider failures on every export request (0.527042ms)
+  ✔ is read-only and safely repeatable for the same bounded view (0.311792ms)
+✔ decision data export service (local simulation) (36.991333ms)
+✔ fault plans match once and deferred Jira operations finish in explicit order (1.264625ms)
+✔ Jira fixture catalog supplies HTTP, transport, parser and malformed local values (0.203667ms)
+✔ storage faults preserve atomic write semantics and expose all persistent maps (6.35575ms)
+✔ repository wrappers delegate with private state and allow explicit page overrides (0.193916ms)
+✔ state privacy and diagnostic helpers reject leaks, extra diagnostic fields and identity drift (0.690375ms)
+✔ checkpoint A inventory maps all 60 approved scenarios without altering classifications (40.441375ms)
+✔ owner/creator only; deletion review does not deny authored export (0.764541ms)
+✔ invalid, reserved and cross-parent/child candidates never project (0.181583ms)
+✔ direct observation drift fails closed (0.280166ms)
+✔ UTF-8 budget includes success envelope and metadata (6.031875ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'follow-through.export',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+SDK fixture measurements {"get":11,"getMany":7,"rawRows":203,"writes":0,"transactions":0,"jira":0,"cursors":0,"operations":18,"bytes":114044}
+✔ empty bounded export: exactly two direct reads and one query; no cursor traversal (4.590584ms)
+✔ production blocked before dependency access (0.422208ms)
+✔ final authorization loss, disappearance and parent drift discard document (1.584167ms)
+✔ malformed operation metadata fails safely (0.622042ms)
+✔ property order does not produce drift; irreducible UTF-8 root fails (1.8975ms)
+✔ real committed positive projections use bounded SDK reads and redact ownership (13.283916ms)
+✔ child and participant final drift fail and payload identity claims are rejected (2.47125ms)
+✔ full SDK allocation: 18 operations, 203 raw rows, no cursor traversal or writes (26.906667ms)
+✔ distinct local installation namespaces route reads; unauthorized reader denied (0.561542ms)
+✔ Forge Manifest uses the reviewed patched glob dependency chain (19.301041ms)
+✔ patched glob preserves Forge package extra-file validation (18.371791ms)
+▶ Forge decision repository (simulated SDK)
+  ✔ reserves a create key and commits decision, audit, and receipt transactionally (13.661583ms)
+  ✔ stores schema-declared values while reconstructing domain ids from entity keys (2.403208ms)
+  ✔ allows only one concurrent first-create transaction to win (4.03ms)
+  ✔ keeps a reservation resumable when the transaction fails (2.28175ms)
+  ✔ rejects reuse of a historical request ID with different content (1.078208ms)
+  ✔ enforces optimistic concurrency and retains an older mutation result (5.674042ms)
+  ✔ applies indexed and residual filters to simulated query results (10.26675ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (0.646ms)
+  ✔ atomically commits a reserved work link, audit event, and durable receipt (0.640417ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.383791ms)
+  ✔ fails a work-link update atomically when the parent freezes before commit (2.469458ms)
+  ✔ allows only one concurrent transaction for the same reserved work link (0.611958ms)
+  ✔ leaves a failed link transaction resumable without a partial audit (0.367209ms)
+  ✔ allows a logically equivalent request to recover an abandoned link reservation (0.383292ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.302333ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.231042ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.250334ms)
+  ✔ filters and paginates work links through the compound index (0.162458ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.093334ms)
+✔ Forge decision repository (simulated SDK) (47.58275ms)
+✔ getText preserves the resolver response contract (0.672875ms)
+✔ R-G03B default disabled artifact denies every protected registration with zero storage/business callbacks (1.206125ms)
+✔ R-G03B maintenance verifies actual21/22-key primitives and initializes exact bound consistency before TEST (29.011708ms)
+✔ R-G03B malformed/production configuration denies before storage {"operators":[]} (0.612875ms)
+✔ R-G03B malformed/production configuration denies before storage {"release":"wrong"} (0.302833ms)
+✔ R-G03B malformed/production configuration denies before storage {"financial":{"digest":"unapproved"}} (0.460958ms)
+✔ R-G03B malformed/production configuration denies before storage {"identity":{"environmentType":"PRODUCTION"}} (0.315709ms)
+✔ R-G03B missing/wrong actor intruder denies operator (0.663416ms)
+✔ R-G03B missing/wrong actor  denies operator (0.490708ms)
+✔ R-G03B missing/wrong actor undefined denies operator (0.309833ms)
+✔ R-G03B forged,missing and contradictory runtime identities deny before initialization (0.384542ms)
+✔ R-G03B unapproved approvalDigest cannot open (0.297ms)
+✔ R-G03B unapproved financeDigest cannot open (0.721042ms)
+✔ R-G03B unapproved drainEvidenceDigest cannot open (0.214167ms)
+✔ R-G03B unapproved testPlanDigest cannot open (0.204916ms)
+✔ R-G03B transition replay is exact;reordered intent and stale generation cannot overwrite (1.307833ms)
+✔ R-G03B concurrent initialization/opening has one positively conditioned winner (1.287542ms)
+✔ R-G03B foreign/malformed control is never overwritten (0.283ms)
+✔ R-G03B foreign/malformed lease is never overwritten (0.314042ms)
+✔ R-G03B two concurrent request leases isolate capabilities and deny a third (11.983292ms)
+✔ R-G03B no cross-request capability survives asynchronous completion (19.902459ms)
+✔ R-G03B permitted read never grants mutation or another service method (20.589375ms)
+✔ R-G03B dependency access requires the exact entered service,not a representative operation (47.607084ms)
+✔ R-G03B unsafe installation-wide listDecisions remains explicitly denied (13.244167ms)
+✔ R-G03B unsafe installation-wide listMyCommitments remains explicitly denied (14.027ms)
+✔ R-G03B unsafe installation-wide listDependencyWorkspaces remains explicitly denied (14.177375ms)
+✔ R-G03B unsafe installation-wide getConsequenceOverview remains explicitly denied (22.543458ms)
+✔ R-G03B unapproved root/key denies before business SDK access (9.966041ms)
+✔ R-G03B expiry stops further dependency work and emergency close remains available (27.454625ms)
+✔ R-G03B reserved budget is never refunded after a failed request (22.27375ms)
+✔ R-G03B close wins before final SDK write and leaves unknown lease occupied (22.177959ms)
+✔ R-G03B exact runtime installation and forged context cannot contradict SDK authority (25.031333ms)
+✔ R-G03B direct storage writes are not granted by an admitted read (34.353375ms)
+✔ R-G03B actual query builder chain enforces approved partitions and projects only planned keys (19.091833ms)
+✔ R-G03B a continuation scheduled in an old request cannot reuse its finished capability (16.246459ms)
+✔ R-G03B budget exhaustion denies despite two idle lease slots and never refunds failures (13.686042ms)
+✔ R-G03B concurrent reservations cannot overspend the control CAS;loser retries explicitly (19.739083ms)
+✔ R-G03B maintenance command lease excludes a concurrent command (8.383375ms)
+✔ R-G03B an opening cannot exceed the ten-minute window including skew allowance (0.734125ms)
+✔ R-G03B backwards server time stops a previously admitted continuation (19.329583ms)
+✔ R-G03B exact lost transition acknowledgement recovers only the positively observed winning state (1.377583ms)
+✔ R-G03B unknown uncommitted business execution retains its lease;no automatic takeover (20.811041ms)
+✔ R-G03B lost committed business acknowledgement has exact positive set proof and releases safely (26.626834ms)
+✔ R-G03B an old invocation cannot release a lease owned by another invocation (11.652833ms)
+✔ R-G03B provider references outside the compiled fictional plan never reach the provider (24.627125ms)
+✔ R-G03B expired financial evidence prevents opening but cannot prevent emergency close (1.546917ms)
+✔ R-G03B a different authorization artifact cannot inherit another configuration active control (22.417292ms)
+✔ R-G03B expiry cannot revoke a transaction already submitted;ordered close is the commit fence (45.850125ms)
+✔ R-G03B native transaction keys bound includes the admission guard (26.407208ms)
+✔ R-G03B native transaction bytes bound includes the admission guard (25.577417ms)
+✔ R-G03B missing consistency authority cannot fall back to a legacy admitted writer (25.649417ms)
+✔ R-G03B changing authority identity during an invocation denies further dependency work (11.339166ms)
+✔ R-G03B fixed installation namespace does not multiply slots across release artifacts (15.134875ms)
+✔ R-G03B an unawaited issued SDK read prevents lease release and late continuation reuse (22.882042ms)
+✔ R-G03B definitive expiry immediately after acquisition releases only its exact unused lease (16.816792ms)
+✔ R-G03B resolver and compiled data scope bindings cannot be rewritten by a business continuation (11.045667ms)
+✔ R-G03B closing and reopening cannot reset or refund the compiled artifact allocation (11.584042ms)
+✔ R-G03B malformed persisted replay outcomes cannot expose arbitrary private fields (0.426875ms)
+✔ R-G03B actual createDecision writer is admission-fenced and historical replay remains valid (38.51175ms)
+✔ R-G03B actual updateDecision writer is admission-fenced and historical replay remains valid (24.440125ms)
+✔ R-G03B actual transitionDecision writer is admission-fenced and historical replay remains valid (18.932417ms)
+✔ R-G03B actual requestDecisionDeletion writer is admission-fenced and historical replay remains valid (37.975167ms)
+✔ R-G03B actual cancelDecisionDeletion writer is admission-fenced and historical replay remains valid (24.552541ms)
+✔ R-G03B actual createDecisionCommitment writer is admission-fenced and historical replay remains valid (33.308417ms)
+✔ R-G03B actual actOnDecisionCommitment writer is admission-fenced and historical replay remains valid (20.206041ms)
+✔ R-G03B actual updateDecisionCommitment writer is admission-fenced and historical replay remains valid (47.87675ms)
+✔ R-G03B actual manageCommitmentParticipation writer is admission-fenced and historical replay remains valid (33.17875ms)
+✔ R-G03B actual createImpactCase writer is admission-fenced and historical replay remains valid (44.720625ms)
+✔ R-G03B actual actImpactCase writer is admission-fenced and historical replay remains valid (28.017125ms)
+✔ R-G03B actual linkImpactCaseCommitment writer is admission-fenced and historical replay remains valid (48.492625ms)
+✔ R-G03B actual createDependencyWorkspace writer is admission-fenced and historical replay remains valid (35.44675ms)
+✔ R-G03B actual enrollDependencyCommitment writer is admission-fenced and historical replay remains valid (33.450833ms)
+✔ R-G03B actual mutateDependencyEdge writer is admission-fenced and historical replay remains valid (60.051875ms)
+✔ R-G03B actual createDecisionWorkLink writer is admission-fenced and historical replay remains valid (38.657458ms)
+✔ R-G03B actual removeDecisionWorkLink writer is admission-fenced and historical replay remains valid (32.381625ms)
+✔ R-G03B actual createImpactProposal writer is admission-fenced and historical replay remains valid (48.834708ms)
+✔ R-G03B actual actImpactProposal writer is admission-fenced and historical replay remains valid (38.471166ms)
+✔ R-G03B actual applyImpactProposal writer is admission-fenced and historical replay remains valid (26.398292ms)
+✔ R-G03B actual work-association equivalent-receipt-only SDK branch is fenced (21.491583ms)
+✔ R-G03B actual work-association reactivation SDK branch is fenced (21.368584ms)
+✔ R-G03B only the approved actImpactCase join to participation proposal composition is admitted (17.385542ms)
+✔ R-G03B combined enrolled commitment proposal application retains both domain engines and one admission guard (27.425917ms)
+▶ Cross-team impact assessment (simulated Forge and fictional Jira data)
+  ✔ reports complete processing without claiming global Jira coverage (6.00975ms)
+  ✔ deduplicates visible targets while preserving every authorized evidence path (16.788834ms)
+  ✔ rechecks viewer permissions, revocation, installation isolation, and payload identity (1.792334ms)
+  ✔ emits identical project-free assessments when Jira returns 403 or 404 (0.623209ms)
+  ✔ marks suppressed relationship targets partial without exposing protected details (1.229583ms)
+  ✔ returns a bounded partial assessment on provider failure and processing limits (3.539042ms)
+✔ Cross-team impact assessment (simulated Forge and fictional Jira data) (31.052791ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.createImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ Jira current-authority case creation persists only explicitly authored assessment (15.642667ms)
+✔ explicit-link targeted current-provider creation (3.8355ms)
+✔ issue-goal targeted current-provider creation (2.414875ms)
+✔ space-team targeted current-provider creation (3.350792ms)
+✔ team-space targeted current-provider creation (5.515291ms)
+✔ deterministic duplicate case converges without repeated writes and changed semantics stay distinct (2.812917ms)
+✔ completed equivalent receipt replays immutable history with zero provider calls (1.450791ms)
+✔ forged/stale/foreign relationship and manager identity deny without cases (6.221958ms)
+✔ lost final acknowledgement recovers one atomic case/audit/completed receipt (1.318542ms)
+✔ interrupted actual-key claim recovers only equivalent owned reservation (2.120459ms)
+✔ foreign malformed receipt collision is never overwritten (1.271166ms)
+✔ basic self consent binds terms; managers cannot impersonate; lifecycle not arbitrary patches (8.746334ms)
+✔ commitment direct-key membership prevents second-case association (9.899291ms)
+✔ unfulfilled and empty closure reject; parent freeze races final transaction (12.653209ms)
+✔ default-deny blocks all service methods before storage or provider access (0.181667ms)
+✔ genuine independent review closes atomically; child reopen changes health without rewriting history (16.556584ms)
+✔ source/target permission loss and relationship drift prevent creation and hide evidence on detail (5.665166ms)
+✔ foreign/malformed actual case and audit keys survive collision without takeover (3.082375ms)
+✔ concurrent canonical case claims publish exactly one case and domain event (1.483917ms)
+✔ material amendments supersede prior acceptance; stale self-consent is denied (11.221458ms)
+✔ malformed public closure or receipt snapshots never leak through projections (3.921375ms)
+✔ cross-installation parent lookup denies before provider or writer (0.44975ms)
+Three-child closure SDK allocation {"fictionalLocalFixture":true,"storage":{"storageReads":24,"jiraCalls":0,"graphCalls":0,"rawNodes":0,"graphBytes":0,"writes":5,"claims":2,"transactions":1,"plannedTransactionItems":19},"sdkReads":{"gets":24,"pages":0,"rawRows":20,"claimAttempts":2,"transactions":1,"transactionSets":3,"transactionChecks":16},"sdkTransaction":{"operations":19,"distinctKeys":19,"bytes":23395,"entries":[{"entity":"impactledger-decision","key":"decision_c63703202f66c589878f7e06a80dde7a","operation":"check","conditions":["version","status","ownerAccountId","createdByAccountId","deletionState"]},{"entity":"impactledger-m3-case","key":"impactcase_fdfccf144d50aa8affe94439ab2dfe3f","operation":"set","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","decisionId"]},{"entity":"impactledger-m3-audit","key":"m3audit_e7b08e40f7df122cb4ae76fa92b13d6d","operation":"set","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint"]},{"entity":"impactledger-m3-mutation","key":"m3mutation_c37ec2297d3c10e14d004c5559bb0313","operation":"set","conditions":["state","creationToken","fingerprint","actorAccountId","operation","decisionId","aggregateId","parentDecisionVersion","expectedVersion"]},{"entity":"impactledger-commitment","key":"commitment_64a80d636a8089daabaf9d73d87bc7f1","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","status","decisionId","dependencyWorkspaceId"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_a4944384e75e38bdd15fa5015cf7d9d9","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_151e72c104f88e90e58d7b29ad104340","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-audit","key":"commitmentaudit_33a817be6a7f0698bad8892fefc67a84","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","commitmentVersion","actorAccountId","action"]},{"entity":"impactledger-m3-case-membership","key":"casemembership_5a52d3a4c85e11fc90aa84b0673cae2e","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","caseId","commitmentId"]},{"entity":"impactledger-commitment","key":"commitment_33000af43e381eed75d1f7ece4c29a8a","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","status","decisionId","dependencyWorkspaceId"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_a93ac5be7985f43c3e751e410fe328a3","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_ed4b2e51c6d8a63e6e299a731b61e0fd","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-audit","key":"commitmentaudit_6a29220f0be8726575c42854e71f1006","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","commitmentVersion","actorAccountId","action"]},{"entity":"impactledger-m3-case-membership","key":"casemembership_43e90ee3cce5640ee4444ebfebf28d82","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","caseId","commitmentId"]},{"entity":"impactledger-commitment","key":"commitment_43633cf368959dce1a380b5b70b3f9d8","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","status","decisionId","dependencyWorkspaceId"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_a9cf00196dd5abc0964dc72b212aef9e","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-participant","key":"commitmentparticipant_43b6c1c0665080ed347a5f5bb6a7c1ce","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","version","consentCycle","state"]},{"entity":"impactledger-commitment-audit","key":"commitmentaudit_bba619c2e69891d0afbe3126ba2717c2","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","commitmentVersion","actorAccountId","action"]},{"entity":"impactledger-m3-case-membership","key":"casemembership_1c1895f5dbda7b526450d766e7c8a598","operation":"check","conditions":["creationState","creationToken","creationReceiptId","creationFingerprint","caseId","commitmentId"]}]}}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.linkImpactCaseCommitment',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ three independently reviewed children use a bounded distinct SDK transaction ledger (58.994625ms)
+✔ concurrent child version and participant-cycle races abort closure without partial events (32.48125ms)
+✔ concurrent membership claims and duplicate/cross-parent links cannot both succeed (12.038625ms)
+Case creation SDK allocation {"fictionalLocalFixture":true,"sdk":{"gets":8,"pages":0,"rawRows":3,"claimAttempts":3,"transactions":1,"transactionSets":3,"transactionChecks":3},"service":{"storageReads":8,"jiraCalls":2,"graphCalls":0,"rawNodes":0,"graphBytes":0,"writes":6,"claims":3,"transactions":1,"plannedTransactionItems":6},"transaction":{"operations":6,"bytes":6275,"keys":[{"entity":"impactledger-decision","key":"decision_c63703202f66c589878f7e06a80dde7a","operation":"check"},{"entity":"impactledger-m3-case","key":"impactcase_fdfccf144d50aa8affe94439ab2dfe3f","operation":"set"},{"entity":"impactledger-m3-audit","key":"m3audit_1ed453c038e24ca1aeda52ac2aada11d","operation":"set"},{"entity":"impactledger-m3-mutation","key":"m3mutation_ad2a8de0c4ee11df48c3a6b34d1d22da","operation":"set"},{"entity":"impactledger-work-link","key":"worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","operation":"check"},{"entity":"impactledger-decision-change","key":"decisionchange_01c09e58860242ee581acf74dda11664","operation":"check"}]}}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'cases.actImpactCase',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fresh creation actual SDK reads/writes match the service ledger (4.214584ms)
+✔ map projects actual authorized cases with private refs omitted and direct freshness checks (11.208417ms)
+✔ abandoned audit reservation cannot block a different valid mutation to existing case (5.190583ms)
+✔ cancelled children and invalid review provenance or consent cycles never verify closure (63.21625ms)
+✔ one-page lists hide reservations, preserve cursors, and redact private references (5.102167ms)
+✔ new internal inventory categories expose only bounded candidate pages and never imply deletion safety (4.935917ms)
+Maximum case map SDK allocation {"fictionalLocalFixture":true,"service":{"storageReads":22,"jiraCalls":4,"graphCalls":4,"rawNodes":4,"graphBytes":400,"writes":0,"responseBytes":45288},"sdk":{"gets":18,"pages":4,"rawRows":28,"claimAttempts":0,"transactions":0,"transactionSets":0,"transactionChecks":0},"nodes":16,"edges":19}
+✔ map with three actual cases,five commitments,successor and change uses exactly22 underlying reads including the consistency boundary (71.941583ms)
+✔ new executable schema attributes match the manifest exactly (4.420334ms)
+✔ canonical intent normalizes authored whitespace and UUID case for exact equivalent replay (8.217625ms)
+Saturated normalized fixture {"nodes":80,"edges":79,"paths":79,"bytes":337363}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'context.teamwork-graph',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'context.teamwork-graph',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'context.teamwork-graph',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ canonical provider identities unify only exact trusted site identifiers (1.606625ms)
+✔ map keeps actual project connections and alternative routes to shared goals (12.301625ms)
+✔ projection rejects forged provider combinations, foreign endpoints and conflicting evidence IDs (0.285541ms)
+✔ node allocation discloses truncation and reserves authored context at saturation (7.303709ms)
+✔ source association drift invalidates observation without a decision version change (8.917666ms)
+✔ current viewer source permission loss discards all earlier labels (0.765208ms)
+✔ cumulative oversized Graph consumption stops later traversal (1.054584ms)
+✔ failed Graph branches retain authorized Jira without calling it Graph success (1.786291ms)
+✔ context rejects conflicting duplicate finding bodies before destructive deduplication (1.107375ms)
+▶ privacy-safe internal diagnostics
+  ✔ classifies storage stages without logging exception or customer content (1.869ms)
+  ✔ distinguishes read, transaction, Jira, and serialization failures (0.674ms)
+  ✔ never logs uppercase customer-controlled values that resemble platform codes (0.545333ms)
+  ✔ does not report expected validation or authorization failures as server errors (0.474208ms)
+  ✔ classifies an unexpected Jira project authorizer failure through the create path (4.663125ms)
+✔ privacy-safe internal diagnostics (9.744542ms)
+✔ J1: source 403 and 404 have byte-identical public errors and one user-scoped call (2.237084ms)
+✔ J3: provider failure is safe and performs no automatic retry (0.6355ms)
+✔ J4: provider failure is safe and performs no automatic retry (0.263792ms)
+✔ J5: provider failure is safe and performs no automatic retry (0.324666ms)
+✔ J6: provider failure is safe and performs no automatic retry (0.415792ms)
+✔ J7: provider failure is safe and performs no automatic retry (1.162ms)
+✔ J7: invalid parsed issue shapes fail safely at both provider entry points (1.005209ms)
+✔ J8/J13: missing collections are partial while genuine emptiness is viewer-scoped complete (1.435625ms)
+✔ J9: each missing relationship component is omitted without target requests or fragments (1.479875ms)
+✔ J2: target 403 and 404 have identical neutral pages and evidence resolver envelopes (10.447209ms)
+✔ J10/I6: mixed pages expose only independently checked evidence across provider and resolvers (4.932583ms)
+✔ J11/J12/I6: source denial preserves exactly authorized link fields and separate explicit provenance (2.276625ms)
+✔ I1/I6: each provider failure retains authorized findings from another source without mutation (1.869458ms)
+✔ J14/I7: empty and visible-subset assessments are processing-complete and globally unverifiable (0.65525ms)
+✔ J15: discovery stops at raw record 200 and requested pages never exceed ten targets (1.666959ms)
+✔ J16: two opaque cursor pages return twelve unique evidence IDs in stable order (2.235958ms)
+✔ J17: ten gated target reads reach but never exceed three concurrent requests (1.45325ms)
+✔ I2/I3/I4/I5: five real-provider sources enforce one page, 40 findings and measured 6/55 ceilings (5.682667ms)
+▶ Jira work-item provider
+  ✔ hydrates only the selected visible metadata through asUser (0.840041ms)
+  ✔ makes forbidden and missing Jira items publicly indistinguishable (0.131667ms)
+  ✔ maps provider and malformed-response failures to safe errors (0.247875ms)
+  ✔ preserves Jira end labels, deduplicates observations, and rechecks target visibility (0.3715ms)
+  ✔ removes all protected relationship data after permission denial (0.193ms)
+  ✔ removes all protected relationship data after ambiguous not-found response (0.212208ms)
+  ✔ removes all protected relationship data after provider failure (0.115958ms)
+  ✔ makes forbidden and missing relationship targets publicly indistinguishable and partial (0.226708ms)
+  ✔ omits malformed relationship records and reports a safe partial result (0.362ms)
+  ✔ treats a genuinely empty returned collection as processed but globally unverifiable (0.116ms)
+  ✔ does not claim global coverage when Jira returns only a viewer-visible subset (0.101417ms)
+  ✔ marks missing and non-array requested relationship fields incomplete (0.102625ms)
+  ✔ uses bounded cursor pagination for relationship observations (0.288625ms)
+  ✔ marks collections beyond the discovery bound processing-partial (0.302708ms)
+  ✔ bounds concurrent target hydration calls (1.550875ms)
+✔ Jira work-item provider (5.982667ms)
+▶ privileged lifecycle planning (local simulation)
+  ✔ requires a trusted administrator and installation boundary (6.966417ms)
+  ✔ returns bounded dependencies and never marks a decision safe to delete (11.092375ms)
+  ✔ fails safely after an interrupted storage read (0.673916ms)
+✔ privileged lifecycle planning (local simulation) (19.592958ms)
+✔ M35-A1 exact child version protected in proposal acceptance transaction (32.579375ms)
+✔ M35-A2 challenge from agreed preserves submitted and resulting generations (28.559916ms)
+✔ M35-A2 decline from agreed preserves submitted and resulting generations (12.169291ms)
+✔ M35-A2 withdraw from agreed preserves submitted and resulting generations (10.789708ms)
+✔ M35-A2 challenge from executing preserves submitted and resulting generations (19.31425ms)
+✔ M35-A2 decline from executing preserves submitted and resulting generations (8.849417ms)
+✔ M35-A2 withdraw from executing preserves submitted and resulting generations (6.652416ms)
+✔ M35-A3 maximum multibyte and JSON escaped terms retain full exact history with wire metadata (40.104709ms)
+✔ authored monitoring is real stored history, bounded, read-only and has no provider calls (66.415625ms)
+✔ material revision and administrative freeze/cancel are distinct immutable indicators (19.246375ms)
+✔ missing immutable audit is a historical gap, not reconstructed before-values (0.882917ms)
+✔ actual association additions/removal/reactivation invalidate freshness without parent version changes (3.390708ms)
+✔ consistency drift during observation fails closed with zero observation writes (0.959625ms)
+✔ monitoring default denies before touching any dependency (0.131083ms)
+✔ explicit provider reassessment binds current viewer and consistency without observation writes (47.956958ms)
+✔ three-level upstream risk reaches both current case health and monitoring without rewriting fulfillment (90.552709ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (3060.488542ms)
+✔ actual challenge, decline, terms drift and pending/stale negotiations expose specific reassessment reasons (11.2775ms)
+✔ legacy dependency observations cannot claim coherent current chain health or initialize authority (1.55675ms)
+✔ new independently fulfilled prerequisite versions do not silently replace historical dependency verification (28.77275ms)
+✔ M3.7 strict SDK index rejects undefined partitions and monitoring supplies explicit active status (0.853916ms)
+✔ M3.7 monitoring rejects case-parent even when page and direct record digests agree (3.437625ms)
+✔ M3.7 monitoring rejects case-malformed even when page and direct record digests agree (3.145792ms)
+✔ M3.7 monitoring rejects case-duplicate even when page and direct record digests agree (2.871625ms)
+✔ M3.7 monitoring rejects proposal-parent even when page and direct record digests agree (3.037167ms)
+✔ M3.7 monitoring rejects proposal-key even when page and direct record digests agree (3.132125ms)
+✔ M3.7 monitoring rejects proposal-malformed even when page and direct record digests agree (2.948625ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.createImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.createImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ case proposal requires explicit acceptance and applies atomically with renewed consent (33.485208ms)
+✔ unrelated request does not disrupt agreed terms or occupy required slots (8.26375ms)
+✔ exact commitment amendment uses existing policy and one combined transaction (11.375917ms)
+✔ challenge decline and withdrawn required responses remain blocking until explicit manager decision (4.301ms)
+✔ counterproposal preserves immutable earlier terms and authoritative outstanding replacement (8.22625ms)
+✔ required manager and affected assignee accept individually; unrelated or stale actors cannot accept (12.986458ms)
+✔ outstanding accepted proposal blocks agreement and stale terms after material edit cannot apply (5.8685ms)
+✔ lost acknowledgement and interrupted proposal ownership recover exact equivalent result (9.147334ms)
+✔ foreign actual proposal reservation survives without overwrite (3.073542ms)
+✔ proposal creation and concurrent case closure cannot both commit from one case version (21.358208ms)
+✔ application is atomic under freeze/child races; unrelated later edits cannot fabricate application (39.434083ms)
+✔ case terms audit retains exact before/after rather than reconstructed current terms (7.662875ms)
+✔ atomic commitment application measures exact installed SDK operation shape and historical recovery (46.756958ms)
+✔ stale target and consent cycles deny application and preserve independent-review restrictions (35.281708ms)
+✔ five negotiation endpoints default deny before all storage dependencies (0.321417ms)
+✔ concurrent accepted applications and altered terms cannot both succeed (5.347458ms)
+✔ manager nomination is never self consent; removed challenge remains attributable while nonvacuous approval required (7.229875ms)
+✔ legacy responses remain readable but cannot invent historical nomination for new agreement (4.457917ms)
+✔ maximum supported authored terms retain exact edit history without growing ordinary audit budgets (10.167334ms)
+✔ independent assignee and selected reviewer must both explicitly accept commitment amendments (18.642791ms)
+✔ authoritative outstanding capacity is four and equivalent target conflict is explicit (20.170584ms)
+✔ rejection and withdrawal preserve history and current pending-set correctness (5.34475ms)
+✔ cross-installation and unlinked child references deny before negotiation claims (4.353666ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.applyImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'negotiation.applyImpactProposal',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fresh case application measures actual SDK counts and independent inventory categories (9.870375ms)
+✔ completed application survives unrelated child edits but never derives application from them (10.683291ms)
+✔ interrupted legacy application claims require equivalent recovery and never partially amend (17.909084ms)
+✔ manager cannot accept amendment on behalf of actual separately assigned worker (9.850791ms)
+▶ M1.5 local product journey (simulated Forge and fictional Jira data)
+  ✔ runs the decision, evidence, audit, removal, and reactivation journey (17.448541ms)
+  ✔ covers duplicate retry, concurrency, permission revocation, failure, and isolation (2.356458ms)
+  ✔ keeps an owner-bound Jira client stable while a viewer request completes (1.257042ms)
+  ✔ exports only the owner-authorized and currently visible decision records (4.69875ms)
+  ✔ runs the release-candidate journey across impact, deletion freeze, export, and recovery (6.797583ms)
+✔ M1.5 local product journey (simulated Forge and fictional Jira data) (33.322375ms)
+▶ Jira project authorization
+  ✔ uses the current user and accepts a browsable project (0.631541ms)
+  ✔ fails closed without disclosing whether a forbidden project exists (0.243ms)
+  ✔ reports transient Jira validation failures without storing data (0.068708ms)
+✔ Jira project authorization (1.428375ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ actual impactledger-decision occupied key cannot be overwritten (malformed) (21.184625ms)
+✔ actual impactledger-decision occupied key cannot be overwritten (reserved) (1.312667ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (malformed) (0.3865ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (reserved) (0.360542ms)
+✔ lost impactledger-decision claim acknowledgement requires explicit equivalent recovery (5.133167ms)
+✔ lost impactledger-audit-event claim acknowledgement requires explicit equivalent recovery (3.122625ms)
+✔ decision and audit reservations are excluded from direct,indexed,parent and export-facing repository reads (5.377916ms)
+✔ abandoned next-version mutation cannot occupy a competing audit identity;loser remains isolated (2.362458ms)
+✔ lost transaction acknowledgement recovers exact immutable result with no extra consistency advance (2.545125ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum multibyte and escaped authored fields use supported actual SDK conditions without fourth-argument policy (12.798333ms)
+✔ separate local installation namespaces cannot recover another installation reservation (0.84325ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ all parent-facing feature families fail closed on an actual decision reservation (43.276459ms)
+✔ new receipt malformed ownership cannot be adopted or overwritten (7.336792ms)
+✔ SDK-facing request and record-operation ledger is bounded through fresh,recovery,replay and lost acknowledgement (17.864833ms)
+✔ work-association audit recovery requires the private winning receipt token,never a token adopted from the target (1.563625ms)
+✔ S1: getDecision read failure is safe, classified and never retried (11.104167ms)
+✔ S1: createDecision read failure is safe, classified and never retried (2.72575ms)
+✔ S2: stale decision and link versions preserve complete winning state (2.853542ms)
+✔ S3/S11: create reservation.before fails with only legitimate reservation state (0.753459ms)
+✔ S3/S11: create transaction.before fails with only legitimate reservation state (0.75475ms)
+✔ S3/S11: create condition fails with only legitimate reservation state (0.672917ms)
+✔ S3/S11: create transaction.commit fails with only legitimate reservation state (4.608666ms)
+✔ S3/S11: update reservation.before fails with only legitimate reservation state (2.705375ms)
+✔ S3/S11: update transaction.before fails with only legitimate reservation state (1.030875ms)
+✔ S3/S11: update condition fails with only legitimate reservation state (1.465916ms)
+✔ S3/S11: update transaction.commit fails with only legitimate reservation state (1.048625ms)
+✔ S3/S11: link-create reservation.before fails with only legitimate reservation state (0.634167ms)
+✔ S3/S11: link-create transaction.before fails with only legitimate reservation state (1.417708ms)
+✔ S3/S11: link-create condition fails with only legitimate reservation state (0.74975ms)
+✔ S3/S11: link-create transaction.commit fails with only legitimate reservation state (0.335166ms)
+✔ S3/S11: link-remove reservation.before fails with only legitimate reservation state (0.166292ms)
+✔ S3/S11: link-remove transaction.before fails with only legitimate reservation state (0.25575ms)
+✔ S3/S11: link-remove condition fails with only legitimate reservation state (0.255333ms)
+✔ S3/S11: link-remove transaction.commit fails with only legitimate reservation state (0.242042ms)
+✔ S4/S5: interrupted link creation recovers both equivalent receipts in one aggregate commit (1.393792ms)
+✔ S6: actor operation decision and fingerprint mismatches cannot recover reserved receipts (1.133875ms)
+✔ S6: distinct receipts cannot take over another link reservation or mismatched owner receipt (2.166ms)
+✔ S7: historical completed decision and link receipts replay after later freeze without writes (2.17425ms)
+✔ S8: deletion wins before create remove and equivalent recovery commits (2.965167ms)
+✔ S9/S10: unauthorized mutations and forged context selectors leave all state and Jira untouched (1.761584ms)
+✔ S11/S12: lost transaction acknowledgement recovers committed result without retrying the write (2.086292ms)
+✔ S3/S4/S11: every individual transaction participant can fail before the atomic region (12.209667ms)
+✔ S11: lost reservation acknowledgements reconcile existing reservations without partial commits (1.386833ms)
+✔ S12: failed precommit request stays reserved until an explicit equivalent replay (1.964834ms)
+✔ S1: work-link read rejection is public-safe and allowlisted platform codes stay classified (0.679625ms)
+✔ S4/S11: work-link reservation write rejection leaves only the owning durable receipt (0.555917ms)
+Graph synthetic allocation {"graphCalls":5,"jiraCalls":0,"graphBytes":4764,"rawNodes":35}
+Combined synthetic allocation {"storageReads":8,"jiraCalls":4,"graphCalls":5,"rawNodes":35,"graphBytes":4764,"writes":0,"responseBytes":109034}
+✔ genuine SDK asUser static curated method, all three paths and full raw allocation (5.320917ms)
+✔ empty scope ambiguity, errored partial GraphQL data and HTTP failures (1.452334ms)
+✔ combined operation derives sources on server and stays read-only/bounded (27.559792ms)
+✔ default deny and unavailable trusted site do not call graph provider (0.338042ms)
+✔ unsupported/mixed/foreign nodes are excluded and raw count is before filtering (0.159125ms)
+✔ oversized/malformed branches fail closed and share cumulative byte budget (0.652292ms)
+✔ unauthorized sources never start Graph and decision drift discards all findings (1.584167ms)
+✔ cross-installation missing parent denies before source/provider access (0.178167ms)
+✔ duplicate provider paths are collapsed without transferring team authority (0.547375ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+▶ Decision work-link service (simulated Forge behavior)
+  ✔ creates a permission-checked explicit link with deterministic evidence (6.031417ms)
+  ✔ rejects owner-only mutations by a non-owner (6.543166ms)
+  ✔ rejects removed-link reactivation by a non-owner without creating state (0.8635ms)
+  ✔ preserves installation isolation for decision and link reads (0.439542ms)
+  ✔ returns one neutral create response for forbidden and missing Jira items (1.053584ms)
+  ✔ suppresses stored identifiers and protected metadata after permission loss (0.444125ms)
+  ✔ rejects duplicate active links even when references normalize to the same issue (0.435042ms)
+  ✔ returns the original durable result for historical idempotent retries (0.554375ms)
+  ✔ retrieves link detail and reactivates a removed deterministic link (0.676834ms)
+  ✔ rejects request ID reuse with changed content (0.380084ms)
+  ✔ resumes a reserved creation after a simulated transaction failure (0.87875ms)
+  ✔ recovers an equivalent request after interruption at the work-link reservation boundary (0.442584ms)
+  ✔ recovers both receipts when interruption occurs before link reservation (0.469667ms)
+  ✔ returns observed Jira evidence with provenance and no causation claim (0.561292ms)
+  ✔ preserves viewer-scoped coverage across the provider and resolver boundary (0.590791ms)
+  ✔ serializes only a neutral partial state for unavailable relationship targets (0.363292ms)
+  ✔ serializes only a neutral partial state for provider-unavailable relationship targets (0.732208ms)
+  ✔ reflects source permission revocation on every evidence read (0.417667ms)
+  ✔ coalesces equivalent concurrent creates into one link and one duplicate replay (0.336917ms)
+  ✔ enforces optimistic concurrency on removal (0.326083ms)
+  ✔ commits link lifecycle audit events with the link mutation (0.343125ms)
+  ✔ freezes link creation and removal while deletion review is pending (0.563375ms)
+  ✔ orders a concurrent create after deletion and leaves no partial commit (1.548916ms)
+  ✔ allows a create ordered before deletion and reports the active-link blocker (0.744708ms)
+  ✔ orders concurrent removal after deletion without audit or receipt completion (0.439542ms)
+  ✔ orders concurrent reactivation after deletion without changing the removed link (0.558292ms)
+  ✔ fails equivalent reservation recovery closed when deletion wins the commit order (0.841834ms)
+  ✔ does not complete a new equivalent receipt after deletion wins (0.390875ms)
+  ✔ replays completed history while frozen and resumes mutations after cancellation (0.594584ms)
+  ✔ paginates filtered active links without returning removed records (0.672167ms)
+✔ Decision work-link service (simulated Forge behavior) (30.206292ms)
+ℹ tests 1350
+ℹ suites 15
+ℹ pass 1350
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4778.614625

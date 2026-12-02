@@ -1,0 +1,6 @@
+
+> impactledger-custom-ui@0.1.83 typecheck
+> tsc -b --pretty false
+
+src/verification/client.ts(73,30): error TS2345: Argument of type 'InvokeResponse<Envelope>' is not assignable to parameter of type 'Envelope'.
+  Property 'ok' is missing in type 'InvokeResponseWithMetadata<Envelope>' but required in type 'Envelope'.

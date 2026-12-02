@@ -1,0 +1,17 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  21 passed (21)
+      Tests  222 passed (222)
+   Start at  21:06:45
+   Duration  5.50s (environment 46%, tests 44%, setup 5%, import 3%, transform 2%)
+
+Environment  jsdom was created 21 times · 15.66s total, 46% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

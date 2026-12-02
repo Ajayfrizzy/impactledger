@@ -1,0 +1,40 @@
+{
+  "backend-lint": {
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "frontend-lint": {
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "typecheck": {
+    "status": "PASS",
+    "exitCode": 0,
+    "note": "Corrected unsupported test query option; final standalone log passes"
+  },
+  "build": {
+    "status": "PASS",
+    "exitCode": 0,
+    "note": "Corrected unsupported test query option; final standalone log passes"
+  },
+  "release-configuration": {
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "root-audit": {
+    "exitCode": 1,
+    "status": "FAIL"
+  },
+  "frontend-audit": {
+    "exitCode": 1,
+    "status": "FAIL"
+  },
+  "forge-lint": {
+    "exitCode": 1,
+    "status": "FAIL"
+  },
+  "format-check": {
+    "status": "PASS",
+    "exitCode": 0
+  }
+}

@@ -1,0 +1,48 @@
+✔ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (1126.317333ms)
+✔ R-G03C wrong/expired judging authority and unrecognized installation cannot open (1.718958ms)
+✔ R-G03C private probes do not authorize unrelated child data (859.876333ms)
+✖ R-G03C closure preserves resource allocation and unknown slots (849.880125ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2955.317792
+
+✖ failing tests:
+
+test at tests/judging-admission.test.mjs:31:1
+✖ R-G03C closure preserves resource allocation and unknown slots (849.880125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   computeGBMillis: 149824000,
+  +   logBytes: 497747200,
+  +   readBytes: 75424000,
+  +   readUnits: 99056,
+  -   computeGBMillis: 149856000,
+  -   logBytes: 498156800,
+  -   readBytes: 75552000,
+  -   readUnits: 99088,
+      retainedBytes: 63744000,
+  +   sdkRequests: 98956,
+  +   writeBytes: 78832000,
+  +   writeUnits: 99672
+  -   sdkRequests: 98988,
+  -   writeBytes: 78864000,
+  -   writeUnits: 99688
+    }
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/judging-admission.test.mjs:33:97)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { computeGBMillis: 149824000, logBytes: 497747200, readBytes: 75424000, readUnits: 99056, retainedBytes: 63744000, sdkRequests: 98956, writeBytes: 78832000, writeUnits: 99672 },
+    expected: { computeGBMillis: 149856000, logBytes: 498156800, readBytes: 75552000, readUnits: 99088, retainedBytes: 63744000, sdkRequests: 98988, writeBytes: 78864000, writeUnits: 99688 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

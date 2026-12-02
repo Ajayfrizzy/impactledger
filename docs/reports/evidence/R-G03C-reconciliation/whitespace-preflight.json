@@ -1,0 +1,698 @@
+{
+  "method": "Read-only tracked diff --check plus no-index --check for every selected new path;no index mutation",
+  "status": "FAIL",
+  "issues": [
+    {
+      "path": "docs/reports/evidence/M3.1/m31-lint.log",
+      "output": "docs/reports/evidence/M3.1/m31-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-tests-initial.log",
+      "output": "docs/reports/evidence/M3.1/m31-tests-initial.log:139: trailing whitespace.\n+  \ndocs/reports/evidence/M3.1/m31-tests-initial.log:145: trailing whitespace.\n+  \ndocs/reports/evidence/M3.1/m31-tests-initial.log:167: trailing whitespace.\n+  \ndocs/reports/evidence/M3.1/m31-tests-initial.log:169: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-type.log",
+      "output": "docs/reports/evidence/M3.1/m31-type.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-ui-lint.log",
+      "output": "docs/reports/evidence/M3.1/m31-ui-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-ui-tests.log",
+      "output": "docs/reports/evidence/M3.1/m31-ui-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1A/m31a-ui-tests.log",
+      "output": "docs/reports/evidence/M3.1A/m31a-ui-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-lint.log",
+      "output": "docs/reports/evidence/M3.2A/m32a-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-type.log",
+      "output": "docs/reports/evidence/M3.2A/m32a-type.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-ui-lint.log",
+      "output": "docs/reports/evidence/M3.2A/m32a-ui-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-ui-tests.log",
+      "output": "docs/reports/evidence/M3.2A/m32a-ui-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/strict-envelope-fixture-failure.log",
+      "output": "docs/reports/evidence/M3.2A/strict-envelope-fixture-failure.log:146: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-frontend.log",
+      "output": "docs/reports/evidence/M3.2B/m32b-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-lint.log",
+      "output": "docs/reports/evidence/M3.2B/m32b-lint.log:10: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-type.log",
+      "output": "docs/reports/evidence/M3.2B/m32b-type.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-ui-lint.log",
+      "output": "docs/reports/evidence/M3.2B/m32b-ui-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-app-tests.log",
+      "output": "docs/reports/evidence/M3.3/m33-app-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-case-ui-tests.log",
+      "output": "docs/reports/evidence/M3.3/m33-case-ui-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-lint.log",
+      "output": "docs/reports/evidence/M3.3/m33-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-type.log",
+      "output": "docs/reports/evidence/M3.3/m33-type.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-ui-lint.log",
+      "output": "docs/reports/evidence/M3.3/m33-ui-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-ui-tests.log",
+      "output": "docs/reports/evidence/M3.3/m33-ui-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-app.log",
+      "output": "docs/reports/evidence/M3.4/m34-app.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-cases-ui.log",
+      "output": "docs/reports/evidence/M3.4/m34-cases-ui.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-frontend.log",
+      "output": "docs/reports/evidence/M3.4/m34-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-lint.log",
+      "output": "docs/reports/evidence/M3.4/m34-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-type.log",
+      "output": "docs/reports/evidence/M3.4/m34-type.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-ui-lint.log",
+      "output": "docs/reports/evidence/M3.4/m34-ui-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-ui.log",
+      "output": "docs/reports/evidence/M3.4/m34-ui.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-app.log",
+      "output": "docs/reports/evidence/M3.5/m35-app.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-frontend.log",
+      "output": "docs/reports/evidence/M3.5/m35-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-lint.log",
+      "output": "docs/reports/evidence/M3.5/m35-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-type.log",
+      "output": "docs/reports/evidence/M3.5/m35-type.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-ui-lint.log",
+      "output": "docs/reports/evidence/M3.5/m35-ui-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-ui-tests.log",
+      "output": "docs/reports/evidence/M3.5/m35-ui-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/app-integration.log",
+      "output": "docs/reports/evidence/M3.6/app-integration.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/backend-lint.log",
+      "output": "docs/reports/evidence/M3.6/backend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/focused-backend.initial-failures.log",
+      "output": "docs/reports/evidence/M3.6/focused-backend.initial-failures.log:1027: trailing whitespace.\n+  \ndocs/reports/evidence/M3.6/focused-backend.initial-failures.log:1029: trailing whitespace.\n+  \ndocs/reports/evidence/M3.6/focused-backend.initial-failures.log:1046: trailing whitespace.\n+  \ndocs/reports/evidence/M3.6/focused-backend.initial-failures.log:1048: trailing whitespace.\n+  \ndocs/reports/evidence/M3.6/focused-backend.initial-failures.log:1063: trailing whitespace.\n+  \ndocs/reports/evidence/M3.6/focused-backend.initial-failures.log:1065: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/focused-frontend.log",
+      "output": "docs/reports/evidence/M3.6/focused-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/frontend-lint.log",
+      "output": "docs/reports/evidence/M3.6/frontend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/frontend-targeted.log",
+      "output": "docs/reports/evidence/M3.6/frontend-targeted.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/targeted-final-corrections.log",
+      "output": "docs/reports/evidence/M3.6/targeted-final-corrections.log:123: trailing whitespace.\n+  \ndocs/reports/evidence/M3.6/targeted-final-corrections.log:125: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/typecheck.log",
+      "output": "docs/reports/evidence/M3.6/typecheck.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/app-integration.log",
+      "output": "docs/reports/evidence/M3.7/app-integration.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/backend-lint.log",
+      "output": "docs/reports/evidence/M3.7/backend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/consequences-frontend.log",
+      "output": "docs/reports/evidence/M3.7/consequences-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/focused-frontend.log",
+      "output": "docs/reports/evidence/M3.7/focused-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/frontend-initial-timing-failure.log",
+      "output": "docs/reports/evidence/M3.7/frontend-initial-timing-failure.log:639: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/frontend-lint.log",
+      "output": "docs/reports/evidence/M3.7/frontend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/typecheck.log",
+      "output": "docs/reports/evidence/M3.7/typecheck.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/app-selected-workflows.log",
+      "output": "docs/reports/evidence/M3.8/app-selected-workflows.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/backend-lint.log",
+      "output": "docs/reports/evidence/M3.8/backend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/build.log",
+      "output": "docs/reports/evidence/M3.8/build.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/export-frontend.log",
+      "output": "docs/reports/evidence/M3.8/export-frontend.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/final-export-validation.log",
+      "output": "docs/reports/evidence/M3.8/final-export-validation.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/final-shell-export-tests.log",
+      "output": "docs/reports/evidence/M3.8/final-shell-export-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/forge-lint.log",
+      "output": "docs/reports/evidence/M3.8/forge-lint.log:9: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/frontend-features.log",
+      "output": "docs/reports/evidence/M3.8/frontend-features.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/frontend-focused.log",
+      "output": "docs/reports/evidence/M3.8/frontend-focused.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/frontend-lint.log",
+      "output": "docs/reports/evidence/M3.8/frontend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/typecheck.log",
+      "output": "docs/reports/evidence/M3.8/typecheck.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/final-check-1.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/final-check-1.txt:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/final-check-2.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/final-check-2.txt:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/focus-test-first-failures.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/focus-test-first-failures.txt:1083: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/focused-tests-intermediate.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/focused-tests-intermediate.txt:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/forge-baseline.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/forge-baseline.txt:12: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/frontend-tests-final.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/frontend-tests-final.txt:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-1.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-1.txt:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-3.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-3.txt:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-4.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-4.txt:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-5.txt",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-5.txt:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch",
+      "output": "docs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:191: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:270: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:287: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:304: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:335: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:360: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:376: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:479: trailing whitespace.\n+ \ndocs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch:485: trailing whitespace.\n+ \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/app-context-integration.log",
+      "output": "docs/reports/evidence/R-G03A/app-context-integration.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/atomic-initial.log",
+      "output": "docs/reports/evidence/R-G03A/atomic-initial.log:209: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:211: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:226: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:228: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:243: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:245: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:274: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03A/atomic-initial.log:276: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/backend-lint.log",
+      "output": "docs/reports/evidence/R-G03A/backend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/build.log",
+      "output": "docs/reports/evidence/R-G03A/build.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/frontend-focused.log",
+      "output": "docs/reports/evidence/R-G03A/frontend-focused.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/frontend-lint.log",
+      "output": "docs/reports/evidence/R-G03A/frontend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/typecheck.log",
+      "output": "docs/reports/evidence/R-G03A/typecheck.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/viewer-tests.log",
+      "output": "docs/reports/evidence/R-G03A/viewer-tests.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/corrections-first.log",
+      "output": "docs/reports/evidence/R-G03B.1/corrections-first.log:30: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B.1/corrections-first.log:32: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/fixture-plan-first.log",
+      "output": "docs/reports/evidence/R-G03B.1/fixture-plan-first.log:23: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B.1/fixture-plan-first.log:25: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/forge-lint-owner-environment.log",
+      "output": "docs/reports/evidence/R-G03B.1/forge-lint-owner-environment.log:8: trailing whitespace.\n+Query: \ndocs/reports/evidence/R-G03B.1/forge-lint-owner-environment.log:22: trailing whitespace.\n+    \ndocs/reports/evidence/R-G03B.1/forge-lint-owner-environment.log:39: trailing whitespace.\n+Query: \ndocs/reports/evidence/R-G03B.1/forge-lint-owner-environment.log:61: trailing whitespace.\n+    \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-build-corrected.log",
+      "output": "docs/reports/evidence/R-G03B.1/frontend-build-corrected.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-client-first.log",
+      "output": "docs/reports/evidence/R-G03B.1/frontend-client-first.log:31: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-client-second.log",
+      "output": "docs/reports/evidence/R-G03B.1/frontend-client-second.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-lint-corrected.log",
+      "output": "docs/reports/evidence/R-G03B.1/frontend-lint-corrected.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-lint-final.log",
+      "output": "docs/reports/evidence/R-G03B.1/frontend-lint-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-typecheck-corrected.log",
+      "output": "docs/reports/evidence/R-G03B.1/frontend-typecheck-corrected.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-corrected.log",
+      "output": "docs/reports/evidence/R-G03B.1/lint-corrected.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-final.log",
+      "output": "docs/reports/evidence/R-G03B.1/lint-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-handoff-failed.log",
+      "output": "docs/reports/evidence/R-G03B.1/lint-handoff-failed.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-handoff.log",
+      "output": "docs/reports/evidence/R-G03B.1/lint-handoff.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/maximum-first.log",
+      "output": "docs/reports/evidence/R-G03B.1/maximum-first.log:76: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B.1/maximum-first.log:78: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/admission-current.log",
+      "output": "docs/reports/evidence/R-G03B/admission-current.log:67: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/admission-current.log:69: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/admission-first.log",
+      "output": "docs/reports/evidence/R-G03B/admission-first.log:45: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/admission-first.log:47: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/authority-required.log",
+      "output": "docs/reports/evidence/R-G03B/authority-required.log:87: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/authority-required.log:89: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/backend-initial.log",
+      "output": "docs/reports/evidence/R-G03B/backend-initial.log:1848: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/backend-initial.log:1850: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/backend-initial.log:1870: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/backend-initial.log:1873: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-final-candidate.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-build-final-candidate.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-final.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-build-final.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-release-final.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-build-release-final.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-verified.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-build-verified.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-build.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-final-candidate.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-lint-final-candidate.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-final.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-lint-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-release-final.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-lint-release-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-verified.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-lint-verified.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-final-candidate.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-typecheck-final-candidate.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-final.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-typecheck-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-release-final.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-typecheck-release-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-verified.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-typecheck-verified.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck.log",
+      "output": "docs/reports/evidence/R-G03B/frontend-typecheck.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-final-candidate.log",
+      "output": "docs/reports/evidence/R-G03B/lint-final-candidate.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-final.log",
+      "output": "docs/reports/evidence/R-G03B/lint-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-initial.log",
+      "output": "docs/reports/evidence/R-G03B/lint-initial.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-release-final.log",
+      "output": "docs/reports/evidence/R-G03B/lint-release-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-verified.log",
+      "output": "docs/reports/evidence/R-G03B/lint-verified.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint.log",
+      "output": "docs/reports/evidence/R-G03B/lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/writers-first.log",
+      "output": "docs/reports/evidence/R-G03B/writers-first.log:33: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/writers-first.log:35: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/writers-first.log:51: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/writers-first.log:53: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/writers-second.log",
+      "output": "docs/reports/evidence/R-G03B/writers-second.log:33: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03B/writers-second.log:35: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/case-diagnostic.log",
+      "output": "docs/reports/evidence/R-G03C/case-diagnostic.log:17: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/case-diagnostic.log:19: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/consequence-export-judging-maximum.log",
+      "output": "docs/reports/evidence/R-G03C/consequence-export-judging-maximum.log:23: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/consequence-export-judging-maximum.log:25: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-auxiliary-queue-corrected.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-auxiliary-queue-corrected.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-build-release-final.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-build-release-final.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-final.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-final.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-installed-paths.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-installed-paths.log:27: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-integrated-first.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-integrated-first.log:52249: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-integrated-second.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-integrated-second.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-lint-final.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-lint-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-lint-release-final.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-lint-release-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-new-contracts-first.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-new-contracts-first.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-queue-handoff.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-queue-handoff.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-regression-release-final.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-regression-release-final.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-typecheck-current.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-typecheck-current.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-typecheck-initial.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-typecheck-initial.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-typecheck-release-final.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-typecheck-release-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-viewer-queue-corrected.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-viewer-queue-corrected.log:1392: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-workflow-expanded.log",
+      "output": "docs/reports/evidence/R-G03C/frontend-workflow-expanded.log:13: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-authority-expanded.log",
+      "output": "docs/reports/evidence/R-G03C/judging-authority-expanded.log:29: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-authority-expanded.log:32: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-first.log",
+      "output": "docs/reports/evidence/R-G03C/judging-first.log:19: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-first.log:21: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-first.log:36: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-first.log:38: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-resource-first.log",
+      "output": "docs/reports/evidence/R-G03C/judging-resource-first.log:20: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-resource-first.log:38: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-writers-first.log",
+      "output": "docs/reports/evidence/R-G03C/judging-writers-first.log:39: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:41: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:57: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:59: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:75: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:77: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:93: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:95: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:111: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:113: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:129: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:131: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:147: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:149: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:165: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:167: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:183: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:185: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:201: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:203: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:219: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:221: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:237: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:239: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:255: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:257: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:273: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:275: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:291: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:293: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:309: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-first.log:311: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-writers-second.log",
+      "output": "docs/reports/evidence/R-G03C/judging-writers-second.log:83: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-second.log:85: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-second.log:101: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-second.log:103: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-second.log:119: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/judging-writers-second.log:121: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/maximum-judging-second.log",
+      "output": "docs/reports/evidence/R-G03C/maximum-judging-second.log:17: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/maximum-judging-second.log:19: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-installed-paths.log",
+      "output": "docs/reports/evidence/R-G03C/root-installed-paths.log:12: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-lint-final.log",
+      "output": "docs/reports/evidence/R-G03C/root-lint-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-lint-first.log",
+      "output": "docs/reports/evidence/R-G03C/root-lint-first.log:16: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-lint-release-final.log",
+      "output": "docs/reports/evidence/R-G03C/root-lint-release-final.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/scope-diagnostic-second.log",
+      "output": "docs/reports/evidence/R-G03C/scope-diagnostic-second.log:42: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:44: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:60: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:62: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:78: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:80: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:96: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-second.log:98: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/scope-diagnostic-third.log",
+      "output": "docs/reports/evidence/R-G03C/scope-diagnostic-third.log:18: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic-third.log:20: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/scope-diagnostic.log",
+      "output": "docs/reports/evidence/R-G03C/scope-diagnostic.log:27: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:29: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:45: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:47: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:63: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:65: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:81: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:83: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:99: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:101: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:117: trailing whitespace.\n+  \ndocs/reports/evidence/R-G03C/scope-diagnostic.log:119: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-correction-1.log",
+      "output": "docs/reports/evidence/R-G04A/backend-correction-1.log:314: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:322: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:339: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:341: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:358: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:380: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:396: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:400: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:419: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-1.log:423: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-correction-2.log",
+      "output": "docs/reports/evidence/R-G04A/backend-correction-2.log:315: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-correction-2.log:330: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-initial.log",
+      "output": "docs/reports/evidence/R-G04A/backend-initial.log:1817: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1819: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1838: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1840: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1856: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1864: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1882: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1934: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:1977: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2038: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2084: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2099: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2114: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2116: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2132: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2142: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2159: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2169: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2186: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2196: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2214: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2272: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2289: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2347: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2364: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2422: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2439: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2468: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2485: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2514: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2531: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2560: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2577: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2606: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2623: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2652: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2669: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2698: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2713: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2715: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2732: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2748: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2777: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2806: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2834: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2844: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2862: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2892: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2909: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2926: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2943: trailing whitespace.\n+  \ndocs/reports/evidence/R-G04A/backend-initial.log:2959: trailing whitespace.\n+  \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-lint-initial.log",
+      "output": "docs/reports/evidence/R-G04A/backend-lint-initial.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-build-serialized.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-build-serialized.log:16: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-build.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-build.log:15: trailing whitespace.\n+[plugin builtin:vite-reporter] \n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-correction-1.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-correction-1.log:795: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-correction-2.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-correction-2.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-focus-correction.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-focus-correction.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-initial.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-initial.log:1591: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-integration-expanded.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-integration-expanded.log:60: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint-initial.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-lint-initial.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint-release.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-lint-release.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint-verified.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-lint-verified.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-lint.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-typecheck-verified.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-typecheck-verified.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-typecheck.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-typecheck.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-viewer-integration.log",
+      "output": "docs/reports/evidence/R-G04A/frontend-viewer-integration.log:17: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/root-lint-release.log",
+      "output": "docs/reports/evidence/R-G04A/root-lint-release.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/root-lint-verified.log",
+      "output": "docs/reports/evidence/R-G04A/root-lint-verified.log:4: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/root-lint.log",
+      "output": "docs/reports/evidence/R-G04A/root-lint.log:21: new blank line at EOF.\n"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/typecheck-initial.log",
+      "output": "docs/reports/evidence/R-G04A/typecheck-initial.log:4: new blank line at EOF.\n"
+    }
+  ]
+}
