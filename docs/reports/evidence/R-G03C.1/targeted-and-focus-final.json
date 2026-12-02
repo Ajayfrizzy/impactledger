@@ -1,0 +1,16 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/App.test.tsx",
+    "-t",
+    "R-G03C.1|F1|F11|focus",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 2.438,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 test\n> vitest run src/App.test.tsx -t R-G03C.1|F1|F11|focus --maxWorkers=1\n\n\n RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world\n\n\n Test Files  1 passed (1)\n      Tests  32 passed | 50 skipped (82)\n   Start at  13:11:49\n   Duration  2.14s (tests 68%, environment 24%, setup 3%, import 2%, transform 2%)\n\n",
+  "stderr": ""
+}

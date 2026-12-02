@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "tests/rg03c1-browser-harness/browser.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 1.598,
+  "stdout": "",
+  "stderr": ""
+}

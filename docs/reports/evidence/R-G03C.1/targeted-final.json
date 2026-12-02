@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/App.test.tsx",
+    "-t",
+    "R-G03C.1"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 2.252,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 test\n> vitest run src/App.test.tsx -t R-G03C.1\n\n\n RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world\n\n\n Test Files  1 passed (1)\n      Tests  13 passed | 67 skipped (80)\n   Start at  12:59:57\n   Duration  1.69s (tests 55%, environment 30%, transform 7%, setup 5%, import 3%)\n\n",
+  "stderr": ""
+}
