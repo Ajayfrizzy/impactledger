@@ -1,0 +1,306 @@
+{
+  "scope": "Synthetic bounded response fixtures; no hosted acceptance",
+  "ledger": [
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-1",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-2",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-1",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-2",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-1",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-2",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "status": "draft",
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "status": "draft",
+        "cursor": "draft-page",
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "status": "approved",
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "getDecision",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionChanges",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionWorkLinks",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111",
+        "limit": 20
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionAudit",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111",
+        "cursor": "older-decision_11111111111111111111111111111111",
+        "limit": 50
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "getDecision",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionChanges",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionWorkLinks",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222",
+        "limit": 20
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionAudit",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222",
+        "cursor": "older-decision_22222222222222222222222222222222",
+        "limit": 50
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-1",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "cursor": "empty-2",
+        "limit": 20
+      },
+      "mode": "empty"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "status": "draft",
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "status": "draft",
+        "cursor": "draft-page",
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "status": "approved",
+        "limit": 20
+      },
+      "mode": "filters"
+    },
+    {
+      "name": "listDecisions",
+      "payload": {
+        "limit": 20
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "getDecision",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionChanges",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionWorkLinks",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111",
+        "limit": 20
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionAudit",
+      "payload": {
+        "decisionId": "decision_11111111111111111111111111111111",
+        "cursor": "older-decision_11111111111111111111111111111111",
+        "limit": 50
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "getDecision",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionChanges",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222"
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionWorkLinks",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222",
+        "limit": 20
+      },
+      "mode": "audit"
+    },
+    {
+      "name": "listDecisionAudit",
+      "payload": {
+        "decisionId": "decision_22222222222222222222222222222222",
+        "cursor": "older-decision_22222222222222222222222222222222",
+        "limit": 50
+      },
+      "mode": "audit"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { HOSTED_VERIFICATION_CLIENT_MODE } from './verification/config';
 import { VerificationClient } from './verification/VerificationClient';
 import { ViewerBoundary } from './shell/ViewerBoundary';
+import { viewerInvocationEpoch } from './shell/viewer-session';
 import { ProductShell, Feature, type Screen } from './shell/ProductShell';
 import { ConsequenceExport } from './data-export/ConsequenceExport';
 import { Overview } from './consequences/Overview';
@@ -32,7 +33,12 @@ const STATUS_LABELS: Record<DecisionStatus, string> = {
 type ListState =
   | { state: 'loading' }
   | { state: 'error'; message: string; code: string }
-  | { state: 'ready'; decisions: Decision[]; nextCursor?: string };
+  | {
+      state: 'ready';
+      decisions: Decision[];
+      nextCursor?: string;
+      appliedFilters: Readonly<DecisionFilters>;
+    };
 
 type DetailState =
   | { state: 'closed' }
@@ -242,11 +248,24 @@ function AppSession() {
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [pending, setPending] = useState(false);
+  const [auditPending, setAuditPending] = useState(false);
+  const [listPagePending, setListPagePending] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<string>();
   const [mutationError, setMutationError] = useState<string>();
   const listRequest = useRef(0);
   const detailRequest = useRef(0);
+  const appliedFilters = useRef<Readonly<DecisionFilters>>(Object.freeze({ ...EMPTY_FILTERS }));
+  const listContinuation = useRef<string | undefined>(undefined);
+  const listPageRequest = useRef<number | undefined>(undefined);
+  const auditRequest = useRef<
+    { generation: number; decisionId: string; cursor: string } | undefined
+  >(undefined);
+
+  function invalidateAudit() {
+    auditRequest.current = undefined;
+    setAuditPending(false);
+  }
   const createButton = useRef<HTMLButtonElement>(null);
   const createOpener = useRef<HTMLButtonElement | null>(null);
   const detailOpener = useRef<HTMLButtonElement | null>(null);
@@ -277,7 +296,12 @@ function AppSession() {
       return;
     }
     if (pending.source.isConnected && !pending.handoff) {
-      if (listState.state !== 'loading') listFocus.current = null;
+      if (listState.state !== 'loading') {
+        // Chromium blurs disabled continuation buttons. Restore their owned focus only
+        // if the user has not moved to another control while this page was pending.
+        if (active === document.body) pending.source.focus();
+        listFocus.current = null;
+      }
       return;
     }
     const target =
@@ -302,45 +326,89 @@ function AppSession() {
     if (document.activeElement === document.body) noticeTarget.current.focus();
   });
 
-  const loadDecisions = useCallback(async (activeFilters: DecisionFilters, cursor?: string) => {
-    const request = ++listRequest.current;
-    if (!cursor) {
+  const loadDecisions = useCallback(
+    async (activeFilters: Readonly<DecisionFilters>, cursor?: string) => {
+      // A continuation belongs to the displayed query, never to editable filter inputs.
+      if (
+        cursor &&
+        (activeFilters !== appliedFilters.current ||
+          cursor !== listContinuation.current ||
+          listPageRequest.current !== undefined)
+      )
+        return;
+      const queryFilters = cursor ? activeFilters : Object.freeze({ ...activeFilters });
+      const request = ++listRequest.current;
       const source = document.activeElement;
       listFocus.current =
         source instanceof HTMLElement && register.current?.contains(source)
           ? { source, handoff: null }
           : null;
-      setListState({ state: 'loading' });
-    }
-    try {
-      const page = await decisionApi.list(activeFilters, cursor);
-      if (request !== listRequest.current) return;
-      setListState((current) => ({
-        state: 'ready',
-        decisions:
-          cursor && current.state === 'ready'
-            ? [...current.decisions, ...page.values]
-            : page.values,
-        nextCursor: page.nextCursor,
-      }));
-    } catch (error) {
-      if (request !== listRequest.current) return;
-      setListState({
-        state: 'error',
-        message: messageFrom(error),
-        code: error instanceof DecisionApiError ? error.code : 'CONNECTION_ERROR',
-      });
-    }
-  }, []);
+      if (!cursor) {
+        appliedFilters.current = queryFilters;
+        listContinuation.current = undefined;
+        listPageRequest.current = undefined;
+        setListPagePending(false);
+        setListState({ state: 'loading' });
+      } else {
+        listPageRequest.current = request;
+        setListPagePending(true);
+      }
+      try {
+        const page = await decisionApi.list(queryFilters, cursor);
+        if (request !== listRequest.current) return;
+        listContinuation.current = page.nextCursor;
+        setListState((current) => {
+          if (request !== listRequest.current) return current;
+          if (
+            cursor &&
+            (current.state !== 'ready' ||
+              current.appliedFilters !== queryFilters ||
+              current.nextCursor !== cursor)
+          )
+            return current;
+          return {
+            state: 'ready',
+            appliedFilters: queryFilters,
+            decisions:
+              cursor && current.state === 'ready'
+                ? [...current.decisions, ...page.values]
+                : page.values,
+            nextCursor: page.nextCursor,
+          };
+        });
+      } catch (error) {
+        if (request !== listRequest.current) return;
+        listContinuation.current = undefined;
+        setListState({
+          state: 'error',
+          message: messageFrom(error),
+          code: error instanceof DecisionApiError ? error.code : 'CONNECTION_ERROR',
+        });
+      } finally {
+        if (listPageRequest.current === request) {
+          listPageRequest.current = undefined;
+          setListPagePending(false);
+        }
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     let active = true;
     const request = ++listRequest.current;
+    const queryFilters = appliedFilters.current;
     void decisionApi
-      .list(EMPTY_FILTERS)
+      .list(queryFilters)
       .then((page) => {
         if (active && request === listRequest.current) {
-          setListState({ state: 'ready', decisions: page.values, nextCursor: page.nextCursor });
+          listContinuation.current = page.nextCursor;
+          setListState({
+            state: 'ready',
+            decisions: page.values,
+            nextCursor: page.nextCursor,
+            appliedFilters: queryFilters,
+          });
         }
       })
       .catch((error: unknown) => {
@@ -355,12 +423,16 @@ function AppSession() {
 
     return () => {
       active = false;
+      listRequest.current += 1;
+      detailRequest.current += 1;
+      auditRequest.current = undefined;
     };
   }, []);
 
   const [requestedCommitment, setRequestedCommitment] = useState<string>();
   const [requestedConsequence, setRequestedConsequence] = useState<Target>();
   async function openDetail(id: string, commitmentId?: string, target?: Target) {
+    invalidateAudit();
     setRequestedConsequence(target);
     if (target)
       setScreen(
@@ -401,7 +473,7 @@ function AppSession() {
           : null;
       setShowCreate(false);
       setNotice(result.duplicate ? 'This request was already saved.' : 'Decision created.');
-      await loadDecisions(filters);
+      await loadDecisions(appliedFilters.current);
       await openDetail(result.decision.id);
     } catch (error) {
       if (error instanceof DecisionApiError) setFieldErrors(error.fieldErrors ?? {});
@@ -430,7 +502,7 @@ function AppSession() {
           : null;
       setShowEdit(false);
       setNotice(result.duplicate ? 'This update was already saved.' : 'Decision updated.');
-      await loadDecisions(filters);
+      await loadDecisions(appliedFilters.current);
       await openDetail(result.decision.id);
     } catch (error) {
       if (error instanceof DecisionApiError) setFieldErrors(error.fieldErrors ?? {});
@@ -453,7 +525,7 @@ function AppSession() {
         clientRequestId: newRequestId(),
       });
       setNotice(`Decision moved to ${STATUS_LABELS[status]}.`);
-      await loadDecisions(filters);
+      await loadDecisions(appliedFilters.current);
       await openDetail(result.decision.id);
     } catch (error) {
       setMutationError(messageFrom(error));
@@ -481,7 +553,7 @@ function AppSession() {
           ? 'Deletion request recorded. The decision is frozen pending review.'
           : 'Deletion request cancelled.',
       );
-      await loadDecisions(filters);
+      await loadDecisions(appliedFilters.current);
       await openDetail(result.decision.id);
     } catch (error) {
       setMutationError(messageFrom(error));
@@ -491,26 +563,58 @@ function AppSession() {
   }
 
   async function loadMoreAudit() {
-    if (detailState.state !== 'ready' || !detailState.detail.auditNextCursor) return;
-    setPending(true);
+    if (
+      detailState.state !== 'ready' ||
+      !detailState.detail.auditNextCursor ||
+      auditRequest.current
+    )
+      return;
+    const request = {
+      generation: detailRequest.current,
+      decisionId: detailState.detail.decision.id,
+      cursor: detailState.detail.auditNextCursor,
+    };
+    const viewer = viewerInvocationEpoch();
+    const stillSelected = () =>
+      detailRequest.current === request.generation && viewerInvocationEpoch() === viewer;
+    auditRequest.current = request;
+    setAuditPending(true);
     setMutationError(undefined);
     try {
-      const page = await decisionApi.audit(
-        detailState.detail.decision.id,
-        detailState.detail.auditNextCursor,
-      );
-      setDetailState({
-        state: 'ready',
-        detail: {
-          ...detailState.detail,
-          auditEvents: [...detailState.detail.auditEvents, ...page.values],
-          auditNextCursor: page.nextCursor,
-        },
+      const page = await decisionApi.audit(request.decisionId, request.cursor);
+      if (!stillSelected() || auditRequest.current !== request) return;
+      setDetailState((current) => {
+        // Use current data only; captured detail snapshots may have been refreshed or replaced.
+        if (
+          !stillSelected() ||
+          current.state !== 'ready' ||
+          current.detail.decision.id !== request.decisionId ||
+          current.detail.auditNextCursor !== request.cursor
+        )
+          return current;
+        const seen = new Set(current.detail.auditEvents.map((event) => event.id));
+        const additions = page.values.filter((event) => {
+          if (seen.has(event.id)) return false;
+          seen.add(event.id);
+          return true;
+        });
+        return {
+          state: 'ready',
+          detail: {
+            ...current.detail,
+            auditEvents: [...current.detail.auditEvents, ...additions],
+            auditNextCursor: page.nextCursor,
+          },
+        };
       });
     } catch (error) {
-      setMutationError(messageFrom(error));
+      if (stillSelected() && auditRequest.current === request) setMutationError(messageFrom(error));
     } finally {
-      setPending(false);
+      // An obsolete read never clears a newer read or a mutation's pending state.
+      if (auditRequest.current === request) {
+        auditRequest.current = undefined;
+        setAuditPending(false);
+      }
     }
   }
 
@@ -596,7 +700,7 @@ function AppSession() {
               )}
               <DecisionForm
                 submitLabel="Create decision"
-                pending={pending}
+                pending={pending || auditPending}
                 fieldErrors={fieldErrors}
                 onSubmit={createDecision}
                 onCancel={cancelCreate}
@@ -694,38 +798,50 @@ function AppSession() {
                 <button
                   className="button button--secondary"
                   type="button"
-                  onClick={() => void loadDecisions(filters)}
+                  onClick={() => void loadDecisions(appliedFilters.current)}
                 >
                   Try again
                 </button>
               </div>
             )}
-            {listState.state === 'ready' && listState.decisions.length === 0 && (
-              <div className="state-panel">
-                <h2>No decisions yet</h2>
-                <p>Create the first decision or adjust the active filters.</p>
-                <button className="button button--primary" type="button" onClick={startCreate}>
-                  Create decision
-                </button>
-              </div>
-            )}
-            {listState.state === 'ready' && listState.decisions.length > 0 && (
+            {listState.state === 'ready' &&
+              listState.decisions.length === 0 &&
+              !listState.nextCursor && (
+                <div className="state-panel">
+                  <h2>No decisions yet</h2>
+                  <p>Create the first decision or adjust the active filters.</p>
+                  <button className="button button--primary" type="button" onClick={startCreate}>
+                    Create decision
+                  </button>
+                </div>
+              )}
+            {listState.state === 'ready' && (
               <>
-                <DecisionList
-                  decisions={listState.decisions}
-                  loadingId={detailState.state === 'loading' ? detailState.decisionId : undefined}
-                  onSelect={(id, trigger) => {
-                    detailOpener.current = trigger;
-                    void openDetail(id);
-                  }}
-                />
+                {listState.decisions.length > 0 ? (
+                  <DecisionList
+                    decisions={listState.decisions}
+                    loadingId={detailState.state === 'loading' ? detailState.decisionId : undefined}
+                    onSelect={(id, trigger) => {
+                      detailOpener.current = trigger;
+                      void openDetail(id);
+                    }}
+                  />
+                ) : listState.nextCursor ? (
+                  <div className="state-panel">
+                    <h2>No matching decisions on this page</h2>
+                    <p>More records remain to check. Load more to continue the applied filters.</p>
+                  </div>
+                ) : null}
                 {listState.nextCursor && (
                   <button
                     className="button button--secondary load-more"
                     type="button"
-                    onClick={() => void loadDecisions(filters, listState.nextCursor)}
+                    disabled={listPagePending}
+                    onClick={() =>
+                      void loadDecisions(listState.appliedFilters, listState.nextCursor)
+                    }
                   >
-                    Load more
+                    {listPagePending ? 'Loading more decisions…' : 'Load more'}
                   </button>
                 )}
               </>
@@ -764,7 +880,7 @@ function AppSession() {
                 key={`${detailState.detail.decision.id}:${detailState.detail.decision.deletionState ?? 'active'}`}
                 detail={detailState.detail}
                 showEdit={showEdit}
-                pending={pending}
+                pending={pending || auditPending}
                 fieldErrors={fieldErrors}
                 mutationError={mutationError}
                 onOpenDecision={(id, commitmentId, target) =>
@@ -772,6 +888,7 @@ function AppSession() {
                 }
                 onClose={() => {
                   detailRequest.current += 1;
+                  invalidateAudit();
                   setDetailState({ state: 'closed' });
                   (detailOpener.current?.isConnected
                     ? detailOpener.current

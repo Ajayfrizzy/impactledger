@@ -2115,3 +2115,359 @@ describe('R-G04A actual App viewer transition security', () => {
     expect(screen.getByRole('button', { name: 'Retry viewer context' })).toBeInTheDocument();
   });
 });
+
+describe('R-G03C.1 decision register consistency', () => {
+  const second: Decision = {
+    ...decision,
+    id: 'decision_22222222222222222222222222222222',
+    title: 'Second selected decision',
+  };
+  const oldAudit = {
+    ...detail.auditEvents[0],
+    id: 'audit_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee',
+    action: 'decision.stale-audit-canary',
+    decisionVersion: 0,
+  };
+  const forDecision = (value: Decision): DecisionDetail => ({
+    ...detail,
+    decision: value,
+    auditEvents: detail.auditEvents.map((event) => ({ ...event, decisionId: value.id })),
+    auditNextCursor: 'older-' + value.id,
+  });
+  function configure(
+    override: (
+      name: string,
+      payload: Record<string, unknown>,
+    ) => Promise<unknown> | undefined = () => undefined,
+  ) {
+    mockedInvoke.mockImplementation(
+      (name, payload) =>
+        override(name, (payload ?? {}) as Record<string, unknown>) ??
+        Promise.resolve(
+          success(
+            name === 'listDecisions'
+              ? { values: [decision, second] }
+              : name === 'getDecision'
+                ? forDecision(
+                    (payload as { decisionId: string }).decisionId === second.id
+                      ? second
+                      : decision,
+                  )
+                : name === 'listDecisionChanges'
+                  ? { values: [], coverage: 'bounded-observation', hasMore: false, complete: false }
+                  : { values: [] },
+          ),
+        ),
+    );
+  }
+  const panel = () => within(screen.getByLabelText('Decision details'));
+  async function select(index = 0) {
+    const buttons = await screen.findAllByRole('button', { name: 'View details' });
+    fireEvent.click(buttons[index]);
+    await panel().findByRole('heading', { name: 'Audit history' });
+  }
+  beforeEach(() => {
+    mockedInvoke.mockReset();
+    vi.mocked(view.getContext).mockResolvedValue({
+      accountId: 'account-owner',
+      cloudId: '11111111-1111-4111-8111-111111111111',
+    } as never);
+  });
+  afterEach(cleanup);
+
+  it('A: continues an empty initial page and multiple empty pages without terminal messaging or automatic reads', async () => {
+    let calls = 0;
+    configure((name) =>
+      name === 'listDecisions'
+        ? Promise.resolve(
+            success(
+              ++calls < 3 ? { values: [], nextCursor: 'page-' + calls } : { values: [decision] },
+            ),
+          )
+        : undefined,
+    );
+    render(<App />);
+    await screen.findByRole('heading', { name: 'No matching decisions on this page' });
+    expect(screen.queryByRole('heading', { name: 'No decisions yet' })).toBeNull();
+    expect(calls).toBe(1);
+    const more = screen.getByRole('button', { name: 'Load more' });
+    more.focus();
+    fireEvent.click(more);
+    await waitFor(() => expect(calls).toBe(2));
+    await waitFor(() => expect(more).toBeEnabled());
+    expect(more).toHaveFocus();
+    expect(screen.queryByRole('heading', { name: 'No decisions yet' })).toBeNull();
+    fireEvent.click(more);
+    await screen.findByRole('heading', { name: decision.title });
+    expect(calls).toBe(3);
+    expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Decision register results' })).toHaveFocus();
+  });
+  for (const moved of [false, true]) {
+    it(`A: restores a blurred continuation without stealing moved focus (${moved})`, async () => {
+      const page = deferred<unknown>();
+      configure((name, payload) =>
+        name === 'listDecisions'
+          ? payload.cursor
+            ? page.promise
+            : Promise.resolve(success({ values: [], nextCursor: 'page-1' }))
+          : undefined,
+      );
+      render(<App />);
+      const more = await screen.findByRole('button', { name: 'Load more' });
+      more.focus();
+      fireEvent.click(more);
+      more.blur();
+      const other = screen.getByRole('button', { name: 'Create decision' });
+      if (moved) other.focus();
+      await act(async () => page.resolve(success({ values: [], nextCursor: 'page-2' })));
+      expect(moved ? other : more).toHaveFocus();
+    });
+  }
+  it('A: distinguishes a genuinely exhausted empty continuation', async () => {
+    let calls = 0;
+    configure((name) =>
+      name === 'listDecisions'
+        ? Promise.resolve(
+            success(++calls === 1 ? { values: [], nextCursor: 'next-empty' } : { values: [] }),
+          )
+        : undefined,
+    );
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Load more' }));
+    await screen.findByRole('heading', { name: 'No decisions yet' });
+    expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull();
+    expect(calls).toBe(2);
+  });
+  for (const outcome of ['resolve', 'reject'] as const) {
+    it(`B: discards ${outcome} of A audit after B completes selection`, async () => {
+      const old = deferred<unknown>(),
+        selectedB = deferred<unknown>();
+      configure((name, p) =>
+        name === 'listDecisionAudit'
+          ? old.promise
+          : name === 'getDecision' && p.decisionId === second.id
+            ? selectedB.promise
+            : undefined,
+      );
+      render(<App />);
+      await select();
+      fireEvent.click(panel().getByRole('button', { name: 'Load older events' }));
+      await waitFor(() =>
+        expect(mockedInvoke.mock.calls.some(([n]) => n === 'listDecisionAudit')).toBe(true),
+      );
+      fireEvent.click(screen.getAllByRole('button', { name: 'View details' })[1]);
+      await act(async () => selectedB.resolve(success(forDecision(second))));
+      await panel().findByRole('heading', { name: second.title });
+      await act(async () => {
+        if (outcome === 'resolve') old.resolve(success({ values: [oldAudit] }));
+        else old.reject(new Error('Obsolete A audit error'));
+      });
+      expect(panel().getByRole('heading', { name: second.title })).toBeInTheDocument();
+      expect(screen.queryByText('stale-audit-canary')).toBeNull();
+      expect(screen.queryByText('Obsolete A audit error')).toBeNull();
+    });
+  }
+  it('B: close invalidates an outstanding audit and restores the opener focus', async () => {
+    const old = deferred<unknown>();
+    configure((name) => (name === 'listDecisionAudit' ? old.promise : undefined));
+    render(<App />);
+    await select();
+    fireEvent.click(panel().getByRole('button', { name: 'Load older events' }));
+    const opener = screen.getAllByRole('button', { name: 'View details' })[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Close decision details' }));
+    expect(opener).toHaveFocus();
+    await act(async () => old.resolve(success({ values: [oldAudit] })));
+    expect(panel().getByRole('heading', { name: 'Select a decision' })).toBeInTheDocument();
+    expect(screen.queryByText('stale-audit-canary')).toBeNull();
+  });
+  for (const outcome of ['resolve', 'reject'] as const) {
+    it(`B: same-decision refresh rejects an older audit ${outcome}`, async () => {
+      const old = deferred<unknown>();
+      let gets = 0;
+      configure((name) =>
+        name === 'listDecisionAudit'
+          ? old.promise
+          : name === 'getDecision'
+            ? Promise.resolve(
+                success({
+                  ...forDecision(decision),
+                  auditNextCursor: ++gets === 1 ? 'old-cursor' : 'fresh-cursor',
+                }),
+              )
+            : undefined,
+      );
+      render(<App />);
+      await select();
+      fireEvent.click(panel().getByRole('button', { name: 'Load older events' }));
+      await select();
+      await act(async () => {
+        if (outcome === 'resolve') old.resolve(success({ values: [oldAudit] }));
+        else old.reject(new Error('Old refresh error'));
+      });
+      expect(panel().getByRole('button', { name: 'Load older events' })).toBeEnabled();
+      expect(screen.queryByText('stale-audit-canary')).toBeNull();
+      expect(screen.queryByText('Old refresh error')).toBeNull();
+    });
+  }
+  it('B: obsolete completion cannot clear a newer audit pending state', async () => {
+    const old = deferred<unknown>(),
+      current = deferred<unknown>();
+    configure((name, p) =>
+      name === 'listDecisionAudit'
+        ? p.decisionId === decision.id
+          ? old.promise
+          : current.promise
+        : undefined,
+    );
+    render(<App />);
+    await select();
+    fireEvent.click(panel().getByRole('button', { name: 'Load older events' }));
+    await select(1);
+    fireEvent.click(panel().getByRole('button', { name: 'Load older events' }));
+    await act(async () => old.resolve(success({ values: [oldAudit] })));
+    await waitFor(() =>
+      expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisionAudit')).toHaveLength(2),
+    );
+    expect(panel().getByRole('button', { name: 'Loading…' })).toBeDisabled();
+    await act(async () => current.resolve(success({ values: [] })));
+    expect(panel().queryByRole('button', { name: 'Loading…' })).toBeNull();
+  });
+  it('B: deduplicates overlapping clicks and repeated audit IDs while current pagination succeeds', async () => {
+    const page = deferred<unknown>();
+    configure((name) => (name === 'listDecisionAudit' ? page.promise : undefined));
+    render(<App />);
+    await select();
+    const button = panel().getByRole('button', { name: 'Load older events' });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisionAudit')).toHaveLength(1),
+    );
+    await act(async () =>
+      page.resolve(success({ values: [detail.auditEvents[0], oldAudit, oldAudit] })),
+    );
+    expect(screen.getAllByText('stale-audit-canary')).toHaveLength(1);
+    expect(panel().queryByRole('button', { name: 'Load older events' })).toBeNull();
+  });
+  it('B: viewer invalidation rejects delayed audit content', async () => {
+    const old = deferred<unknown>();
+    configure((name) => (name === 'listDecisionAudit' ? old.promise : undefined));
+    render(<App />);
+    await select();
+    fireEvent.click(panel().getByRole('button', { name: 'Load older events' }));
+    vi.mocked(view.getContext).mockResolvedValue({
+      accountId: 'another-viewer',
+      cloudId: '11111111-1111-4111-8111-111111111111',
+    } as never);
+    fireEvent(window, new Event('focus'));
+    await waitFor(() =>
+      expect(screen.queryByRole('heading', { name: 'Audit history' })).toBeNull(),
+    );
+    await act(async () => old.resolve(success({ values: [oldAudit] })));
+    expect(screen.queryByText('stale-audit-canary')).toBeNull();
+  });
+  it('C: uses applied filters for pagination, restarts changed filters and ignores obsolete pages', async () => {
+    const old = deferred<unknown>(),
+      newQuery = deferred<unknown>();
+    configure((name, p) => {
+      if (name !== 'listDecisions') return;
+      if (p.cursor) return old.promise;
+      if (p.status === 'approved') return newQuery.promise;
+      return Promise.resolve(
+        success({
+          values: [decision],
+          nextCursor: p.status === 'draft' ? 'draft-page' : undefined,
+        }),
+      );
+    });
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'draft' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }));
+    const more = await screen.findByRole('button', { name: 'Load more' });
+    fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'approved' } });
+    fireEvent.click(more);
+    await waitFor(() =>
+      expect(mockedInvoke).toHaveBeenCalledWith('listDecisions', {
+        status: 'draft',
+        cursor: 'draft-page',
+        limit: 20,
+      }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }));
+    expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: decision.title })).toBeNull();
+    await act(async () =>
+      old.resolve(
+        success({
+          values: [{ ...decision, title: 'Obsolete draft result' }],
+          nextCursor: 'wrong-page',
+        }),
+      ),
+    );
+    await act(async () => newQuery.resolve(success({ values: [second] })));
+    await screen.findByRole('heading', { name: second.title });
+    expect(screen.queryByRole('heading', { name: 'Obsolete draft result' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull();
+    expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisions').at(-1)?.[1]).toEqual({
+      status: 'approved',
+      limit: 20,
+    });
+  });
+  it('C: retry retains the applied query despite edited draft inputs', async () => {
+    let drafts = 0;
+    configure((name, p) =>
+      name === 'listDecisions'
+        ? p.status === 'draft' && ++drafts === 1
+          ? Promise.reject(new Error('Retry applied draft'))
+          : Promise.resolve(success({ values: [decision] }))
+        : undefined,
+    );
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'draft' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }));
+    await screen.findByText('Retry applied draft');
+    fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'approved' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await screen.findByRole('heading', { name: decision.title });
+    expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisions').at(-1)?.[1]).toEqual({
+      status: 'draft',
+      limit: 20,
+    });
+  });
+  it('C: successful mutation refresh retains applied criteria, not edited draft filters', async () => {
+    configure((name) =>
+      name === 'transitionDecision'
+        ? Promise.resolve(
+            success({
+              decision: { ...decision, version: 2, status: 'proposed' },
+              duplicate: false,
+            }),
+          )
+        : undefined,
+    );
+    render(<App />);
+    await screen.findByRole('heading', { name: decision.title });
+    fireEvent.change(
+      within(screen.getByRole('form', { name: 'Decision filters' })).getByLabelText('Project key'),
+      { target: { value: 'imp' } },
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }));
+    await waitFor(() => expect(screen.queryByText('Loading decisions…')).toBeNull());
+    await select();
+    fireEvent.change(
+      within(screen.getByRole('form', { name: 'Decision filters' })).getByLabelText('Project key'),
+      { target: { value: 'other' } },
+    );
+    fireEvent.click(panel().getByRole('button', { name: 'Move to Proposed' }));
+    await waitFor(() =>
+      expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisions')).toHaveLength(3),
+    );
+    expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisions').at(-1)?.[1]).toEqual({
+      projectKey: 'IMP',
+      limit: 20,
+    });
+  });
+});

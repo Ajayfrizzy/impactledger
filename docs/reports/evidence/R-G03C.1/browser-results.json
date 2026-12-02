@@ -1,0 +1,57 @@
+{
+  "scope": "Actual corrected React App; bounded synthetic resolver fixtures; no hosted acceptance",
+  "screens": [],
+  "viewports": [],
+  "journeys": [
+    {
+      "name": "A: multiple empty pages, explicit continuation, no automatic fetch, focus restoration",
+      "status": "PASS"
+    },
+    {
+      "name": "C: applied A continuation while draft B; explicit B resets cursor and results",
+      "status": "PASS"
+    },
+    {
+      "name": "B: delayed A audit cannot replace B; B continuation still works",
+      "status": "PASS"
+    },
+    {
+      "name": "Detail closure restores opener focus",
+      "status": "PASS"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5195/",
+    "http://127.0.0.1:5195/assets/index-CuSFWphd.js",
+    "http://127.0.0.1:5195/assets/index-nXcBaq_G.css",
+    "http://127.0.0.1:5195/context",
+    "http://127.0.0.1:5195/favicon.ico",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/",
+    "http://127.0.0.1:5195/assets/index-CuSFWphd.js",
+    "http://127.0.0.1:5195/assets/index-nXcBaq_G.css",
+    "http://127.0.0.1:5195/context",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/",
+    "http://127.0.0.1:5195/assets/index-CuSFWphd.js",
+    "http://127.0.0.1:5195/assets/index-nXcBaq_G.css",
+    "http://127.0.0.1:5195/context",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke",
+    "http://127.0.0.1:5195/invoke"
+  ],
+  "blocked": [],
+  "errors": [],
+  "status": "PASS LOCAL"
+}

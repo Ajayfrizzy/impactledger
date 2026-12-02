@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "/tmp/rg03c1-stamp-release.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.075,
+  "stdout": "2443ea597b217d7fdf6c11a14c00c30e02a3ef4b10dcdf950dc5d994fcff4a22\n",
+  "stderr": ""
+}

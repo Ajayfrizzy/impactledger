@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 2.739,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 typecheck\n> tsc -b --pretty false\n\n",
+  "stderr": ""
+}
