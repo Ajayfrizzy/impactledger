@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "scope": "Static shell fallback text/focus contrast and responsive/reduced-motion rules only;not computed browser style,host tokens,all legacy status colors or human accessibility",
+  "checks": [
+    {
+      "appearance": "light",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 14.1,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "light",
+      "foreground": "text",
+      "background": "surface-subtle",
+      "ratio": 12.59,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "light",
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 7.65,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "light",
+      "foreground": "muted",
+      "background": "surface-subtle",
+      "ratio": 6.83,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "light",
+      "foreground": "focus",
+      "background": "surface",
+      "ratio": 5.2,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "appearance": "light",
+      "foreground": "focus",
+      "background": "surface-subtle",
+      "ratio": 4.64,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "appearance": "dark",
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 12.64,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "dark",
+      "foreground": "text",
+      "background": "surface-subtle",
+      "ratio": 10.72,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "dark",
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 8.95,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "dark",
+      "foreground": "muted",
+      "background": "surface-subtle",
+      "ratio": 7.59,
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "appearance": "dark",
+      "foreground": "focus",
+      "background": "surface",
+      "ratio": 7.94,
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "appearance": "dark",
+      "foreground": "focus",
+      "background": "surface-subtle",
+      "ratio": 6.74,
+      "minimum": 3,
+      "status": "PASS"
+    }
+  ],
+  "embeddedHumanAccessibility": "NOT RUN"
+}

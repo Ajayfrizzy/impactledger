@@ -1,0 +1,15 @@
+{
+  "fixture": "actual authored 32-node,64-edge,6-parent workspace",
+  "sdk": {
+    "gets": 138,
+    "pages": 0,
+    "rawRows": 138,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "responseBytes": 64285,
+  "writes": 0,
+  "capacityReduced": false
+}

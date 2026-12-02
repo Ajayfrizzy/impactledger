@@ -1,0 +1,58 @@
+{
+  "fictionalLocalFixture": true,
+  "sdk": {
+    "gets": 8,
+    "pages": 0,
+    "rawRows": 3,
+    "claimAttempts": 3,
+    "transactions": 1,
+    "transactionSets": 3,
+    "transactionChecks": 3
+  },
+  "service": {
+    "storageReads": 8,
+    "jiraCalls": 2,
+    "graphCalls": 0,
+    "rawNodes": 0,
+    "graphBytes": 0,
+    "writes": 6,
+    "claims": 3,
+    "transactions": 1
+  },
+  "transaction": {
+    "operations": 6,
+    "bytes": 6223,
+    "keys": [
+      {
+        "entity": "impactledger-decision",
+        "key": "decision_c63703202f66c589878f7e06a80dde7a",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-m3-case",
+        "key": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-audit",
+        "key": "m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-mutation",
+        "key": "m3mutation_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-work-link",
+        "key": "worklink_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-decision-change",
+        "key": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "operation": "check"
+      }
+    ]
+  }
+}

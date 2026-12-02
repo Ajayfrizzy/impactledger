@@ -1,0 +1,59 @@
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @atlaskit/react-ufo@7.13.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"19.3.1" from the root project
+npm warn   6 more (@atlaskit/atlassian-context, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^18.2.0" from @atlaskit/react-ufo@7.13.0
+npm warn node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo
+npm warn   @atlaskit/react-ufo@"^7.5.0" from @atlaskit/tmp-editor-statsig@147.1.0
+npm warn   node_modules/@atlaskit/tmp-editor-statsig
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^18.2.0" from @atlaskit/react-ufo@7.13.0
+npm warn   node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo
+npm warn     @atlaskit/react-ufo@"^7.5.0" from @atlaskit/tmp-editor-statsig@147.1.0
+npm warn     node_modules/@atlaskit/tmp-editor-statsig
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @atlaskit/browser-apis@1.2.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"19.3.1" from the root project
+npm warn   6 more (@atlaskit/atlassian-context, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^18.2.0" from @atlaskit/browser-apis@1.2.0
+npm warn node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo/node_modules/@atlaskit/browser-apis
+npm warn   @atlaskit/browser-apis@"^1.2.0" from @atlaskit/react-ufo@7.13.0
+npm warn   node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^18.2.0" from @atlaskit/browser-apis@1.2.0
+npm warn   node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo/node_modules/@atlaskit/browser-apis
+npm warn     @atlaskit/browser-apis@"^1.2.0" from @atlaskit/react-ufo@7.13.0
+npm warn     node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @atlaskit/interaction-context@4.1.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"19.3.1" from the root project
+npm warn   6 more (@atlaskit/atlassian-context, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^18.2.0" from @atlaskit/interaction-context@4.1.0
+npm warn node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo/node_modules/@atlaskit/interaction-context
+npm warn   @atlaskit/interaction-context@"^4.1.0" from @atlaskit/react-ufo@7.13.0
+npm warn   node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^18.2.0" from @atlaskit/interaction-context@4.1.0
+npm warn   node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo/node_modules/@atlaskit/interaction-context
+npm warn     @atlaskit/interaction-context@"^4.1.0" from @atlaskit/react-ufo@7.13.0
+npm warn     node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/react-ufo
+
+changed 4 packages in 2s

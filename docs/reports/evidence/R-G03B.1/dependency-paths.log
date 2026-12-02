@@ -1,0 +1,79 @@
+{
+  "version": "0.1.83",
+  "name": "impactledger-custom-ui",
+  "dependencies": {
+    "@forge/bridge": {
+      "version": "7.2.1",
+      "resolved": "https://registry.npmjs.org/@forge/bridge/-/bridge-7.2.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@atlaskit/adf-schema": {
+          "version": "56.7.3",
+          "resolved": "https://registry.npmjs.org/@atlaskit/adf-schema/-/adf-schema-56.7.3.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@atlaskit/adf-schema-generator": {
+              "version": "4.0.4",
+              "resolved": "https://registry.npmjs.org/@atlaskit/adf-schema-generator/-/adf-schema-generator-4.0.4.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@atlaskit/editor-prosemirror": {
+                  "version": "9.0.0",
+                  "resolved": "https://registry.npmjs.org/@atlaskit/editor-prosemirror/-/editor-prosemirror-9.0.0.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "prosemirror-view": {
+                      "version": "1.41.5"
+                    }
+                  }
+                }
+              }
+            },
+            "@atlaskit/editor-prosemirror": {
+              "version": "8.0.3",
+              "resolved": "https://registry.npmjs.org/@atlaskit/editor-prosemirror/-/editor-prosemirror-8.0.3.tgz",
+              "overridden": false,
+              "dependencies": {
+                "prosemirror-dropcursor": {
+                  "version": "1.8.2",
+                  "resolved": "https://registry.npmjs.org/prosemirror-dropcursor/-/prosemirror-dropcursor-1.8.2.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "prosemirror-view": {
+                      "version": "1.41.5"
+                    }
+                  }
+                },
+                "prosemirror-history": {
+                  "version": "1.5.0",
+                  "resolved": "https://registry.npmjs.org/prosemirror-history/-/prosemirror-history-1.5.0.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "prosemirror-view": {
+                      "version": "1.41.5"
+                    }
+                  }
+                },
+                "prosemirror-state": {
+                  "version": "1.4.4",
+                  "resolved": "https://registry.npmjs.org/prosemirror-state/-/prosemirror-state-1.4.4.tgz",
+                  "overridden": false,
+                  "dependencies": {
+                    "prosemirror-view": {
+                      "version": "1.41.5"
+                    }
+                  }
+                },
+                "prosemirror-view": {
+                  "version": "1.41.5",
+                  "resolved": "https://registry.npmjs.org/prosemirror-view/-/prosemirror-view-1.41.5.tgz",
+                  "overridden": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

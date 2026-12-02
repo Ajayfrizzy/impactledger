@@ -1,0 +1,86 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Resolution cases
+Resolution cases
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Change monitoring and reassessment
+
+Read-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.
+
+Review authored changes
+Resolution cases
+
+Authored assessments and accountable responses. Present provider observations do not prove historical causation. Existing decision export v2 and follow-through v1 exclude M3 cases, case consent, audits and membership.
+
+Load resolution cases
+
+Case command confirmed by the server.
+
+Assess service migration
+
+resolved · version 8 · verified · owner manager
+
+Originating change decisionchange_01c09e58860242ee581acf74dda11664 · resulting decision version 1
+
+I assess that consumer coordination is required.
+
+Proposed resolution: Validate and independently review the migration.
+
+Reload case detail
+Evidence provenance
+
+jira-rest · issue-relationship · API-1 · Authorized current issue → API-2 · Authorized current issue · 2026-12-01T20:08:48.104Z. Present relationship observation; authored impact remains unconfirmed causation.
+
+Responsibility consent
+
+Current terms generation 3. Acceptance from older terms is superseded.
+
+manager · accepted · generation 3 · manager-approved required
+Negotiations and participation requests
+
+0 authoritative outstanding negotiations. Proposed and accepted-but-unapplied terms block agreement,execution and verified closure. Challenges,declines and missing required responsibility consent also block progression.
+
+Pre-M3.4 records may lack historical manager approval or exact authored terms. Unavailable history is never reconstructed from current values.
+
+Load proposal and request history
+Execution commitments
+
+Linking does not transfer responsibility or fulfill work. Membership is not silently recycled.
+
+Open commitment commitment_cc422261d9691ebce2622b4743fa960f · linked version 1
+Open existing commitment creation and list
+Manager lifecycle commands
+Lifecycle reason
+Reopen for assessment
+
+Dependency readiness can require reassessment independently of historical fulfillment. Inspect current dependency workspace health.
+
+Historical closure and current health
+Inspect historical consequence timeline
+
+Current resolution health: healthy. Historical verified closure is not rewritten by later child changes.
+
+Verified closure at case v8 by manager · 2026-11-29T12:00:00.000Z · terms generation 3. Independently reviewed commitments: commitment_cc422261d9691ebce2622b4743fa960f v7, reviewed by reviewer
+
+Load attributable case history

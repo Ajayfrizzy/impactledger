@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "scenario": "fresh-create",
+      "gets": 3,
+      "pages": 0,
+      "rawRows": 0,
+      "claimAttempts": 4,
+      "transactions": 1,
+      "transactionSets": 4,
+      "transactionChecks": 0,
+      "apiRequests": 8,
+      "logicalRecordOperations": 11
+    },
+    {
+      "scenario": "interrupted-create-recovery",
+      "gets": 5,
+      "pages": 0,
+      "rawRows": 5,
+      "claimAttempts": 2,
+      "transactions": 1,
+      "transactionSets": 4,
+      "transactionChecks": 0,
+      "apiRequests": 8,
+      "logicalRecordOperations": 11
+    },
+    {
+      "scenario": "lost-ack-create",
+      "gets": 6,
+      "pages": 0,
+      "rawRows": 3,
+      "claimAttempts": 4,
+      "transactions": 1,
+      "transactionSets": 4,
+      "transactionChecks": 0,
+      "apiRequests": 11,
+      "logicalRecordOperations": 14
+    },
+    {
+      "scenario": "completed-create-replay",
+      "gets": 3,
+      "pages": 0,
+      "rawRows": 3,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0,
+      "apiRequests": 3,
+      "logicalRecordOperations": 3
+    },
+    {
+      "scenario": "fresh-update",
+      "gets": 5,
+      "pages": 0,
+      "rawRows": 3,
+      "claimAttempts": 3,
+      "transactions": 1,
+      "transactionSets": 5,
+      "transactionChecks": 0,
+      "apiRequests": 9,
+      "logicalRecordOperations": 13
+    },
+    {
+      "scenario": "lost-ack-update",
+      "gets": 8,
+      "pages": 0,
+      "rawRows": 6,
+      "claimAttempts": 3,
+      "transactions": 1,
+      "transactionSets": 5,
+      "transactionChecks": 0,
+      "apiRequests": 12,
+      "logicalRecordOperations": 16
+    }
+  ],
+  "analyticalMaximum": {
+    "directReads": 11,
+    "standaloneClaimAttempts": 4,
+    "transactionOperations": 6,
+    "apiRequests": 15,
+    "logicalRecordOperations": 20
+  },
+  "note": "Independent maxima are not all simultaneously reachable. Supersession/recovery paths derive from fixed branches;not hosted billing or execution."
+}

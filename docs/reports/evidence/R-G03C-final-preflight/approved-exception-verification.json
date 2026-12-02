@@ -1,0 +1,733 @@
+{
+  "status": "PASS",
+  "exceptionCount": 173,
+  "rulesMatchApprovedPatchExactly": true,
+  "onlyApprovedCommentChanged": [
+    "# Independently approved: preserve exact reviewed historical evidence bytes.",
+    "# No source/test/config directory-wide whitespace exception."
+  ],
+  "noWildcardDirectoryOrGlobalExceptions": true,
+  "historicalEvidenceByteIdentical": [
+    {
+      "path": "docs/reports/evidence/M3.1/m31-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-tests-initial.log",
+      "sha256": "427b05bab28f951040f81e63bbdca0084bed3674875005366167186a5de08417"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-type.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-ui-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1/m31-ui-tests.log",
+      "sha256": "86d65afe262ce063405e0163938a9ca1eb2c769a876287b2f884fb34b625a428"
+    },
+    {
+      "path": "docs/reports/evidence/M3.1A/m31a-ui-tests.log",
+      "sha256": "10269498037cee454cc01b09e2387554e17af4562d4b3db31c9bdebc240ee02a"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-type.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-ui-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/m32a-ui-tests.log",
+      "sha256": "9f0ad7462e5f3465a2eb98e442805e9a8c783f9c4f1748b1e45d79e252660872"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2A/strict-envelope-fixture-failure.log",
+      "sha256": "b8bb72b5af8bbecfca70a303b76205d6464d3be90b951e6cba59b5f2049c823a"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-frontend.log",
+      "sha256": "afcb0ac97498d1ba51682828fc575c8d629df14b9e75828f90555ab672c2f9ad"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-lint.log",
+      "sha256": "198551ef3faa0b9123e3997b25612adca8b35ebd9a221581d908243492a505cc"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-type.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.2B/m32b-ui-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-app-tests.log",
+      "sha256": "ea460640aa882b976c054098de6525c21248ac01c3e17978e05f37d70eb96272"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-case-ui-tests.log",
+      "sha256": "f51305f756018f8a6bea68368e35e021d89d4b7bcae31b0f20ce82b8c268b398"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-type.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-ui-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.3/m33-ui-tests.log",
+      "sha256": "a1469e2602d2f25a2e9ae235daa8cb260f432c9bf272c2acb4b0fa2418d1d2d4"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-app.log",
+      "sha256": "7648329717b1f6adaba4768957635083b529d1906c96ca792d037b1ad55397ee"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-cases-ui.log",
+      "sha256": "fbdc0658afa7c55fff46a17782eb6f66e790ebc28e538417655084d01a6e2074"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-frontend.log",
+      "sha256": "59a0827d18a241a3b80d2bb9daa4dad4875d1717fbe2aaf4d1b528543a0d49ad"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-type.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-ui-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.4/m34-ui.log",
+      "sha256": "2e05431b25c0439c9a0231444eb38f315bee6a1b1f9a2396d6b8af384c097959"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-app.log",
+      "sha256": "436f5df7195d7f4153f4fb703e3cdf66dc8daaa63494e715a00d7086bfbc04f9"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-frontend.log",
+      "sha256": "0f60b4ed81c455441c8fa26df631be2e09237e8e795c8bf370a37be08de944bb"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-type.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-ui-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.5/m35-ui-tests.log",
+      "sha256": "ac834748928f3392047b9695a4ffa16965b7a2fa3ff07c21ce695ff742d6bb9a"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/app-integration.log",
+      "sha256": "fe75d5c1ffa8567e35b821081320dcd5e939ad0482d4ac9b26be72ab34b56346"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/backend-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/focused-backend.initial-failures.log",
+      "sha256": "0a869759771d776d1cb2729fa6c754a7de63f18731cf9bdcdde3447db8f9abbc"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/focused-frontend.log",
+      "sha256": "6f95d942aec657d998408ce6443aa14c7a7c4a1418b0c6bdb8ee2a0f9a6a0cab"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/frontend-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/frontend-targeted.log",
+      "sha256": "ea1d06aeb0bd76b0a4b1bd06da555fcb34e25c3c576cf6aca8b393313f75d7e5"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/targeted-final-corrections.log",
+      "sha256": "17aea93404b83802b647378ccce386326b9cf0dbd7e49f9ec969ec06b5d077b0"
+    },
+    {
+      "path": "docs/reports/evidence/M3.6/typecheck.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/app-integration.log",
+      "sha256": "edcc0a982d1701c2467d290383119cd0c559a62d1de112f5bc7142baa90ef0c4"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/backend-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/consequences-frontend.log",
+      "sha256": "41ffcf0aef393f6f2f6f8915577f9f71cbb9ac56a106c378f949aae392d3fb7d"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/focused-frontend.log",
+      "sha256": "0505d6dfea78cf7f0fde010dc895b7092b77c2115d75c366661e7a6c75365a38"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/frontend-initial-timing-failure.log",
+      "sha256": "5f2fe94a5f003074d0b8ea5c138200ede24fed798289ae099f06f406b8679710"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/frontend-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.7/typecheck.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/app-selected-workflows.log",
+      "sha256": "b299600b83de4472ddb4face266b455a788a671c59be0db02b05757577232008"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/backend-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/build.log",
+      "sha256": "5d67ed6e2e1cb87fe90d6b2dad968d41733377b51bfc6f67255bb9570d966d01"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/export-frontend.log",
+      "sha256": "60e4644971d3e8120ca53c7f211a495a199a229fe51878c55f2ac81b003f465b"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/final-export-validation.log",
+      "sha256": "99d317583c2f18805494f6f7ff7d6c7f3a4e4ae486017d299b6bf410feeffe90"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/final-shell-export-tests.log",
+      "sha256": "75aba6c550c12376182d5571526e02766c05f0f467f31a203fb072abbb19ef26"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/forge-lint.log",
+      "sha256": "aa9688a26b87f1b279628ca46abd42ba3f1b9ac052c346e980129231cb5c1f37"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/frontend-features.log",
+      "sha256": "e90c81eaf17fa18fe6ce61fcba6342ac38b4219c9214c0f30a2d24db154bea37"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/frontend-focused.log",
+      "sha256": "e8da7adfc61ac08eb95c02beb3b529c1fdf49daad9a5db748f3f70c900187fda"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/frontend-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/M3.8/typecheck.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/final-check-1.txt",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/final-check-2.txt",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/focus-test-first-failures.txt",
+      "sha256": "5bbe08eacdd1262b99e66989aa53003872ed2398c660cf5ef142893a8bf1ad0c"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/focused-tests-intermediate.txt",
+      "sha256": "24213b75c9fc3c355fcad8a9994879bc3a478ee216450b68405e64202a3329b8"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/forge-baseline.txt",
+      "sha256": "9f6cee13f67d3fe8f8f46d31b808b9681fe2c9bf65e7acd68f3c752ccd4fc2d3"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/frontend-tests-final.txt",
+      "sha256": "8bdb921c254b08d217caf0708e842195141cb1185a0303c1487291c80f86a4fa"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-1.txt",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-3.txt",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-4.txt",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/initial-check-5.txt",
+      "sha256": "77362bd9eb8935e24d719f5d94743c45910fba535da444fc08ab4bc80852e40e"
+    },
+    {
+      "path": "docs/reports/evidence/R-G01I-accessibility-remediation/source-changes.patch",
+      "sha256": "90342601c2ffb6ac5c032d3621936652bb63bd7a433aee1d0fa297168b596955"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/app-context-integration.log",
+      "sha256": "5cfec3acf70f592d6225140d46098bdf5f0fb72ca3b25e3f9e22a739de99dff8"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/atomic-initial.log",
+      "sha256": "ae9d1a45125bb3aac637b2bc1791758342f0fc13ceef7e34a8b81ecb72e68726"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/backend-lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/build.log",
+      "sha256": "64a9f9760da3c0aa14a4ea649f43b495faf42c2cd9e1ddf2f02f235b2c6c6c77"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/frontend-focused.log",
+      "sha256": "279d1ac1a90aa31eb86a808d2daa290c50d363d51a96973beeeaa6d3e3b4c838"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/frontend-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/typecheck.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03A/viewer-tests.log",
+      "sha256": "7144bdcb5c65424db19bef75e42de5e3085e47d53c6ee29d6cf40c8594cbe030"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/corrections-first.log",
+      "sha256": "47d15907e4c6903ab657402793eaf6b877138f34bad9f0c7740f5d8cfd5e8c75"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/fixture-plan-first.log",
+      "sha256": "3308fda156640dbaa46134359defb26853e4bdea1bf6fdacc7c4a5e49544c815"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/forge-lint-owner-environment.log",
+      "sha256": "feaea31cc5b9966dce05673949074bb2e090bd039b3b2e5e5ab11d7cf5fff5fe"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-build-corrected.log",
+      "sha256": "0f52de13aca8a2e6fc053d58692db73091a44583def821fc8a793ff99862966e"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-client-first.log",
+      "sha256": "f87737eef5e8939be02f72bac2d87598f4b7927cdd24c1e939c4b35ea436dcc4"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-client-second.log",
+      "sha256": "147355524b975f90719ed997dbd2fc8c2e0e37856acbb4c1e4bce562b4e2a51e"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-lint-corrected.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-lint-final.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/frontend-typecheck-corrected.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-corrected.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-final.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-handoff-failed.log",
+      "sha256": "d7b1d3cd323a214cb2c94ab96eb2391dc8f32db0d4b9feb2f3f1898542da5bbb"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/lint-handoff.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B.1/maximum-first.log",
+      "sha256": "361f82418df318b3776b6fa228e6efbfbf3295e825506a78aeb436ca600076be"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/admission-current.log",
+      "sha256": "9224702a35738ef2927c4455390b95f9db3bde631701d0a4e3d3359bd04cc522"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/admission-first.log",
+      "sha256": "7a229f245da6f78c18474acabbacc65d9c30ccbaec3e8bdda80b4bf2de53de1b"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/authority-required.log",
+      "sha256": "a4b2b40c05b4e94373e0353afee43c765c40e16c2a2f9f23e93f7d84bff1583f"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/backend-initial.log",
+      "sha256": "a6bce60126b76c620ce3c7b1347ced93e6bb38b84672be96834e4438feaec1ca"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-final-candidate.log",
+      "sha256": "f363e6a66e1e2504a71eed7c19de7c2a475ba3c776ad5d29204a34c2c1eaa7cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-final.log",
+      "sha256": "f363e6a66e1e2504a71eed7c19de7c2a475ba3c776ad5d29204a34c2c1eaa7cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-release-final.log",
+      "sha256": "3635fd119e80751197e48fcd89cfc895d30b988515a1e0143fd1c375baf48e1d"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build-verified.log",
+      "sha256": "e59ea91106828357d6813def6b8b42388dec0465fc60d0be5545ada9ca250508"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-build.log",
+      "sha256": "0b65a93add3c846dd3f85cef2de74aa4751460f953cdc15abaa579b6ce3d044d"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-final-candidate.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-final.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-release-final.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint-verified.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-final-candidate.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-final.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-release-final.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck-verified.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/frontend-typecheck.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-final-candidate.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-final.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-initial.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-release-final.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint-verified.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/lint.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/writers-first.log",
+      "sha256": "5587a22d9b6ade1ae70ac7397d527e90a9186b907fea99c9b7da863a7dbf3edc"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03B/writers-second.log",
+      "sha256": "402f58796aaf9b4cf4ddc18743a618ae2649296fe254000611ca30ff81d0e22b"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/case-diagnostic.log",
+      "sha256": "375c9975440472cd5454ec720b1d65b49ade9875f4da85362e9692fcdd631773"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/consequence-export-judging-maximum.log",
+      "sha256": "8529618501677393340f28965067037fb6a100f62070015533f494a1685d0487"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-auxiliary-queue-corrected.log",
+      "sha256": "8d9e543fc5104ae3654016fcc0a4f1e3b6f07a2107205e7e0a6b7884ab41da0c"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-build-release-final.log",
+      "sha256": "7dd2ee72ca57f9181715f703a0856f2042d916d6a2e340ec630bdd80aef34efa"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-final.log",
+      "sha256": "e8650e38db7d38d046cd4d7689799921bd2f420502413b556ec16f1a5a15050b"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-installed-paths.log",
+      "sha256": "edcd944309e70ac52f795f791452cc45cbad775039280ec40e0c339392d6325d"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-integrated-first.log",
+      "sha256": "cb9c6cdf2b2704108ab1f24b5c1bf649f39a8135f033006f77e0f4b55acae969"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-integrated-second.log",
+      "sha256": "ea300e5b9aab6ab376af2dbfee6baec266d396a558188e13692d8bdd2f35c7a9"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-lint-final.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-lint-release-final.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-new-contracts-first.log",
+      "sha256": "b0f8772f130a76a266d29e1ef9d14191e3572728685d78dfdbe2f5a33b6da4df"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-queue-handoff.log",
+      "sha256": "ec6a4432a526e1e5868a743e589dca0ededdd110cea3725b587b4e197684ebb3"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-regression-release-final.log",
+      "sha256": "8bd32c0a916ebe1f4ad4648c3269906ada7bbf5005c91a5269b841a5506271b0"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-typecheck-current.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-typecheck-initial.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-typecheck-release-final.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-viewer-queue-corrected.log",
+      "sha256": "3c63d079500adbb2c847187cfb8a61a1958c21b18d868ddba35353fbbfdb6f48"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/frontend-workflow-expanded.log",
+      "sha256": "cc24612c659b0a3060984d3ce78aa55cc0457a6b8e0c070d36f9c3e3ec41311d"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-authority-expanded.log",
+      "sha256": "8296092e62be2cdec2fa59be046be61a71965bbf6a369211e16ddcc60c997507"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-first.log",
+      "sha256": "e38e7218154564f7445956c22bd46c62df06d05219f0c66ed35b18f6bb77b415"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-resource-first.log",
+      "sha256": "a9dc4e88a39f0a67725924fb2e5fe46ce29c4aed9b558762de2ceeb9ddd3cb97"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-writers-first.log",
+      "sha256": "0939a44d68a633192fb399dbb13786154fa458715828a66282deaef19c695fb0"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/judging-writers-second.log",
+      "sha256": "3e4c78f864f707619b057cdb590075ec7eced005fe893409d7e9cb198224bd7b"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/maximum-judging-second.log",
+      "sha256": "1cdeaab7f7fcc884c709e5b221a667e7bf620fd6e69b9c6ae81874525d781df6"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-installed-paths.log",
+      "sha256": "98590252074513b0b686622834913b8405bb04d3ae7faff456e7969bdbfe870a"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-lint-final.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-lint-first.log",
+      "sha256": "7db8938fad615f8ebb5671fcf2fe038c7a2c8f933c553583b7b2b3907d68f5f4"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/root-lint-release-final.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/scope-diagnostic-second.log",
+      "sha256": "ad0d4b7f246af2202932d0559563e7d3df7fb2f534d64c409645a673752d1f80"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/scope-diagnostic-third.log",
+      "sha256": "f70dd9ac4e4176c2df932e3a3eb66301e3207733956a4632452ab79c6c6c7c6a"
+    },
+    {
+      "path": "docs/reports/evidence/R-G03C/scope-diagnostic.log",
+      "sha256": "ffa0ae95302eab4a9e8e3fdac38c145d0268076977805341257bee1b6409d774"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-correction-1.log",
+      "sha256": "aae201253206c194da9a85402f57bf58f160034ceea7efc9df3a044541a46bd7"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-correction-2.log",
+      "sha256": "2e0b97659e291dbaa310ff27b47e8164b2bb58778641b2d10e392e4b7c501199"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-initial.log",
+      "sha256": "3933607414a9cef68b865a59738ad07ec2a0e059590fbfaf5e9fac1af3eefaba"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/backend-lint-initial.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-build-serialized.log",
+      "sha256": "254f8bdc4999ac807feff2a9ef8852f309cfa2114717640ad58fe62e361de9a6"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-build.log",
+      "sha256": "7ce2386b4aae6c2e77211cdfc47a1b709e686a44bc6c960d308e1ecf833ce18c"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-correction-1.log",
+      "sha256": "5b944cbde84e6ac665d5a84958572d7644ca28fefbb5f6fe7ddac44e737f847f"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-correction-2.log",
+      "sha256": "645fd9e8806356ac15e46010fadc32ff3c837a7f6785e5a7aa3448332600524a"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-focus-correction.log",
+      "sha256": "39ea5c6d96fe15cb222240a2a17c51f33dc55122bb74862650d7abafafb419cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-initial.log",
+      "sha256": "c69773d5d4b96d1311a2f61814909506d85466cf8a779e4393ef474a1b9d24e6"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-integration-expanded.log",
+      "sha256": "54e16c572ce2988fc9a37502822ae6b6ff1919bf6aa95212ccbcfee767c3652b"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint-initial.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint-release.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint-verified.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-lint.log",
+      "sha256": "e137ed73c297ebe0eb79c6f9eef06dcc24ab119c9cda8fd47f8308ce8233aa06"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-typecheck-verified.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-typecheck.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/frontend-viewer-integration.log",
+      "sha256": "0efb51157dac4797d8b4d57e7a22325c64e4ab37f790481b16fbbbd0d4532ae3"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/root-lint-release.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/root-lint-verified.log",
+      "sha256": "b900e8622e8d95f831c5ac7144c71751f6c3f0ea68ecec06d615e4b07246da17"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/root-lint.log",
+      "sha256": "21aa07a8ed5310fdc801eb2a30b09f1abe6a271fc40bacd2e6f3a7b68d04c786"
+    },
+    {
+      "path": "docs/reports/evidence/R-G04A/typecheck-initial.log",
+      "sha256": "a1422a85eb947b01e59252acc5f9f94502f99d166388f08b13ff885e505e43cf"
+    }
+  ],
+  "sourceConfigTestHashesMatched": 290,
+  "bothLockfilesUnchanged": true,
+  "authorizationUnchangedAndDisabled": true,
+  "negativeControls": [
+    {
+      "path": "src/index.js",
+      "attribute": "src/index.js: whitespace: unspecified",
+      "negativeControl": "PASS:intentional whitespace rejected by read-only git apply --check;patch NOT applied",
+      "exitCode": 128,
+      "diagnostics": "<stdin>:5: trailing whitespace.\nimport { createConsequenceExportService } from './consequence-export/service.mjs';  \nerror: 1 line adds whitespace errors.\n"
+    },
+    {
+      "path": "tests/judging-admission.test.mjs",
+      "attribute": "tests/judging-admission.test.mjs: whitespace: unspecified",
+      "negativeControl": "PASS:intentional whitespace rejected by read-only git apply --check;patch NOT applied",
+      "exitCode": 128,
+      "diagnostics": "<stdin>:5: trailing whitespace.\nimport { setTimeout } from 'node:timers';  \nerror: 1 line adds whitespace errors.\n"
+    },
+    {
+      "path": "package.json",
+      "attribute": "package.json: whitespace: unspecified",
+      "negativeControl": "PASS:intentional whitespace rejected by read-only git apply --check;patch NOT applied",
+      "exitCode": 128,
+      "diagnostics": "<stdin>:5: trailing whitespace.\n{  \nerror: 1 line adds whitespace errors.\n"
+    }
+  ],
+  "gitIndexUnchanged": true,
+  "stagedPaths": [],
+  "acceptedArchiveSource": "Desktop archive copies absent;verified byte-identical /tmp originals used"
+}

@@ -1,0 +1,23 @@
+✔ R-G03B.1 maintenance completion before-check (26.158083ms)
+✔ R-G03B.1 maintenance completion between-check-and-read (12.078042ms)
+✔ R-G03B.1 maintenance completion after-read-before-execute (11.506292ms)
+✔ R-G03B.1 maintenance completion uninterrupted (11.689375ms)
+✔ R-G03B.1 maintenance completion equivalent-ack (12.571583ms)
+✔ R-G03B.1 maintenance completion unknown-ack (11.035083ms)
+✔ R-G03B.1 batch fails closed on metadata-failed with no published data (11.725167ms)
+✔ R-G03B.1 batch fails closed on missing-member with no published data (15.519834ms)
+✔ R-G03B.1 batch fails closed on duplicate with no published data (11.335334ms)
+✔ R-G03B.1 batch fails closed on unexpected with no published data (16.234666ms)
+✔ R-G03B.1 batch fails closed on business-failed with no published data (10.7645ms)
+✔ R-G03B.1 batch fails closed on malformed with no published data (10.638ms)
+✔ R-G03B.1 batch returns unordered associated records through installed SDK interface (11.728709ms)
+✔ R-G03B.1 new checks never reuse prior batch authorization and deadline denies publication (10.386541ms)
+✔ R-G03B.1 maintenance lease replacement prevents completion without overwriting control (11.169834ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.420875

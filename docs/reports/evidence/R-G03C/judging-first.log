@@ -1,0 +1,48 @@
+✖ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (40.425625ms)
+✖ R-G03C wrong/expired judging authority and unrecognized installation cannot open (1.8425ms)
+✔ R-G03C private probes do not authorize unrelated child data (14.673917ms)
+✔ R-G03C closure preserves resource allocation and unknown slots (12.697209ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.4735
+
+✖ failing tests:
+
+test at tests/judging-admission.test.mjs:9:1
+✖ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (40.425625ms)
+  AssertionError [ERR_ASSERTION]: {"created":{"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false},"ledger":{"business":10,"bytes":53902,"control":24,"detail":{"businessClaims":4,"businessQueries":0,"businessRawRows":0,"businessReads":5,"businessTransactionChecks":0,"businessTransactionSets":0,"businessTransactions":0,"coReadBusiness":5,"coReadDeduplicated":0,"controlBatches":16,"controlClaims":0,"controlReads":54,"controlTransactionSets":3,"controlTransactions":2,"providerPhases":1},"event":"admitted-invocation","generation":4,"phases":3,"projection":1,"resolver":"createDecision","resourceReservation":{"computeGBMillis":16000,"logBytes":204800,"readBytes":512000,"readUnits":256,"retainedBytes":0,"sdkRequests":256,"writeBytes":512000,"writeUnits":128},"slot":0,"transactions":[],"uncertain":false,"usage":{"computeGBMillis":0,"logBytes":0,"readBytes":45640,"readUnits":22,"retainedBytes":0,"sdkRequests":26,"writeBytes":2331,"writeUnits":4}}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/judging-admission.test.mjs:13:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/judging-admission.test.mjs:19:1
+✖ R-G03C wrong/expired judging authority and unrecognized installation cannot open (1.8425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/judging-admission.test.mjs:22:53)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

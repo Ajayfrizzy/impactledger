@@ -1,0 +1,22 @@
+✔ R-G03C synthetic JUDGING creates/reads/lists future decision without compiled storage keys (1057.676291ms)
+✔ R-G03C wrong/expired judging authority and unrecognized installation cannot open (2.245458ms)
+✔ R-G03C private probes do not authorize unrelated child data (906.502542ms)
+✔ R-G03C closure preserves resource allocation and unknown slots (886.7995ms)
+✔ R-G03C finite Graph-candidate case flow uses actual guarded services and current-user stand-ins (1918.196084ms)
+✔ R-G03C monitoring pauses without results and completes a fresh server journal (2383.582667ms)
+✔ R-G03C continuation rejects actor (2090.021666ms)
+✔ R-G03C continuation rejects selected-record (2073.736458ms)
+✔ R-G03C continuation rejects tamper (2053.425458ms)
+✔ R-G03C continuation rejects expiry (2064.164333ms)
+✔ R-G03C continuation rejects generation (2062.750708ms)
+✔ R-G03C continuation rejects source-change (2098.148ms)
+✔ R-G03C continuation rejects permission-loss (2038.681541ms)
+✔ R-G03C interrupted read-only page can explicitly retry the same signed checkpoint (2332.746958ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19311.551375

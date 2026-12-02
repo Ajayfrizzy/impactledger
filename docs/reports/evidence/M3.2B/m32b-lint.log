@@ -1,0 +1,10 @@
+
+> impactledger-forge-app@1.1.21 lint
+> eslint scripts src tests
+
+
+/Users/oluwaseun/Desktop/impactledger/tests/impact-map.test.mjs
+  90:17  error  'Buffer' is not defined  no-undef
+
+✖ 1 problem (1 error, 0 warnings)
+

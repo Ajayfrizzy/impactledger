@@ -1,0 +1,256 @@
+{
+  "scope": "Synthetic current-user providers only;no real hosted evidence",
+  "steps": [
+    "create",
+    "link",
+    "history",
+    "Graph",
+    "case",
+    "reassess",
+    "assess",
+    "timeline"
+  ],
+  "guarded": [
+    {
+      "resolver": "admissionOperator",
+      "generation": 2,
+      "usage": {
+        "sdkRequests": 289,
+        "readUnits": 258,
+        "writeUnits": 34,
+        "readBytes": 370009,
+        "writeBytes": 82631,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": []
+    },
+    {
+      "resolver": "admissionOperator",
+      "generation": 2,
+      "usage": {
+        "sdkRequests": 21,
+        "readUnits": 17,
+        "writeUnits": 4,
+        "readBytes": 68896,
+        "writeBytes": 13174,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": []
+    },
+    {
+      "resolver": "createDecision",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 28,
+        "readUnits": 21,
+        "writeUnits": 7,
+        "readBytes": 43282,
+        "writeBytes": 13521,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": [
+        {
+          "keys": 5,
+          "bytes": 6238,
+          "entities": [
+            "impactledger-decision",
+            "impactledger-audit-event",
+            "impactledger-mutation",
+            "impactledger-decision-change",
+            "impactledger-admission-control"
+          ],
+          "fenceConditionDigest": "a982c00b9efbdbe1af310828cd762d09cc704a11f10a07890f934b75fb5a6e31",
+          "fenceFields": [
+            "schemaVersion",
+            "binding",
+            "release",
+            "configurationDigest",
+            "authority",
+            "generation",
+            "state"
+          ]
+        }
+      ]
+    },
+    {
+      "resolver": "createDecisionWorkLink",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 30,
+        "readUnits": 24,
+        "writeUnits": 6,
+        "readBytes": 51911,
+        "writeBytes": 11981,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": [
+        {
+          "keys": 6,
+          "bytes": 5542,
+          "entities": [
+            "impactledger-decision",
+            "impactledger-work-link",
+            "impactledger-audit-event",
+            "impactledger-mutation",
+            "impactledger-dependency-consistency",
+            "impactledger-admission-control"
+          ],
+          "fenceConditionDigest": "a982c00b9efbdbe1af310828cd762d09cc704a11f10a07890f934b75fb5a6e31",
+          "fenceFields": [
+            "schemaVersion",
+            "binding",
+            "release",
+            "configurationDigest",
+            "authority",
+            "generation",
+            "state"
+          ]
+        }
+      ]
+    },
+    {
+      "resolver": "listDecisionChanges",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 17,
+        "readUnits": 15,
+        "writeUnits": 2,
+        "readBytes": 27212,
+        "writeBytes": 4888,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": []
+    },
+    {
+      "resolver": "getDecisionGraphContext",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 51,
+        "readUnits": 49,
+        "writeUnits": 2,
+        "readBytes": 111858,
+        "writeBytes": 4893,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": []
+    },
+    {
+      "resolver": "createImpactCase",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 43,
+        "readUnits": 37,
+        "writeUnits": 6,
+        "readBytes": 87390,
+        "writeBytes": 13581,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": [
+        {
+          "keys": 7,
+          "bytes": 7300,
+          "entities": [
+            "impactledger-decision",
+            "impactledger-m3-case",
+            "impactledger-m3-audit",
+            "impactledger-m3-mutation",
+            "impactledger-work-link",
+            "impactledger-decision-change",
+            "impactledger-admission-control"
+          ],
+          "fenceConditionDigest": "a982c00b9efbdbe1af310828cd762d09cc704a11f10a07890f934b75fb5a6e31",
+          "fenceFields": [
+            "schemaVersion",
+            "binding",
+            "release",
+            "configurationDigest",
+            "authority",
+            "generation",
+            "state"
+          ]
+        }
+      ]
+    },
+    {
+      "resolver": "getImpactCase",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 29,
+        "readUnits": 27,
+        "writeUnits": 2,
+        "readBytes": 63228,
+        "writeBytes": 4885,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": []
+    },
+    {
+      "resolver": "actImpactCase",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 30,
+        "readUnits": 25,
+        "writeUnits": 5,
+        "readBytes": 55837,
+        "writeBytes": 12564,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": [
+        {
+          "keys": 5,
+          "bytes": 6692,
+          "entities": [
+            "impactledger-decision",
+            "impactledger-m3-case",
+            "impactledger-m3-audit",
+            "impactledger-m3-mutation",
+            "impactledger-admission-control"
+          ],
+          "fenceConditionDigest": "a982c00b9efbdbe1af310828cd762d09cc704a11f10a07890f934b75fb5a6e31",
+          "fenceFields": [
+            "schemaVersion",
+            "binding",
+            "release",
+            "configurationDigest",
+            "authority",
+            "generation",
+            "state"
+          ]
+        }
+      ]
+    },
+    {
+      "resolver": "listConsequenceTimeline",
+      "generation": 4,
+      "usage": {
+        "sdkRequests": 19,
+        "readUnits": 17,
+        "writeUnits": 2,
+        "readBytes": 34090,
+        "writeBytes": 4895,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "transactions": []
+    }
+  ]
+}

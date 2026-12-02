@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -20,6 +21,7 @@ async function setup() {
   const repository = new InMemoryDecisionRepository();
   let clock = 0;
   const decisions = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => `2026-10-29T20:00:${String(clock++).padStart(2, '0')}.000Z`,
@@ -44,7 +46,22 @@ async function setup() {
 
 function planner(repository, allowedInstallation = INSTALLATION) {
   return createLifecyclePlanner({
+    admission: localAdmission(),
     repository,
+    commitmentInventory: {
+      async listDecisionCommitmentCandidates() {
+        return { values: [] };
+      },
+      async listDecisionCommitmentAuditCandidates() {
+        return { values: [] };
+      },
+      async listDecisionCommitmentReceiptCandidates() {
+        return { values: [] };
+      },
+      async listCommitmentParticipantCandidates() {
+        return { values: [] };
+      },
+    },
     installationAuthorizer: {
       async requireInstallationAdmin({ installationKey, actorAccountId }) {
         if (installationKey !== allowedInstallation || actorAccountId !== ADMIN) {
@@ -87,7 +104,8 @@ describe('privileged lifecycle planning (local simulation)', () => {
 
     assert.equal(plan.decision.deletionState, 'requested');
     assert.equal(plan.safeToDelete, false);
-    assert.equal(plan.limits.storageReads, 6);
+    assert.equal(plan.limits.storageReads, 11);
+    assert.equal(plan.limits.maxStorageReads, 14);
     assert.equal(plan.dependencies.auditEvents.values.length, 1);
     assert.equal(plan.dependencies.auditEvents.truncated, true);
     assert.ok(plan.blockers.includes('dependency-scan-truncated'));
@@ -110,7 +128,9 @@ describe('privileged lifecycle planning (local simulation)', () => {
         actorAccountId: ADMIN,
         targetDecisionId: decision.id,
       }),
-      /Simulated storage failure/,
+      (error) =>
+        error.code === 'INTERNAL_ERROR' &&
+        error.message === 'The deletion inventory could not be verified.',
     );
   });
 });

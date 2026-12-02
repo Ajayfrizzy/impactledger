@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "data": {
+    "contractVersion": 1,
+    "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+    "decisionVersion": 1,
+    "observedAt": "2026-11-29T12:00:00.000Z",
+    "generation": "9abb45ed7d2f6348f147f91b6ae7ae74d5465c2c289729cd66a5e7cc0b628d09",
+    "indicators": [
+      {
+        "kind": "decision-change",
+        "id": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "version": 1,
+        "classification": "baseline",
+        "changedFields": ["status"]
+      },
+      {
+        "kind": "commitment-change",
+        "id": "commitmentaudit_413e0239b0d064e50ec1d07ebbbda15e",
+        "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+        "classification": "lifecycle",
+        "action": "commitment.created"
+      }
+    ],
+    "cases": [
+      {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 5,
+        "state": "assessing",
+        "health": {
+          "state": "unavailable",
+          "historicalVerified": false,
+          "reasons": [],
+          "historicalDependencyProof": "not-applicable"
+        },
+        "proposals": [],
+        "coverage": "bounded-observed-page"
+      }
+    ],
+    "commitments": [
+      {
+        "id": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 1,
+        "status": "assigned",
+        "overdue": false
+      }
+    ],
+    "historicalCoverage": "bounded-verified-history",
+    "coverage": "bounded-observation",
+    "complete": false,
+    "limitations": [
+      "no-global-metrics",
+      "no-deletion-inference",
+      "no-provider-refresh",
+      "historical-pages-not-exhaustive",
+      "individual-version-bound-observations-not-installation-snapshot"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --run src/App.test.tsx -t lists decisions and loads an auditable detail view|uses server-derived capabilities
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 55 skipped (57)
+   Start at  07:48:09
+   Duration  503ms (environment 51%, tests 31%, import 7%, setup 6%, transform 4%)
+

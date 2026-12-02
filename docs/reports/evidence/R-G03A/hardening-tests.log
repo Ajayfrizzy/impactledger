@@ -1,0 +1,85 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ actual impactledger-decision occupied key cannot be overwritten (malformed) (8.17425ms)
+✔ actual impactledger-decision occupied key cannot be overwritten (reserved) (0.395ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (malformed) (0.368458ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (reserved) (0.638917ms)
+✔ lost impactledger-decision claim acknowledgement requires explicit equivalent recovery (2.430083ms)
+✔ lost impactledger-audit-event claim acknowledgement requires explicit equivalent recovery (0.829042ms)
+✔ decision and audit reservations are excluded from direct,indexed,parent and export-facing repository reads (0.928583ms)
+✔ abandoned next-version mutation cannot occupy a competing audit identity;loser remains isolated (1.420541ms)
+✔ lost transaction acknowledgement recovers exact immutable result with no extra consistency advance (0.9775ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum multibyte and escaped authored fields use supported actual SDK conditions without fourth-argument policy (4.589708ms)
+✔ separate local installation namespaces cannot recover another installation reservation (0.73875ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ all parent-facing feature families fail closed on an actual decision reservation (27.138084ms)
+✔ new receipt malformed ownership cannot be adopted or overwritten (1.442541ms)
+✔ SDK-facing request and record-operation ledger is bounded through fresh,recovery,replay and lost acknowledgement (3.310875ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.365541

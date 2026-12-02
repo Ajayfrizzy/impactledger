@@ -1,0 +1,65 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Consequence timeline
+Consequence timeline
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Consequence timeline
+
+One bounded source stream at a time. Independent continuation and page-local chronology,not complete global history. No provider traversal.
+
+Timeline source
+decision
+commitment
+case
+change
+dependency
+Consequence category
+All categories
+material
+administrative
+lifecycle
+response
+negotiation
+dependency
+verified
+Events per source page
+1
+2
+5
+10
+20
+Load consequence history
+
+1 observed events · decision source · validated-observed-events · observed 2026-11-29T12:00:00.000Z
+
+LIFECYCLE · DECISION · V1
+
+decision · created
+
+2026-11-29T12:00:00.000Z · authored by manager · parent decision_c63703202f66c589878f7e06a80dde7a
+
+Open source record
+Authored event details
+
+independent-source-continuation · page-local-chronology-not-complete-global-order · eventual-index-may-overlap-or-omit · no-provider-traversal

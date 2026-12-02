@@ -1,0 +1,57 @@
+{
+  "event": "admitted-invocation",
+  "mode": "JUDGING",
+  "resolver": "exportDecisionConsequences",
+  "generation": 4,
+  "slot": 0,
+  "uncertain": false,
+  "transactions": [],
+  "usage": {
+    "sdkRequests": 95,
+    "readUnits": 188,
+    "writeUnits": 2,
+    "readBytes": 1337925,
+    "writeBytes": 4894,
+    "computeGBMillis": 0,
+    "logBytes": 0,
+    "retainedBytes": 0
+  },
+  "control": 91,
+  "business": 38,
+  "phases": 38,
+  "projection": 1,
+  "bytes": 2837340,
+  "detail": {
+    "controlReads": 255,
+    "controlBatches": 83,
+    "coReadBusiness": 38,
+    "coReadDeduplicated": 2,
+    "controlClaims": 0,
+    "controlTransactions": 2,
+    "controlTransactionSets": 3,
+    "businessReads": 34,
+    "businessClaims": 0,
+    "businessQueries": 4,
+    "businessRawRows": 42,
+    "businessTransactions": 0,
+    "businessTransactionSets": 0,
+    "businessTransactionChecks": 0,
+    "providerPhases": 0
+  },
+  "billableEstimate": {
+    "readDataBytes": 1291416,
+    "writeDataBytes": 2179,
+    "emptyReads": 0,
+    "transactionConditionMetering": "not established locally"
+  },
+  "resourceReservation": {
+    "sdkRequests": 1024,
+    "readUnits": 1536,
+    "writeUnits": 128,
+    "readBytes": 8000000,
+    "writeBytes": 16000,
+    "computeGBMillis": 16000,
+    "logBytes": 204800,
+    "retainedBytes": 0
+  }
+}

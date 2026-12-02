@@ -1,0 +1,58 @@
+[
+  {
+    "family": "detail",
+    "status": "PASS"
+  },
+  {
+    "family": "work associations",
+    "status": "PASS"
+  },
+  {
+    "family": "commitments",
+    "status": "PASS"
+  },
+  {
+    "family": "cases",
+    "status": "PASS"
+  },
+  {
+    "family": "monitoring",
+    "status": "PASS"
+  },
+  {
+    "family": "Graph map",
+    "status": "PASS"
+  },
+  {
+    "family": "Jira impact",
+    "status": "PASS"
+  },
+  {
+    "family": "export v2",
+    "status": "PASS"
+  },
+  {
+    "family": "follow-through v1",
+    "status": "PASS"
+  },
+  {
+    "family": "consequence v1",
+    "status": "PASS"
+  },
+  {
+    "family": "timeline",
+    "status": "PASS"
+  },
+  {
+    "family": "overview",
+    "status": "PASS"
+  },
+  {
+    "family": "deletion inventory",
+    "status": "PASS"
+  },
+  {
+    "family": "dependency parent",
+    "status": "PASS"
+  }
+]

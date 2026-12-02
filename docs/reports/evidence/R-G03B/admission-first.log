@@ -1,0 +1,171 @@
+✔ R-G03B default disabled artifact denies every protected registration with zero storage/business callbacks (1.111458ms)
+✖ R-G03B maintenance verifies actual21/22-key primitives and initializes exact bound consistency before TEST (21.336542ms)
+✔ R-G03B malformed/production configuration denies before storage {"operators":[]} (0.20875ms)
+✔ R-G03B malformed/production configuration denies before storage {"release":"wrong"} (0.116125ms)
+✔ R-G03B malformed/production configuration denies before storage {"financial":{"digest":"unapproved"}} (0.139916ms)
+✔ R-G03B malformed/production configuration denies before storage {"identity":{"environmentType":"PRODUCTION"}} (0.110709ms)
+✔ R-G03B missing/wrong actor intruder denies operator (0.253833ms)
+✔ R-G03B missing/wrong actor  denies operator (0.1805ms)
+✔ R-G03B missing/wrong actor undefined denies operator (0.202834ms)
+✔ R-G03B forged,missing and contradictory runtime identities deny before initialization (0.329ms)
+✔ R-G03B unapproved approvalDigest cannot open (0.263208ms)
+✔ R-G03B unapproved financeDigest cannot open (0.203083ms)
+✔ R-G03B unapproved drainEvidenceDigest cannot open (0.229959ms)
+✔ R-G03B unapproved testPlanDigest cannot open (0.17725ms)
+✔ R-G03B transition replay is exact;reordered intent and stale generation cannot overwrite (1.829708ms)
+✔ R-G03B concurrent initialization/opening has one positively conditioned winner (0.673334ms)
+✖ R-G03B foreign/malformed control is never overwritten (0.208708ms)
+✖ R-G03B foreign/malformed lease is never overwritten (0.169625ms)
+✖ R-G03B two concurrent request leases isolate capabilities and deny a third (11.887666ms)
+✖ R-G03B no cross-request capability survives asynchronous completion (7.367042ms)
+✖ R-G03B permitted read never grants mutation or another service method (7.37475ms)
+✖ R-G03B dependency access requires the exact entered service,not a representative operation (8.6165ms)
+✖ R-G03B unsafe installation-wide listDecisions remains explicitly denied (6.428167ms)
+✖ R-G03B unsafe installation-wide listMyCommitments remains explicitly denied (6.413208ms)
+✖ R-G03B unsafe installation-wide listDependencyWorkspaces remains explicitly denied (6.567375ms)
+✖ R-G03B unsafe installation-wide getConsequenceOverview remains explicitly denied (6.845875ms)
+✖ R-G03B unapproved root/key denies before business SDK access (7.232667ms)
+✖ R-G03B expiry stops further dependency work and emergency close remains available (11.51875ms)
+✖ R-G03B reserved budget is never refunded after a failed request (6.787333ms)
+✖ R-G03B close wins before final SDK write and leaves unknown lease occupied (6.272042ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 15
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.457916
+
+✖ failing tests:
+
+test at tests/hosted-admission.test.mjs:20:1
+✖ R-G03B maintenance verifies actual21/22-key primitives and initializes exact bound consistency before TEST (21.336542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:22:72)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hosted-admission.test.mjs:42:38
+✖ R-G03B foreign/malformed control is never overwritten (0.208708ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'generation')
+      at generation (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:20:52)
+      at async Object.open (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:21:104)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:43:210)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:42:38
+✖ R-G03B foreign/malformed lease is never overwritten (0.169625ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'generation')
+      at generation (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:20:52)
+      at async Object.open (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:21:104)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:43:210)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:45:1
+✖ R-G03B two concurrent request leases isolate capabilities and deny a third (11.887666ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:46:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:51:1
+✖ R-G03B no cross-request capability survives asynchronous completion (7.367042ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:52:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:55:1
+✖ R-G03B permitted read never grants mutation or another service method (7.37475ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:56:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:59:1
+✖ R-G03B dependency access requires the exact entered service,not a representative operation (8.6165ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:60:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:62:108
+✖ R-G03B unsafe installation-wide listDecisions remains explicitly denied (6.428167ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:62:215)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:62:108
+✖ R-G03B unsafe installation-wide listMyCommitments remains explicitly denied (6.413208ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:62:215)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:62:108
+✖ R-G03B unsafe installation-wide listDependencyWorkspaces remains explicitly denied (6.567375ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:62:215)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:62:108
+✖ R-G03B unsafe installation-wide getConsequenceOverview remains explicitly denied (6.845875ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:62:215)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:63:1
+✖ R-G03B unapproved root/key denies before business SDK access (7.232667ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:64:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:67:1
+✖ R-G03B expiry stops further dependency work and emergency close remains available (11.51875ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:68:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:70:1
+✖ R-G03B reserved budget is never refunded after a failed request (6.787333ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:71:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/hosted-admission.test.mjs:74:1
+✖ R-G03B close wins before final SDK write and leaves unknown lease occupied (6.272042ms)
+  Error: Synthetic bootstrap failed {"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."},"ok":false}
+      at Object.bootstrap (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-admission.mjs:24:221)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-admission.test.mjs:75:26)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

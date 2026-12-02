@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+import { makeChange, changeKey } from '../changes/records.mjs';
 import { DecisionError } from './errors.mjs';
 import { DecisionRepository } from './repository-contract.mjs';
 
@@ -32,6 +34,7 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     if (!this.#installations.has(installationKey)) {
       this.#installations.set(installationKey, {
         decisions: new Map(),
+        changes: new Map(),
         workLinks: new Map(),
         auditEvents: new Map(),
         mutations: new Map(),
@@ -61,7 +64,7 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     return undefined;
   }
 
-  #complete(store, decision, auditEvent, mutation) {
+  #complete(store, decision, auditEvent, mutation, successor) {
     if (this.failNextTransaction) {
       this.failNextTransaction = false;
       throw new Error('Simulated transaction failure');
@@ -70,11 +73,18 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     assertMatchingMutation(reservation, mutation);
     if (reservation.state !== 'reserved') return reservation;
 
+    const change = makeChange(decision, auditEvent, mutation, decision.version - 1, successor);
+    store.changes.set(changeKey(mutation.id), {
+      ...change,
+      state: 'committed',
+      token: randomBytes(32).toString('hex'),
+    });
     store.decisions.set(decision.id, clone(decision));
     store.auditEvents.set(auditEvent.id, clone(auditEvent));
     const completed = {
       ...clone(mutation),
       state: 'completed',
+      changeEvidenceVersion: 1,
       completedAt: auditEvent.occurredAt,
       resultDecision: clone(decision),
     };
@@ -82,6 +92,29 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     return completed;
   }
 
+  async changePage(tenant, id, token) {
+    const offset = token ? Number(token.replace('change_', '')) : 0;
+    if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('Invalid cursor');
+    const all = [...this.#store(tenant).changes.entries()]
+      .filter(([, v]) => v.decisionId === id && v.state === 'committed')
+      .sort((a, b) => b[1].toVersion - a[1].toVersion || a[0].localeCompare(b[0]));
+    const values = all.slice(offset, offset + 20).map(([key, v]) => ({ ...clone(v), id: key }));
+    return {
+      values,
+      hasMore: offset + 20 < all.length,
+      ...(offset + 20 < all.length ? { nextCursor: `change_${offset + 20}` } : {}),
+    };
+  }
+  async getChange(tenant, id) {
+    return clone(this.#store(tenant).changes.get(id));
+  }
+  async getAudit(tenant, id) {
+    const value = this.#store(tenant).auditEvents.get(id);
+    if (!value) return undefined;
+    const result = clone(value);
+    delete result.id;
+    return result;
+  }
   async #completeWorkLink(store, workLink, auditEvent, mutation, parentDecisionGuard) {
     if (this.failNextTransaction) {
       this.failNextTransaction = false;
@@ -190,7 +223,14 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     };
   }
 
-  async updateDecisionWithAudit(installationKey, decision, auditEvent, expectedVersion, mutation) {
+  async updateDecisionWithAudit(
+    installationKey,
+    decision,
+    auditEvent,
+    expectedVersion,
+    mutation,
+    successor,
+  ) {
     this.#checkFailure();
     const store = this.#store(installationKey);
     const existing = this.#reserve(store, mutation);
@@ -202,7 +242,7 @@ export class InMemoryDecisionRepository extends DecisionRepository {
     if (current.version !== expectedVersion) {
       throw new DecisionError('CONFLICT', 'This decision changed. Reload it before trying again.');
     }
-    const completed = this.#complete(store, decision, auditEvent, mutation);
+    const completed = this.#complete(store, decision, auditEvent, mutation, successor);
     return { decision: clone(completed.resultDecision), duplicate: false };
   }
 

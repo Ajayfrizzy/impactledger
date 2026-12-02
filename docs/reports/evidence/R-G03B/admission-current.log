@@ -1,0 +1,80 @@
+✔ R-G03B default disabled artifact denies every protected registration with zero storage/business callbacks (1.473208ms)
+✔ R-G03B maintenance verifies actual21/22-key primitives and initializes exact bound consistency before TEST (25.051708ms)
+✔ R-G03B malformed/production configuration denies before storage {"operators":[]} (0.267541ms)
+✔ R-G03B malformed/production configuration denies before storage {"release":"wrong"} (0.121583ms)
+✔ R-G03B malformed/production configuration denies before storage {"financial":{"digest":"unapproved"}} (0.25775ms)
+✔ R-G03B malformed/production configuration denies before storage {"identity":{"environmentType":"PRODUCTION"}} (0.119542ms)
+✔ R-G03B missing/wrong actor intruder denies operator (0.313333ms)
+✔ R-G03B missing/wrong actor  denies operator (0.207167ms)
+✔ R-G03B missing/wrong actor undefined denies operator (0.208042ms)
+✔ R-G03B forged,missing and contradictory runtime identities deny before initialization (0.358375ms)
+✔ R-G03B unapproved approvalDigest cannot open (0.298333ms)
+✔ R-G03B unapproved financeDigest cannot open (0.262542ms)
+✔ R-G03B unapproved drainEvidenceDigest cannot open (0.197375ms)
+✔ R-G03B unapproved testPlanDigest cannot open (0.188916ms)
+✔ R-G03B transition replay is exact;reordered intent and stale generation cannot overwrite (0.908042ms)
+✔ R-G03B concurrent initialization/opening has one positively conditioned winner (1.033084ms)
+✔ R-G03B foreign/malformed control is never overwritten (0.255209ms)
+✔ R-G03B foreign/malformed lease is never overwritten (0.272958ms)
+✔ R-G03B two concurrent request leases isolate capabilities and deny a third (10.632875ms)
+✔ R-G03B no cross-request capability survives asynchronous completion (10.554375ms)
+✔ R-G03B permitted read never grants mutation or another service method (9.670167ms)
+✔ R-G03B dependency access requires the exact entered service,not a representative operation (10.175875ms)
+✔ R-G03B unsafe installation-wide listDecisions remains explicitly denied (7.926833ms)
+✔ R-G03B unsafe installation-wide listMyCommitments remains explicitly denied (8.591542ms)
+✔ R-G03B unsafe installation-wide listDependencyWorkspaces remains explicitly denied (8.627ms)
+✔ R-G03B unsafe installation-wide getConsequenceOverview remains explicitly denied (9.537666ms)
+✔ R-G03B unapproved root/key denies before business SDK access (10.578709ms)
+✔ R-G03B expiry stops further dependency work and emergency close remains available (8.2845ms)
+✔ R-G03B reserved budget is never refunded after a failed request (9.849208ms)
+✔ R-G03B close wins before final SDK write and leaves unknown lease occupied (9.11925ms)
+✔ R-G03B actual createDecision writer is admission-fenced and historical replay remains valid (25.78625ms)
+✔ R-G03B actual updateDecision writer is admission-fenced and historical replay remains valid (15.295709ms)
+✔ R-G03B actual transitionDecision writer is admission-fenced and historical replay remains valid (20.503417ms)
+✔ R-G03B actual requestDecisionDeletion writer is admission-fenced and historical replay remains valid (11.697625ms)
+✔ R-G03B actual cancelDecisionDeletion writer is admission-fenced and historical replay remains valid (11.994167ms)
+✔ R-G03B actual createDecisionCommitment writer is admission-fenced and historical replay remains valid (14.208208ms)
+✔ R-G03B actual actOnDecisionCommitment writer is admission-fenced and historical replay remains valid (14.183708ms)
+✔ R-G03B actual updateDecisionCommitment writer is admission-fenced and historical replay remains valid (12.4495ms)
+✔ R-G03B actual manageCommitmentParticipation writer is admission-fenced and historical replay remains valid (13.482708ms)
+✔ R-G03B actual createImpactCase writer is admission-fenced and historical replay remains valid (16.647875ms)
+✔ R-G03B actual actImpactCase writer is admission-fenced and historical replay remains valid (13.237334ms)
+✔ R-G03B actual linkImpactCaseCommitment writer is admission-fenced and historical replay remains valid (13.905166ms)
+✔ R-G03B actual createDependencyWorkspace writer is admission-fenced and historical replay remains valid (13.780625ms)
+✔ R-G03B actual enrollDependencyCommitment writer is admission-fenced and historical replay remains valid (13.671625ms)
+✔ R-G03B actual mutateDependencyEdge writer is admission-fenced and historical replay remains valid (16.454333ms)
+✔ R-G03B actual createDecisionWorkLink writer is admission-fenced and historical replay remains valid (13.4015ms)
+✔ R-G03B actual removeDecisionWorkLink writer is admission-fenced and historical replay remains valid (11.471542ms)
+✔ R-G03B actual createImpactProposal writer is admission-fenced and historical replay remains valid (15.60425ms)
+✔ R-G03B actual actImpactProposal writer is admission-fenced and historical replay remains valid (16.26975ms)
+✔ R-G03B actual applyImpactProposal writer is admission-fenced and historical replay remains valid (17.0435ms)
+✖ R-G03B actual work-association equivalent-receipt-only SDK branch is fenced (11.239542ms)
+✔ R-G03B actual work-association reactivation SDK branch is fenced (11.998458ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 51
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 436.206583
+
+✖ failing tests:
+
+test at tests/hosted-writers.test.mjs:46:65
+✖ R-G03B actual work-association equivalent-receipt-only SDK branch is fenced (11.239542ms)
+  AssertionError [ERR_ASSERTION]: {"result":{"ok":false,"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."}},"ledger":[{"resolver":"admissionOperator","control":3,"business":0,"phases":0,"projection":0,"bytes":3072,"detail":{"controlReads":3,"controlClaims":0,"controlTransactions":0,"controlTransactionSets":0,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":13,"business":0,"phases":0,"projection":0,"bytes":7428,"detail":{"controlReads":9,"controlClaims":3,"controlTransactions":1,"controlTransactionSets":1,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":3,"business":0,"phases":0,"projection":0,"bytes":1252,"detail":{"controlReads":3,"controlClaims":0,"controlTransactions":0,"controlTransactionSets":0,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","generation":2,"slot":0,"uncertain":false,"transactions":[],"control":291,"business":138,"phases":0,"projection":1,"bytes":327169,"detail":{"controlReads":288,"controlClaims":0,"controlTransactions":3,"controlTransactionSets":4,"businessReads":110,"businessClaims":25,"businessQueries":0,"businessRawRows":0,"businessTransactions":3,"businessTransactionSets":62,"businessTransactionChecks":3,"providerPhases":0}},{"resolver":"admissionOperator","control":291,"business":138,"phases":0,"projection":1,"bytes":327169,"detail":{"controlReads":288,"controlClaims":0,"controlTransactions":3,"controlTransactionSets":4,"businessReads":110,"businessClaims":25,"businessQueries":0,"businessRawRows":0,"businessTransactions":3,"businessTransactionSets":62,"businessTransactionChecks":3,"providerPhases":0}},{"resolver":"admissionOperator","control":3,"business":0,"phases":0,"projection":0,"bytes":5695,"detail":{"controlReads":3,"controlClaims":0,"controlTransactions":0,"controlTransactionSets":0,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","generation":2,"slot":0,"uncertain":false,"transactions":[],"control":21,"business":1,"phases":0,"projection":1,"bytes":54415,"detail":{"controlReads":18,"controlClaims":0,"controlTransactions":3,"controlTransactionSets":4,"businessReads":1,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":21,"business":1,"phases":0,"projection":1,"bytes":54415,"detail":{"controlReads":18,"controlClaims":0,"controlTransactions":3,"controlTransactionSets":4,"businessReads":1,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":3,"business":0,"phases":0,"projection":0,"bytes":1593,"detail":{"controlReads":3,"controlClaims":0,"controlTransactions":0,"controlTransactionSets":0,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":2,"business":0,"phases":0,"projection":0,"bytes":1823,"detail":{"controlReads":1,"controlClaims":0,"controlTransactions":1,"controlTransactionSets":1,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":3,"business":0,"phases":0,"projection":0,"bytes":1286,"detail":{"controlReads":3,"controlClaims":0,"controlTransactions":0,"controlTransactionSets":0,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"admissionOperator","control":4,"business":0,"phases":0,"projection":0,"bytes":2059,"detail":{"controlReads":3,"controlClaims":0,"controlTransactions":1,"controlTransactionSets":1,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}},{"resolver":"createDecisionWorkLink","generation":4,"slot":0,"uncertain":true,"transactions":[],"control":38,"business":10,"phases":5,"projection":1,"bytes":29892,"detail":{"controlReads":37,"controlClaims":0,"controlTransactions":1,"controlTransactionSets":2,"businessReads":7,"businessClaims":2,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":1}}]}
+  
+  false !== true
+  
+      at exerciseHostedWriter (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/hosted-writer.mjs:17:154)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-writers.test.mjs:49:15)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

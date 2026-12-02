@@ -1,0 +1,1463 @@
+{
+  "proposedObservation": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 4,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": ["dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"]
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "ready",
+          "reasons": []
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "approvedObservation": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 5,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": ["dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"]
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "ready",
+          "reasons": []
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "activeHistory": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "version": 3,
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "prerequisiteDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "dependentDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "active",
+          "createdByAccountId": "manager",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "bindings": {
+            "prerequisite": {
+              "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            },
+            "dependent": {
+              "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            }
+          },
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "complete": false,
+      "coverage": "bounded-observed-page"
+    }
+  },
+  "removalProposedObservation": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 7,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+            "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        ],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "active",
+          "version": 4,
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "blocked",
+          "reasons": ["Prerequisite is not currently independently verified"]
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "blocked",
+          "historicalFulfillment": false,
+          "state": "direct-blocked",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "removalApprovedObservation": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 8,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+            "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        ],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "active",
+          "version": 5,
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "blocked",
+          "reasons": ["Prerequisite is not currently independently verified"]
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "blocked",
+          "historicalFulfillment": false,
+          "state": "direct-blocked",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "removalProposed": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 7,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+            "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        ],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "removalProposedHistory": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "version": 4,
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "prerequisiteDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "dependentDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "active",
+          "createdByAccountId": "manager",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "bindings": {
+            "prerequisite": {
+              "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            },
+            "dependent": {
+              "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            }
+          },
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ],
+          "removal": {
+            "reason": "Cutover no longer requires this ordering",
+            "bindings": {
+              "prerequisite": {
+                "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+                "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+                "version": 1,
+                "assigneeCycle": 1,
+                "reviewerCycle": 0,
+                "parentVersion": 1,
+                "parentStatus": "draft"
+              },
+              "dependent": {
+                "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+                "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+                "version": 1,
+                "assigneeCycle": 1,
+                "reviewerCycle": 0,
+                "parentVersion": 1,
+                "parentStatus": "draft"
+              }
+            },
+            "approvals": [],
+            "proposedBy": "manager",
+            "at": "2026-11-29T12:00:00.000Z"
+          }
+        }
+      ],
+      "complete": false,
+      "coverage": "bounded-observed-page"
+    }
+  },
+  "removalApproved": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 8,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+            "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        ],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "removalApprovedHistory": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "version": 5,
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "prerequisiteDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "dependentDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "active",
+          "createdByAccountId": "manager",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "bindings": {
+            "prerequisite": {
+              "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            },
+            "dependent": {
+              "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            }
+          },
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ],
+          "removal": {
+            "reason": "Cutover no longer requires this ordering",
+            "bindings": {
+              "prerequisite": {
+                "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+                "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+                "version": 1,
+                "assigneeCycle": 1,
+                "reviewerCycle": 0,
+                "parentVersion": 1,
+                "parentStatus": "draft"
+              },
+              "dependent": {
+                "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+                "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+                "version": 1,
+                "assigneeCycle": 1,
+                "reviewerCycle": 0,
+                "parentVersion": 1,
+                "parentStatus": "draft"
+              }
+            },
+            "approvals": [
+              {
+                "actor": "manager",
+                "roles": ["prerequisite", "dependent"],
+                "at": "2026-11-29T12:00:00.000Z"
+              }
+            ],
+            "proposedBy": "manager",
+            "at": "2026-11-29T12:00:00.000Z"
+          }
+        }
+      ],
+      "complete": false,
+      "coverage": "bounded-observed-page"
+    }
+  },
+  "removed": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 9,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "removedObservation": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 9,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "ready",
+          "reasons": []
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "fictionalLocalFixture": true,
+  "decision": {
+    "id": "decision_c63703202f66c589878f7e06a80dde7a",
+    "title": "Fictional credential migration",
+    "description": "Authored original decision",
+    "rationale": "Reduce risk",
+    "status": "draft",
+    "ownerAccountId": "manager",
+    "createdByAccountId": "manager",
+    "version": 1,
+    "createdAt": "2026-11-29T12:00:00.000Z",
+    "updatedAt": "2026-11-29T12:00:00.000Z"
+  },
+  "created": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 1,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [],
+        "edges": [],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "empty": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 1,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [],
+        "edges": [],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [],
+      "edges": [],
+      "health": [],
+      "chainHealth": [],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "enrolledA": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 2,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "oneNode": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 2,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "enrolledB": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 3,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "twoNodes": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 3,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "ready",
+          "reasons": []
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "proposed": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 4,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": ["dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"]
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "proposalHistory": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "version": 1,
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "prerequisiteDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "dependentDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "proposed",
+          "createdByAccountId": "manager",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "bindings": {
+            "prerequisite": {
+              "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            },
+            "dependent": {
+              "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            }
+          },
+          "approvals": []
+        }
+      ],
+      "complete": false,
+      "coverage": "bounded-observed-page"
+    }
+  },
+  "approved": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 5,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [],
+        "pending": ["dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"]
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "approvalHistory": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "version": 2,
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "prerequisiteDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "dependentDecisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "proposed",
+          "createdByAccountId": "manager",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "bindings": {
+            "prerequisite": {
+              "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            },
+            "dependent": {
+              "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "version": 1,
+              "assigneeCycle": 1,
+              "reviewerCycle": 0,
+              "parentVersion": 1,
+              "parentStatus": "draft"
+            }
+          },
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "complete": false,
+      "coverage": "bounded-observed-page"
+    }
+  },
+  "activated": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 6,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+            "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        ],
+        "pending": []
+      },
+      "duplicate": false,
+      "historical": false
+    }
+  },
+  "active": {
+    "ok": true,
+    "data": {
+      "workspace": {
+        "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "version": 6,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "title": "Gateway cutover",
+        "description": "Coordinate prerequisite review before browser migration",
+        "createdByAccountId": "manager",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "nodes": [
+          {
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          },
+          {
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+          }
+        ],
+        "edges": [
+          {
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+            "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+            "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        ],
+        "pending": []
+      },
+      "binding": "f431c71ee07d5171131b80e823bb4acec9021aaf1730c3778f96ba07a7fe14d3",
+      "nodes": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Review gateway token issuer",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "availability": "available",
+          "title": "Migrate browser session",
+          "status": "assigned",
+          "version": 1,
+          "parentVersion": 1
+        }
+      ],
+      "edges": [
+        {
+          "id": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+          "workspaceId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "rationale": "Gateway independent verification precedes browser cutover",
+          "state": "active",
+          "version": 3,
+          "approvals": [
+            {
+              "actor": "manager",
+              "roles": ["prerequisite", "dependent"],
+              "at": "2026-11-29T12:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "health": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "state": "ready",
+          "reasons": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "state": "blocked",
+          "reasons": ["Prerequisite is not currently independently verified"]
+        }
+      ],
+      "chainHealth": [
+        {
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "directState": "satisfied",
+          "historicalFulfillment": false,
+          "state": "no-observed-risk",
+          "upstreamRiskIds": []
+        },
+        {
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "directState": "blocked",
+          "historicalFulfillment": false,
+          "state": "direct-blocked",
+          "upstreamRiskIds": []
+        }
+      ],
+      "coverage": "bounded-authoritative-workspace",
+      "complete": true,
+      "limitations": [
+        "point-in-time-observation",
+        "historical-fulfillment-not-rewritten",
+        "legacy-proof-may-be-unavailable"
+      ]
+    }
+  },
+  "auditHistory": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "m3audit_dfa64189b32e51dd96d1033f36312d2e",
+          "aggregateVersion": 1,
+          "actorAccountId": "manager",
+          "action": "dependency.create",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "workspaceVersion": 1,
+            "command": "create"
+          }
+        },
+        {
+          "id": "m3audit_1f04a0a53cb3c6e65067d954eaedc6f5",
+          "aggregateVersion": 2,
+          "actorAccountId": "manager",
+          "action": "dependency.enroll",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "workspaceVersion": 2,
+            "command": "enroll",
+            "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4"
+          }
+        },
+        {
+          "id": "m3audit_2f7b4420ee8a5421cb7a53329b81976a",
+          "aggregateVersion": 3,
+          "actorAccountId": "manager",
+          "action": "dependency.enroll",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "workspaceVersion": 3,
+            "command": "enroll",
+            "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+          }
+        },
+        {
+          "id": "m3audit_5f0b2caba1d8b27c3dd8b7cf86652867",
+          "aggregateVersion": 4,
+          "actorAccountId": "manager",
+          "action": "dependency.propose",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "workspaceVersion": 4,
+            "command": "propose",
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"
+          }
+        },
+        {
+          "id": "m3audit_c29269483a94e4dea73c48c647c7c24b",
+          "aggregateVersion": 5,
+          "actorAccountId": "manager",
+          "action": "dependency.approve",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "workspaceVersion": 5,
+            "command": "approve",
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"
+          }
+        },
+        {
+          "id": "m3audit_fa2ce47d83163241d3bcbb1c8c12c2cf",
+          "aggregateVersion": 6,
+          "actorAccountId": "manager",
+          "action": "dependency.activate",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "changes": {
+            "workspaceVersion": 6,
+            "command": "activate",
+            "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"
+          }
+        }
+      ],
+      "coverage": "bounded-observed-page",
+      "complete": false
+    }
+  },
+  "list": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "version": 6,
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "title": "Gateway cutover",
+          "description": "Coordinate prerequisite review before browser migration",
+          "createdByAccountId": "manager",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "nodes": [
+            {
+              "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+            },
+            {
+              "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a"
+            }
+          ],
+          "edges": [
+            {
+              "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9",
+              "prerequisiteId": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+              "dependentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+            }
+          ],
+          "pending": []
+        }
+      ],
+      "complete": false,
+      "coverage": "bounded-observed-page"
+    }
+  },
+  "children": {
+    "ok": true,
+    "data": {
+      "values": [
+        {
+          "id": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "title": "Review gateway token issuer",
+          "assigneeAccountId": "manager",
+          "createdByAccountId": "manager",
+          "status": "assigned",
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "version": 1,
+          "assigneeConsentCycle": 1
+        },
+        {
+          "id": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "title": "Migrate browser session",
+          "assigneeAccountId": "manager",
+          "createdByAccountId": "manager",
+          "status": "assigned",
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "version": 1,
+          "assigneeConsentCycle": 1
+        }
+      ]
+    }
+  }
+}

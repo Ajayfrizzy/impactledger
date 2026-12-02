@@ -1,0 +1,39 @@
+{
+  "scope": "Installed SDK against local response sink;no HTTP/provider call",
+  "requests": [
+    {
+      "path": "/api/v1/batch/get",
+      "body": [
+        {
+          "entityName": "impactledger-admission-control",
+          "key": "synthetic-control"
+        },
+        {
+          "entityName": "impactledger-admission-lease",
+          "key": "synthetic-lease"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "successfulKeys": [
+      {
+        "entityName": "impactledger-admission-lease",
+        "key": "synthetic-lease",
+        "value": {
+          "synthetic": true
+        }
+      }
+    ],
+    "failedKeys": [
+      {
+        "entityName": "impactledger-admission-control",
+        "key": "synthetic-control",
+        "error": {
+          "code": "KEY_NOT_FOUND",
+          "message": "Synthetic missing key"
+        }
+      }
+    ]
+  }
+}

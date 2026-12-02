@@ -1,0 +1,1083 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --run src/App.test.tsx -t R-G01.I
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ❯ src/App.test.tsx (52 tests | 5 failed | 45 skipped) 3458ms
+   ❯ Decision register (52)
+     × R-G01.I: cancelling creation restores opener 0 without a mutation 1104ms
+     × R-G01.I: cancelling creation restores opener 1 without a mutation 1045ms
+     × R-G01.I: cancelling editing restores the newly rendered Edit control 1101ms
+     × R-G01.I: focused retry hands off to loading then resolve content 34ms
+     × R-G01.I: focused retry hands off to loading then reject content 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: cancelling creation restores opener 0 without a mutation
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: cancelling creation restores opener 1 without a mutation
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <button
+  class="button button--primary"
+  type="button"
+>
+  Create decision
+</button>
+Received element with focus:
+  <body>
+  <div>
+    <main
+      class="app-shell"
+    >
+      <header
+        class="page-header"
+      >
+        <div>
+          <p
+            class="eyebrow"
+          >
+            ImpactLedger
+          </p>
+          <h1>
+            Decision register
+          </h1>
+          <p
+            class="summary"
+          >
+            Capture accountable decisions, their rationale, and lifecycle in one auditable register.
+          </p>
+        </div>
+        <button
+          class="button button--primary"
+          type="button"
+        >
+          Create decision
+        </button>
+      </header>
+      <section
+        class="panel"
+      >
+        <h2>
+          My work
+        </h2>
+        <button
+          aria-expanded="false"
+          type="button"
+        >
+          View my assignments
+        </button>
+      </section>
+      <section
+        class="workspace"
+      >
+        <div
+          class="register-column"
+        >
+          <form
+            aria-label="Decision filters"
+            class="filters"
+          >
+            <div
+              class="field field--compact"
+            >
+              <label
+                for="status-filter"
+              >
+                Status
+              </label>
+              <select
+                id="status-filter"
+              >
+                <option
+                  value=""
+                >
+                  All statuses
+                </option>
+                <option
+                  value="draft"
+                >
+                  Draft
+                </option>
+                <option
+                  value="proposed"
+                >
+                  Proposed
+                </option>
+                <option
+                  value="approved"
+                >
+                  Approved
+                </option>
+                <option
+                  value="superseded"
+                >
+                  Superseded
+                </option>
+                <option
+                  value="archived"
+                >
+                  Archived
+                </option>
+              </select>
+            </div>
+            <div
+              class="field field--compact"
+            >
+              <label
+                for="project-filter"
+              >
+                Project key
+              </label>
+              <input
+                id="project-filter"
+                placeholder="All projects"
+                value=""
+              />
+            </div>
+            <label
+              class="checkbox"
+            >
+              <input
+                type="checkbox"
+              />
+              Owned by me
+            </label>
+            <button
+              class="button button--secondary"
+              type="submit"
+            >
+              Apply filters
+            </button>
+          </form>
+          <div
+            class="state-panel"
+          >
+            <h2>
+              No decisions yet
+            </h2>
+            <p>
+              Create the first decision or adjust the active filters.
+            </p>
+            <button
+              class="button button--primary"
+              type="button"
+            >
+              Create decision
+            </button>
+          </div>
+        </div>
+        <aside
+          aria-label="Decision details"
+          class="detail-column"
+        >
+          <div
+            class="detail-placeholder"
+          >
+            <h2>
+              Select a decision
+            </h2>
+            <p>
+              Review its rationale, lifecycle, ownership, and audit history.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-shell"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"page-header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mImpactLedger[0m
+            [36m</p>[39m
+            [36m<h1>[39m
+              [0mDecision register[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"summary"[39m
+            [36m>[39m
+              [0mCapture accountable decisions, their rationale, and lifecycle in one auditable register.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button button--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCreate decision[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0mMy work[0m
+          [36m</h2>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mView my assignments[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"workspace"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"register-column"[39m
+          [36m>[39m
+            [36m<form[39m
+              [33maria-label[39m=[32m"Decision filters"[39m
+              [33mclass[39m=[32m"filters"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"field field--compact"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"status-filter"[39m
+                [36m>[39m
+                  [0mStatus[0m
+                [36m</label>[39m
+                [36m<select[39m
+                  [33mid[39m=[32m"status-filter"[39m
+                [36m>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m>[39m
+                    [0mAll statuses[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"draft"[39m
+                  [36m>[39m
+                    [0mDraft[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"proposed"[39m
+                  [36m>[39m
+                    [0mProposed[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"approved"[39m
+                  [36m>[39m
+                    [0mApproved[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"superseded"[39m
+                  [36m>[39m
+                    [0mSuperseded[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"archived"[39m
+                  [36m>[39m
+                    [0mArchived[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"field field--compact"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"project-filter"[39m
+                [36m>[39m
+                  [0mProject key[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"project-filter"[39m
+                  [33mplaceholder[39m=[32m"All projects"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"checkbox"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [0mOwned by me[0m
+              [36m</label>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"button button--secondary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mApply filters[0m
+              [36m</button>[39m
+            [36m</form>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"state-panel"[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0mNo decisions yet[0m
+              [36m</h2>[39m
+              [36m<p>[39m
+                [0mCreate the first decision or adjust the active filters.[0m
+              [36m</p>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"button button--primary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCreate decision[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<aside[39m
+            [33maria-label[39m=[32m"Decision details"[39m
+            [33mclass[39m=[32m"detail-column"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"detail-placeholder"[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0mSelect a decision[0m
+              [36m</h2>[39m
+              [36m<p>[39m
+                [0mReview its rationale, lifecycle, ownership, and audit history.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</aside>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/App.test.tsx:1026:42
+    1024|       expect(screen.getByLabelText('Title')).toHaveFocus();
+    1025|       fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    1026|       await waitFor(() => expect(opener).toHaveFocus());
+       |                                          ^
+    1027|       expect(mockedInvoke.mock.calls.every(([name]) => name !== 'creat…
+    1028|     });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: cancelling editing restores the newly rendered Edit control
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <button
+  class="button button--secondary"
+  type="button"
+>
+  Edit
+</button>
+Received element with focus:
+  <body>
+  <div>
+    <main
+      class="app-shell"
+    >
+      <header
+        class="page-header"
+      >
+        <div>
+          <p … />
+          <h1 … />
+          <p … />
+        </div>
+        <button
+          class="button button--primary"
+          type="button"
+        >
+          Create decision
+        </button>
+      </header>
+      <section
+        class="panel"
+      >
+        <h2>
+          My work
+        </h2>
+        <button
+          aria-expanded="false"
+          type="button"
+        >
+          View my assignments
+        </button>
+      </section>
+      <section
+        class="workspace"
+      >
+        <div
+          class="register-column"
+        >
+          <form … />
+          <div … />
+        </div>
+        <aside
+          aria-label="Decision details"
+          class="detail-column"
+        >
+          <section … />
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-shell"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"page-header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mImpactLedger[0m
+            [36m</p>[39m
+            [36m<h1>[39m
+              [0mDecision register[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"summary"[39m
+            [36m>[39m
+              [0mCapture accountable decisions, their rationale, and lifecycle in one auditable register.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button button--primary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCreate decision[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"panel"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0mMy work[0m
+          [36m</h2>[39m
+          [36m<button[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mView my assignments[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"workspace"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"register-column"[39m
+          [36m>[39m
+            [36m<form[39m
+              [33maria-label[39m=[32m"Decision filters"[39m
+              [33mclass[39m=[32m"filters"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"field field--compact"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"status-filter"[39m
+                [36m>[39m
+                  [0mStatus[0m
+                [36m</label>[39m
+                [36m<select[39m
+                  [33mid[39m=[32m"status-filter"[39m
+                [36m>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m>[39m
+                    [0mAll statuses[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"draft"[39m
+                  [36m>[39m
+                    [0mDraft[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"proposed"[39m
+                  [36m>[39m
+                    [0mProposed[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"approved"[39m
+                  [36m>[39m
+                    [0mApproved[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"superseded"[39m
+                  [36m>[39m
+                    [0mSuperseded[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"archived"[39m
+                  [36m>[39m
+                    [0mArchived[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"field field--compact"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"project-filter"[39m
+                [36m>[39m
+                  [0mProject key[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"project-filter"[39m
+                  [33mplaceholder[39m=[32m"All projects"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"checkbox"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [0mOwned by me[0m
+              [36m</label>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"button button--secondary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mApply filters[0m
+              [36m</button>[39m
+            [36m</form>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"decision-list"[39m
+            [36m>[39m
+              [36m<article[39m
+                [33mclass[39m=[32m"decision-card"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"decision-card__heading"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"lozenge lozenge--draft"[39m
+                  [36m>[39m
+                    [0mDraft[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"project-key"[39m
+                  [36m>[39m
+                    [0mIMP[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<h3>[39m
+                  [0mAdopt a decision register[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mCreate one durable place for architectural decisions.[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"decision-card__footer"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mUpdated [0m
+                    [0mOct 28, 2026, 1:00 PM[0m
+                  [36m</span>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"button button--link"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mView details[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</article>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<aside[39m
+            [33maria-label[39m=[32m"Decision details"[39m
+            [33mclass[39m=[32m"detail-column"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"detail-panel"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"detail-heading"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"lozenge lozenge--draft"[39m
+                  [36m>[39m
+                    [0mDraft[0m
+                  [36m</span>[39m
+                  [36m<h2>[39m
+                    [0mAdopt a decision register[0m
+                  [36m</h2>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close decision details"[39m
+                  [33mclass[39m=[32m"icon-button"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m×[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<dl[39m
+                [33mclass[39m=[32m"metadata"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mOwner[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0maccount-owner[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mProject[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mIMP[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mVersion[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m1[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0mUpdated[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0mOct 28, 2026, 1:00 PM[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+              [36m</dl>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"prose-section"[39m
+              [36m>[39m
+                [36m<h3>[39m
+                  [0mDescription[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mCreate one durable place for architectural decisions.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"prose-section"[39m
+              [36m>[39m
+                [36m<h3>[39m
+                  [0mRationale[0m
+                [36m</h3>[39m
+                [36m<p>[39m
+                  [0mA shared record reduces repeated debate.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"button-row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"button button--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"button button--primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mMove to [0m
+                  [0mProposed[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"button button--subtle"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mMove to [0m
+                  [0mArchived[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"privacy-controls-heading"[39m
+                [33mclass[39m=[32m"prose-section"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mid[39m=[32m"privacy-controls-heading"[39m
+                [36m>[39m
+                  [0mData lifecycle[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"button button--subtle"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRequest deletion review[0m
+                [36m</button>[39m
+              [36m</section>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"decision-export-heading"[39m
+                [33mclass[39m=[32m"decision-export"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"section-heading"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h3[39m
+                      [33mid[39m=[32m"decision-export-heading"[39m
+                    [36m>[39m
+                      [0mExport decision data[0m
+                    [36m</h3>[39m
+                    [36m<p>[39m
+                      [0mDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"button button--secondary"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDownload JSON[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"export-warning"[39m
+                [36m>[39m
+                  [0mDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.[0m
+                [36m</p>[39m
+                [36m<ul[39m
+                  [33mclass[39m=[32m"export-scope-list"[39m
+                [36m>[39m
+                  [36m<li>[39m
+                    [0mStored decision content and lifecycle metadata[0m
+                  [36m</li>[39m
+                  [36m<li>[39m
+                    [0mBounded audit history[0m
+                  [36m</li>[39m
+                  [36m<li>[39m
+                    [0mExplicit links only when Jira visibility is currently verified[0m
+                  [36m</li>[39m
+                [36m</ul>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"export-warning"[39m
+                [36m>[39m
+                  [0mMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.[0m
+                [36m</p>[39m
+              [36m</section>[39m
+              [36m<section[39m
+                [33mclass[39m=[32m"follow-through"[39m
+              [36m>[39m
+                [36m<h3>[39m
+                  [0mDecision follow-through[0m
+                [36m</h3>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"button button--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mOpen follow-through[0m
+                [36m</button>[39m
+              [36m</section>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"work-links-heading"[39m
+                [33mclass[39m=[32m"work-links"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"section-heading"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h3[39m
+                      [33mid[39m=[32m"work-links-heading"[39m
+                    [36m>[39m
+                      [0mLinked Jira work items[0m
+                    [36m</h3>[39m
+                    [36m<p>[39m
+                      [0mExplicit links are confirmed; Jira metadata is permission-checked for each viewer.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"button button--secondary"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mAdd Jira link[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"inline-state"[39m
+                [36m>[39m
+                  [0mNo Jira work items are linked to this decision.[0m
+                [36m</p>[39m
+              [36m</section>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"impact-assessment-heading"[39m
+                [33mclass[39m=[32m"impact-assessment"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"section-heading"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h3[39m
+                      [33mid[39m=[32m"impact-assessment-heading"[39m
+                    [36m>[39m
+                      [0mImpact assessment[0m
+                    [36m</h3>[39m
+                    [36m<p>[39m
+                      [0mReview bounded, permission-checked Jira evidence without assuming causation.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"button button--secondary"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mGenerate assessment[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"inline-state"[39m
+                [36m>[39m
+                  [0mGenerate an assessment to find visible first-degree Jira relationships that may warrant review.[0m
+                [36m</p>[39m
+              [36m</section>[39m
+              [36m<section[39m
+                [33maria-labelledby[39m=[32m"audit-heading"[39m
+                [33mclass[39m=[32m"audit-section"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mid[39m=[32m"audit-heading"[39m
+                [36m>[39m
+                  [0mAudit history[0m
+                [36m</h3>[39m
+                [36m<ol>[39m
+                  [36m<li>[39m
+                    [36m<strong>[39m
+                      [0mcreated[0m
+                    [36m</strong>[39m
+                    [36m<span>[39m
+                      [0mVersion 1[0m
+                      [0m [0m
+                      [0m· [0m
+                      [0mOct 28, 2026, 1:00 PM[0m
+                    [36m</span>[39m
+                    [36m<span>[39m
+                      [0mActor [0m
+                      [0maccount-owner[0m
+                    [36m</span>[39m
+                  [36m</li>[39m
+                [36m</ol>[39m
+              [36m</section>[39m
+            [36m</section>[39m
+          [36m</aside>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/App.test.tsx:1043:78
+    1041|     expect(edit).not.toBeInTheDocument();
+    1042|     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    1043|     await waitFor(() => expect(screen.getByRole('button', { name: 'Edi…
+       |                                                                              ^
+    1044|     expect(mockedInvoke.mock.calls.every(([name]) => name !== 'updateD…
+    1045|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: focused retry hands off to loading then resolve content
+ FAIL  src/App.test.tsx > Decision register > R-G01.I: focused retry hands off to loading then reject content
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <div
+  class="state-panel"
+  role="status"
+>
+  <span
+    class="spinner"
+  />
+  Loading decisions…
+</div>
+Received element with focus:
+  <body>
+  <div>
+    <main
+      class="app-shell"
+    >
+      <header
+        class="page-header"
+      >
+        <div>
+          <p
+            class="eyebrow"
+          >
+            ImpactLedger
+          </p>
+          <h1>
+            Decision register
+          </h1>
+          <p
+            class="summary"
+          >
+            Capture accountable decisions, their rationale, and lifecycle in one auditable register.
+          </p>
+        </div>
+        <button
+          class="button button--primary"
+          type="button"
+        >
+          Create decision
+        </button>
+      </header>
+      <section
+        class="panel"
+      >
+        <h2>
+          My work
+        </h2>
+        <button
+          aria-expanded="false"
+          type="button"
+        >
+          View my assignments
+        </button>
+      </section>
+      <section
+        class="workspace"
+      >
+        <div
+          class="register-column"
+        >
+          <form
+            aria-label="Decision filters"
+            class="filters"
+          >
+            <div
+              class="field field--compact"
+            >
+              <label
+                for="status-filter"
+              >
+                Status
+              </label>
+              <select
+                id="status-filter"
+              >
+                <option
+                  value=""
+                >
+                  All statuses
+                </option>
+                <option
+                  value="draft"
+                >
+                  Draft
+                </option>
+                <option
+                  value="proposed"
+                >
+                  Proposed
+                </option>
+                <option
+                  value="approved"
+                >
+                  Approved
+                </option>
+                <option
+                  value="superseded"
+                >
+                  Superseded
+                </option>
+                <option
+                  value="archived"
+                >
+                  Archived
+                </option>
+              </select>
+            </div>
+            <div
+              class="field field--compact"
+            >
+              <label
+                for="project-filter"
+              >
+                Project key
+              </label>
+              <input
+                id="project-filter"
+                placeholder="All projects"
+                value=""
+              />
+            </div>
+            <label
+              class="checkbox"
+            >
+              <input
+                type="checkbox"
+              />
+              Owned by me
+            </label>
+            <button
+              class="button button--secondary"
+              disabled=""
+              type="submit"
+            >
+              Apply filters
+            </button>
+          </form>
+          <div
+            class="state-panel"
+            role="status"
+          >
+            <span
+              class="spinner"
+            />
+            Loading decisions…
+          </div>
+        </div>
+        <aside
+          aria-label="Decision details"
+          class="detail-column"
+        >
+          <div
+            class="detail-placeholder"
+          >
+            <h2>
+              Select a decision
+            </h2>
+            <p>
+              Review its rationale, lifecycle, ownership, and audit history.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ src/App.test.tsx:1056:42
+    1054|       button.focus();
+    1055|       fireEvent.click(button);
+    1056|       expect(screen.getByRole('status')).toHaveFocus();
+       |                                          ^
+    1057|       await act(async () => {
+    1058|         if (outcome === 'resolve') retry.resolve(success({ values: [] …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed | 45 skipped (52)
+   Start at  15:36:46
+   Duration  4.18s (tests 86%, environment 10%, transform 2%, setup 2%, import 1%)
+

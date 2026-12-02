@@ -1,0 +1,14 @@
+[
+  {
+    "label": "current",
+    "cwd": "/Users/oluwaseun/Desktop/impactledger",
+    "command": "/Users/oluwaseun/.nvm/versions/node/v24.22.1/bin/node /Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/out/bin/cli.js lint",
+    "exit": 1
+  },
+  {
+    "label": "baseline",
+    "cwd": "/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-forge-0a08kstm/baseline",
+    "command": "/Users/oluwaseun/.nvm/versions/node/v24.22.1/bin/node /Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/out/bin/cli.js lint",
+    "exit": 1
+  }
+]

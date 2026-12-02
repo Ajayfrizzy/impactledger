@@ -1,0 +1,37 @@
+{
+  "version": "0.1.83",
+  "name": "impactledger-custom-ui",
+  "dependencies": {
+    "@forge/bridge": {
+      "version": "7.2.1",
+      "resolved": "https://registry.npmjs.org/@forge/bridge/-/bridge-7.2.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@forge/manifest": {
+          "version": "13.8.0",
+          "resolved": "https://registry.npmjs.org/@forge/manifest/-/manifest-13.8.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "glob": {
+              "version": "14.0.3",
+              "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.3.tgz",
+              "overridden": true
+            }
+          }
+        }
+      }
+    },
+    "eslint": {
+      "version": "10.13.0",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.13.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "cross-spawn": {
+          "version": "7.0.6",
+          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}

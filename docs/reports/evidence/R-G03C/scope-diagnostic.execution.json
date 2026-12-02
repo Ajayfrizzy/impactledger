@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern=actual createDecisionCommitment|actual createImpactCase|actual createDependencyWorkspace|actual createDecisionWorkLink|actual linkImpactCaseCommitment|combined enrolled",
+    "tests/judging-writers.test.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 1,
+  "durationSeconds": 6.243
+}

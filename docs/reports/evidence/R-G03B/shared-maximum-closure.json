@@ -1,0 +1,313 @@
+{
+  "sdk": {
+    "gets": 36,
+    "pages": 0,
+    "rawRows": 33,
+    "claimAttempts": 2,
+    "transactions": 1,
+    "transactionSets": 3,
+    "transactionChecks": 17
+  },
+  "transaction": {
+    "operations": 20,
+    "bytes": 40353,
+    "keys": [
+      {
+        "entity": "impactledger-decision",
+        "key": "decision_c63703202f66c589878f7e06a80dde7a",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-m3-case",
+        "key": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-audit",
+        "key": "m3audit_7477569ddc2718eeaeb2ca5c7695cf6c",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-m3-mutation",
+        "key": "m3mutation_6a7f100a11eec143f2bb34693c0dd02c",
+        "operation": "set"
+      },
+      {
+        "entity": "impactledger-commitment",
+        "key": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_2462ef7fb61401f99cb41453318bb0ac",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_b1978d8aca978819d6ee2feb42cb6e05",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "key": "commitmentaudit_ba2cb8604ddffbefef689c621f178fe6",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "key": "casemembership_ef346950c7226ea7fe0a44bf96da8b16",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment",
+        "key": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_f5d5675392abfb8b94f5884e6f10bdd3",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_59c90e546e19e375ed514ddd8a239832",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "key": "commitmentaudit_d9ac276ae85800a7630daf5c2fa2edb9",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "key": "casemembership_2641ade441d0cf826ff74f7e11813250",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment",
+        "key": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_68a638f74022c273e2157ebc7a8132f9",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_93f007398c7f9b74bf93cf0f16709979",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "key": "commitmentaudit_434d3f761b371793db442b84106ff19b",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "key": "casemembership_2bf730212076a41cb786231d598a2f67",
+        "operation": "check"
+      },
+      {
+        "entity": "impactledger-dependency-consistency",
+        "key": "dependencyconsistency_601f148ec137c0ff0c4a6fe18ed6373e104548ed17e883caba5212570db44f28",
+        "operation": "check"
+      }
+    ]
+  },
+  "service": {
+    "storageReads": 36,
+    "jiraCalls": 0,
+    "graphCalls": 0,
+    "rawNodes": 0,
+    "graphBytes": 0,
+    "writes": 5,
+    "claims": 2,
+    "transactions": 1,
+    "plannedTransactionItems": 20
+  },
+  "nativeSdkSerializedBytes": 40353,
+  "records": {
+    "impactledger-m3-case": 8661,
+    "impactledger-m3-audit": 7374,
+    "impactledger-m3-mutation": 8627
+  },
+  "historicalProof": {
+    "schemaVersion": 1,
+    "digest": "47334eff9e9136d7d1cfb345ecb7de47031bf9658c1a825f0ba0f65b46fbe25f",
+    "references": [
+      {
+        "kind": "commitment",
+        "id": "commitment_045fdb8d8cfc9d72032def88d44dec33",
+        "version": 7
+      },
+      {
+        "kind": "commitment",
+        "id": "commitment_2b744e6d8280e6f40665d0176d7f09c3",
+        "version": 7
+      },
+      {
+        "kind": "commitment",
+        "id": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "version": 7
+      },
+      {
+        "kind": "commitment",
+        "id": "commitment_f9e2ed89abc5057d7a0da4a6250518bf",
+        "version": 7
+      },
+      {
+        "kind": "decision",
+        "id": "decision_c63703202f66c589878f7e06a80dde7a",
+        "version": 1
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_2641ade441d0cf826ff74f7e11813250"
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_2bf730212076a41cb786231d598a2f67"
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_6fe6b30d3f9853a0ba60207b1ad45711"
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_bdd5225bee7ff27d7b7d17c0837e5627"
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_ca286d0d66be92ef37f84dac56f077f4"
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_e7047466d7f1f43b55c5d97bb9891d07"
+      },
+      {
+        "kind": "membership",
+        "id": "dependencymember_ef346950c7226ea7fe0a44bf96da8b16"
+      },
+      {
+        "kind": "workspace",
+        "id": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "version": 44
+      }
+    ],
+    "relationships": [
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_f6471b5c0d0e7b79b91e6490145c681c",
+        "dependentId": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+        "prerequisiteId": "commitment_045fdb8d8cfc9d72032def88d44dec33",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_aa21854a38cb2484d1c822e2724cd9e0",
+        "dependentId": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+        "prerequisiteId": "commitment_2b744e6d8280e6f40665d0176d7f09c3",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_37d72b27ba4b60eb24cf45e01964e802",
+        "dependentId": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+        "prerequisiteId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_906253d18fab551d5df2fb5dfffafea3",
+        "dependentId": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+        "prerequisiteId": "commitment_f9e2ed89abc5057d7a0da4a6250518bf",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_44a54fe381b2c14a9cd9e7eaddf5e656",
+        "dependentId": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+        "prerequisiteId": "commitment_045fdb8d8cfc9d72032def88d44dec33",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_fcb3be681d95d9e908455886fb43ddb3",
+        "dependentId": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+        "prerequisiteId": "commitment_2b744e6d8280e6f40665d0176d7f09c3",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_28661da92fd5b53ba06a1c7e09d8eb1c",
+        "dependentId": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+        "prerequisiteId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_01c12a4b1a3f2453c248210057820c6c",
+        "dependentId": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+        "prerequisiteId": "commitment_f9e2ed89abc5057d7a0da4a6250518bf",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_c63a9843ad915355876c8753defa9b3a",
+        "dependentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "prerequisiteId": "commitment_045fdb8d8cfc9d72032def88d44dec33",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_1641826eabde78e023c104894c924fe3",
+        "dependentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "prerequisiteId": "commitment_2b744e6d8280e6f40665d0176d7f09c3",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_411cc0ba254eb6dd134be482945fddf6",
+        "dependentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "prerequisiteId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+        "prerequisiteVersion": 7
+      },
+      {
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "workspaceVersion": 44,
+        "edgeId": "dependencyedge_6abef265e6faaffacf6707aa5dc43145",
+        "dependentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "prerequisiteId": "commitment_f9e2ed89abc5057d7a0da4a6250518bf",
+        "prerequisiteVersion": 7
+      }
+    ],
+    "enrollments": [
+      {
+        "commitmentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "membershipId": "dependencymember_ef346950c7226ea7fe0a44bf96da8b16"
+      },
+      {
+        "commitmentId": "commitment_68c1dc2c6d9eaa31c5e3ddcfd25cc351",
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "membershipId": "dependencymember_2641ade441d0cf826ff74f7e11813250"
+      },
+      {
+        "commitmentId": "commitment_59e67f112f160db3dde2cb7a08dff5bd",
+        "workspaceId": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+        "membershipId": "dependencymember_2bf730212076a41cb786231d598a2f67"
+      }
+    ]
+  }
+}

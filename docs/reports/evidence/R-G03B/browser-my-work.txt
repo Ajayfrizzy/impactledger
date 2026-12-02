@@ -1,0 +1,30 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ My work
+My work
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+My work
+Close my workReload my assignments
+
+Current-user assignments only; bounded index observation, not an exact global inventory.
+
+Prerequisite reviewed work Open decision sourceFULFILLED — INDEPENDENTLY REVIEWED
+Dependent migration work Open decision sourceFULFILLED — INDEPENDENTLY REVIEWED

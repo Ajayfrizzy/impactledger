@@ -1,0 +1,30 @@
+DOMAIN-DIAGNOSTIC DecisionError: Monitoring page boundary reached. |     at Object.beforeRead (file:///Users/oluwaseun/Desktop/impactledger/src/monitoring/continuation.mjs:57:59) |     at file:///Users/oluwaseun/Desktop/impactledger/src/admission/scoped-storage.mjs:41:28 |     at file:///Users/oluwaseun/Desktop/impactledger/src/admission/scoped-storage.mjs:44:13 |     at file:///Users/oluwaseun/Desktop/impactledger/src/admission/request-scope.mjs:107:16 |     at async ForgeDependencyRepository.raw (file:///Users/oluwaseun/Desktop/impactledger/src/cases/repository.mjs:53:19)
+✖ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (5836.610042ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5963.095708
+
+✖ failing tests:
+
+test at tests/monitoring.test.mjs:313:1
+✖ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (5836.610042ms)
+  AssertionError [ERR_ASSERTION]: {"result":{"ok":false,"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger operations are temporarily unavailable."}},"ledger":{"event":"denied-product-request","resolver":"getDecisionMonitoring","denied":true,"usage":{"sdkRequests":5,"readUnits":5,"writeUnits":0,"readBytes":3266,"writeBytes":0,"computeGBMillis":0,"logBytes":0,"retainedBytes":0},"control":5,"business":0,"phases":0,"projection":0,"bytes":3266,"detail":{"controlReads":5,"controlBatches":0,"coReadBusiness":0,"coReadDeduplicated":0,"controlClaims":0,"controlTransactions":0,"controlTransactionSets":0,"businessReads":0,"businessClaims":0,"businessQueries":0,"businessRawRows":0,"businessTransactions":0,"businessTransactionSets":0,"businessTransactionChecks":0,"providerPhases":0}}}
+  
+  false !== true
+  
+      at exerciseJudgingObservation (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/judging-observation.mjs:21:12)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/monitoring.test.mjs:406:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

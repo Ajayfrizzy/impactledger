@@ -1,0 +1,19 @@
+Graph synthetic allocation {"graphCalls":5,"jiraCalls":0,"graphBytes":4764,"rawNodes":35}
+Combined synthetic allocation {"storageReads":5,"jiraCalls":4,"graphCalls":5,"rawNodes":35,"graphBytes":4764,"writes":0,"responseBytes":16978}
+✔ genuine SDK asUser static curated method, all three paths and full raw allocation (3.391958ms)
+✔ empty scope ambiguity, errored partial GraphQL data and HTTP failures (1.073167ms)
+✔ combined operation derives sources on server and stays read-only/bounded (9.756833ms)
+✔ default deny and unavailable trusted site do not call graph provider (0.233834ms)
+✔ unsupported/mixed/foreign nodes are excluded and raw count is before filtering (0.123292ms)
+✔ oversized/malformed branches fail closed and share cumulative byte budget (0.331583ms)
+✔ unauthorized sources never start Graph and decision drift discards all findings (0.488625ms)
+✔ cross-installation missing parent denies before source/provider access (0.143375ms)
+✔ duplicate provider paths are collapsed without transferring team authority (0.283542ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.298583

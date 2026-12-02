@@ -1,0 +1,13 @@
+
+> impactledger-forge-app@1.1.21 lint
+> eslint scripts src tests
+
+
+/Users/oluwaseun/Desktop/impactledger/tests/helpers/capture-installed-batch.mjs
+  17:16  error  'Response' is not defined  no-undef
+
+/Users/oluwaseun/Desktop/impactledger/tests/hosted-admission-corrections.test.mjs
+  110:22  error  'Buffer' is not defined  no-undef
+
+✖ 2 problems (2 errors, 0 warnings)
+

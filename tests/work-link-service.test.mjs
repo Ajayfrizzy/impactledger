@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -8,6 +9,21 @@ import { createDecisionService } from '../src/decisions/service.mjs';
 import { createLifecyclePlanner } from '../src/lifecycle/planner.mjs';
 import { JiraWorkItemProvider } from '../src/work-links/jira-work-item-provider.mjs';
 import { createWorkLinkService } from '../src/work-links/service.mjs';
+
+const emptyCommitmentInventory = {
+  async listDecisionCommitmentCandidates() {
+    return { values: [] };
+  },
+  async listDecisionCommitmentAuditCandidates() {
+    return { values: [] };
+  },
+  async listDecisionCommitmentReceiptCandidates() {
+    return { values: [] };
+  },
+  async listCommitmentParticipantCandidates() {
+    return { values: [] };
+  },
+};
 
 const ACTOR = 'account-owner';
 const OTHER_ACTOR = 'account-other';
@@ -74,11 +90,17 @@ async function fixture() {
   let tick = 0;
   const now = () => `2026-10-29T12:00:${String(tick++).padStart(2, '0')}.000Z`;
   const decisionService = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now,
   });
-  const workLinkService = createWorkLinkService({ repository, workItemProvider: provider, now });
+  const workLinkService = createWorkLinkService({
+    admission: localAdmission(),
+    repository,
+    workItemProvider: provider,
+    now,
+  });
   const created = await decisionService.createDecision(
     request({
       title: 'Adopt durable work links',
@@ -470,6 +492,7 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
       },
     });
     const service = createWorkLinkService({
+      admission: localAdmission(),
       repository,
       workItemProvider: provider,
       now: () => '2026-11-02T09:00:00.000Z',
@@ -672,7 +695,9 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(reserved.values.length, 1);
 
     const planner = createLifecyclePlanner({
+      admission: localAdmission(),
       repository,
+      commitmentInventory: emptyCommitmentInventory,
       installationAuthorizer: { requireInstallationAdmin: async () => undefined },
     });
     const plan = await planner.planDecisionDeletion({
@@ -698,7 +723,9 @@ describe('Decision work-link service (simulated Forge behavior)', () => {
     assert.equal(deletion.ok, true);
 
     const planner = createLifecyclePlanner({
+      admission: localAdmission(),
       repository,
+      commitmentInventory: emptyCommitmentInventory,
       installationAuthorizer: { requireInstallationAdmin: async () => undefined },
     });
     const plan = await planner.planDecisionDeletion({

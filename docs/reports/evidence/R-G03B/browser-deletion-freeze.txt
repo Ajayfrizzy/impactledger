@@ -1,0 +1,61 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v2
+/ Data and lifecycle
+Data and lifecycle
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+Deletion request recorded. The decision is frozen pending review.
+×
+DRAFT
+Fictional credential migration
+×
+Deletion requested Nov 29, 2026, 1:00 PM. Content and links remain stored, but mutations are frozen until review or cancellation.
+Data lifecycle
+
+This is a review request, not immediate deletion. Audit and replay-protection records remain intact until an authorized retention decision is available.
+
+Cancel deletion request
+Export decision consequences
+
+Includes bounded authored changes,case responses,negotiated and applied terms,sanitized history and permitted same-decision dependency relationships. Historical verification is separate from current health.
+
+Excludes protected Jira/Teamwork Graph evidence,private references,receipts and cross-decision workspace content. External authored references are not included source records. Not a complete backup or unrestricted subject-access report. Copies leave Forge controls.
+
+Download consequences JSON
+Export follow-through data
+
+Separate from decision export v2. Includes at most three observed commitments and one sampled participant per commitment, with bounded sanitized history. Not a complete backup, role inventory, historical consent record or subject-access response.
+
+No receipt secrets, evidence references or live Jira content. Downloaded copies leave Forge access and deletion controls. Separate reads are not a transactional snapshot.
+
+Download follow-through JSON
+Export decision data
+
+Download a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.
+
+Download JSON
+
+Decision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.
+
+Stored decision content and lifecycle metadata
+Bounded audit history
+Explicit links only when Jira visibility is currently verified
+
+Mutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.

@@ -1,0 +1,66 @@
+{
+  "fictionalLocalFixture": true,
+  "enrollment": {
+    "sdk": {
+      "gets": 7,
+      "pages": 0,
+      "rawRows": 3,
+      "claimAttempts": 3,
+      "transactions": 1,
+      "transactionSets": 5,
+      "transactionChecks": 1
+    },
+    "transaction": {
+      "operations": 6,
+      "bytes": 7482,
+      "keys": [
+        {
+          "entity": "impactledger-decision",
+          "key": "decision_c63703202f66c589878f7e06a80dde7a",
+          "operation": "check"
+        },
+        {
+          "entity": "impactledger-dependency-membership",
+          "key": "dependencymember_0e824b374fefcda069fc91991267b1c8",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-commitment",
+          "key": "commitment_9e574a09fea368f9c2a380f580e0aaf4",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-dependency-workspace",
+          "key": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-m3-audit",
+          "key": "m3audit_38660994b719ab9ac98dce8c7f59b398",
+          "operation": "set"
+        },
+        {
+          "entity": "impactledger-m3-mutation",
+          "key": "m3mutation_57cf9c9d93eb47b41fd3c45a104fcab6",
+          "operation": "set"
+        }
+      ]
+    },
+    "service": {
+      "storageReads": 7,
+      "claims": 3
+    }
+  },
+  "observation": {
+    "sdk": {
+      "gets": 5,
+      "pages": 0,
+      "rawRows": 5,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "responseBytes": 1041
+  }
+}

@@ -1,0 +1,144 @@
+✔ all overview panels are one raw bounded query with zero hidden hydration, writes or provider calls (23.409166ms)
+✔ accepted-but-unapplied proposals come from authoritative outstanding case refs,not historical accepted states (6.024166ms)
+✔ overview historical verification is not current verified health;direct health requires explicit drill-down (18.094959ms)
+✔ timeline source pages retain actor,time,version and stable distinct event identity at equal timestamps (7.84775ms)
+✔ read-only consequence methods default deny before any storage dependency callback (0.532375ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ dependency timeline uses exact authorized workspace aggregate and retains bilateral history (9.381583ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ timeline source continuation retains all raw pages and category-empty pages never skip later history (18.088167ms)
+✔ timeline historical gaps never fabricate current before-values and conflicting actual keys fail (0.878542ms)
+✔ overdue semantics use validated authored dueDate strictly before UTC today and never count fulfilled or cancelled (3.432917ms)
+✔ observed page metrics and unsupported filters never imply installation totals or perform scans (3.919334ms)
+✔ cross-installation roots and foreign source aggregates cannot disclose events (2.394875ms)
+✔ four actual outstanding proposal targets fit the explicit five-read decision-filtered overview plan (13.557375ms)
+✔ full20-row overview bounds raw candidates without health hydration and preserves explicit continuation (16.443333ms)
+✔ timeline distinguishes participation request and manager approval from self consent (3.080083ms)
+✔ timeline malformed/foreign parent events are gaps and never expose protected/private payloads (3.448125ms)
+✔ maximum change timeline verifies20immutable source audits in exactly21direct reads plus1query (6.477084ms)
+✔ maximum scoped M3 timeline directly validates20distinct immutable proposal kinds without confusing historical states (40.914042ms)
+✔ selected case timeline still rejects a valid-shaped event with a foreign decision binding (1.112ms)
+✔ cross-parent dependency history retains actual authored parent instead of relabeling it as the viewer root (2.462208ms)
+✔ authored monitoring is real stored history, bounded, read-only and has no provider calls (22.402791ms)
+✔ material revision and administrative freeze/cancel are distinct immutable indicators (13.17ms)
+✔ missing immutable audit is a historical gap, not reconstructed before-values (0.702584ms)
+✔ actual association additions/removal/reactivation invalidate freshness without parent version changes (2.543458ms)
+✔ consistency drift during observation fails closed with zero observation writes (1.396542ms)
+✔ monitoring default denies before touching any dependency (0.11ms)
+✔ explicit provider reassessment binds current viewer and consistency without observation writes (5.199667ms)
+✔ three-level upstream risk reaches both current case health and monitoring without rewriting fulfillment (40.740125ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (2930.521792ms)
+✔ actual challenge, decline, terms drift and pending/stale negotiations expose specific reassessment reasons (11.019875ms)
+✔ legacy dependency observations cannot claim coherent current chain health or initialize authority (1.57ms)
+✔ new independently fulfilled prerequisite versions do not silently replace historical dependency verification (20.098167ms)
+✔ M3.7 strict SDK index rejects undefined partitions and monitoring supplies explicit active status (0.74975ms)
+✔ M3.7 monitoring rejects case-parent even when page and direct record digests agree (3.092792ms)
+✔ M3.7 monitoring rejects case-malformed even when page and direct record digests agree (2.856375ms)
+✔ M3.7 monitoring rejects case-duplicate even when page and direct record digests agree (2.676833ms)
+✔ M3.7 monitoring rejects proposal-parent even when page and direct record digests agree (3.134667ms)
+✔ M3.7 monitoring rejects proposal-key even when page and direct record digests agree (2.944333ms)
+✔ M3.7 monitoring rejects proposal-malformed even when page and direct record digests agree (3.077042ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3193.808583

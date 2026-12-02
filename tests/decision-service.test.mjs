@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -32,6 +33,7 @@ function setup() {
   const repository = new InMemoryDecisionRepository();
   let time = 0;
   const service = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => `2026-10-28T12:00:0${time++}.000Z`,
@@ -148,6 +150,7 @@ describe('decision validation and identity', () => {
   test('fails closed when the user cannot browse an associated Jira project', async () => {
     const repository = new InMemoryDecisionRepository();
     const service = createDecisionService({
+      admission: localAdmission(),
       repository,
       projectAuthorizer: {
         async requireBrowsePermission() {
@@ -183,6 +186,8 @@ describe('decision authorization and installation isolation', () => {
       canEditDecision: false,
       allowedTransitions: [],
       canExportDecision: false,
+      canExportFollowThrough: false,
+      canExportConsequences: false,
       canCreateWorkLink: false,
       canRemoveWorkLink: false,
       canReactivateWorkLink: false,
@@ -195,6 +200,8 @@ describe('decision authorization and installation isolation', () => {
       canEditDecision: true,
       allowedTransitions: ['proposed', 'archived'],
       canExportDecision: true,
+      canExportFollowThrough: true,
+      canExportConsequences: true,
       canCreateWorkLink: true,
       canRemoveWorkLink: true,
       canReactivateWorkLink: true,
@@ -236,6 +243,8 @@ describe('decision authorization and installation isolation', () => {
       canEditDecision: false,
       allowedTransitions: [],
       canExportDecision: true,
+      canExportFollowThrough: true,
+      canExportConsequences: true,
       canCreateWorkLink: false,
       canRemoveWorkLink: false,
       canReactivateWorkLink: false,
@@ -630,6 +639,7 @@ describe('decision lifecycle, concurrency, and failure handling', () => {
 
   test('returns the explicit billing-gate error from the deployed repository boundary', async () => {
     const service = createDecisionService({
+      admission: localAdmission(),
       repository: new StorageUnavailableRepository(),
       projectAuthorizer: new AllowProjectAuthorizer(),
     });

@@ -1,0 +1,38 @@
+✔ R-G03B default disabled artifact denies every protected registration with zero storage/business callbacks (0.922959ms)
+✔ R-G03B maintenance verifies actual21/22-key primitives and initializes exact bound consistency before TEST (16.691042ms)
+✔ R-G03B malformed/production configuration denies before storage {"operators":[]} (0.263625ms)
+✔ R-G03B malformed/production configuration denies before storage {"release":"wrong"} (0.116042ms)
+✔ R-G03B malformed/production configuration denies before storage {"financial":{"digest":"unapproved"}} (0.1565ms)
+✔ R-G03B malformed/production configuration denies before storage {"identity":{"environmentType":"PRODUCTION"}} (0.116334ms)
+✔ R-G03B missing/wrong actor intruder denies operator (0.233291ms)
+✔ R-G03B missing/wrong actor  denies operator (0.161208ms)
+✔ R-G03B missing/wrong actor undefined denies operator (0.182584ms)
+✔ R-G03B forged,missing and contradictory runtime identities deny before initialization (0.295084ms)
+✔ R-G03B unapproved approvalDigest cannot open (0.250083ms)
+✔ R-G03B unapproved financeDigest cannot open (0.2095ms)
+✔ R-G03B unapproved drainEvidenceDigest cannot open (0.171333ms)
+✔ R-G03B unapproved testPlanDigest cannot open (0.178959ms)
+✔ R-G03B transition replay is exact;reordered intent and stale generation cannot overwrite (0.485583ms)
+✔ R-G03B concurrent initialization/opening has one positively conditioned winner (0.817334ms)
+✔ R-G03B foreign/malformed control is never overwritten (0.222875ms)
+✔ R-G03B foreign/malformed lease is never overwritten (0.282083ms)
+✔ R-G03B two concurrent request leases isolate capabilities and deny a third (8.946375ms)
+✔ R-G03B no cross-request capability survives asynchronous completion (8.376ms)
+✔ R-G03B permitted read never grants mutation or another service method (7.548833ms)
+✔ R-G03B dependency access requires the exact entered service,not a representative operation (9.18675ms)
+✔ R-G03B unsafe installation-wide listDecisions remains explicitly denied (7.01175ms)
+✔ R-G03B unsafe installation-wide listMyCommitments remains explicitly denied (7.316458ms)
+✔ R-G03B unsafe installation-wide listDependencyWorkspaces remains explicitly denied (7.948ms)
+✔ R-G03B unsafe installation-wide getConsequenceOverview remains explicitly denied (7.883459ms)
+✔ R-G03B unapproved root/key denies before business SDK access (11.558667ms)
+✔ R-G03B expiry stops further dependency work and emergency close remains available (7.906167ms)
+✔ R-G03B reserved budget is never refunded after a failed request (7.131125ms)
+✔ R-G03B close wins before final SDK write and leaves unknown lease occupied (8.021375ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.017083

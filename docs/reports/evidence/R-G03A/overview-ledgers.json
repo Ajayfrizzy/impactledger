@@ -1,0 +1,410 @@
+{
+  "decision-review": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "decision-review",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [],
+      "observedMetrics": {
+        "records": 0,
+        "byState": {}
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 395,
+      "operation": "overview"
+    }
+  },
+  "awaiting-response": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "awaiting-response",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [],
+      "observedMetrics": {
+        "records": 0,
+        "byState": {}
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 397,
+      "operation": "overview"
+    }
+  },
+  "challenges": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "challenges",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [],
+      "observedMetrics": {
+        "records": 0,
+        "byState": {}
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 390,
+      "operation": "overview"
+    }
+  },
+  "negotiations": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "negotiations",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [
+        {
+          "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "kind": "case",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "title": "Assess service migration",
+          "version": 5,
+          "status": "assessing",
+          "explanation": "Authoritative outstanding proposal references require explicit response or application.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": [
+            {
+              "id": "impactproposal_792133ad9d7ca9b64047d0c2bb0fe11b",
+              "kind": "proposal",
+              "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+              "state": "awaiting-response"
+            }
+          ]
+        }
+      ],
+      "observedMetrics": {
+        "records": 1,
+        "byState": {
+          "assessing": 1
+        }
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 1,
+      "pages": 1,
+      "rawRows": 2,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 1,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 939,
+      "operation": "overview"
+    }
+  },
+  "dependency-risk": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "dependency-risk",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [
+        {
+          "id": "dependencyworkspace_e2c47935c7efad2e9264ca18e0259231",
+          "kind": "workspace",
+          "title": "Migration dependency workspace",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        }
+      ],
+      "observedMetrics": {
+        "records": 1,
+        "byState": {
+          "requires-observation": 1
+        }
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 769,
+      "operation": "overview"
+    }
+  },
+  "overdue": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "overdue",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [],
+      "observedMetrics": {
+        "records": 0,
+        "byState": {}
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 0,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 0,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 387,
+      "operation": "overview"
+    }
+  },
+  "historical": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "historical",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [],
+      "observedMetrics": {
+        "records": 0,
+        "byState": {}
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 390,
+      "operation": "overview"
+    }
+  },
+  "reassessment": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "reassessment",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [
+        {
+          "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "kind": "case",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "title": "Assess service migration",
+          "version": 5,
+          "status": "assessing",
+          "explanation": "Detailed current health is not assessed by this lightweight queue.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        }
+      ],
+      "observedMetrics": {
+        "records": 1,
+        "byState": {
+          "assessing": 1
+        }
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 759,
+      "operation": "overview"
+    }
+  },
+  "case-directory": {
+    "data": {
+      "contractVersion": 1,
+      "panel": "case-directory",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [
+        {
+          "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "kind": "case",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "title": "Assess service migration",
+          "version": 5,
+          "status": "assessing",
+          "explanation": "Detailed current health is not assessed by this lightweight queue.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        }
+      ],
+      "observedMetrics": {
+        "records": 1,
+        "byState": {
+          "assessing": 1
+        }
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    },
+    "sdk": {
+      "gets": 0,
+      "pages": 1,
+      "rawRows": 1,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "queries": 1,
+      "directReads": 0,
+      "rawRows": 1,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 761,
+      "operation": "overview"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run src/shell/ViewerBoundary.test.tsx
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:27:43
+   Duration  1.09s (environment 74%, setup 10%, tests 9%, transform 4%, import 2%)
+

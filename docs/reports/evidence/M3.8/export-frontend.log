@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --run src/data-export/ConsequenceExport.test.tsx
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  17:05:27
+   Duration  704ms (environment 67%, tests 13%, setup 10%, transform 7%, import 4%)
+

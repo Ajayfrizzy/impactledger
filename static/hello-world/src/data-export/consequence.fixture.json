@@ -1,0 +1,478 @@
+{
+  "ok": true,
+  "data": {
+    "schemaVersion": "impactledger.consequence-export.v1",
+    "generatedAt": "2026-11-29T12:00:00.000Z",
+    "requestedByAccountId": "manager",
+    "decision": {
+      "id": "decision_c63703202f66c589878f7e06a80dde7a",
+      "title": "Fictional credential migration",
+      "description": "Authored original decision",
+      "rationale": "Reduce risk",
+      "status": "draft",
+      "ownerAccountId": "manager",
+      "createdByAccountId": "manager",
+      "version": 1,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "updatedAt": "2026-11-29T12:00:00.000Z"
+    },
+    "changes": [
+      {
+        "id": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "kind": "baseline",
+        "fromVersion": 0,
+        "toVersion": 1,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": { "status": { "from": "(unset)", "to": "draft" } }
+      }
+    ],
+    "cases": [
+      {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "changeId": "decisionchange_01c09e58860242ee581acf74dda11664",
+        "changeVersion": 1,
+        "title": "Assess service migration",
+        "description": "I assess that consumer coordination is required.",
+        "proposedResolution": "Explicit accepted resolution",
+        "ownerAccountId": "manager",
+        "state": "resolved",
+        "reviewStatus": "verified",
+        "consentGeneration": 4,
+        "version": 12,
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "createdByAccountId": "manager",
+        "participants": [
+          {
+            "accountId": "manager",
+            "state": "accepted",
+            "version": 3,
+            "generation": 4,
+            "acceptedAt": "2026-11-29T12:00:00.000Z",
+            "required": true,
+            "approvedBy": "manager",
+            "approvedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "commitmentRefs": [
+          { "commitmentId": "commitment_cc422261d9691ebce2622b4743fa960f", "linkedVersion": 1 }
+        ],
+        "closureHistory": [
+          {
+            "caseVersion": 12,
+            "consentGeneration": 4,
+            "closedBy": "manager",
+            "closedAt": "2026-11-29T12:00:00.000Z",
+            "caseParticipants": [
+              {
+                "accountId": "manager",
+                "state": "accepted",
+                "version": 3,
+                "generation": 4,
+                "acceptedAt": "2026-11-29T12:00:00.000Z",
+                "required": true,
+                "approvedBy": "manager",
+                "approvedAt": "2026-11-29T12:00:00.000Z"
+              }
+            ],
+            "commitments": [
+              {
+                "commitmentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+                "version": 7,
+                "reviewActor": "reviewer",
+                "reviewedAt": "2026-11-29T12:00:00.000Z",
+                "auditId": "commitmentaudit_ba2cb8604ddffbefef689c621f178fe6",
+                "participants": [
+                  { "role": "assignee", "accountId": "manager", "version": 2, "consentCycle": 1 },
+                  { "role": "reviewer", "accountId": "reviewer", "version": 3, "consentCycle": 1 }
+                ]
+              }
+            ],
+            "dependencyEvidence": {
+              "digest": "50fb9b38d9e0d2443f059e2e064e8d553c5df4568a9fb573819b9637008b8198",
+              "disclosure": "source-references-excluded"
+            }
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "impactproposal_e82387a64489031e324f67fa9999cfd8",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "caseId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "kind": "case",
+        "state": "applied",
+        "createdByAccountId": "manager",
+        "createdAt": "2026-11-29T12:00:00.000Z",
+        "updatedAt": "2026-11-29T12:00:00.000Z",
+        "targetId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "version": 3,
+        "caseGeneration": 3,
+        "caseVersion": 5,
+        "targetVersion": 5,
+        "terms": { "proposedResolution": "Explicit accepted resolution" },
+        "before": { "proposedResolution": "Validate and independently review the migration." },
+        "termsDigest": "7b13aab71086a74a41178cd07161ca6bf5b634b6c819c803bae0fdb44e14dc91",
+        "parties": [
+          {
+            "actor": "manager",
+            "bindings": [
+              { "role": "manager", "version": 0, "generation": 0 },
+              { "role": "affected", "version": 2, "generation": 3 }
+            ]
+          }
+        ],
+        "acceptances": [
+          {
+            "actor": "manager",
+            "termsDigest": "7b13aab71086a74a41178cd07161ca6bf5b634b6c819c803bae0fdb44e14dc91",
+            "proposalVersion": 1,
+            "acceptedAt": "2026-11-29T12:00:00.000Z",
+            "bindings": [
+              { "role": "manager", "version": 0, "generation": 0 },
+              { "role": "affected", "version": 2, "generation": 3 }
+            ]
+          }
+        ],
+        "application": {
+          "appliedBy": "manager",
+          "appliedAt": "2026-11-29T12:00:00.000Z",
+          "targetId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "resultVersion": 8,
+          "values": { "proposedResolution": "Explicit accepted resolution" }
+        }
+      }
+    ],
+    "auditHistory": [
+      {
+        "id": "m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 1,
+        "actorAccountId": "manager",
+        "action": "created",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": { "from": "unset", "to": "identified" }
+      },
+      {
+        "id": "m3audit_1f8d2d43a9501ed418bcb84deed85146",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 9,
+        "actorAccountId": "manager",
+        "action": "accept-responsibility",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "participant": {
+            "accountId": "manager",
+            "action": "accept-responsibility",
+            "generation": 4,
+            "resultingGeneration": 4,
+            "reason": "",
+            "from": "accepted",
+            "to": "accepted",
+            "participantVersion": 3
+          }
+        }
+      },
+      {
+        "id": "m3audit_2e51cc5db3db5d8f42ee1a31eedc052d",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 12,
+        "actorAccountId": "manager",
+        "action": "resolve",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "executing",
+          "to": "resolved",
+          "closure": {
+            "caseVersion": 12,
+            "consentGeneration": 4,
+            "closedBy": "manager",
+            "closedAt": "2026-11-29T12:00:00.000Z",
+            "caseParticipants": [
+              {
+                "accountId": "manager",
+                "state": "accepted",
+                "version": 3,
+                "generation": 4,
+                "acceptedAt": "2026-11-29T12:00:00.000Z",
+                "required": true,
+                "approvedBy": "manager",
+                "approvedAt": "2026-11-29T12:00:00.000Z"
+              }
+            ],
+            "commitments": [
+              {
+                "commitmentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+                "version": 7,
+                "reviewActor": "reviewer",
+                "reviewedAt": "2026-11-29T12:00:00.000Z",
+                "auditId": "commitmentaudit_ba2cb8604ddffbefef689c621f178fe6",
+                "participants": [
+                  { "role": "assignee", "accountId": "manager", "version": 2, "consentCycle": 1 },
+                  { "role": "reviewer", "accountId": "reviewer", "version": 3, "consentCycle": 1 }
+                ]
+              }
+            ],
+            "dependencyEvidence": {
+              "digest": "50fb9b38d9e0d2443f059e2e064e8d553c5df4568a9fb573819b9637008b8198",
+              "disclosure": "source-references-excluded"
+            }
+          }
+        }
+      },
+      {
+        "id": "m3audit_37400175e9d4638d95fe346757087e69",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 10,
+        "actorAccountId": "manager",
+        "action": "agree",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": { "from": "assessing", "to": "agreed" }
+      },
+      {
+        "id": "m3audit_5a4e947fa88998febe9a0d317f76fea4",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 7,
+        "actorAccountId": "manager",
+        "action": "proposal-accept",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "proposalId": "impactproposal_e82387a64489031e324f67fa9999cfd8"
+        }
+      },
+      {
+        "id": "m3audit_5f26bf39c0dad77702ee8dc9fa657e93",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 4,
+        "actorAccountId": "manager",
+        "action": "nominate",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "participant": {
+            "accountId": "manager",
+            "action": "nominate",
+            "generation": 3,
+            "reason": "Manager explicitly requires this participant",
+            "from": "unset",
+            "to": "joined",
+            "participantVersion": 1
+          }
+        }
+      },
+      {
+        "id": "m3audit_7eecb557ebf7bad1d9b5a3bc24aeb6ed",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 6,
+        "actorAccountId": "manager",
+        "action": "proposal-created",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "proposalId": "impactproposal_e82387a64489031e324f67fa9999cfd8"
+        }
+      },
+      {
+        "id": "m3audit_cbb28244e8fea4686d12e8c2926ea8c3",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 5,
+        "actorAccountId": "manager",
+        "action": "accept-responsibility",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "participant": {
+            "accountId": "manager",
+            "action": "accept-responsibility",
+            "generation": 3,
+            "resultingGeneration": 3,
+            "reason": "",
+            "from": "joined",
+            "to": "accepted",
+            "participantVersion": 2
+          }
+        }
+      },
+      {
+        "id": "m3audit_e5745e41a34e20eed1c15441ccfa879e",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 3,
+        "actorAccountId": "manager",
+        "action": "commitment-linked",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "commitmentId": "commitment_cc422261d9691ebce2622b4743fa960f"
+        }
+      },
+      {
+        "id": "m3audit_e6119dd4eddad4abb8b5fae777816209",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 8,
+        "actorAccountId": "manager",
+        "action": "proposal-applied",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": {
+          "from": "assessing",
+          "to": "assessing",
+          "termsDelta": {
+            "proposedResolution": {
+              "from": "Validate and independently review the migration.",
+              "to": "Explicit accepted resolution"
+            }
+          },
+          "proposalId": "impactproposal_e82387a64489031e324f67fa9999cfd8"
+        }
+      },
+      {
+        "id": "m3audit_e7b08e40f7df122cb4ae76fa92b13d6d",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 11,
+        "actorAccountId": "manager",
+        "action": "start-execution",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": { "from": "agreed", "to": "executing" }
+      },
+      {
+        "id": "m3audit_fdbb1af492da54faec238a665a9523e8",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateVersion": 2,
+        "actorAccountId": "manager",
+        "action": "assess",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "changes": { "from": "identified", "to": "assessing" }
+      }
+    ],
+    "workspaces": [
+      {
+        "id": "dependencyworkspace_64ad392a1ce350a1127da3cf2433c556",
+        "version": 6,
+        "coverage": "selected-decision-relationships"
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dependencyedge_3f694a08cc4401e0fd3dd5dafe67147d",
+        "workspaceId": "dependencyworkspace_64ad392a1ce350a1127da3cf2433c556",
+        "prerequisiteId": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+        "dependentId": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "version": 3,
+        "rationale": "Prerequisite verification must precede dependent completion",
+        "approvals": [
+          {
+            "actor": "manager",
+            "roles": ["prerequisite", "dependent"],
+            "at": "2026-11-29T12:00:00.000Z"
+          }
+        ],
+        "workspaceVersion": 6
+      }
+    ],
+    "externalReferences": [
+      {
+        "kind": "commitment-audit",
+        "id": "commitmentaudit_ba2cb8604ddffbefef689c621f178fe6",
+        "classification": "external-authored-reference"
+      },
+      {
+        "kind": "commitment",
+        "id": "commitment_64a80d636a8089daabaf9d73d87bc7f1",
+        "classification": "external-authored-reference"
+      },
+      {
+        "kind": "commitment",
+        "id": "commitment_cc422261d9691ebce2622b4743fa960f",
+        "classification": "external-authored-reference"
+      }
+    ],
+    "completeness": {
+      "complete": false,
+      "coverage": "bounded-authored-observation",
+      "snapshotConsistency": "non-transactional",
+      "payloadLimited": false,
+      "categories": {
+        "decision": {
+          "coverage": "selected-records",
+          "hasMore": false,
+          "returned": 1,
+          "payloadLimited": false
+        },
+        "changes": {
+          "coverage": "bounded-page",
+          "hasMore": false,
+          "returned": 1,
+          "payloadLimited": false
+        },
+        "cases": {
+          "coverage": "bounded-page",
+          "hasMore": false,
+          "returned": 1,
+          "payloadLimited": false
+        },
+        "proposals": {
+          "coverage": "bounded-page",
+          "hasMore": false,
+          "returned": 1,
+          "payloadLimited": false
+        },
+        "auditHistory": {
+          "coverage": "bounded-page",
+          "hasMore": true,
+          "returned": 12,
+          "payloadLimited": false
+        },
+        "workspaces": {
+          "coverage": "selected-records",
+          "hasMore": false,
+          "returned": 1,
+          "payloadLimited": false
+        },
+        "dependencies": {
+          "coverage": "selected-records",
+          "hasMore": false,
+          "returned": 1,
+          "payloadLimited": false
+        },
+        "externalReferences": {
+          "coverage": "selected-records",
+          "hasMore": false,
+          "returned": 3,
+          "payloadLimited": false
+        }
+      },
+      "limitations": [
+        "eventually-consistent-indexes",
+        "sampled-cases-and-workspaces",
+        "protected-evidence-excluded",
+        "current-health-excluded",
+        "not-a-complete-backup",
+        "external-references-not-fetched",
+        "cross-decision-dependencies-excluded"
+      ]
+    }
+  }
+}

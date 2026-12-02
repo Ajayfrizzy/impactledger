@@ -1,0 +1,6 @@
+{"targetInfos":[{"targetId":"8B3D35B3DBFB9ED740069F260B7DF252","type":"page","title":"about:blank","url":"about:blank","attached":false,"canAccessOpener":false,"browserContextId":"765E4620FC28BB8672EA3B42450999FB"},{"targetId":"97533C3E8273DA7ED46F0E9C3B74D762","type":"browser_ui","title":"Omnibox Popup","url":"chrome://omnibox-popup.top-chrome/","attached":false,"canAccessOpener":false,"browserContextId":"765E4620FC28BB8672EA3B42450999FB"},{"targetId":"E9956591AF59C6DAB98C750B5BC047B2","type":"page","title":"ImpactLedger","url":"http://127.0.0.1:5194/","attached":false,"canAccessOpener":false,"browserContextId":"765E4620FC28BB8672EA3B42450999FB"}]}
+[
+  { function: '(idle)', url: '', hits: 788 },
+  { function: '(root)', url: '', hits: 0 },
+  { function: '(program)', url: '', hits: 0 }
+]

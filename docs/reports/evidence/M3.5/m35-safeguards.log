@@ -1,0 +1,16 @@
+✔ M35-A1 exact child version protected in proposal acceptance transaction (16.534417ms)
+✔ M35-A2 challenge from agreed preserves submitted and resulting generations (8.94925ms)
+✔ M35-A2 decline from agreed preserves submitted and resulting generations (3.543375ms)
+✔ M35-A2 withdraw from agreed preserves submitted and resulting generations (3.203ms)
+✔ M35-A2 challenge from executing preserves submitted and resulting generations (4.7685ms)
+✔ M35-A2 decline from executing preserves submitted and resulting generations (4.661667ms)
+✔ M35-A2 withdraw from executing preserves submitted and resulting generations (4.268167ms)
+✔ M35-A3 maximum multibyte and JSON escaped terms retain full exact history with wire metadata (13.743583ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.424667

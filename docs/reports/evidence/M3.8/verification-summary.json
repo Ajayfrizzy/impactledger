@@ -1,0 +1,191 @@
+{
+  "date": "2026-11-30",
+  "branch": "develop",
+  "baseline": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "approvedTree": "146a8d03ea69b1fb9e6638e598f081fa09043fcc",
+  "inventory": {
+    "entities": 18,
+    "indexes": 28,
+    "resolvers": 52
+  },
+  "backend": {
+    "status": "PASS",
+    "tests": 266,
+    "files": 9,
+    "scope": "Affected services,admission,decision capability,existing two export compatibility;not full historical suite"
+  },
+  "frontend": {
+    "status": "PASS",
+    "featureTests": 132,
+    "featureFiles": 16,
+    "selectedAppTests": 3,
+    "unselectedHistoricalAppTests": 54,
+    "finalShellExportRecheck": 6,
+    "note": "Final6 shell/export and4 strict-parser checks overlap132;do not add counts",
+    "finalStrictParserRecheck": 4
+  },
+  "checks": {
+    "backend-lint": {
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "frontend-lint": {
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "note": "Corrected unsupported test query option; final standalone log passes"
+    },
+    "build": {
+      "status": "PASS",
+      "exitCode": 0,
+      "note": "Corrected unsupported test query option; final standalone log passes"
+    },
+    "release-configuration": {
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "root-audit": {
+      "exitCode": 1,
+      "status": "FAIL"
+    },
+    "frontend-audit": {
+      "exitCode": 1,
+      "status": "FAIL"
+    },
+    "forge-lint": {
+      "exitCode": 1,
+      "status": "FAIL"
+    },
+    "format-check": {
+      "status": "PASS",
+      "exitCode": 0
+    }
+  },
+  "accessibility": {
+    "localNavigationSemantics": "PASS",
+    "fallbackTextFocusContrast": "PASS",
+    "responsiveComputedRendering": "NOT RUN",
+    "hostedHuman": "NOT RUN",
+    "overall": "PARTIAL"
+  },
+  "production": "BLOCKED",
+  "F10": "PARTIAL",
+  "M24-42": "NOT RUN",
+  "hostedIndexConsistencyGraph": "NOT RUN",
+  "completeHistoricalRegression": "NOT RUN",
+  "liveJiraGraphCalls": 0,
+  "remoteMutationCommitPushPR": false,
+  "resourceCeiling": {
+    "directReads": 134,
+    "queries": 4,
+    "queryRawRows": 80,
+    "totalRawRowsIncludingDirect": 214,
+    "writes": 0,
+    "providerCalls": 0,
+    "responseBytes": 524288
+  },
+  "measuredPopulated": {
+    "sdk": {
+      "gets": 15,
+      "pages": 4,
+      "rawRows": 36,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "directReads": 15,
+      "queries": 4,
+      "rawRows": 21,
+      "directRows": 15,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 11661,
+      "totalRawRows": 36
+    },
+    "caseBytes": 1711,
+    "responseBytes": 11661
+  },
+  "measuredPayloadLimited": {
+    "sdk": {
+      "gets": 34,
+      "pages": 4,
+      "rawRows": 76,
+      "claimAttempts": 0,
+      "transactions": 0,
+      "transactionSets": 0,
+      "transactionChecks": 0
+    },
+    "service": {
+      "directReads": 34,
+      "queries": 4,
+      "rawRows": 42,
+      "directRows": 34,
+      "writes": 0,
+      "providerCalls": 0,
+      "responseBytes": 523194,
+      "totalRawRows": 76
+    },
+    "responseBytes": 523194,
+    "categories": {
+      "decision": {
+        "coverage": "selected-records",
+        "hasMore": false,
+        "returned": 1,
+        "payloadLimited": false
+      },
+      "changes": {
+        "coverage": "bounded-page",
+        "hasMore": true,
+        "returned": 11,
+        "payloadLimited": true
+      },
+      "cases": {
+        "coverage": "bounded-page",
+        "hasMore": false,
+        "returned": 0,
+        "payloadLimited": true
+      },
+      "proposals": {
+        "coverage": "bounded-page",
+        "hasMore": false,
+        "returned": 0,
+        "payloadLimited": true
+      },
+      "auditHistory": {
+        "coverage": "bounded-page",
+        "hasMore": true,
+        "returned": 0,
+        "payloadLimited": true
+      },
+      "workspaces": {
+        "coverage": "selected-records",
+        "hasMore": false,
+        "returned": 1,
+        "payloadLimited": false
+      },
+      "dependencies": {
+        "coverage": "selected-records",
+        "hasMore": false,
+        "returned": 1,
+        "payloadLimited": false
+      },
+      "externalReferences": {
+        "coverage": "selected-records",
+        "hasMore": false,
+        "returned": 2,
+        "payloadLimited": true
+      }
+    },
+    "wholeValuesRetained": true
+  },
+  "bundle": {
+    "mainJsKilobytes": 513.48,
+    "gzipKilobytes": 142.24,
+    "warning": "Vite500kB chunk warning retained"
+  }
+}

@@ -1,3 +1,4 @@
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { describe, test } from 'node:test';
@@ -139,11 +140,17 @@ async function inMemoryFixture(provider = new AllowWorkItemProvider()) {
   let tick = 0;
   const now = () => `2026-10-29T13:00:${String(tick++).padStart(2, '0')}.000Z`;
   const decisions = createDecisionService({
+    admission: localAdmission(),
     repository,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now,
   });
-  const links = createWorkLinkService({ repository, workItemProvider: provider, now });
+  const links = createWorkLinkService({
+    admission: localAdmission(),
+    repository,
+    workItemProvider: provider,
+    now,
+  });
   const created = await decisions.createDecision(
     request({
       title: 'Portable decision',
@@ -152,7 +159,12 @@ async function inMemoryFixture(provider = new AllowWorkItemProvider()) {
       clientRequestId: '11111111-1111-4111-8111-111111111111',
     }),
   );
-  const service = createDecisionExportService({ repository, workItemProvider: provider, now });
+  const service = createDecisionExportService({
+    admission: localAdmission(),
+    repository,
+    workItemProvider: provider,
+    now,
+  });
   return { repository, decisions, links, service, decision: created.data.decision };
 }
 
@@ -277,6 +289,7 @@ describe('decision data export service (local simulation)', () => {
       audits: Array.from({ length: 130 }, (_, index) => audit(index + 1)),
     });
     const completeService = createDecisionExportService({
+      admission: localAdmission(),
       repository: completeRepository,
       workItemProvider: new AllowWorkItemProvider(),
       now: () => '2026-10-29T14:00:00.000Z',
@@ -287,6 +300,7 @@ describe('decision data export service (local simulation)', () => {
       audits: Array.from({ length: 260 }, (_, index) => audit(index + 1)),
     });
     const boundedService = createDecisionExportService({
+      admission: localAdmission(),
       repository: boundedRepository,
       workItemProvider: new AllowWorkItemProvider(),
       now: () => '2026-10-29T14:00:00.000Z',
@@ -308,6 +322,7 @@ describe('decision data export service (local simulation)', () => {
     });
     repository.repeatCursor = true;
     const service = createDecisionExportService({
+      admission: localAdmission(),
       repository,
       workItemProvider: new AllowWorkItemProvider(),
       now: () => '2026-10-29T14:00:00.000Z',
@@ -330,6 +345,7 @@ describe('decision data export service (local simulation)', () => {
       ),
     });
     const service = createDecisionExportService({
+      admission: localAdmission(),
       repository,
       workItemProvider: new AllowWorkItemProvider(),
       now: () => '2026-10-29T14:00:00.000Z',
@@ -369,6 +385,7 @@ describe('decision data export service (local simulation)', () => {
       },
     };
     const service = createDecisionExportService({
+      admission: localAdmission(),
       repository,
       workItemProvider: provider,
       now: () => '2026-10-29T14:00:00.000Z',
@@ -390,6 +407,7 @@ describe('decision data export service (local simulation)', () => {
     const results = [];
     for (const status of [403, 404]) {
       const service = createDecisionExportService({
+        admission: localAdmission(),
         repository: new ExportRepositoryStub({ active: [workLink()] }),
         workItemProvider: jiraProviderForStatus(status),
         now: () => '2026-10-29T14:00:00.000Z',
@@ -507,6 +525,7 @@ describe('decision data export service (local simulation)', () => {
         },
       });
       const service = createDecisionExportService({
+        admission: localAdmission(),
         repository: new ExportRepositoryStub({
           audits,
           active: [activeVisible, activeHidden],
@@ -579,6 +598,7 @@ describe('decision data export service (local simulation)', () => {
       },
     };
     const service = createDecisionExportService({
+      admission: localAdmission(),
       repository,
       workItemProvider: provider,
       now: () => '2026-10-29T14:00:00.000Z',
@@ -599,6 +619,7 @@ describe('decision data export service (local simulation)', () => {
   test('is read-only and safely repeatable for the same bounded view', async () => {
     const repository = new ExportRepositoryStub({ audits: [audit(1)] });
     const service = createDecisionExportService({
+      admission: localAdmission(),
       repository,
       workItemProvider: new AllowWorkItemProvider(),
       now: () => '2026-10-29T14:00:00.000Z',

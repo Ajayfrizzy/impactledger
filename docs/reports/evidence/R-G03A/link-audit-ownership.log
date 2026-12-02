@@ -1,0 +1,173 @@
+▶ Forge decision repository (simulated SDK)
+  ✔ reserves a create key and commits decision, audit, and receipt transactionally (3.197875ms)
+  ✔ stores schema-declared values while reconstructing domain ids from entity keys (0.741ms)
+  ✔ allows only one concurrent first-create transaction to win (1.249459ms)
+  ✔ keeps a reservation resumable when the transaction fails (0.926833ms)
+  ✔ rejects reuse of a historical request ID with different content (1.254959ms)
+  ✔ enforces optimistic concurrency and retains an older mutation result (1.073458ms)
+  ✔ applies indexed and residual filters to simulated query results (11.9375ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (0.580542ms)
+  ✔ atomically commits a reserved work link, audit event, and durable receipt (0.6095ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.33575ms)
+  ✔ fails a work-link update atomically when the parent freezes before commit (0.307291ms)
+  ✔ allows only one concurrent transaction for the same reserved work link (0.412917ms)
+  ✔ leaves a failed link transaction resumable without a partial audit (0.302167ms)
+  ✔ allows a logically equivalent request to recover an abandoned link reservation (0.751584ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.307292ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.21275ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.235416ms)
+  ✔ filters and paginates work links through the compound index (0.147958ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.0915ms)
+✔ Forge decision repository (simulated SDK) (25.84575ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ actual impactledger-decision occupied key cannot be overwritten (malformed) (7.930917ms)
+✔ actual impactledger-decision occupied key cannot be overwritten (reserved) (0.53875ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (malformed) (0.394917ms)
+✔ actual impactledger-audit-event occupied key cannot be overwritten (reserved) (0.996875ms)
+✔ lost impactledger-decision claim acknowledgement requires explicit equivalent recovery (2.440459ms)
+✔ lost impactledger-audit-event claim acknowledgement requires explicit equivalent recovery (0.893ms)
+✔ decision and audit reservations are excluded from direct,indexed,parent and export-facing repository reads (1.001042ms)
+✔ abandoned next-version mutation cannot occupy a competing audit identity;loser remains isolated (1.502459ms)
+✔ lost transaction acknowledgement recovers exact immutable result with no extra consistency advance (1.029791ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ maximum multibyte and escaped authored fields use supported actual SDK conditions without fourth-argument policy (5.001291ms)
+✔ separate local installation namespaces cannot recover another installation reservation (0.757042ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.create',
+  stage: 'storage.decision.create.transaction',
+  category: 'storage_transaction',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ all parent-facing feature families fail closed on an actual decision reservation (30.786167ms)
+✔ new receipt malformed ownership cannot be adopted or overwritten (1.486209ms)
+✔ SDK-facing request and record-operation ledger is bounded through fresh,recovery,replay and lost acknowledgement (3.352125ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+▶ Decision work-link service (simulated Forge behavior)
+  ✔ creates a permission-checked explicit link with deterministic evidence (6.895375ms)
+  ✔ rejects owner-only mutations by a non-owner (14.380958ms)
+  ✔ rejects removed-link reactivation by a non-owner without creating state (0.855375ms)
+  ✔ preserves installation isolation for decision and link reads (0.444291ms)
+  ✔ returns one neutral create response for forbidden and missing Jira items (0.579417ms)
+  ✔ suppresses stored identifiers and protected metadata after permission loss (0.802459ms)
+  ✔ rejects duplicate active links even when references normalize to the same issue (0.488125ms)
+  ✔ returns the original durable result for historical idempotent retries (0.525917ms)
+  ✔ retrieves link detail and reactivates a removed deterministic link (0.640459ms)
+  ✔ rejects request ID reuse with changed content (0.356042ms)
+  ✔ resumes a reserved creation after a simulated transaction failure (1.006917ms)
+  ✔ recovers an equivalent request after interruption at the work-link reservation boundary (0.471542ms)
+  ✔ recovers both receipts when interruption occurs before link reservation (0.490041ms)
+  ✔ returns observed Jira evidence with provenance and no causation claim (0.568334ms)
+  ✔ preserves viewer-scoped coverage across the provider and resolver boundary (0.675917ms)
+  ✔ serializes only a neutral partial state for unavailable relationship targets (0.388042ms)
+  ✔ serializes only a neutral partial state for provider-unavailable relationship targets (0.3195ms)
+  ✔ reflects source permission revocation on every evidence read (0.342333ms)
+  ✔ coalesces equivalent concurrent creates into one link and one duplicate replay (0.77225ms)
+  ✔ enforces optimistic concurrency on removal (0.385166ms)
+  ✔ commits link lifecycle audit events with the link mutation (0.337458ms)
+  ✔ freezes link creation and removal while deletion review is pending (0.540791ms)
+  ✔ orders a concurrent create after deletion and leaves no partial commit (1.441416ms)
+  ✔ allows a create ordered before deletion and reports the active-link blocker (0.996083ms)
+  ✔ orders concurrent removal after deletion without audit or receipt completion (0.516334ms)
+  ✔ orders concurrent reactivation after deletion without changing the removed link (0.567334ms)
+  ✔ fails equivalent reservation recovery closed when deletion wins the commit order (0.566584ms)
+  ✔ does not complete a new equivalent receipt after deletion wins (0.425833ms)
+  ✔ replays completed history while frozen and resumes mutations after cancellation (0.893959ms)
+  ✔ paginates filtered active links without returning removed records (0.660792ms)
+✔ Decision work-link service (simulated Forge behavior) (39.458959ms)
+ℹ tests 63
+ℹ suites 2
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.421125

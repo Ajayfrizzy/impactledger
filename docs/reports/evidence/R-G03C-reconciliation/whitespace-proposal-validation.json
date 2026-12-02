@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Read-only process-local core.attributesFile simulation only;no actual .gitattributes/config/index changed",
+  "proposedExactPathCount": 173,
+  "stillFailingUnderProposal": [],
+  "attributes": "src/index.js: whitespace: unspecified\ndocs/reports/evidence/M3.1/m31-lint.log: whitespace: unset\n",
+  "defaultWhitespaceGate": "FAIL;173preserved evidence files;proposal NOT applied",
+  "primaryReference": "https://git-scm.com/docs/gitattributes#_checking_whitespace_errors"
+}

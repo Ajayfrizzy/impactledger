@@ -1,0 +1,86 @@
+{
+  "scope": "Actual current React App + real local services/FakeStorage;Jira/Graph explicitly simulated;no human/hosted accessibility claim",
+  "screens": [
+    {
+      "screen": "Overview",
+      "heading": "Overview",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Decisions",
+      "heading": "Decisions",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Impact map",
+      "heading": "Impact map",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Resolution cases",
+      "heading": "Resolution cases",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Commitments",
+      "heading": "Commitments",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Dependency workspaces",
+      "heading": "Dependency workspaces",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "My work",
+      "heading": "My work",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Consequence timeline",
+      "heading": "Consequence timeline",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    },
+    {
+      "screen": "Data and lifecycle",
+      "heading": "Data and lifecycle",
+      "focus": "product-page-heading",
+      "status": "PASS"
+    }
+  ],
+  "viewports": [],
+  "journeys": [
+    {
+      "step": "Explicit Jira impact assessment",
+      "text": "Skip to page content\n\nImpactLedger\n\nDecision consequences, owned.\n\nOverview\nDecisions\nImpact map\nResolution cases\nCommitments\nDependency workspaces\nMy work\nConsequence timeline\nData and lifecycle\nDecision register\n/ Fictional credential migration · v1\n/ Impact map\nImpact map\nSelected decision\nSelect an observed decision\nFictional credential migration\nDRAFT\nFictional credential migration\n×\nChange monitoring and reassessment\n\nRead-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.\n\nReview authored changes\n\nAuthored dependencies use a separately bounded dependency workspace observation;they are observed separately from this22-read provider assessment.\n\nOrganizational context\n\nExplicit current-user Teamwork Graph observations. Empty results may reflect withheld scopes or permissions, not organizational absence. Associations do not confirm impact or team-member responsibility.\n\nDiscover organizational context\nImpact map\n\nDiscover organizational context to assess the current bounded map. Refresh after source associations or permissions change.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nAssessing…\n\nGenerating a bounded impact assessment…",
+      "provider": "SIMULATED"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5194/",
+    "http://127.0.0.1:5194/assets/index-n48i4cPQ.js",
+    "http://127.0.0.1:5194/assets/index-B45pSv0r.css",
+    "http://127.0.0.1:5194/context",
+    "http://127.0.0.1:5194/favicon.ico",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke",
+    "http://127.0.0.1:5194/invoke"
+  ],
+  "blocked": [],
+  "errors": [],
+  "status": "FAIL",
+  "failure": "Error: SyntaxError: Failed to execute 'querySelector' on 'Document': 'input[maxlength=120]' is not a valid selector.\n    at <anonymous>:1:10\n    at evaluate (file:///Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/browser.mjs:20:153)\n    at async file:///Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/browser.mjs:37:2"
+}

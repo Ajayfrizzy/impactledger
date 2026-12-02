@@ -1,3 +1,6 @@
+import { supportedSnapshot } from './helpers/rg03a-snapshot.mjs';
+import { auditIdentity } from '../src/decisions/ownership.mjs';
+import { localAdmission } from './helpers/local-admission.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toResolverResult } from '../src/decisions/errors.mjs';
@@ -31,6 +34,27 @@ import {
   PRIVATE,
 } from './helpers/resilience-harness.mjs';
 
+const auditFor = (kind) =>
+  audit(0, {
+    action:
+      kind === 'create'
+        ? 'decision.created'
+        : kind === 'update'
+          ? 'decision.updated'
+          : kind === 'link-remove'
+            ? 'decision.work-link.removed'
+            : 'decision.work-link.created',
+    decisionVersion: kind === 'update' ? 2 : 1,
+    ...(kind.startsWith('link')
+      ? { workLinkId: link().id, workLinkVersion: kind === 'link-remove' ? 2 : 1 }
+      : {}),
+    changes:
+      kind === 'create'
+        ? { status: { from: '(unset)', to: 'draft' } }
+        : kind === 'update'
+          ? { title: { from: 'Fixture', to: 'Fixture' } }
+          : {},
+  });
 const createPayload = {
   title: 'Fixture',
   description: 'Description',
@@ -54,14 +78,23 @@ function assertCommitted(h, before, aggregate, mutation, entity) {
     expected[name].sort(([a], [b]) => a.localeCompare(b));
   };
   store(entity, aggregate);
-  store(AUDIT_ENTITY, audit());
+  const event = auditFor(
+    entity === DECISION_ENTITY
+      ? aggregate.version === 1
+        ? 'create'
+        : 'update'
+      : aggregate.status === 'removed'
+        ? 'link-remove'
+        : 'link-create',
+  );
+  store(AUDIT_ENTITY, { ...event, id: auditIdentity(mutation.id, event.action) });
   store(MUTATION_ENTITY, {
     ...mutation,
     state: 'completed',
     completedAt: TIME,
     [entity === DECISION_ENTITY ? 'resultDecision' : 'resultWorkLink']: aggregate,
   });
-  assert.deepEqual(h.snapshot(), expected);
+  assert.deepEqual(supportedSnapshot(h.snapshot(), expected), expected);
 }
 
 for (const [method, entity, payload] of [
@@ -124,10 +157,14 @@ test('S2: stale decision and link versions preserve complete winning state', asy
     {
       const after = h.snapshot();
       const summary = stateSummary(after);
-      assert.equal(summary.reservedReceipts.length, 1);
+      assert.equal(summary.reservedReceipts.length, kind === 'decision' ? 0 : 1);
       assert.equal(summary.completedReceipts.length, 0);
-      after[MUTATION_ENTITY] = before[MUTATION_ENTITY];
-      assert.deepEqual(after, before);
+      const normalized = supportedSnapshot(after, {
+        ...before,
+        [MUTATION_ENTITY]: after[MUTATION_ENTITY],
+      });
+      normalized[MUTATION_ENTITY] = before[MUTATION_ENTITY];
+      assert.deepEqual(normalized, before);
     }
     assert.equal(h.jira.calls.length, 0);
   }
@@ -141,7 +178,10 @@ for (const kind of ['create', 'update', 'link-create', 'link-remove']) {
     'transaction.commit',
   ]) {
     test(`S3/S11: ${kind} ${stage} fails with only legitimate reservation state`, async (t) => {
-      const h = harness({ links: kind === 'link-remove' ? [link()] : [] });
+      const h = harness({
+        record: kind === 'create' || kind === 'decision' ? null : decision(),
+        links: kind === 'link-remove' ? [link()] : [],
+      });
       const logs = diagnostics(t);
       const before = h.snapshot();
       const record = decision(kind === 'update' ? { version: 2 } : {});
@@ -150,12 +190,25 @@ for (const kind of ['create', 'update', 'link-create', 'link-remove']) {
       h.storage.faults.add(stage, sensitiveError());
       const result = await toResolverResult(() =>
         kind === 'create'
-          ? h.raw.createDecisionWithAudit('fixture', record, audit(), mutation)
+          ? h.raw.createDecisionWithAudit('fixture', record, auditFor('create'), mutation)
           : kind === 'update'
-            ? h.raw.updateDecisionWithAudit('fixture', record, audit(), 1, mutation)
+            ? h.raw.updateDecisionWithAudit('fixture', record, auditFor('update'), 1, mutation)
             : kind === 'link-create'
-              ? h.raw.createWorkLinkWithAudit('fixture', workLink, audit(), mutation, guard)
-              : h.raw.updateWorkLinkWithAudit('fixture', workLink, audit(), 1, mutation, guard),
+              ? h.raw.createWorkLinkWithAudit(
+                  'fixture',
+                  workLink,
+                  auditFor('link-create'),
+                  mutation,
+                  guard,
+                )
+              : h.raw.updateWorkLinkWithAudit(
+                  'fixture',
+                  workLink,
+                  auditFor('link-remove'),
+                  1,
+                  mutation,
+                  guard,
+                ),
       );
       internalFailure(
         result,
@@ -188,7 +241,7 @@ for (const kind of ['create', 'update', 'link-create', 'link-remove']) {
           ];
         }
       }
-      assert.deepEqual(after, expected);
+      assert.deepEqual(supportedSnapshot(after, expected), expected);
       assert.equal(
         h.storage.faults.calls.filter((call) => call.stage === 'transaction.before').length,
         stage === 'reservation.before' ? 0 : 1,
@@ -239,8 +292,14 @@ test('S6: actor operation decision and fingerprint mismatches cannot recover res
       const changed = recoveryReceipt(original, { [field]: 'PRIVATE_DIFFERENT' });
       const result = await toResolverResult(() =>
         kind === 'decision'
-          ? h.raw.createDecisionWithAudit('fixture', decision(), audit(), changed)
-          : h.raw.createWorkLinkWithAudit('fixture', link(), audit(), changed, guard),
+          ? h.raw.createDecisionWithAudit('fixture', decision(), auditFor('create'), changed)
+          : h.raw.createWorkLinkWithAudit(
+              'fixture',
+              link(),
+              auditFor('link-create'),
+              changed,
+              guard,
+            ),
       );
       assert.equal(result.error.code, 'IDEMPOTENCY_CONFLICT');
       h.unchanged(before);
@@ -270,7 +329,7 @@ test('S6: distinct receipts cannot take over another link reservation or mismatc
     const before = h.snapshot();
     const changed = recoveryReceipt(owner, { id: 'recovery', [field]: 'PRIVATE_DIFFERENT' });
     const result = await toResolverResult(() =>
-      h.raw.createWorkLinkWithAudit('fixture', link(), audit(), changed, guard),
+      h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), changed, guard),
     );
     assert.ok(
       ['IDEMPOTENCY_CONFLICT', 'WORK_LINK_CREATION_IN_PROGRESS'].includes(result.error.code),
@@ -279,7 +338,7 @@ test('S6: distinct receipts cannot take over another link reservation or mismatc
     const { id, ...value } = changed;
     expected[MUTATION_ENTITY].push([id, value]);
     expected[MUTATION_ENTITY].sort(([a], [b]) => a.localeCompare(b));
-    assert.deepEqual(h.snapshot(), expected);
+    assert.deepEqual(supportedSnapshot(h.snapshot(), expected), expected);
     assert.equal(
       h.storage.faults.calls.some((call) => call.stage === 'transaction.before'),
       false,
@@ -288,15 +347,26 @@ test('S6: distinct receipts cannot take over another link reservation or mismatc
 });
 
 test('S7: historical completed decision and link receipts replay after later freeze without writes', async () => {
-  const h = harness();
+  const h = harness({ record: null });
   const original = receipt();
-  await h.raw.createDecisionWithAudit('fixture', decision(), audit(), original);
+  await h.raw.createDecisionWithAudit('fixture', decision(), auditFor('create'), original);
   const lm = receipt({ id: 'link-receipt', operation: 'link' });
-  await h.raw.createWorkLinkWithAudit('fixture', link(), audit(1), lm, guard);
+  await h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), lm, guard);
   h.put(DECISION_ENTITY, decision({ version: 3, deletionState: 'requested' }));
   const before = h.snapshot();
-  const d = await h.raw.createDecisionWithAudit('fixture', decision(), audit(), original);
-  const l = await h.raw.createWorkLinkWithAudit('fixture', link(), audit(1), lm, guard);
+  const d = await h.raw.createDecisionWithAudit(
+    'fixture',
+    decision(),
+    auditFor('create'),
+    original,
+  );
+  const l = await h.raw.createWorkLinkWithAudit(
+    'fixture',
+    link(),
+    auditFor('link-create'),
+    lm,
+    guard,
+  );
   assert.equal(d.duplicate, true);
   assert.equal(l.duplicate, true);
   assert.equal(d.decision.version, 1);
@@ -308,11 +378,11 @@ test('S8: deletion wins before create remove and equivalent recovery commits', a
   diagnostics(t);
   for (const mode of ['create', 'remove', 'recover']) {
     const h = harness({ links: mode === 'remove' ? [link()] : [] });
-    const mutation = receipt({ operation: mode });
+    const mutation = receipt({ operation: mode === 'remove' ? 'link-remove' : 'link-create' });
     if (mode === 'recover') {
       h.storage.faults.add('transaction.commit', sensitiveError());
       await assert.rejects(
-        h.raw.createWorkLinkWithAudit('fixture', link(), audit(), mutation, guard),
+        h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), mutation, guard),
       );
     }
     const before = h.snapshot();
@@ -323,12 +393,18 @@ test('S8: deletion wins before create remove and equivalent recovery commits', a
         ? h.raw.updateWorkLinkWithAudit(
             'fixture',
             link(0, { version: 2, status: 'removed' }),
-            audit(),
+            auditFor('link-remove'),
             1,
             mutation,
             guard,
           )
-        : h.raw.createWorkLinkWithAudit('fixture', link(), audit(), mutation, guard),
+        : h.raw.createWorkLinkWithAudit(
+            'fixture',
+            link(),
+            auditFor('link-create'),
+            mutation,
+            guard,
+          ),
     );
     assert.equal(result.error.code, 'DELETION_PENDING');
     const after = h.snapshot();
@@ -355,7 +431,7 @@ test('S8: deletion wins before create remove and equivalent recovery commits', a
         ];
       }
     }
-    assert.deepEqual(after, expected);
+    assert.deepEqual(supportedSnapshot(after, expected), expected);
   }
 });
 
@@ -394,6 +470,7 @@ test('S9/S10: unauthorized mutations and forged context selectors leave all stat
   );
   const local = new InMemoryDecisionRepository();
   const service = createDecisionService({
+    admission: localAdmission(),
     repository: local,
     projectAuthorizer: new AllowProjectAuthorizer(),
     now: () => TIME,
@@ -414,25 +491,34 @@ test('S9/S10: unauthorized mutations and forged context selectors leave all stat
 
 test('S11/S12: lost transaction acknowledgement recovers committed result without retrying the write', async () => {
   for (const kind of ['decision', 'decision-update', 'link', 'link-remove']) {
-    const h = harness({ links: kind === 'link-remove' ? [link()] : [] });
+    const h = harness({
+      record: kind === 'create' || kind === 'decision' ? null : decision(),
+      links: kind === 'link-remove' ? [link()] : [],
+    });
     h.storage.faults.add('transaction.after', sensitiveError());
     const r = receipt({ operation: kind });
     const baseline = h.snapshot();
     const invoke = () =>
       kind === 'decision'
-        ? h.raw.createDecisionWithAudit('fixture', decision(), audit(), r)
+        ? h.raw.createDecisionWithAudit('fixture', decision(), auditFor('create'), r)
         : kind === 'decision-update'
-          ? h.raw.updateDecisionWithAudit('fixture', decision({ version: 2 }), audit(), 1, r)
+          ? h.raw.updateDecisionWithAudit(
+              'fixture',
+              decision({ version: 2 }),
+              auditFor('update'),
+              1,
+              r,
+            )
           : kind === 'link-remove'
             ? h.raw.updateWorkLinkWithAudit(
                 'fixture',
                 link(0, { version: 2, status: 'removed' }),
-                audit(),
+                auditFor('link-remove'),
                 1,
                 r,
                 guard,
               )
-            : h.raw.createWorkLinkWithAudit('fixture', link(), audit(), r, guard);
+            : h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), r, guard);
     const result = await invoke();
     assert.equal(result.duplicate, true);
     assertCommitted(
@@ -458,14 +544,19 @@ test('S11/S12: lost transaction acknowledgement recovers committed result withou
 test('S3/S4/S11: every individual transaction participant can fail before the atomic region', async (t) => {
   const logs = diagnostics(t);
   for (const kind of ['create', 'update', 'link-create', 'link-remove', 'link-recover']) {
-    const participants = kind === 'link-recover' ? 5 : kind.startsWith('link') ? 4 : 3;
+    const participants = kind === 'link-recover' ? 5 : 4; // R-G03A adds committed change evidence to the original three decision writes.
     for (let participant = 0; participant < participants; participant += 1) {
       logs.length = 0;
-      const h = harness({ links: kind === 'link-remove' ? [link()] : [] });
+      const h = harness({
+        record: kind === 'create' || kind === 'decision' ? null : decision(),
+        links: kind === 'link-remove' ? [link()] : [],
+      });
       let r = receipt({ operation: kind });
       if (kind === 'link-recover') {
         h.storage.faults.add('transaction.commit', sensitiveError());
-        await assert.rejects(h.raw.createWorkLinkWithAudit('fixture', link(), audit(), r, guard));
+        await assert.rejects(
+          h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), r, guard),
+        );
         r = recoveryReceipt(r, { id: 'recovering-receipt' });
       }
       let seen = 0;
@@ -480,19 +571,25 @@ test('S3/S4/S11: every individual transaction participant can fail before the at
       );
       const invoke = () =>
         kind === 'create'
-          ? h.raw.createDecisionWithAudit('fixture', decision(), audit(), r)
+          ? h.raw.createDecisionWithAudit('fixture', decision(), auditFor('create'), r)
           : kind === 'update'
-            ? h.raw.updateDecisionWithAudit('fixture', decision({ version: 2 }), audit(), 1, r)
+            ? h.raw.updateDecisionWithAudit(
+                'fixture',
+                decision({ version: 2 }),
+                auditFor('update'),
+                1,
+                r,
+              )
             : kind === 'link-remove'
               ? h.raw.updateWorkLinkWithAudit(
                   'fixture',
                   link(0, { status: 'removed', version: 2 }),
-                  audit(),
+                  auditFor('link-remove'),
                   1,
                   r,
                   guard,
                 )
-              : h.raw.createWorkLinkWithAudit('fixture', link(), audit(), r, guard);
+              : h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), r, guard);
       const result = await toResolverResult(invoke);
       internalFailure(
         result,
@@ -521,11 +618,17 @@ test('S11: lost reservation acknowledgements reconcile existing reservations wit
     const result = await h.raw.createWorkLinkWithAudit(
       'fixture',
       link(),
-      audit(),
-      receipt(),
+      auditFor('link-create'),
+      receipt({ operation: 'link-create' }),
       guard,
     );
-    assertCommitted(h, before, result.workLink, receipt(), WORK_LINK_ENTITY);
+    assertCommitted(
+      h,
+      before,
+      result.workLink,
+      receipt({ operation: 'link-create' }),
+      WORK_LINK_ENTITY,
+    );
     assert.equal(result.workLink.status, 'active');
     const state = stateSummary(h.snapshot());
     assert.equal(state.completedReceipts.length, 1);
@@ -550,7 +653,11 @@ test('S12: failed precommit request stays reserved until an explicit equivalent 
     category: 'storage_transaction',
   });
   const interrupted = h.snapshot();
-  assert.deepEqual(interrupted[DECISION_ENTITY], before[DECISION_ENTITY]);
+  assert.deepEqual(
+    interrupted[DECISION_ENTITY].filter(([, v]) => v.creationState !== 'reserved'),
+    before[DECISION_ENTITY],
+  );
+  assert.equal(stateSummary(interrupted).reservedDecisions.length, 1);
   assert.equal(stateSummary(interrupted).reservedReceipts.length, 1);
   assert.equal(stateSummary(interrupted).audit.length, 0);
   assert.equal(
@@ -603,13 +710,13 @@ test('S4/S11: work-link reservation write rejection leaves only the owning durab
     ({ entity }) => entity === WORK_LINK_ENTITY,
   );
   const result = await toResolverResult(() =>
-    h.raw.createWorkLinkWithAudit('fixture', link(), audit(), r, guard),
+    h.raw.createWorkLinkWithAudit('fixture', link(), auditFor('link-create'), r, guard),
   );
   internalFailure(result, logs);
   const expected = structuredClone(before);
   const { id, ...stored } = r;
   expected[MUTATION_ENTITY] = [[id, stored]];
-  assert.deepEqual(h.snapshot(), expected);
+  assert.deepEqual(supportedSnapshot(h.snapshot(), expected), expected);
   assert.equal(
     h.storage.faults.calls.some(({ stage }) => stage === 'transaction.before'),
     false,

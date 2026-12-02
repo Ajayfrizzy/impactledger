@@ -1,0 +1,326 @@
+{
+  "first": {
+    "ok": true,
+    "data": {
+      "contractVersion": 1,
+      "panel": "dependency-risk",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [
+        {
+          "id": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 0",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_64ad392a1ce350a1127da3cf2433c556",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 1",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_57cf9c9d93eb47b41fd3c45a104fcab6",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 2",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_e199ffa2bb86d8a28a2d97bd52e09f13",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 3",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_d7f26177bc85872c9322e0844eb0661a",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 4",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_e2c47935c7efad2e9264ca18e0259231",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 5",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_82b420f9c244881bd6b3e42a128fe3c5",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 6",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_95be8a8e97dc489fd137b81abc19ea89",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 7",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_bb96a87f32b09be8c03bdbf44011d2f1",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 8",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_059aad93590577ab98774cedfcfb2c5c",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 9",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_3572377bac924d57a71e2c3103ed3698",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 10",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_c8ce0e6d9b0ff3d204219d825552d9bc",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 11",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_bdac80614c51737bf6e184a78c304953",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 12",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_7d733505a0ae376f24c0ce651d1860c4",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 13",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_f88fba5562a40cb9930fd97b65d0de90",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 14",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_47bc1f673c28387e7deb310329e43576",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 15",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_ae57fdf8edc570d63449ed6c4cf409c3",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 16",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_5fe2bef569ac5a718d6cf78511d16ef9",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 17",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_90122c69f5ecfb319fb4f43dac227f18",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 18",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_5a003e31808cf1b0ea9a9f21697c7e9d",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 19",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        }
+      ],
+      "observedMetrics": {
+        "records": 20,
+        "byState": {
+          "requires-observation": 20
+        }
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ],
+      "nextCursor": "eyJ2IjoxLCJiaW5kaW5nIjoiNDUwZTk0MzkwZGJiNGFmMjgxZWRiODU1YTczZDQ3ZjNhMzVkYmMwYmZhZTBkM2RjOTZjZDk2YzVhNzlhM2UwMSIsImN1cnNvciI6ImN1cnNvcl8yMCJ9"
+    }
+  },
+  "second": {
+    "ok": true,
+    "data": {
+      "contractVersion": 1,
+      "panel": "dependency-risk",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "coverage": "bounded-observed-page",
+      "complete": false,
+      "coherence": "individual-record-observations",
+      "values": [
+        {
+          "id": "dependencyworkspace_950e30230258c7a90a1b3590138ca934",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 20",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_10701f09c4f9cb8dbef77ea5dfe13da1",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 21",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_4ccf4681b90a8a5023ab8bdad36c7052",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 22",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_d6a06257ed64bc4381c0438487d66e86",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 23",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        },
+        {
+          "id": "dependencyworkspace_8901f39e50f43f86fbc580301753ab9a",
+          "kind": "workspace",
+          "title": "Authored bounded workspace 24",
+          "version": 1,
+          "status": "requires-observation",
+          "explanation": "Inspect the complete authorized workspace to observe direct blockers and upstream risks.",
+          "health": "requires-detailed-assessment",
+          "historicalVerified": false,
+          "related": []
+        }
+      ],
+      "observedMetrics": {
+        "records": 5,
+        "byState": {
+          "requires-observation": 5
+        }
+      },
+      "limitations": [
+        "counts-of-observed-page-not-installation-totals",
+        "eventual-index-empty-is-not-absence",
+        "detailed-health-not-hydrated"
+      ]
+    }
+  }
+}

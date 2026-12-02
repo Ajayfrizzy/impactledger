@@ -1,0 +1,926 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --reporter=default --reporter=json --outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-final-results.json
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ✓ src/cases/Negotiation.test.tsx (5 tests) 974ms
+   ✓ submits genuine immutable authored alternative then accepts without showing applied success 637ms
+ ✓ src/shell/ProductShell.test.tsx (2 tests) 1111ms
+   ✓ all nine screens have explicit navigation,selected context and owned focus;drafts survive cross-feature navigation without fan-out 993ms
+ ✓ src/impact-assessment/ImpactAssessmentPanel.test.tsx (7 tests) 1107ms
+   ✓ Impact assessment panel (7)
+     ✓ renders explicit evidence, review candidates, project groups, and uncertainty 610ms
+ ✓ src/consequences/AppNavigation.test.tsx (1 test) 1075ms
+   ✓ overview navigates to the actual decision and selected proposal through existing case controls without provider or monitoring fan-out 1074ms
+ ✓ src/consequences/Consequences.test.tsx (8 tests) 1304ms
+   ✓ overview explicitly loads one selected queue,labels observed metrics and navigates real case/proposal targets 539ms
+   ✓ timeline preserves independent source continuation,attribution and explicit authored navigation 334ms
+ ✓ src/cases/ResolutionCases.test.tsx (8 tests) 1631ms
+   ✓ creates only explicitly authored assessment through the actual candidate command 581ms
+stderr | src/dependencies/DependencyWorkspaces.test.tsx > activates an approved dependency and removes it only after explicit approval round
+g: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ✓ src/dependencies/DependencyWorkspaces.test.tsx (7 tests) 1747ms
+   ✓ creates an authored workspace only after server confirmation with no initial provider calls 574ms
+   ✓ activates an approved dependency and removes it only after explicit approval round 429ms
+ ✓ src/impact-assessment/ImpactMap.test.tsx (7 tests) 1789ms
+   ✓ renders SVG selection, actual viewport controls and equal list inspection/candidate flow 1173ms
+ ✓ src/shell/ViewerBoundary.test.tsx (4 tests) 415ms
+ ✓ src/decisions/Changes.test.tsx (4 tests) 203ms
+ ✓ src/monitoring/Monitoring.test.tsx (4 tests) 255ms
+ ✓ src/data-export/follow-through-validation.test.ts (3 tests) 16ms
+ ✓ src/monitoring/Reassessment.test.tsx (2 tests) 408ms
+   ✓ compares only previous transient observations and never infers deletion from bounded omission 351ms
+ ✓ src/data-export/FollowThroughExport.test.tsx (6 tests) 199ms
+ ✓ src/impact-assessment/OrganizationalContext.test.tsx (3 tests) 210ms
+ ✓ src/data-export/ConsequenceExport.test.tsx (4 tests) 185ms
+ ❯ src/commitments/Commitments.test.tsx (61 tests | 1 failed) 3828ms
+   ✓ M24-39/41: mutation, errors and focus (5)
+     ✓ focuses the loaded detail heading and uses labelled semantic controls 556ms
+     ✓ prevents duplicate create, retains input after uncertainty and retries only the identical request ID 165ms
+     ✓ retains a completion note and focuses safe error feedback on a stale submission 284ms
+     ✓ announces completed historical replay separately and refreshes server state 120ms
+     ✓ shows readable privacy and explicit no-retry guidance without raw HTML 165ms
+   ❯ M24-50/53: authority, participation and cancellation (12)
+     ✓ owner=creator submitter cannot self-review and sees unverified closure 148ms
+     ✓ accepted independent reviewer can explicitly review without manager powers 37ms
+     ✓ stale reviewer consent never offers independent review 33ms
+     ✓ self-offer sends no arbitrary account selector or authority 172ms
+     × manager confirms only a listed offer and assignment requires a subsequent proposal 276ms
+     ✓ reviewer replacement requires reason and fresh consent 168ms
+     ✓ reviewer nominee explicitly accepts, and withdrawal requires a reason 168ms
+     ✓ reopening requires fresh acceptance rather than reusing old participant acceptance 78ms
+     ✓ archived parent permits resolution but no edits or reassignment 57ms
+     ✓ deletion freeze disables mutations and preserves history 154ms
+     ✓ renders structured ordinary cancellation distinctly 65ms
+     ✓ renders structured unverified-closure cancellation distinctly 49ms
+   ✓ M24-40: stale responses never reach another view (4)
+     ✓ discards delayed evidence after selected commitment changes 121ms
+     ✓ discards delayed details after the selected decision changes 20ms
+     ✓ discards mutation results after closing the view without refreshing the next view 67ms
+     ✓ discards evidence after manual revision refresh invalidates the child 76ms
+   ✓ M24-30/31/43: observed progress and my work (5)
+     ✓ labels progress as observed, splits cancellation counts and explains drift/index lag 54ms
+     ✓ shows loading then empty own assignments and preserves empty continuation pages 8ms
+     ✓ shows permission denial and offers an explicit my-work reload 8ms
+     ✓ never fetches another my-work page without explicit user action 8ms
+     ✓ shows provider failure as unverified availability without Jira details 48ms
+   ✓ M24-37/53: exact portability disclosure appears at creation, history and existing export action 52ms
+   ✓ M24-32: 2026-11-15/assigned uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-16/open uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-17/submitted uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-15/fulfilled uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: 2026-11-15/cancelled uses the UTC day independently of lifecycle 0ms
+   ✓ M24-32: overdue changes at UTC midnight without creating a new lifecycle state 0ms
+   ✓ M24-36/43: typed resolver envelopes and privacy (10)
+     ✓ rejects malformed, private or oversized list envelopes 1ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 0ms
+     ✓ rejects malformed, private or oversized list envelopes 1ms
+     ✓ rejects protected fields on unavailable evidence 0ms
+     ✓ rejects forged role fields before invoke 0ms
+     ✓ preserves the exact typed existing get/list/participation request boundaries 0ms
+   ✓ M24-41: Escape closes details and restores focus to the invoking commitment button 82ms
+   ✓ M24-39/50: accept sends the approved narrow payload with current versions 35ms
+   ✓ M24-39/50: decline sends the approved narrow payload with current versions 51ms
+   ✓ M24-39/50: submit sends the approved narrow payload with current versions 50ms
+   ✓ M24-39/50: cancel sends the approved narrow payload with current versions 49ms
+   ✓ M24-39/50: reopen sends the approved narrow payload with current versions 31ms
+   ✓ M24-39/50: accept-completion sends the approved narrow payload with current versions 31ms
+   ✓ M24-39/50: reject-completion sends the approved narrow payload with current versions 28ms
+   ✓ M24-49/50: withdraw participation requires an explicit command and exact consent versions 34ms
+   ✓ M24-49/50: revoke participation requires an explicit command and exact consent versions 53ms
+   ✓ M24-49/50: confirm participation requires an explicit command and exact consent versions 31ms
+   ✓ M24-49/50: accept-review participation requires an explicit command and exact consent versions 25ms
+   ✓ M24-40: reviewer selection invalidates a pending evidence request immediately 29ms
+   ✓ M24-40/43: invalidating pending evidence keeps explicit refresh usable 36ms
+   ✓ M24-39: editing scope sends only changed allowlisted fields and explicit evidence removal 40ms
+   ✓ M24-50: reassignment proposes a confirmed account with fresh consent versions 32ms
+   ✓ M24-39/41: known validation rejection retains editable input for an explicit corrected submission 20ms
+   ✓ M24-43: identity failure leaves authored reads available and mutation controls unavailable 9ms
+stderr | src/App.test.tsx > Decision register > F7/F8: blob failure keeps prepared data and retry downloads without a resolver call
+[vitest] The Blob mock did not use 'function' or 'class' in its implementation, see https://vitest.dev/api/vi#vi-spyon for examples.
+
+ ✓ src/App.test.tsx (64 tests) 5387ms
+   ✓ Decision register (56)
+     ✓ renders an accessible loading state while the register is requested 620ms
+     ✓ moves focus into creation and link forms 539ms
+     ✓ lists decisions and loads an auditable detail view 392ms
+     ✓ uses server-derived capabilities to keep a non-owner detail view read-only 453ms
+     ✓ records and cancels a deletion request without implying immediate erasure 429ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/commitments/Commitments.test.tsx > M24-50/53: authority, participation and cancellation > manager confirms only a listed offer and assignment requires a subsequent proposal
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Confirm assignee offer"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Decision follow-through":
+  [36m<h3 />[39m
+
+  Name "Create commitment":
+  [36m<h4 />[39m
+
+  Name "Observed progress":
+  [36m<h4 />[39m
+
+  Name "Authored commitment":
+  [36m<h4[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  Name "Edit scope":
+  [36m<h5 />[39m
+
+  Name "Participation and reviewer consent":
+  [36m<h4 />[39m
+
+  Name "Current-viewer Jira evidence":
+  [36m<h4 />[39m
+
+  Name "Commitment history":
+  [36m<h4 />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Close follow-through":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33mclass[39m=[32m"button button--secondary"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Create commitment":
+  [36m<button[39m
+    [33mclass[39m=[32m"button button--primary"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Reload commitments":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Authored commitment":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Refresh observed progress":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Close commitment details":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Refresh commitment details":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Accept assignment":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Decline assignment":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Cancel commitment — not fulfilled":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Save commitment scope":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Withdraw my consent":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Refresh Jira evidence":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"export-warning"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"export-warning"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Create commitment":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Create commitment"[39m
+  [36m/>[39m
+
+  Name "Observed commitment progress":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Observed commitment progress"[39m
+  [36m/>[39m
+
+  Name "Commitment details":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Commitment details"[39m
+    [33mclass[39m=[32m"panel"[39m
+  [36m/>[39m
+
+  Name "Current-viewer Jira evidence":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Current-viewer Jira evidence"[39m
+  [36m/>[39m
+
+  Name "Commitment history":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Commitment history"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "New commitment scope":
+  [36m<fieldset />[39m
+
+  Name "Commitment actions":
+  [36m<fieldset />[39m
+
+  Name "Participation controls":
+  [36m<fieldset />[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Commitment title":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"200"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Commitment description (optional)":
+  [36m<textarea[39m
+    [33mmaxlength[39m=[32m"4000"[39m
+    [33mrows[39m=[32m"3"[39m
+  [36m/>[39m
+
+  Name "Initial evidence work-link ID (optional)":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"80"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Scope title":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"200"[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m"Authored commitment"[39m
+  [36m/>[39m
+
+  Name "Scope description":
+  [36m<textarea[39m
+    [33mmaxlength[39m=[32m"4000"[39m
+    [33mrows[39m=[32m"3"[39m
+  [36m/>[39m
+
+  Name "Scope evidence work-link ID (leave blank to retain)":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"80"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul />[39m
+
+  Name "":
+  [36m<ul />[39m
+
+  Name "":
+  [36m<ol />[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Dependency workspaces":
+  [36m<a[39m
+    [33mhref[39m=[32m"#dependency-workspaces-heading"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Remove current evidence association":
+  [36m<input[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Participation role":
+  [36m<select />[39m
+
+  Name "Existing participant offer":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "Assignee":
+  [36m<option[39m
+    [33mvalue[39m=[32m"assignee"[39m
+  [36m/>[39m
+
+  Name "Independent reviewer":
+  [36m<option[39m
+    [33mvalue[39m=[32m"reviewer"[39m
+  [36m/>[39m
+
+  Name "Select an observed participant":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "manager — assignee — confirmed — cycle 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"commitmentparticipant_cccccccccccccccccccccccccccccccc"[39m
+  [36m/>[39m
+
+  Name "other — assignee — offered — cycle 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"commitmentparticipant_dddddddddddddddddddddddddddddddd"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"follow-through"[39m
+    [36m>[39m
+      [36m<h3>[39m
+        [0mDecision follow-through[0m
+      [36m</h3>[39m
+      [36m<button[39m
+        [33maria-expanded[39m=[32m"true"[39m
+        [33mclass[39m=[32m"button button--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mClose follow-through[0m
+      [36m</button>[39m
+      [36m<p>[39m
+        [0mAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.[0m
+      [36m</p>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Create commitment"[39m
+      [36m>[39m
+        [36m<h4>[39m
+          [0mCreate commitment[0m
+        [36m</h4>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"export-warning"[39m
+        [36m>[39m
+          [0mDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.[0m
+        [36m</p>[39m
+        [36m<p>[39m
+          [0mInitial assignment proposes yourself; it is not acceptance. Cross-account assignment requires a self-offer, manager confirmation and fresh assignee acceptance.[0m
+        [36m</p>[39m
+        [36m<form>[39m
+          [36m<fieldset>[39m
+            [36m<legend>[39m
+              [0mNew commitment scope[0m
+            [36m</legend>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mCommitment title[0m
+              [36m<input[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mCommitment description (optional)[0m
+              [36m<textarea[39m
+                [33mmaxlength[39m=[32m"4000"[39m
+                [33mrows[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mDue date (UTC day, optional)[0m
+              [36m<input[39m
+                [33mmax[39m=[32m"9999-12-31"[39m
+                [33mmin[39m=[32m"2000-01-01"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mInitial evidence work-link ID (optional)[0m
+              [36m<input[39m
+                [33mmaxlength[39m=[32m"80"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<p>[39m
+              [0mUse an active evidence work-link ID shown in this decision’s Jira links. Selection is a reference, never proof of completion.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"button button--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate commitment[0m
+            [36m</button>[39m
+          [36m</fieldset>[39m
+        [36m</form>[39m
+      [36m</section>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mReload commitments[0m
+      [36m</button>[39m
+      [36m<p>[39m
+        [0mOne observed index page; index lag may omit recent work.[0m
+      [36m</p>[39m
+      [36m<ul>[39m
+        [36m<li>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mAuthored commitment[0m
+          [36m</button>[39m
+          [0m [0m
+          [36m<span[39m
+            [33mclass[39m=[32m"lozenge lozenge--assigned"[39m
+          [36m>[39m
+            [0mAssigned — acceptance pending[0m
+          [36m</span>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<p>[39m
+        [0mEnrolled commitments enforce current prerequisites at independent fulfillment. See[0m
+        [0m [0m
+        [36m<a[39m
+          [33mhref[39m=[32m"#dependency-workspaces-heading"[39m
+        [36m>[39m
+          [0mDependency workspaces[0m
+        [36m</a>[39m
+        [0m for readiness and unverified blockers;historical fulfillment is not automatically reopened.[0m
+      [36m</p>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Observed commitment progress"[39m
+      [36m>[39m
+        [36m<h4>[39m
+          [0mObserved progress[0m
+        [36m</h4>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mRefresh observed progress[0m
+        [36m</button>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Commitment details"[39m
+        [33mclass[39m=[32m"panel"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mClose commitment details[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mRefresh commitment details[0m
+        [36m</button>[39m
+        [36m<h4[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mAuthored commitment[0m
+        [36m</h4>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"lozenge lozenge--assigned"[39m
+        [36m>[39m
+          [0mAssigned — acceptance pending[0m
+        [36m</span>[39m
+        [36m<p />[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"metadata"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mAssignee[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mmanager[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mReviewer nominee[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNo independent reviewer nominated[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mRevision[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m1[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mDue date (UTC)[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNone[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+        [36m</dl>[39m
+        [36m<p>[39m
+          [0mCurrent authority:[0m
+          [0m [0m
+          [0mdecision manager[0m
+          [0m. Consent bindings: assignee [0m
+          [0m1[0m
+          [0m, reviewer[0m
+          [0m [0m
+          [0mrenewal required[0m
+          [0m.[0m
+        [36m</p>[39m
+        [36m<p>[39m
+          [0mAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.[0m
+        [36m</p>[39m
+        [36m<fieldset>[39m
+          [36m<legend>[39m
+            [0mCommitment actions[0m
+          [36m</legend>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)[0m
+            [36m<input[39m
+              [33mmaxlength[39m=[32m"1000"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mAccept assignment[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mDecline assignment[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel commitment — not fulfilled[0m
+          [36m</button>[39m
+          [36m<form>[39m
+            [36m<h5>[39m
+              [0mEdit scope[0m
+            [36m</h5>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mScope title[0m
+              [36m<input[39m
+                [33mmaxlength[39m=[32m"200"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mvalue[39m=[32m"Authored commitment"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mScope description[0m
+              [36m<textarea[39m
+                [33mmaxlength[39m=[32m"4000"[39m
+                [33mrows[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mScope due date (UTC)[0m
+              [36m<input[39m
+                [33mmax[39m=[32m"9999-12-31"[39m
+                [33mmin[39m=[32m"2000-01-01"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [0mScope evidence work-link ID (leave blank to retain)[0m
+              [36m<input[39m
+                [33mmaxlength[39m=[32m"80"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [0mRemove current evidence association[0m
+            [36m</label>[39m
+            [36m<button[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mSave commitment scope[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</fieldset>[39m
+        [36m<h4>[39m
+          [0mParticipation and reviewer consent[0m
+        [36m</h4>[39m
+        [36m<p>[39m
+          [0mSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.[0m
+        [36m</p>[39m
+        [36m<fieldset>[39m
+          [36m<legend>[39m
+            [0mParticipation controls[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [0mParticipation role[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"assignee"[39m
+              [36m>[39m
+                [0mAssignee[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"reviewer"[39m
+              [36m>[39m
+                [0mIndependent reviewer[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+          [36m<p>[39m
+            [0mYour [0m
+            [0massignee[0m
+            [0m participation:[0m
+            [0m [0m
+            [0mconfirmed; version 1; consent cycle 1[0m
+            [0m. Offered means pending manager confirmation; confirmed means acceptance pending.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mWithdraw my consent[0m
+          [36m</button>[39m
+          [36m<label>[39m
+            [0mExisting participant offer[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0mSelect an observed participant[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"commitmentparticipant_cccccccccccccccccccccccccccccccc"[39m
+              [36m>[39m
+                [0mmanager[0m
+                [0m — [0m
+                [0massignee[0m
+                [0m — [0m
+                [0mconfirmed[0m
+                [0m — cycle [0m
+                [0m1[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"commitmentparticipant_dddddddddddddddddddddddddddddddd"[39m
+              [36m>[39m
+                [0mother[0m
+                [0m — [0m
+                [0massignee[0m
+                [0m — [0m
+                [0moffered[0m
+                [0m — cycle [0m
+                [0m1[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<ul>[39m
+          [36m<li>[39m
+            [0mmanager[0m
+            [0m: [0m
+            [0massignee[0m
+            [0m, [0m
+            [0mconfirmed[0m
+            [0m, version [0m
+            [0m1[0m
+            [0m, consent cycle[0m
+            [0m [0m
+            [0m1[0m
+          [36m</li>[39m
+          [36m<li>[39m
+            [0mother[0m
+            [0m: [0m
+            [0massignee[0m
+            [0m, [0m
+            [0moffered[0m
+            [0m, version [0m
+            [0m1[0m
+            [0m, consent cycle[0m
+            [0m [0m
+            [0m1[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Current-viewer Jira evidence"[39m
+        [36m>[39m
+          [36m<h4>[39m
+            [0mCurrent-viewer Jira evidence[0m
+          [36m</h4>[39m
+          [36m<p>[39m
+            [0mEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mRefresh Jira evidence[0m
+          [36m</button>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Commitment history"[39m
+        [36m>[39m
+          [36m<h4>[39m
+            [0mCommitment history[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"export-warning"[39m
+          [36m>[39m
+            [0mDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mNo commitment history observed on this page.[0m
+          [36m</p>[39m
+          [36m<ol />[39m
+        [36m</section>[39m
+      [36m</section>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/commitments/Commitments.test.tsx:316:19
+    314|       target: { value: participants[1].id },
+    315|     });
+    316|     expect(screen.getByRole('button', { name: 'Confirm assignee offer'…
+       |                   ^
+    317|     expect(
+    318|       screen.queryByRole('button', { name: 'Propose reassignment with …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 199 passed (200)
+   Start at  22:19:30
+   Duration  7.28s (tests 45%, environment 45%, setup 4%, transform 3%, import 2%)
+
+Environment  jsdom was created 18 times · 21.55s total, 45% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to /Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G04A/frontend-final-results.json

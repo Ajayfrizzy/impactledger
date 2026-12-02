@@ -1,3 +1,4 @@
+import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { createHash } from 'node:crypto';
 
 import { DecisionError, toResolverResult, withInternalStage } from './errors.mjs';
@@ -78,6 +79,8 @@ async function replayCompletedMutation(repository, installationKey, mutation) {
   ) {
     throw new DecisionError('IDEMPOTENCY_CONFLICT', 'This request ID was already used.');
   }
+  if (existing.state === 'completed' && typeof repository.verifyChangeReplay === 'function')
+    await repository.verifyChangeReplay(installationKey, mutation, existing);
   return existing.state === 'completed'
     ? { decision: publicDecision(existing.resultDecision), duplicate: true }
     : undefined;
@@ -127,6 +130,8 @@ export function decisionCapabilities(decision, actorAccountId) {
     canEditDecision: activeMutationAccess && ['draft', 'proposed'].includes(decision.status),
     allowedTransitions: activeMutationAccess ? [...ALLOWED_TRANSITIONS[decision.status]] : [],
     canExportDecision: canMutate,
+    canExportFollowThrough: canMutate,
+    canExportConsequences: canMutate,
     canCreateWorkLink: canChangeLinks,
     canRemoveWorkLink: canChangeLinks,
     canReactivateWorkLink: canChangeLinks,
@@ -136,11 +141,16 @@ export function decisionCapabilities(decision, actorAccountId) {
 }
 
 export function createDecisionService({
+  admission,
   repository,
   projectAuthorizer,
   now = () => new Date().toISOString(),
   diagnosticLogger = console.error,
 }) {
+  [repository, projectAuthorizer] = protectDependencies('decision', admission, [
+    repository,
+    projectAuthorizer,
+  ]);
   if (!projectAuthorizer) {
     throw new Error('A server-side Jira project authorizer is required.');
   }
@@ -148,7 +158,7 @@ export function createDecisionService({
   const resolve = (operationId, operation) =>
     toResolverResult(operation, { operationId, diagnosticLogger });
 
-  return {
+  const service = {
     createDecision(request) {
       return resolve('decision.create', async () => {
         const { actorAccountId, installationKey } = trustedContext(request);
@@ -181,7 +191,11 @@ export function createDecisionService({
         };
         const mutation = mutationRecord({
           id: stableId('mutation', actorAccountId, clientRequestId),
-          fingerprint: mutationFingerprint({ operation: 'create', actorAccountId, ...normalized }),
+          fingerprint: mutationFingerprint({
+            operation: 'create',
+            actorAccountId,
+            ...normalized,
+          }),
           actorAccountId,
           operation: 'decision.create',
           decisionId: decision.id,
@@ -482,6 +496,7 @@ export function createDecisionService({
           event,
           version,
           mutation,
+          successor,
         );
         return { decision: publicDecision(stored.decision), duplicate: stored.duplicate };
       });
@@ -601,4 +616,5 @@ export function createDecisionService({
       });
     },
   };
+  return protectService('decision', service, admission);
 }

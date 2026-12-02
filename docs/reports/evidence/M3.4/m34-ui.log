@@ -1,0 +1,13 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run --run src/cases/Negotiation.test.tsx src/cases/ResolutionCases.test.tsx
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  07:43:41
+   Duration  971ms (environment 56%, tests 26%, setup 10%, transform 5%, import 3%)
+

@@ -1,0 +1,9 @@
+{
+  "browser": "Google Chrome",
+  "version": "158.0.8127.37",
+  "binary": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "mode": "isolated headless profile,CDP,loopback-only page requests",
+  "humanVoiceOver": "NOT RUN",
+  "embeddedForge": "NOT RUN",
+  "originalRG01Harness": "preserved unchanged"
+}

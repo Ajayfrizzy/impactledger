@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "ls",
+    "cross-spawn",
+    "glob",
+    "minimatch",
+    "@isaacs/nonrecursive-glob-match",
+    "--all"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.681
+}

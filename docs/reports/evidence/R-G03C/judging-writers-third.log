@@ -1,0 +1,32 @@
+✔ R-G03C JUDGING actual createDecision writer is admission-fenced and historical replay remains valid (990.170917ms)
+✔ R-G03C JUDGING actual updateDecision writer is admission-fenced and historical replay remains valid (979.06775ms)
+✔ R-G03C JUDGING actual transitionDecision writer is admission-fenced and historical replay remains valid (998.838292ms)
+✔ R-G03C JUDGING actual requestDecisionDeletion writer is admission-fenced and historical replay remains valid (1041.572459ms)
+✔ R-G03C JUDGING actual cancelDecisionDeletion writer is admission-fenced and historical replay remains valid (987.263667ms)
+✔ R-G03C JUDGING actual createDecisionCommitment writer is admission-fenced and historical replay remains valid (1043.741084ms)
+✔ R-G03C JUDGING actual actOnDecisionCommitment writer is admission-fenced and historical replay remains valid (1057.561042ms)
+✔ R-G03C JUDGING actual updateDecisionCommitment writer is admission-fenced and historical replay remains valid (1045.7865ms)
+✔ R-G03C JUDGING actual manageCommitmentParticipation writer is admission-fenced and historical replay remains valid (1046.879292ms)
+✔ R-G03C JUDGING actual createImpactCase writer is admission-fenced and historical replay remains valid (1145.02825ms)
+✔ R-G03C JUDGING actual actImpactCase writer is admission-fenced and historical replay remains valid (1053.189375ms)
+✔ R-G03C JUDGING actual linkImpactCaseCommitment writer is admission-fenced and historical replay remains valid (1133.401083ms)
+✔ R-G03C JUDGING actual createDependencyWorkspace writer is admission-fenced and historical replay remains valid (1085.83175ms)
+✔ R-G03C JUDGING actual enrollDependencyCommitment writer is admission-fenced and historical replay remains valid (1126.839167ms)
+✔ R-G03C JUDGING actual mutateDependencyEdge writer is admission-fenced and historical replay remains valid (1154.67975ms)
+✔ R-G03C JUDGING actual createDecisionWorkLink writer is admission-fenced and historical replay remains valid (1097.882417ms)
+✔ R-G03C JUDGING actual removeDecisionWorkLink writer is admission-fenced and historical replay remains valid (1081.335333ms)
+✔ R-G03C JUDGING actual createImpactProposal writer is admission-fenced and historical replay remains valid (1117.470292ms)
+✔ R-G03C JUDGING actual actImpactProposal writer is admission-fenced and historical replay remains valid (1101.256541ms)
+✔ R-G03C JUDGING actual applyImpactProposal writer is admission-fenced and historical replay remains valid (1101.56025ms)
+✔ R-G03C JUDGING actual work-association equivalent-receipt-only SDK branch is fenced (1062.180584ms)
+✔ R-G03C JUDGING actual work-association reactivation SDK branch is fenced (1050.917709ms)
+✔ R-G03C JUDGING only the approved actImpactCase join to participation proposal composition is admitted (1120.918042ms)
+✔ R-G03C JUDGING combined enrolled commitment proposal application retains both domain engines and one admission guard (1220.115625ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26020.827375

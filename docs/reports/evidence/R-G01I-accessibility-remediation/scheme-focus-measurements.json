@@ -1,0 +1,750 @@
+[
+  {
+    "preference": "light",
+    "rootBackground": "rgb(247, 248, 249)",
+    "colorScheme": "normal",
+    "darkPreference": false,
+    "measurements": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Create decision",
+        "className": "button button--primary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(12, 102, 228)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 1094.578125,
+          "right": 1241.609375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "View my assignments",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(239, 239, 239)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 63.390625,
+          "right": 235.90625
+        }
+      },
+      {
+        "tag": "SELECT",
+        "id": "status-filter",
+        "name": "All statusesDraftProposedApprovedSupersededArchived",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 59.390625,
+          "right": 253.859375
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "project-filter",
+        "name": "",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 269.859375,
+          "right": 464.328125
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "name": "",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 484.328125,
+          "right": 500.328125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Apply filters",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 618.359375,
+          "right": 741
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "View details",
+        "className": "button button--link",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 665.390625,
+          "right": 741
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Load more",
+        "className": "button button--secondary load-more",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 344.84375,
+          "right": 455.53125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Close decision details",
+        "className": "icon-button",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1184.59375,
+          "right": 1216.59375
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "successor-decision",
+        "name": "",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 811,
+          "right": 1027.078125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Move to Archived",
+        "className": "button button--subtle",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1005.75,
+          "right": 1165.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Request deletion review",
+        "className": "button button--subtle",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 811,
+          "right": 1021.34375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Download JSON",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1110.359375,
+          "right": 1216.59375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Open follow-through",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 815,
+          "right": 1002.8125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Add Jira link",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1128,
+          "right": 1216.59375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Generate assessment",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1090.765625,
+          "right": 1216.59375
+        }
+      }
+    ]
+  },
+  {
+    "preference": "light",
+    "selector": ".button--primary",
+    "interaction": "hover+focus",
+    "hover": true,
+    "focusVisible": true,
+    "background": "rgb(0, 85, 204)",
+    "outlineColor": "rgb(12, 102, 228)",
+    "outline": "rgb(12, 102, 228) solid 3px"
+  },
+  {
+    "preference": "light",
+    "selector": ".button--secondary",
+    "interaction": "hover+focus",
+    "hover": true,
+    "focusVisible": true,
+    "background": "rgb(241, 242, 244)",
+    "outlineColor": "rgb(12, 102, 228)",
+    "outline": "rgb(12, 102, 228) solid 3px"
+  },
+  {
+    "preference": "light",
+    "selector": ".button--link",
+    "interaction": "hover+focus",
+    "hover": true,
+    "focusVisible": true,
+    "background": "rgba(0, 0, 0, 0)",
+    "outlineColor": "rgb(12, 102, 228)",
+    "outline": "rgb(12, 102, 228) solid 3px"
+  },
+  {
+    "preference": "dark",
+    "rootBackground": "rgb(247, 248, 249)",
+    "colorScheme": "normal",
+    "darkPreference": true,
+    "measurements": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Create decision",
+        "className": "button button--primary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(12, 102, 228)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 1094.578125,
+          "right": 1241.609375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "View my assignments",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(107, 107, 107)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 63.390625,
+          "right": 235.90625
+        }
+      },
+      {
+        "tag": "SELECT",
+        "id": "status-filter",
+        "name": "All statusesDraftProposedApprovedSupersededArchived",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 59.390625,
+          "right": 253.859375
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "project-filter",
+        "name": "",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 269.859375,
+          "right": 464.328125
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "name": "",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 484.328125,
+          "right": 500.328125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Apply filters",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          247,
+          248,
+          249
+        ],
+        "contrast": 4.892817526984435,
+        "bounds": {
+          "left": 618.359375,
+          "right": 741
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "View details",
+        "className": "button button--link",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          250,
+          251,
+          252
+        ],
+        "contrast": 5.021549647379017,
+        "bounds": {
+          "left": 665.390625,
+          "right": 741
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Load more",
+        "className": "button button--secondary load-more",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 344.84375,
+          "right": 455.53125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Close decision details",
+        "className": "icon-button",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1184.59375,
+          "right": 1216.59375
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "successor-decision",
+        "name": "",
+        "className": "",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 811,
+          "right": 1027.078125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Move to Archived",
+        "className": "button button--subtle",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1005.75,
+          "right": 1165.875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Request deletion review",
+        "className": "button button--subtle",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 811,
+          "right": 1021.34375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Download JSON",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1110.359375,
+          "right": 1216.59375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Open follow-through",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 815,
+          "right": 1002.8125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Add Jira link",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1128,
+          "right": 1216.59375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Generate assessment",
+        "className": "button button--secondary",
+        "outlineColor": "rgb(12, 102, 228)",
+        "outlineWidth": "3px",
+        "outlineOffset": "2px",
+        "focusVisible": true,
+        "background": "rgb(255, 255, 255)",
+        "adjacentBackground": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 5.202567845713788,
+        "bounds": {
+          "left": 1090.765625,
+          "right": 1216.59375
+        }
+      }
+    ]
+  },
+  {
+    "preference": "dark",
+    "selector": ".button--primary",
+    "interaction": "hover+focus",
+    "hover": true,
+    "focusVisible": true,
+    "background": "rgb(0, 85, 204)",
+    "outlineColor": "rgb(12, 102, 228)",
+    "outline": "rgb(12, 102, 228) solid 3px"
+  },
+  {
+    "preference": "dark",
+    "selector": ".button--secondary",
+    "interaction": "hover+focus",
+    "hover": true,
+    "focusVisible": true,
+    "background": "rgb(241, 242, 244)",
+    "outlineColor": "rgb(12, 102, 228)",
+    "outline": "rgb(12, 102, 228) solid 3px"
+  },
+  {
+    "preference": "dark",
+    "selector": ".button--link",
+    "interaction": "hover+focus",
+    "hover": true,
+    "focusVisible": true,
+    "background": "rgba(0, 0, 0, 0)",
+    "outlineColor": "rgb(12, 102, 228)",
+    "outline": "rgb(12, 102, 228) solid 3px"
+  }
+]

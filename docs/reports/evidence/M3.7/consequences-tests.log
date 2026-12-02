@@ -1,0 +1,84 @@
+✔ all overview panels are one raw bounded query with zero hidden hydration, writes or provider calls (23.691458ms)
+✔ accepted-but-unapplied proposals come from authoritative outstanding case refs,not historical accepted states (5.905958ms)
+✔ overview historical verification is not current verified health;direct health requires explicit drill-down (24.415125ms)
+✔ timeline source pages retain actor,time,version and stable distinct event identity at equal timestamps (6.92225ms)
+✔ read-only consequence methods default deny before any storage dependency callback (0.214167ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ dependency timeline uses exact authorized workspace aggregate and retains bilateral history (6.5595ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.overview',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'consequences.timeline',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ timeline source continuation retains all raw pages and category-empty pages never skip later history (13.6835ms)
+✔ timeline historical gaps never fabricate current before-values and conflicting actual keys fail (0.63975ms)
+✔ overdue semantics use validated authored dueDate strictly before UTC today and never count fulfilled or cancelled (3.170291ms)
+✔ observed page metrics and unsupported filters never imply installation totals or perform scans (3.514625ms)
+✔ cross-installation roots and foreign source aggregates cannot disclose events (2.021334ms)
+✔ four actual outstanding proposal targets fit the explicit five-read decision-filtered overview plan (27.01675ms)
+✔ full20-row overview bounds raw candidates without health hydration and preserves explicit continuation (13.826083ms)
+✔ timeline distinguishes participation request and manager approval from self consent (2.853208ms)
+✔ timeline malformed/foreign parent events are gaps and never expose protected/private payloads (3.167792ms)
+✔ maximum change timeline verifies20immutable source audits in exactly21direct reads plus1query (5.315417ms)
+✔ maximum scoped M3 timeline directly validates20distinct immutable proposal kinds without confusing historical states (34.900583ms)
+✔ selected case timeline still rejects a valid-shaped event with a foreign decision binding (0.891875ms)
+✔ cross-parent dependency history retains actual authored parent instead of relabeling it as the viewer root (2.158375ms)
+✔ required self-response filters use actual authored duty and never treat acknowledgement as execution consent (3.210958ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.221041

@@ -1,0 +1,12 @@
+{
+  "provenance": "Owner-provided terminal result in R-G03B authorization;NOT a Codex execution log",
+  "candidate": "Earlier pre-R-G03B candidate",
+  "cliVersion": "15.0.0",
+  "errors": 0,
+  "warnings": 0,
+  "approvals": 1,
+  "approvalRule": "MAJOR_VERSION_RULE",
+  "approval": "Change due to scope modification in the default environment",
+  "newManifestVerification": "Required separately;not established by earlier result",
+  "deploymentScopeUpgrade": "Requires separate explicit authorization"
+}

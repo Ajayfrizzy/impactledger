@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/hosted-admission.test.mjs",
+    "tests/monitoring.test.mjs",
+    "tests/dependency-consistency.test.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 3.617
+}

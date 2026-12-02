@@ -1,0 +1,9 @@
+{
+  "acceptedArchiveSha256": "d8dd4d7c6c3ad597e485f028e0c855a4fa6166794aef9e82e36c45a3e50215a5",
+  "baseline": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "branch": "develop",
+  "locks": {
+    "package-lock.json": "78ed416b6aa8a9bfe987a38c6332f9ef78c0b2ab01f12f1d48bfbdef8e15ff88",
+    "static/hello-world/package-lock.json": "05cc6a94691e805b365abc50993ea4cc06a954e6a223859661930a2b75194fec"
+  }
+}

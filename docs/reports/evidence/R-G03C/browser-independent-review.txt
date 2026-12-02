@@ -1,0 +1,218 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Commitments
+Commitments
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Decision follow-through
+Close follow-through
+
+Authored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.
+
+Reload commitments
+
+One observed index page; index lag may omit recent work.
+
+Prerequisite reviewed work FULFILLED — INDEPENDENTLY REVIEWED
+Dependent migration work SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.
+
+Enrolled commitments enforce current prerequisites at independent fulfillment. See Dependency workspaces for readiness and unverified blockers;historical fulfillment is not automatically reopened.
+
+Observed progress
+Refresh observed progress
+Close commitment detailsRefresh commitment details
+
+Change recorded; refreshing current server state.
+
+Dependent migration work
+SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.
+
+ASSIGNEE
+manager
+REVIEWER NOMINEE
+reviewer
+REVISION
+6
+DUE DATE (UTC)
+None
+
+Current authority: consenting independent reviewer. Consent bindings: assignee 1, reviewer 1.
+
+Account IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.
+
+Submitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available.
+
+Authored completion note: Browser-authored implementation completed after its prerequisite was independently reviewed.
+
+Commitment actions
+Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)
+Accept completion independentlyReject completion with reason
+Participation and reviewer consent
+
+Self-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.
+
+Participation controls
+Participation role
+Assignee
+Independent reviewer
+
+Your assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.
+
+manager: assignee, accepted, version 2, consent cycle 1
+reviewer: reviewer, accepted, version 3, consent cycle 1
+Current-viewer Jira evidence
+
+Evidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.
+
+Refresh Jira evidence
+Commitment history
+
+Decision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.
+
+commitment.created by manager at 2026-11-29T12:00:00.000Z; commitment version 1
+{
+  "title": {
+    "from": "unset",
+    "to": "Dependent migration work"
+  },
+  "assigneeAccountId": {
+    "from": "unset",
+    "to": "manager"
+  },
+  "status": {
+    "from": "unset",
+    "to": "assigned"
+  },
+  "assigneeConsentCycle": {
+    "from": "unset",
+    "to": 1
+  },
+  "participantEffects": [
+    {
+      "participantAccountId": "manager",
+      "role": "assignee",
+      "fromState": "unset",
+      "toState": "confirmed",
+      "fromVersion": 0,
+      "toVersion": 1,
+      "fromConsentCycle": 0,
+      "toConsentCycle": 1,
+      "cause": "initial-self-offer"
+    }
+  ]
+}
+commitment.participation.accepted by manager at 2026-11-29T12:00:00.000Z; commitment version 2
+{
+  "status": {
+    "from": "assigned",
+    "to": "open"
+  },
+  "participantEffects": [
+    {
+      "participantAccountId": "manager",
+      "role": "assignee",
+      "fromState": "confirmed",
+      "toState": "accepted",
+      "fromVersion": 1,
+      "toVersion": 2,
+      "fromConsentCycle": 1,
+      "toConsentCycle": 1,
+      "cause": "accept"
+    }
+  ]
+}
+commitment.submitted by manager at 2026-11-29T12:00:00.000Z; commitment version 3
+{
+  "status": {
+    "from": "open",
+    "to": "submitted"
+  },
+  "completionNote": {
+    "from": "unset",
+    "to": "Browser-authored implementation completed after its prerequisite was independently reviewed."
+  },
+  "submittedByAccountId": {
+    "from": "unset",
+    "to": "manager"
+  },
+  "submittedAt": {
+    "from": "unset",
+    "to": "2026-11-29T12:00:00.000Z"
+  }
+}
+commitment.participation.offered by reviewer at 2026-11-29T12:00:00.000Z; commitment version 4
+{
+  "participantEffects": [
+    {
+      "participantAccountId": "reviewer",
+      "role": "reviewer",
+      "fromState": "unset",
+      "toState": "offered",
+      "fromVersion": 0,
+      "toVersion": 1,
+      "fromConsentCycle": 0,
+      "toConsentCycle": 1,
+      "cause": "offer"
+    }
+  ]
+}
+commitment.participation.confirmed by manager at 2026-11-29T12:00:00.000Z; commitment version 5
+{
+  "reviewerAccountId": {
+    "from": "unset",
+    "to": "reviewer"
+  },
+  "reviewerConsentCycle": {
+    "from": "unset",
+    "to": 1
+  },
+  "participantEffects": [
+    {
+      "participantAccountId": "reviewer",
+      "role": "reviewer",
+      "fromState": "offered",
+      "toState": "confirmed",
+      "fromVersion": 1,
+      "toVersion": 2,
+      "fromConsentCycle": 1,
+      "toConsentCycle": 1,
+      "cause": "confirm"
+    }
+  ]
+}
+commitment.participation.accepted by reviewer at 2026-11-29T12:00:00.000Z; commitment version 6
+{
+  "participantEffects": [
+    {
+      "participantAccountId": "reviewer",
+      "role": "reviewer",
+      "fromState": "confirmed",
+      "toState": "accepted",
+      "fromVersion": 2,
+      "toVersion": 3,
+      "fromConsentCycle": 1,
+      "toConsentCycle": 1,
+      "cause": "accept"
+    }
+  ]
+}

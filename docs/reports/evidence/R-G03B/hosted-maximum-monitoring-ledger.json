@@ -1,0 +1,52 @@
+{
+  "scope": "Actual local maximum fixture with synthetic compiled admission;not hosted billing proof",
+  "business": {
+    "reads": 1304,
+    "queries": 14,
+    "operations": 1318,
+    "rawQueryRows": 47,
+    "writes": 0
+  },
+  "admission": {
+    "reads": 4277,
+    "transactions": 2,
+    "transactionSets": 3,
+    "requests": 4279
+  },
+  "storageSdk": {
+    "gets": 5581,
+    "pages": 14,
+    "rawRows": 5628,
+    "claimAttempts": 0,
+    "transactions": 2,
+    "transactionSets": 3,
+    "transactionChecks": 0
+  },
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "getDecisionMonitoring",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [],
+    "control": 4279,
+    "business": 1318,
+    "phases": 103,
+    "projection": 1,
+    "bytes": 4107860,
+    "detail": {
+      "controlReads": 4277,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 1304,
+      "businessClaims": 0,
+      "businessQueries": 14,
+      "businessRawRows": 47,
+      "businessTransactions": 0,
+      "businessTransactionSets": 0,
+      "businessTransactionChecks": 0,
+      "providerPhases": 0
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "Actual current React App + real local services/FakeStorage;Jira/Graph explicitly simulated;no human/hosted accessibility claim",
+  "command": "node tests/rg04a-browser-harness/browser.mjs",
+  "execution": "browser-seven-final.execution.json",
+  "status": "PASS LOCAL",
+  "journeys": [
+    {
+      "id": "J1",
+      "path": "Overview -> actual proposed decision -> comparison -> explicit assessment",
+      "observed": "Reviewable browser decision created/proposed by real services;Overview opens its actual source,comparison is validated,assessment explicit.",
+      "status": "PASS LOCAL"
+    },
+    {
+      "id": "J2",
+      "path": "Decision change -> unified map -> authorized finding -> case",
+      "observed": "Original migration root baseline selected;simulated current-user Graph goal selected in accessible list;actual create service revalidates source/target.",
+      "status": "PASS LOCAL"
+    },
+    {
+      "id": "J3",
+      "path": "Case -> response/challenge/decline -> proposal -> accept -> apply",
+      "observed": "Manager is required participant;accept/challenge/decline/reaccept precedes immutable proposal,exact acceptance,atomic application and current-generation reacceptance.",
+      "status": "PASS LOCAL"
+    },
+    {
+      "id": "J4",
+      "path": "Case -> linked child -> workspace -> approval -> independent fulfillment",
+      "observed": "Actual prelinked case/child selected;dependency link opens workspace;manager approves/activates current proposal;assignee submits;distinct fixture reviewer offers,manager nominates,reviewer accepts and fulfills with real prerequisite fence.",
+      "status": "PASS LOCAL"
+    },
+    {
+      "id": "J5",
+      "path": "Verified closure -> historical timeline -> current reassessment",
+      "observed": "Actual linked case agrees/executes,loads versions and resolves through service;historical closure inspected,timeline loaded,Graph reassessment explicitly completed.",
+      "status": "PASS LOCAL"
+    },
+    {
+      "id": "J6",
+      "path": "My work -> assigned/review responsibility -> real source",
+      "observed": "Current manager queue loads actual commitments;Open decision source selects its actual root/commitment. Review actions executed with distinct actor inJ4.",
+      "status": "PASS LOCAL"
+    },
+    {
+      "id": "J7",
+      "path": "Data/lifecycle -> all exports -> browser retry -> freeze/cancel",
+      "observed": "Three actual validated JSON downloads;intentional createObjectURL fault retains prepared response,local retry adds zero resolver calls;real deletion freeze then cancellation,no destructive action.",
+      "status": "PASS LOCAL"
+    }
+  ],
+  "limitations": [
+    "Initial roots,case,commitments,enrollment and fulfilled prerequisite are seeded through real services/FakeStorage. Dependency proposal approval/activation and dependent multi-actor review occur in the actual browser.",
+    "Provider responses and trusted host actors are explicit fictional fixtures,no live Jira/Graph or actual authentication.",
+    "Real embedded/human accessibility and uninterrupted hosted multi-user journeys remain NOT RUN."
+  ],
+  "keyboardSteps": 20,
+  "viewportThemeChecks": 8,
+  "screens": 9,
+  "finalServiceFailures": 0
+}

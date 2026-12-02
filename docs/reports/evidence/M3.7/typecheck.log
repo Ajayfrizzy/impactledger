@@ -1,0 +1,4 @@
+
+> impactledger-custom-ui@0.1.83 typecheck
+> tsc -b --pretty false
+

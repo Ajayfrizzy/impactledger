@@ -1,0 +1,19 @@
+Workspace: /private/var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/rg01i-isolation-fMkAV8
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+3 !== 2
+
+    at file:///private/tmp/rg01i-verify-isolation.mjs:58:56 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

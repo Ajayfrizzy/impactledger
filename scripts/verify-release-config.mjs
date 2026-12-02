@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { HOSTED_AUTHORIZATION } from '../src/admission/authorization.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
@@ -16,6 +18,20 @@ const [manifest, repository, resolver, rootPackageText, frontendPackageText, bui
     read('static/hello-world/package.json'),
     read('static/hello-world/build/index.html'),
   ]);
+const commitmentRepository = await read('src/commitments/forge-repository.mjs');
+const commitmentSchema = await read('src/commitments/schema.mjs');
+const persistenceSources =
+  repository +
+  commitmentRepository +
+  commitmentSchema +
+  (await read('src/changes/records.mjs')) +
+  (await read('src/changes/service.mjs')) +
+  (await read('src/cases/schema.mjs')) +
+  (await read('src/cases/repository.mjs')) +
+  (await read('src/negotiation/schema.mjs')) +
+  (await read('src/dependencies/records.mjs')) +
+  (await read('src/dependencies/consistency.mjs')) +
+  (await read('src/admission/hosted-records.mjs'));
 const rootPackage = JSON.parse(rootPackageText);
 const frontendPackage = JSON.parse(frontendPackageText);
 
@@ -48,20 +64,67 @@ assert.ok(permissionSection, 'The manifest must contain a permissions section be
 const scopes = [...permissionSection.matchAll(/^\s+- ([a-z:-]+)$/gm)]
   .map(([, scope]) => scope)
   .sort();
-assert.deepEqual(scopes, ['read:jira-work', 'storage:app']);
+assert.deepEqual(
+  scopes,
+  [
+    'read:jira-work',
+    'storage:app',
+    'read:graph:issue:jira',
+    'read:graph:goal:atlassian',
+    'read:graph:project:jira',
+    'read:graph:team:atlassian',
+  ].sort(),
+);
 
 const expectedEntities = [
+  'impactledger-admission-control',
+  'impactledger-admission-lease',
+  'impactledger-dependency-consistency',
+  'impactledger-dependency-workspace',
+  'impactledger-dependency-membership',
+  'impactledger-dependency-edge',
+  'impactledger-m3-proposal',
+  'impactledger-m3-case',
+  'impactledger-m3-audit',
+  'impactledger-m3-mutation',
+  'impactledger-m3-case-membership',
   'impactledger-audit-event',
+  'impactledger-commitment',
+  'impactledger-commitment-audit',
+  'impactledger-commitment-mutation',
+  'impactledger-commitment-participant',
   'impactledger-decision',
+  'impactledger-decision-change',
   'impactledger-mutation',
   'impactledger-work-link',
 ];
-const manifestEntities = [...manifest.matchAll(/^\s{6}- name: (impactledger-[a-z-]+)$/gm)]
+const manifestEntities = [...manifest.matchAll(/^\s{6}- name: (impactledger-[a-z0-9-]+)$/gm)]
   .map(([, entity]) => entity)
   .sort();
-assert.deepEqual(manifestEntities, expectedEntities);
+assert.deepEqual(manifestEntities, expectedEntities.sort());
 
 const expectedIndexes = [
+  'by-updated',
+  'by-due-date',
+  'by-updated',
+  'by-workspace-created',
+  'by-workspace-created',
+  'by-decision-created',
+  'by-case-created',
+  'by-decision-created',
+  'by-decision-updated',
+  'by-aggregate-time',
+  'by-decision-time',
+  'by-decision-state-created',
+  'by-decision-created',
+  'by-decision-version',
+  'by-assignee-updated',
+  'by-commitment-time',
+  'by-commitment-updated',
+  'by-decision-state-created',
+  'by-decision-status-updated',
+  'by-decision-time',
+  'by-decision-updated',
   'by-decision-state-created',
   'by-decision-status-updated',
   'by-decision-time',
@@ -70,23 +133,82 @@ const expectedIndexes = [
   'by-status-updated',
   'by-updated',
 ];
+// R-G03A actual-key ownership is an additive attribute amendment, not another entity/index.
+for (const [entity, count] of [
+  ['impactledger-decision', 18],
+  ['impactledger-audit-event', 12],
+]) {
+  const body = manifest.split('      - name: ' + entity + '\n')[1]?.split('        indexes:')[0];
+  assert.ok(body, 'Missing ownership schema ' + entity);
+  assert.equal([...body.matchAll(/^ {10}[A-Za-z]+:\n/gm)].length, count);
+  for (const field of [
+    'creationState',
+    'creationToken',
+    'creationReceiptId',
+    'creationFingerprint',
+  ])
+    assert.ok(body.includes('          ' + field + ':\n            type: string'));
+}
+const mutationSchema = manifest
+  .split('      - name: impactledger-mutation\n')[1]
+  ?.split('        indexes:')[0];
+assert.equal([...mutationSchema.matchAll(/^ {10}[A-Za-z]+:\n/gm)].length, 12);
+assert.ok(mutationSchema.includes('          creationToken:\n            type: string'));
+assert.ok(mutationSchema.includes('          auditIdentityVersion:\n            type: integer'));
 const manifestIndexes = [...manifest.matchAll(/^\s{10}- name: (by-[a-z-]+)$/gm)]
   .map(([, index]) => index)
   .sort();
-assert.deepEqual(manifestIndexes, expectedIndexes);
+assert.deepEqual(manifestIndexes, expectedIndexes.sort());
 
 for (const entity of expectedEntities) {
-  assert.ok(repository.includes(`'${entity}'`), `Repository is missing entity ${entity}.`);
+  assert.ok(persistenceSources.includes(`'${entity}'`), `Repository is missing entity ${entity}.`);
 }
 for (const index of expectedIndexes) {
-  assert.ok(repository.includes(`'${index}'`), `Repository is missing index ${index}.`);
+  assert.ok(persistenceSources.includes(`'${index}'`), `Repository is missing index ${index}.`);
 }
 
 const expectedResolvers = [
+  'admissionOperator',
+  'exportDecisionConsequences',
+  'getConsequenceOverview',
+  'listConsequenceTimeline',
+  'getDecisionMonitoring',
+  'createDependencyWorkspace',
+  'listDependencyWorkspaces',
+  'getDependencyWorkspace',
+  'enrollDependencyCommitment',
+  'mutateDependencyEdge',
+  'listDependencyHistory',
+  'createImpactProposal',
+  'getImpactProposal',
+  'listImpactProposals',
+  'actImpactProposal',
+  'applyImpactProposal',
+  'createImpactCase',
+  'listImpactCases',
+  'getImpactCase',
+  'actImpactCase',
+  'linkImpactCaseCommitment',
+  'listImpactCaseAudit',
+  'getDecisionGraphContext',
+  'listDecisionChanges',
+  'compareDecisionChange',
+  'getDecisionCommitmentProgress',
+  'getCommitmentJiraEvidence',
+  'updateDecisionCommitment',
+  'actOnDecisionCommitment',
+  'manageCommitmentParticipation',
+  'createDecisionCommitment',
+  'listDecisionCommitments',
+  'listMyCommitments',
+  'getDecisionCommitment',
+  'listCommitmentAudit',
+  'listCommitmentParticipants',
   'cancelDecisionDeletion',
   'createDecision',
   'createDecisionWorkLink',
   'exportDecisionData',
+  'exportDecisionFollowThrough',
   'generateDecisionImpactAssessment',
   'getDecision',
   'getDecisionWorkLink',
@@ -100,10 +222,14 @@ const expectedResolvers = [
   'transitionDecision',
   'updateDecision',
 ];
-const resolverNames = [...resolver.matchAll(/resolver\.define\('([^']+)'/g)]
+const resolverNames = [
+  ...(resolver + (await read('src/commitments/observation-resolvers.mjs'))).matchAll(
+    /resolver\.define\('([^']+)'/g,
+  ),
+]
   .map(([, name]) => name)
   .sort();
-assert.deepEqual(resolverNames, expectedResolvers);
+assert.deepEqual(resolverNames, expectedResolvers.sort());
 
 const assetReferences = [...buildHtml.matchAll(/(?:src|href)="([^"]+)"/g)].map(
   ([, reference]) => reference,
@@ -127,3 +253,14 @@ assert.doesNotMatch(
 console.log(
   `Verified release configuration: ${manifestEntities.length} entities, ${manifestIndexes.length} indexes, ${resolverNames.length} resolvers, ${assetReferences.length} relative assets, and no ProseMirror/editor bundle marker.`,
 );
+
+// This review package must never ship a real operator/test-opening authorization.
+assert.deepEqual(HOSTED_AUTHORIZATION, { enabled: false });
+assert.match(
+  await read('static/hello-world/src/verification/config.ts'),
+  /HOSTED_VERIFICATION_CLIENT_MODE: boolean = false;/,
+);
+console.log('Verified hosted verification client presentation disabled.');
+execFileSync(process.execPath, ['scripts/stamp-admission-release.mjs', '--check'], {
+  stdio: 'inherit',
+});
