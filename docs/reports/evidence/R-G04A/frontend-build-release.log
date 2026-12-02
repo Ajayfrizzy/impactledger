@@ -1,0 +1,6 @@
+
+> impactledger-custom-ui@0.1.83 build
+> tsc -b && vite build && node scripts/verify-build.mjs
+
+src/App.test.tsx(2056,50): error TS2352: Conversion of type '{ installationId: string; accountId: string; cloudId: string; environmentId: string; }' to type 'FullContext' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ installationId: string; accountId: string; cloudId: string; environmentId: string; }' is missing the following properties from type 'FullContext': extension, environmentType, localId, locale, and 3 more.

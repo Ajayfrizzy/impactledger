@@ -1,0 +1,2006 @@
+{
+  "environment": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.37",
+      "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "startedAt": "2026-11-21T15:13:39.706Z",
+    "viewport": {
+      "width": 1280,
+      "height": 900,
+      "deviceScaleFactor": 1
+    }
+  },
+  "measurements": [
+    {
+      "scenario": "draft-edit",
+      "viewport": 320,
+      "documentWidth": 320,
+      "gridTracks": "288px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 17,
+          "right": 303,
+          "width": 286,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 288,
+          "scrollWidth": 288
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 41,
+          "right": 213.515625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 37,
+          "right": 283,
+          "width": 246,
+          "clientWidth": 244,
+          "scrollWidth": 244
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 37,
+          "right": 283,
+          "width": 246,
+          "clientWidth": 220,
+          "scrollWidth": 220
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 57,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 37,
+          "right": 283,
+          "width": 246,
+          "clientWidth": 244,
+          "scrollWidth": 244
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 37,
+          "right": 112.609375,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 104.65625,
+          "right": 215.34375,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 250.59375,
+          "right": 279,
+          "width": 28.40625,
+          "clientWidth": 28,
+          "scrollWidth": 28
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-title",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 212,
+          "scrollWidth": 212
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-description",
+          "name": "Only deterministic fictional data.",
+          "disabled": false,
+          "left": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 236,
+          "scrollWidth": 236
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-rationale",
+          "name": "Accessibility verification.",
+          "disabled": false,
+          "left": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 236,
+          "scrollWidth": 236
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-project",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 212,
+          "scrollWidth": 212
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-owner",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 212,
+          "scrollWidth": 212
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Save changes",
+          "disabled": false,
+          "left": 41,
+          "right": 174.609375,
+          "width": 133.609375,
+          "clientWidth": 134,
+          "scrollWidth": 134
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Cancel",
+          "disabled": false,
+          "left": 185,
+          "right": 265.875,
+          "width": 80.875,
+          "clientWidth": 81,
+          "scrollWidth": 81
+        }
+      ]
+    },
+    {
+      "scenario": "review",
+      "viewport": 320,
+      "documentWidth": 320,
+      "gridTracks": "288px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 17,
+          "right": 303,
+          "width": 286,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "minWidth": "0px"
+        },
+        {
+          "selector": "[aria-label=\"Commitment details\"]",
+          "left": 41,
+          "right": 279,
+          "width": 238,
+          "clientWidth": 236,
+          "scrollWidth": 236,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 16,
+          "right": 304,
+          "width": 288,
+          "clientWidth": 288,
+          "scrollWidth": 288
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 41,
+          "right": 213.515625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 37,
+          "right": 283,
+          "width": 246,
+          "clientWidth": 244,
+          "scrollWidth": 244
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 37,
+          "right": 283,
+          "width": 246,
+          "clientWidth": 220,
+          "scrollWidth": 220
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 57,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 37,
+          "right": 283,
+          "width": 246,
+          "clientWidth": 244,
+          "scrollWidth": 244
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 37,
+          "right": 112.609375,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 104.65625,
+          "right": 215.34375,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 250.59375,
+          "right": 279,
+          "width": 28.40625,
+          "clientWidth": 28,
+          "scrollWidth": 28
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close follow-through",
+          "disabled": false,
+          "left": 45,
+          "right": 234.84375,
+          "width": 189.84375,
+          "clientWidth": 188,
+          "scrollWidth": 188
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Reload commitments",
+          "disabled": false,
+          "left": 45,
+          "right": 213.84375,
+          "width": 168.84375,
+          "clientWidth": 165,
+          "scrollWidth": 165
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Fictional follow-through",
+          "disabled": false,
+          "left": 85,
+          "right": 272.28125,
+          "width": 187.28125,
+          "clientWidth": 183,
+          "scrollWidth": 183
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh observed progress",
+          "disabled": false,
+          "left": 45,
+          "right": 256.84375,
+          "width": 211.84375,
+          "clientWidth": 208,
+          "scrollWidth": 208
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close commitment details",
+          "disabled": false,
+          "left": 70,
+          "right": 250,
+          "width": 180,
+          "clientWidth": 176,
+          "scrollWidth": 176
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh commitment details",
+          "disabled": false,
+          "left": 70,
+          "right": 250,
+          "width": 180,
+          "clientWidth": 176,
+          "scrollWidth": 176
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 85,
+          "right": 235,
+          "width": 150,
+          "clientWidth": 124,
+          "scrollWidth": 124
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "name": "AssigneeIndependent reviewer",
+          "disabled": true,
+          "left": 85,
+          "right": 235,
+          "width": 150,
+          "clientWidth": 148,
+          "scrollWidth": 148
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh Jira evidence",
+          "disabled": false,
+          "left": 70,
+          "right": 241.875,
+          "width": 171.875,
+          "clientWidth": 168,
+          "scrollWidth": 168
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Generate assessment",
+          "disabled": false,
+          "left": 157.453125,
+          "right": 279,
+          "width": 121.546875,
+          "clientWidth": 120,
+          "scrollWidth": 120
+        }
+      ]
+    },
+    {
+      "scenario": "draft-edit",
+      "viewport": 400,
+      "documentWidth": 400,
+      "gridTracks": "368px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 368,
+          "scrollWidth": 368,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 366,
+          "scrollWidth": 366,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 366,
+          "scrollWidth": 366,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 17,
+          "right": 383,
+          "width": 366,
+          "clientWidth": 366,
+          "scrollWidth": 366,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 368,
+          "scrollWidth": 368
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 41,
+          "right": 213.515625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 37,
+          "right": 363,
+          "width": 326,
+          "clientWidth": 324,
+          "scrollWidth": 324
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 37,
+          "right": 363,
+          "width": 326,
+          "clientWidth": 300,
+          "scrollWidth": 300
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 57,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 37,
+          "right": 363,
+          "width": 326,
+          "clientWidth": 324,
+          "scrollWidth": 324
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 37,
+          "right": 112.609375,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 144.65625,
+          "right": 255.34375,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 327,
+          "right": 359,
+          "width": 32,
+          "clientWidth": 32,
+          "scrollWidth": 32
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-title",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 359,
+          "width": 318,
+          "clientWidth": 292,
+          "scrollWidth": 292
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-description",
+          "name": "Only deterministic fictional data.",
+          "disabled": false,
+          "left": 41,
+          "right": 359,
+          "width": 318,
+          "clientWidth": 316,
+          "scrollWidth": 316
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-rationale",
+          "name": "Accessibility verification.",
+          "disabled": false,
+          "left": 41,
+          "right": 359,
+          "width": 318,
+          "clientWidth": 316,
+          "scrollWidth": 316
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-project",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 359,
+          "width": 318,
+          "clientWidth": 292,
+          "scrollWidth": 292
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-owner",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 359,
+          "width": 318,
+          "clientWidth": 292,
+          "scrollWidth": 292
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Save changes",
+          "disabled": false,
+          "left": 41,
+          "right": 174.609375,
+          "width": 133.609375,
+          "clientWidth": 134,
+          "scrollWidth": 134
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Cancel",
+          "disabled": false,
+          "left": 185,
+          "right": 265.875,
+          "width": 80.875,
+          "clientWidth": 81,
+          "scrollWidth": 81
+        }
+      ]
+    },
+    {
+      "scenario": "review",
+      "viewport": 400,
+      "documentWidth": 400,
+      "gridTracks": "368px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 368,
+          "scrollWidth": 368,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 366,
+          "scrollWidth": 366,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 366,
+          "scrollWidth": 366,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 17,
+          "right": 383,
+          "width": 366,
+          "clientWidth": 366,
+          "scrollWidth": 366,
+          "minWidth": "0px"
+        },
+        {
+          "selector": "[aria-label=\"Commitment details\"]",
+          "left": 41,
+          "right": 359,
+          "width": 318,
+          "clientWidth": 316,
+          "scrollWidth": 316,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 16,
+          "right": 384,
+          "width": 368,
+          "clientWidth": 368,
+          "scrollWidth": 368
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 41,
+          "right": 213.515625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 37,
+          "right": 363,
+          "width": 326,
+          "clientWidth": 324,
+          "scrollWidth": 324
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 37,
+          "right": 363,
+          "width": 326,
+          "clientWidth": 300,
+          "scrollWidth": 300
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 57,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 37,
+          "right": 363,
+          "width": 326,
+          "clientWidth": 324,
+          "scrollWidth": 324
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 37,
+          "right": 112.609375,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 144.65625,
+          "right": 255.34375,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 327,
+          "right": 359,
+          "width": 32,
+          "clientWidth": 32,
+          "scrollWidth": 32
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close follow-through",
+          "disabled": false,
+          "left": 45,
+          "right": 234.84375,
+          "width": 189.84375,
+          "clientWidth": 188,
+          "scrollWidth": 188
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Reload commitments",
+          "disabled": false,
+          "left": 45,
+          "right": 213.84375,
+          "width": 168.84375,
+          "clientWidth": 165,
+          "scrollWidth": 165
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Fictional follow-through",
+          "disabled": false,
+          "left": 85,
+          "right": 272.28125,
+          "width": 187.28125,
+          "clientWidth": 183,
+          "scrollWidth": 183
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh observed progress",
+          "disabled": false,
+          "left": 45,
+          "right": 256.84375,
+          "width": 211.84375,
+          "clientWidth": 208,
+          "scrollWidth": 208
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close commitment details",
+          "disabled": false,
+          "left": 70,
+          "right": 274.1875,
+          "width": 204.1875,
+          "clientWidth": 200,
+          "scrollWidth": 200
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh commitment details",
+          "disabled": false,
+          "left": 70,
+          "right": 289.03125,
+          "width": 219.03125,
+          "clientWidth": 215,
+          "scrollWidth": 215
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 85,
+          "right": 315,
+          "width": 230,
+          "clientWidth": 204,
+          "scrollWidth": 204
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "name": "AssigneeIndependent reviewer",
+          "disabled": true,
+          "left": 85,
+          "right": 261,
+          "width": 176,
+          "clientWidth": 174,
+          "scrollWidth": 174
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh Jira evidence",
+          "disabled": false,
+          "left": 70,
+          "right": 241.875,
+          "width": 171.875,
+          "clientWidth": 168,
+          "scrollWidth": 168
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Generate assessment",
+          "disabled": false,
+          "left": 237.453125,
+          "right": 359,
+          "width": 121.546875,
+          "clientWidth": 120,
+          "scrollWidth": 120
+        }
+      ]
+    },
+    {
+      "scenario": "draft-edit",
+      "viewport": 640,
+      "documentWidth": 640,
+      "gridTracks": "608px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 608,
+          "scrollWidth": 608,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 606,
+          "scrollWidth": 606,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 606,
+          "scrollWidth": 606,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 17,
+          "right": 623,
+          "width": 606,
+          "clientWidth": 606,
+          "scrollWidth": 606,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 608,
+          "scrollWidth": 608
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 41,
+          "right": 213.515625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 37,
+          "right": 603,
+          "width": 566,
+          "clientWidth": 564,
+          "scrollWidth": 564
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 37,
+          "right": 603,
+          "width": 566,
+          "clientWidth": 540,
+          "scrollWidth": 540
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 57,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 37,
+          "right": 603,
+          "width": 566,
+          "clientWidth": 564,
+          "scrollWidth": 564
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 37,
+          "right": 112.609375,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 264.65625,
+          "right": 375.34375,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 567,
+          "right": 599,
+          "width": 32,
+          "clientWidth": 32,
+          "scrollWidth": 32
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-title",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 599,
+          "width": 558,
+          "clientWidth": 532,
+          "scrollWidth": 532
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-description",
+          "name": "Only deterministic fictional data.",
+          "disabled": false,
+          "left": 41,
+          "right": 599,
+          "width": 558,
+          "clientWidth": 556,
+          "scrollWidth": 556
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-rationale",
+          "name": "Accessibility verification.",
+          "disabled": false,
+          "left": 41,
+          "right": 599,
+          "width": 558,
+          "clientWidth": 556,
+          "scrollWidth": 556
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-project",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 599,
+          "width": 558,
+          "clientWidth": 532,
+          "scrollWidth": 532
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-owner",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 599,
+          "width": 558,
+          "clientWidth": 532,
+          "scrollWidth": 532
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Save changes",
+          "disabled": false,
+          "left": 41,
+          "right": 174.609375,
+          "width": 133.609375,
+          "clientWidth": 134,
+          "scrollWidth": 134
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Cancel",
+          "disabled": false,
+          "left": 185,
+          "right": 265.875,
+          "width": 80.875,
+          "clientWidth": 81,
+          "scrollWidth": 81
+        }
+      ]
+    },
+    {
+      "scenario": "review",
+      "viewport": 640,
+      "documentWidth": 640,
+      "gridTracks": "608px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 608,
+          "scrollWidth": 608,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 606,
+          "scrollWidth": 606,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 606,
+          "scrollWidth": 606,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 17,
+          "right": 623,
+          "width": 606,
+          "clientWidth": 606,
+          "scrollWidth": 606,
+          "minWidth": "0px"
+        },
+        {
+          "selector": "[aria-label=\"Commitment details\"]",
+          "left": 41,
+          "right": 599,
+          "width": 558,
+          "clientWidth": 556,
+          "scrollWidth": 556,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 16,
+          "right": 624,
+          "width": 608,
+          "clientWidth": 608,
+          "scrollWidth": 608
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 41,
+          "right": 213.515625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 37,
+          "right": 603,
+          "width": 566,
+          "clientWidth": 564,
+          "scrollWidth": 564
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 37,
+          "right": 603,
+          "width": 566,
+          "clientWidth": 540,
+          "scrollWidth": 540
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 41,
+          "right": 57,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 37,
+          "right": 603,
+          "width": 566,
+          "clientWidth": 564,
+          "scrollWidth": 564
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 37,
+          "right": 112.609375,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 264.65625,
+          "right": 375.34375,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 567,
+          "right": 599,
+          "width": 32,
+          "clientWidth": 32,
+          "scrollWidth": 32
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close follow-through",
+          "disabled": false,
+          "left": 45,
+          "right": 234.84375,
+          "width": 189.84375,
+          "clientWidth": 188,
+          "scrollWidth": 188
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Reload commitments",
+          "disabled": false,
+          "left": 45,
+          "right": 213.84375,
+          "width": 168.84375,
+          "clientWidth": 165,
+          "scrollWidth": 165
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Fictional follow-through",
+          "disabled": false,
+          "left": 85,
+          "right": 272.28125,
+          "width": 187.28125,
+          "clientWidth": 183,
+          "scrollWidth": 183
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh observed progress",
+          "disabled": false,
+          "left": 45,
+          "right": 256.84375,
+          "width": 211.84375,
+          "clientWidth": 208,
+          "scrollWidth": 208
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close commitment details",
+          "disabled": false,
+          "left": 70,
+          "right": 274.1875,
+          "width": 204.1875,
+          "clientWidth": 200,
+          "scrollWidth": 200
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh commitment details",
+          "disabled": false,
+          "left": 282.1875,
+          "right": 501.21875,
+          "width": 219.03125,
+          "clientWidth": 215,
+          "scrollWidth": 215
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 85,
+          "right": 555,
+          "width": 470,
+          "clientWidth": 444,
+          "scrollWidth": 444
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "name": "AssigneeIndependent reviewer",
+          "disabled": true,
+          "left": 207.125,
+          "right": 383.125,
+          "width": 176,
+          "clientWidth": 174,
+          "scrollWidth": 174
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh Jira evidence",
+          "disabled": false,
+          "left": 70,
+          "right": 241.875,
+          "width": 171.875,
+          "clientWidth": 168,
+          "scrollWidth": 168
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Generate assessment",
+          "disabled": false,
+          "left": 434.515625,
+          "right": 599,
+          "width": 164.484375,
+          "clientWidth": 162,
+          "scrollWidth": 162
+        }
+      ]
+    },
+    {
+      "scenario": "draft-edit",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "gridTracks": "723.609px 455.594px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 38.390625,
+          "right": 1241.609375,
+          "width": 1203.21875,
+          "clientWidth": 1203,
+          "scrollWidth": 1203,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 38.390625,
+          "right": 762,
+          "width": 723.609375,
+          "clientWidth": 722,
+          "scrollWidth": 722,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 786,
+          "right": 1241.59375,
+          "width": 455.59375,
+          "clientWidth": 454,
+          "scrollWidth": 454,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 787,
+          "right": 1240.59375,
+          "width": 453.59375,
+          "clientWidth": 454,
+          "scrollWidth": 454,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 1094.578125,
+          "right": 1241.609375,
+          "width": 147.03125,
+          "clientWidth": 147,
+          "scrollWidth": 147
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 63.390625,
+          "right": 235.90625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 59.390625,
+          "right": 253.859375,
+          "width": 194.46875,
+          "clientWidth": 192,
+          "scrollWidth": 192
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 269.859375,
+          "right": 464.328125,
+          "width": 194.46875,
+          "clientWidth": 168,
+          "scrollWidth": 168
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 484.328125,
+          "right": 500.328125,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 618.359375,
+          "right": 741,
+          "width": 122.640625,
+          "clientWidth": 121,
+          "scrollWidth": 121
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 665.390625,
+          "right": 741,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 344.84375,
+          "right": 455.53125,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 1184.59375,
+          "right": 1216.59375,
+          "width": 32,
+          "clientWidth": 32,
+          "scrollWidth": 32
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-title",
+          "name": "",
+          "disabled": false,
+          "left": 811,
+          "right": 1216.59375,
+          "width": 405.59375,
+          "clientWidth": 380,
+          "scrollWidth": 380
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-description",
+          "name": "Only deterministic fictional data.",
+          "disabled": false,
+          "left": 811,
+          "right": 1216.59375,
+          "width": 405.59375,
+          "clientWidth": 404,
+          "scrollWidth": 404
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "Save changes-rationale",
+          "name": "Accessibility verification.",
+          "disabled": false,
+          "left": 811,
+          "right": 1216.59375,
+          "width": 405.59375,
+          "clientWidth": 404,
+          "scrollWidth": 404
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-project",
+          "name": "",
+          "disabled": false,
+          "left": 811,
+          "right": 1005.796875,
+          "width": 194.796875,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "INPUT",
+          "id": "Save changes-owner",
+          "name": "",
+          "disabled": false,
+          "left": 1021.796875,
+          "right": 1216.59375,
+          "width": 194.796875,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Save changes",
+          "disabled": false,
+          "left": 811,
+          "right": 944.609375,
+          "width": 133.609375,
+          "clientWidth": 134,
+          "scrollWidth": 134
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Cancel",
+          "disabled": false,
+          "left": 955,
+          "right": 1035.875,
+          "width": 80.875,
+          "clientWidth": 81,
+          "scrollWidth": 81
+        }
+      ]
+    },
+    {
+      "scenario": "review",
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "gridTracks": "723.609px 455.594px",
+      "elements": [
+        {
+          "selector": ".workspace",
+          "left": 38.390625,
+          "right": 1241.609375,
+          "width": 1203.21875,
+          "clientWidth": 1203,
+          "scrollWidth": 1203,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".register-column",
+          "left": 38.390625,
+          "right": 762,
+          "width": 723.609375,
+          "clientWidth": 722,
+          "scrollWidth": 722,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-column",
+          "left": 786,
+          "right": 1241.59375,
+          "width": 455.59375,
+          "clientWidth": 454,
+          "scrollWidth": 454,
+          "minWidth": "0px"
+        },
+        {
+          "selector": ".detail-panel",
+          "left": 787,
+          "right": 1240.59375,
+          "width": 453.59375,
+          "clientWidth": 454,
+          "scrollWidth": 454,
+          "minWidth": "0px"
+        },
+        {
+          "selector": "[aria-label=\"Commitment details\"]",
+          "left": 811,
+          "right": 1216.59375,
+          "width": 405.59375,
+          "clientWidth": 404,
+          "scrollWidth": 404,
+          "minWidth": "0px"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Create decision",
+          "disabled": false,
+          "left": 1094.578125,
+          "right": 1241.609375,
+          "width": 147.03125,
+          "clientWidth": 147,
+          "scrollWidth": 147
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View my assignments",
+          "disabled": false,
+          "left": 63.390625,
+          "right": 235.90625,
+          "width": 172.515625,
+          "clientWidth": 169,
+          "scrollWidth": 169
+        },
+        {
+          "tag": "SELECT",
+          "id": "status-filter",
+          "name": "All statusesDraftProposedApprovedSupersededArchived",
+          "disabled": false,
+          "left": 59.390625,
+          "right": 253.859375,
+          "width": 194.46875,
+          "clientWidth": 192,
+          "scrollWidth": 192
+        },
+        {
+          "tag": "INPUT",
+          "id": "project-filter",
+          "name": "",
+          "disabled": false,
+          "left": 269.859375,
+          "right": 464.328125,
+          "width": 194.46875,
+          "clientWidth": 168,
+          "scrollWidth": 168
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 484.328125,
+          "right": 500.328125,
+          "width": 16,
+          "clientWidth": 16,
+          "scrollWidth": 16
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Apply filters",
+          "disabled": false,
+          "left": 618.359375,
+          "right": 741,
+          "width": 122.640625,
+          "clientWidth": 121,
+          "scrollWidth": 121
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "View details",
+          "disabled": false,
+          "left": 665.390625,
+          "right": 741,
+          "width": 75.609375,
+          "clientWidth": 76,
+          "scrollWidth": 76
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Load more",
+          "disabled": false,
+          "left": 344.84375,
+          "right": 455.53125,
+          "width": 110.6875,
+          "clientWidth": 109,
+          "scrollWidth": 109
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close decision details",
+          "disabled": false,
+          "left": 1184.59375,
+          "right": 1216.59375,
+          "width": 32,
+          "clientWidth": 32,
+          "scrollWidth": 32
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close follow-through",
+          "disabled": false,
+          "left": 815,
+          "right": 1004.84375,
+          "width": 189.84375,
+          "clientWidth": 188,
+          "scrollWidth": 188
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Reload commitments",
+          "disabled": false,
+          "left": 815,
+          "right": 983.84375,
+          "width": 168.84375,
+          "clientWidth": 165,
+          "scrollWidth": 165
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Fictional follow-through",
+          "disabled": false,
+          "left": 855,
+          "right": 1042.28125,
+          "width": 187.28125,
+          "clientWidth": 183,
+          "scrollWidth": 183
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh observed progress",
+          "disabled": false,
+          "left": 815,
+          "right": 1026.84375,
+          "width": 211.84375,
+          "clientWidth": 208,
+          "scrollWidth": 208
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Close commitment details",
+          "disabled": false,
+          "left": 840,
+          "right": 1044.1875,
+          "width": 204.1875,
+          "clientWidth": 200,
+          "scrollWidth": 200
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh commitment details",
+          "disabled": false,
+          "left": 840,
+          "right": 1059.03125,
+          "width": 219.03125,
+          "clientWidth": 215,
+          "scrollWidth": 215
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "name": "",
+          "disabled": false,
+          "left": 855,
+          "right": 1172.59375,
+          "width": 317.59375,
+          "clientWidth": 292,
+          "scrollWidth": 292
+        },
+        {
+          "tag": "SELECT",
+          "id": "",
+          "name": "AssigneeIndependent reviewer",
+          "disabled": true,
+          "left": 977.125,
+          "right": 1153.125,
+          "width": 176,
+          "clientWidth": 174,
+          "scrollWidth": 174
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Refresh Jira evidence",
+          "disabled": false,
+          "left": 840,
+          "right": 1011.875,
+          "width": 171.875,
+          "clientWidth": 168,
+          "scrollWidth": 168
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "name": "Generate assessment",
+          "disabled": false,
+          "left": 1090.765625,
+          "right": 1216.59375,
+          "width": 125.828125,
+          "clientWidth": 124,
+          "scrollWidth": 124
+        }
+      ]
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:5173/",
+    "http://127.0.0.1:5173/@vite/client",
+    "http://127.0.0.1:5173/main.tsx",
+    "http://127.0.0.1:5173/@react-refresh",
+    "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=2c36037e",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=2c36037e",
+    "http://127.0.0.1:5173/app/App.tsx",
+    "http://127.0.0.1:5173/app/styles.css",
+    "http://127.0.0.1:5173/controller.ts",
+    "http://127.0.0.1:5173/scenarios.ts",
+    "http://127.0.0.1:5173/bridge.ts",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=2c36037e",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=2c36037e",
+    "http://127.0.0.1:5173/app/decisions/api.ts",
+    "http://127.0.0.1:5173/app/data-export/DecisionExport.tsx",
+    "http://127.0.0.1:5173/app/impact-assessment/ImpactAssessmentPanel.tsx",
+    "http://127.0.0.1:5173/app/commitments/Commitments.tsx",
+    "http://127.0.0.1:5173/app/work-links/WorkLinks.tsx",
+    "http://127.0.0.1:5173/app/commitments/PortabilityDisclosure.tsx",
+    "http://127.0.0.1:5173/app/data-export/api.ts",
+    "http://127.0.0.1:5173/validation.ts",
+    "http://127.0.0.1:5173/app/impact-assessment/api.ts",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CFuoV50Q.js?v=2c36037e",
+    "http://127.0.0.1:5173/app/commitments/api.ts",
+    "http://127.0.0.1:5173/app/commitments/presentation.ts",
+    "http://127.0.0.1:5173/app/work-links/api.ts",
+    "http://127.0.0.1:5173/app/work-links/RelationshipEvidence.tsx",
+    "http://127.0.0.1:5173/favicon.ico"
+  ],
+  "blocked": [],
+  "exceptions": [],
+  "logEntries": [
+    {
+      "source": "network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1795274020433.752,
+      "url": "http://127.0.0.1:5173/favicon.ico",
+      "networkRequestId": "34423.32"
+    }
+  ]
+}

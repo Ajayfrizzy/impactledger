@@ -1,0 +1,35 @@
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'context.teamwork-graph',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✖ R-G03B.1 finite verification fixture preflight and six actual admitted product steps (28.010333ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.882041
+
+✖ failing tests:
+
+test at tests/hosted-verification-client.test.mjs:15:1
+✖ R-G03B.1 finite verification fixture preflight and six actual admitted product steps (28.010333ms)
+  AssertionError [ERR_ASSERTION]: {"name":"getDecisionGraphContext","r":{"error":{"code":"INTERNAL_ERROR","message":"ImpactLedger could not complete the request."},"ok":false}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/hosted-verification-client.test.mjs:40:92)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

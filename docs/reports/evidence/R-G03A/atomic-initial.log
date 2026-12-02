@@ -1,0 +1,299 @@
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5294 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 245572 operations 4
+change record bytes 60968
+actual SDK wire bytes 95202 operations 4
+actual SDK wire bytes 215572 operations 4
+change record bytes 30968
+actual SDK wire bytes 65202 operations 4
+actual SDK wire bytes 205572 operations 4
+change record bytes 20968
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5163 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5163 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5172 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5172 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5160 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 246682 operations 5
+max supersession comparison envelope bytes 120894
+max supersession record bytes 121377
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 246682 operations 5
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5184 operations 4
+actual SDK wire bytes 5184 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5175 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5211 operations 4
+actual SDK wire bytes 5211 operations 4
+actual SDK wire bytes 5244 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'change.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ baseline and compact revision commit atomically and compare exact audit values (6.034875ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (8.61575ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (1.233125ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (1.078458ms)
+✔ lost acknowledgement recovers committed evidence without another success (0.632084ms)
+✔ future evidence read remains default denied before dependencies (0.105917ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (15.241708ms)
+✔ concurrent same-version requests commit exactly one complete aggregate (0.857667ms)
+✔ deletion freeze racing final revision prevents all four final writes (0.56525ms)
+✔ unavailable historical interval is explicitly observational (0.705166ms)
+✔ local history adapter isolates installations with identical public decision IDs (1.357042ms)
+✔ M3 receipt marker prevents missing evidence replay; historical legacy receipt remains compatible (0.39025ms)
+✔ same-request concurrent finalization returns one success and equivalent replay (0.686542ms)
+✔ explicit pages navigate bounded local history and selected ID compares outside latest page (2.418417ms)
+✔ malformed snapshot or mismatched mutation key is not publicly projected (0.819083ms)
+▶ Forge decision repository (simulated SDK)
+  ✖ reserves a create key and commits decision, audit, and receipt transactionally (3.528708ms)
+  ✖ stores schema-declared values while reconstructing domain ids from entity keys (0.475042ms)
+  ✔ allows only one concurrent first-create transaction to win (0.783042ms)
+  ✖ keeps a reservation resumable when the transaction fails (1.015333ms)
+  ✔ rejects reuse of a historical request ID with different content (0.341875ms)
+  ✔ enforces optimistic concurrency and retains an older mutation result (1.801208ms)
+  ✔ applies indexed and residual filters to simulated query results (5.692125ms)
+  ✔ retrieves audit histories longer than 100 through opaque cursors (0.571083ms)
+  ✖ atomically commits a reserved work link, audit event, and durable receipt (0.586875ms)
+  ✔ fails a work-link create atomically when the parent freezes before commit (0.356333ms)
+  ✖ fails a work-link update atomically when the parent freezes before commit (0.312583ms)
+  ✖ allows only one concurrent transaction for the same reserved work link (0.340458ms)
+  ✖ leaves a failed link transaction resumable without a partial audit (0.218333ms)
+  ✖ allows a logically equivalent request to recover an abandoned link reservation (0.322334ms)
+  ✔ completes an equivalent late receipt without duplicating link audit history (0.241333ms)
+  ✔ replays a completed historical link receipt after the parent freezes (0.530125ms)
+  ✔ does not complete a new equivalent receipt after the parent freezes (0.229208ms)
+  ✔ filters and paginates work links through the compound index (0.161458ms)
+  ✔ lists bounded decision mutation receipts through the lifecycle index (0.094167ms)
+✖ Forge decision repository (simulated SDK) (18.418917ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+▶ Decision work-link service (simulated Forge behavior)
+  ✔ creates a permission-checked explicit link with deterministic evidence (3.118333ms)
+  ✔ rejects owner-only mutations by a non-owner (6.5495ms)
+  ✔ rejects removed-link reactivation by a non-owner without creating state (0.761667ms)
+  ✔ preserves installation isolation for decision and link reads (0.459875ms)
+  ✔ returns one neutral create response for forbidden and missing Jira items (0.543583ms)
+  ✔ suppresses stored identifiers and protected metadata after permission loss (0.800667ms)
+  ✔ rejects duplicate active links even when references normalize to the same issue (0.508583ms)
+  ✔ returns the original durable result for historical idempotent retries (0.566292ms)
+  ✔ retrieves link detail and reactivates a removed deterministic link (0.656334ms)
+  ✔ rejects request ID reuse with changed content (0.366291ms)
+  ✔ resumes a reserved creation after a simulated transaction failure (0.763375ms)
+  ✔ recovers an equivalent request after interruption at the work-link reservation boundary (0.402292ms)
+  ✔ recovers both receipts when interruption occurs before link reservation (0.480667ms)
+  ✔ returns observed Jira evidence with provenance and no causation claim (0.524625ms)
+  ✔ preserves viewer-scoped coverage across the provider and resolver boundary (0.583125ms)
+  ✔ serializes only a neutral partial state for unavailable relationship targets (0.354ms)
+  ✔ serializes only a neutral partial state for provider-unavailable relationship targets (0.314542ms)
+  ✔ reflects source permission revocation on every evidence read (0.317167ms)
+  ✔ coalesces equivalent concurrent creates into one link and one duplicate replay (0.642958ms)
+  ✔ enforces optimistic concurrency on removal (0.411958ms)
+  ✔ commits link lifecycle audit events with the link mutation (0.346958ms)
+  ✔ freezes link creation and removal while deletion review is pending (0.573458ms)
+  ✔ orders a concurrent create after deletion and leaves no partial commit (1.424583ms)
+  ✔ allows a create ordered before deletion and reports the active-link blocker (0.675708ms)
+  ✔ orders concurrent removal after deletion without audit or receipt completion (0.431666ms)
+  ✔ orders concurrent reactivation after deletion without changing the removed link (0.540584ms)
+  ✔ fails equivalent reservation recovery closed when deletion wins the commit order (0.470584ms)
+  ✔ does not complete a new equivalent receipt after deletion wins (0.403959ms)
+  ✔ replays completed history while frozen and resumes mutations after cancellation (0.894208ms)
+  ✔ paginates filtered active links without returning removed records (0.674125ms)
+✔ Decision work-link service (simulated Forge behavior) (26.475666ms)
+ℹ tests 64
+ℹ suites 2
+ℹ pass 56
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.798708
+
+✖ failing tests:
+
+test at tests/forge-repository.test.mjs:101:3
+✖ reserves a create key and commits decision, audit, and receipt transactionally (3.528708ms)
+  TypeError [Error]: Cannot convert undefined or null to object
+      at Object.hasOwn (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:119:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/forge-repository.test.mjs:127:3
+✖ stores schema-declared values while reconstructing domain ids from entity keys (0.475042ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:137:71)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/forge-repository.test.mjs:159:3
+✖ keeps a reservation resumable when the transaction fails (1.015333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:173:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/forge-repository.test.mjs:311:3
+✖ atomically commits a reserved work link, audit event, and durable receipt (0.586875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:328:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/forge-repository.test.mjs:360:3
+✖ fails a work-link update atomically when the parent freezes before commit (0.312583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:391:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/forge-repository.test.mjs:394:3
+✖ allows only one concurrent transaction for the same reserved work link (0.340458ms)
+  Error [DecisionError]: This storage target is unavailable.
+      at claimActual (file:///Users/oluwaseun/Desktop/impactledger/src/decisions/ownership.mjs:56:13)
+      at async #claimAudit (file:///Users/oluwaseun/Desktop/impactledger/src/decisions/forge-repository.mjs:444:5)
+      at async ForgeDecisionRepository.createWorkLinkWithAudit (file:///Users/oluwaseun/Desktop/impactledger/src/decisions/forge-repository.mjs:268:26)
+      at async Promise.all (index 1)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:402:21)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'IDEMPOTENCY_CONFLICT',
+    fieldErrors: undefined
+  }
+
+test at tests/forge-repository.test.mjs:424:3
+✖ leaves a failed link transaction resumable without a partial audit (0.218333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:443:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/forge-repository.test.mjs:456:3
+✖ allows a logically equivalent request to recover an abandoned link reservation (0.322334ms)
+  Error [DecisionError]: This storage target is unavailable.
+      at claimActual (file:///Users/oluwaseun/Desktop/impactledger/src/decisions/ownership.mjs:56:13)
+      at async #claimAudit (file:///Users/oluwaseun/Desktop/impactledger/src/decisions/forge-repository.mjs:444:5)
+      at async ForgeDecisionRepository.createWorkLinkWithAudit (file:///Users/oluwaseun/Desktop/impactledger/src/decisions/forge-repository.mjs:268:26)
+      at async TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/forge-repository.test.mjs:475:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'IDEMPOTENCY_CONFLICT',
+    fieldErrors: undefined
+  }

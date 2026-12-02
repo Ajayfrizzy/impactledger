@@ -1,0 +1,69 @@
+✔ authored monitoring is real stored history, bounded, read-only and has no provider calls (22.095ms)
+✔ material revision and administrative freeze/cancel are distinct immutable indicators (12.132042ms)
+✔ missing immutable audit is a historical gap, not reconstructed before-values (0.68825ms)
+✔ actual association additions/removal/reactivation invalidate freshness without parent version changes (2.40125ms)
+✔ consistency drift during observation fails closed with zero observation writes (1.146667ms)
+✔ monitoring default denies before touching any dependency (0.107125ms)
+✔ explicit provider reassessment binds current viewer and consistency without observation writes (4.690416ms)
+✔ three-level upstream risk reaches both current case health and monitoring without rewriting fulfillment (30.443667ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'monitoring.getDecisionMonitoring',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ monitoring observes nine full-capacity workspaces through three three-child cases within the derived allocation (2673.370125ms)
+✔ actual challenge, decline, terms drift and pending/stale negotiations expose specific reassessment reasons (10.464ms)
+✔ legacy dependency observations cannot claim coherent current chain health or initialize authority (1.342292ms)
+✔ new independently fulfilled prerequisite versions do not silently replace historical dependency verification (15.28775ms)
+✔ M3.7 strict SDK index rejects undefined partitions and monitoring supplies explicit active status (0.629333ms)
+✔ M3.7 monitoring rejects case-parent even when page and direct record digests agree (2.953833ms)
+✔ M3.7 monitoring rejects case-malformed even when page and direct record digests agree (2.707916ms)
+✔ M3.7 monitoring rejects case-duplicate even when page and direct record digests agree (6.073125ms)
+✔ M3.7 monitoring rejects proposal-parent even when page and direct record digests agree (2.819208ms)
+✔ M3.7 monitoring rejects proposal-key even when page and direct record digests agree (2.767333ms)
+✔ M3.7 monitoring rejects proposal-malformed even when page and direct record digests agree (2.702625ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2921.78275

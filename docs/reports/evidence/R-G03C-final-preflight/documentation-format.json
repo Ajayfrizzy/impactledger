@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "docs/releases/R-G03C-single-commit-verification-procedure.md",
+    "docs/releases/R-G03C-release-gate-matrix.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.331,
+  "stdout": "docs/releases/R-G03C-single-commit-verification-procedure.md 25ms (unchanged)\ndocs/releases/R-G03C-release-gate-matrix.md 11ms (unchanged)\n",
+  "stderr": ""
+}

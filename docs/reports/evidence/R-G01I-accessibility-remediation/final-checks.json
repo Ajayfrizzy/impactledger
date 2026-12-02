@@ -1,0 +1,32 @@
+[
+  {
+    "command": "npm run format:check",
+    "exit": 0,
+    "log": "/tmp/rg01i-final-0.log"
+  },
+  {
+    "command": "npm run lint --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-final-1.log"
+  },
+  {
+    "command": "npm run typecheck --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-final-2.log"
+  },
+  {
+    "command": "npm run build --prefix static/hello-world",
+    "exit": 0,
+    "log": "/tmp/rg01i-final-3.log"
+  },
+  {
+    "command": "npm run verify:release-config",
+    "exit": 0,
+    "log": "/tmp/rg01i-final-4.log"
+  },
+  {
+    "command": "node tests/accessibility-harness/contract-check.mjs",
+    "exit": 0,
+    "log": "/tmp/rg01i-final-5.log"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 2,
+  "durationSeconds": 4.573,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 typecheck\n> tsc -b --pretty false\n\nsrc/App.tsx(1021,33): error TS2304: Cannot find name 'auditPending'.\n",
+  "stderr": ""
+}

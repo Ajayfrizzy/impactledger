@@ -1,0 +1,21 @@
+
+> impactledger-forge-app@1.1.21 lint
+> eslint scripts src tests
+
+
+/Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/browser.mjs
+   39:19  error  'setTimeout' is not defined                  no-undef
+   44:9   error  'clearTimeout' is not defined                no-undef
+   50:12  error  'WebSocket' is not defined                   no-undef
+   58:21  error  'setTimeout' is not defined                  no-undef
+   64:11  error  'clearTimeout' is not defined                no-undef
+   68:11  error  'clearTimeout' is not defined                no-undef
+  145:9   error  'select' is assigned a value but never used  no-unused-vars
+  363:9   error  'Buffer' is not defined                      no-undef
+
+/Users/oluwaseun/Desktop/impactledger/tests/rg04a-browser-harness/server.mjs
+  196:21  error  'performance' is not defined  no-undef
+  202:23  error  'performance' is not defined  no-undef
+
+✖ 10 problems (10 errors, 0 warnings)
+

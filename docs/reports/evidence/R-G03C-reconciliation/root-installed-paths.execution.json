@@ -1,0 +1,20 @@
+{
+  "command": [
+    "npm",
+    "ls",
+    "cross-spawn",
+    "glob",
+    "minimatch",
+    "@isaacs/nonrecursive-glob-match",
+    "@forge/bridge",
+    "@atlaskit/adf-schema",
+    "@atlaskit/adf-schema-generator",
+    "@atlaskit/editor-prosemirror",
+    "prosemirror-view",
+    "--all",
+    "--json"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.574
+}

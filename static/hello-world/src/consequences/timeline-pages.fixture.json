@@ -1,0 +1,553 @@
+{
+  "first": {
+    "ok": true,
+    "data": {
+      "contractVersion": 1,
+      "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+      "source": "case",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "events": [
+        {
+          "id": "case:m3audit_11ea4d6f861a8ee5f0e21035cc8a20aa",
+          "source": "case",
+          "recordId": "m3audit_11ea4d6f861a8ee5f0e21035cc8a20aa",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 3,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "I assess that consumer coordination is required.",
+              "to": "Explicit authored revision 0"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+          "source": "case",
+          "recordId": "m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 1,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "lifecycle",
+          "action": "created",
+          "description": "created",
+          "details": {}
+        },
+        {
+          "id": "case:m3audit_22423839bf7f5927873487a996d1b1ce",
+          "source": "case",
+          "recordId": "m3audit_22423839bf7f5927873487a996d1b1ce",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 8,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 4",
+              "to": "Explicit authored revision 5"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_319bed7ef9ed97f378341685d02d255a",
+          "source": "case",
+          "recordId": "m3audit_319bed7ef9ed97f378341685d02d255a",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 18,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 14",
+              "to": "Explicit authored revision 15"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_3b39f9a481764fb1542938a5246e516e",
+          "source": "case",
+          "recordId": "m3audit_3b39f9a481764fb1542938a5246e516e",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 9,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 5",
+              "to": "Explicit authored revision 6"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_3e74a845dd406b55ee8f7e2a04f1592c",
+          "source": "case",
+          "recordId": "m3audit_3e74a845dd406b55ee8f7e2a04f1592c",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 13,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 9",
+              "to": "Explicit authored revision 10"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_5ac9c52a434fc5041990fcff568e8497",
+          "source": "case",
+          "recordId": "m3audit_5ac9c52a434fc5041990fcff568e8497",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 12,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 8",
+              "to": "Explicit authored revision 9"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_834d92115fbec59e2a10634dead6af3e",
+          "source": "case",
+          "recordId": "m3audit_834d92115fbec59e2a10634dead6af3e",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 20,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 16",
+              "to": "Explicit authored revision 17"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_8ea01feaf96a230a77a5016eb66088de",
+          "source": "case",
+          "recordId": "m3audit_8ea01feaf96a230a77a5016eb66088de",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 7,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 3",
+              "to": "Explicit authored revision 4"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_a21e2fb61605c12358d974131f70af9a",
+          "source": "case",
+          "recordId": "m3audit_a21e2fb61605c12358d974131f70af9a",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 2,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "lifecycle",
+          "action": "assess",
+          "description": "assess",
+          "details": {}
+        },
+        {
+          "id": "case:m3audit_b84556a94408808677f6a9f3b1965a9e",
+          "source": "case",
+          "recordId": "m3audit_b84556a94408808677f6a9f3b1965a9e",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 17,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 13",
+              "to": "Explicit authored revision 14"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_bf630fe35c0f3f2e09ed5dc61f0e786b",
+          "source": "case",
+          "recordId": "m3audit_bf630fe35c0f3f2e09ed5dc61f0e786b",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 4,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 0",
+              "to": "Explicit authored revision 1"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_cc74614bc85cf4030cb3ec737a0c9231",
+          "source": "case",
+          "recordId": "m3audit_cc74614bc85cf4030cb3ec737a0c9231",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 11,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 7",
+              "to": "Explicit authored revision 8"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_cc831920410918ea9057a38b923bc192",
+          "source": "case",
+          "recordId": "m3audit_cc831920410918ea9057a38b923bc192",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 10,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 6",
+              "to": "Explicit authored revision 7"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_d2a5043a1d3dd61ec96431150b7afacd",
+          "source": "case",
+          "recordId": "m3audit_d2a5043a1d3dd61ec96431150b7afacd",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 14,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 10",
+              "to": "Explicit authored revision 11"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_d646094c9641497e3f96b770149c066d",
+          "source": "case",
+          "recordId": "m3audit_d646094c9641497e3f96b770149c066d",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 19,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 15",
+              "to": "Explicit authored revision 16"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_e4ff9b837f2857cefad0d23ef5242335",
+          "source": "case",
+          "recordId": "m3audit_e4ff9b837f2857cefad0d23ef5242335",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 15,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 11",
+              "to": "Explicit authored revision 12"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_e5745e41a34e20eed1c15441ccfa879e",
+          "source": "case",
+          "recordId": "m3audit_e5745e41a34e20eed1c15441ccfa879e",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 6,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 2",
+              "to": "Explicit authored revision 3"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_f7d89af60cf6c1a0dd0e5a487899425b",
+          "source": "case",
+          "recordId": "m3audit_f7d89af60cf6c1a0dd0e5a487899425b",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 16,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 12",
+              "to": "Explicit authored revision 13"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_fdbb1af492da54faec238a665a9523e8",
+          "source": "case",
+          "recordId": "m3audit_fdbb1af492da54faec238a665a9523e8",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 5,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 1",
+              "to": "Explicit authored revision 2"
+            }
+          }
+        }
+      ],
+      "coverage": "bounded-source-stream",
+      "complete": false,
+      "historicalCoverage": "validated-observed-events",
+      "limitations": [
+        "independent-source-continuation",
+        "page-local-chronology-not-complete-global-order",
+        "eventual-index-may-overlap-or-omit",
+        "no-provider-traversal"
+      ],
+      "nextCursor": "eyJ2IjoxLCJiaW5kaW5nIjoiY2UyMjljODhkYWNmZTEyNDViYTQ4OTMyMGI3ZjRkMWVkOGYyNzJhMjRkNTRmMDI1NjEwYTE2ZDhlNzY1OGFjOCIsImN1cnNvciI6ImN1cnNvcl8yMCJ9"
+    }
+  },
+  "second": {
+    "ok": true,
+    "data": {
+      "contractVersion": 1,
+      "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+      "source": "case",
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "events": [
+        {
+          "id": "case:m3audit_362e8725ec33b04486c3586e6483e651",
+          "source": "case",
+          "recordId": "m3audit_362e8725ec33b04486c3586e6483e651",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 22,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 18",
+              "to": "Explicit authored revision 19"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_5f26bf39c0dad77702ee8dc9fa657e93",
+          "source": "case",
+          "recordId": "m3audit_5f26bf39c0dad77702ee8dc9fa657e93",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 24,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 20",
+              "to": "Explicit authored revision 21"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_7eecb557ebf7bad1d9b5a3bc24aeb6ed",
+          "source": "case",
+          "recordId": "m3audit_7eecb557ebf7bad1d9b5a3bc24aeb6ed",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 26,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 22",
+              "to": "Explicit authored revision 23"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_809c9174f636e538b6104ee798596de3",
+          "source": "case",
+          "recordId": "m3audit_809c9174f636e538b6104ee798596de3",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 23,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 19",
+              "to": "Explicit authored revision 20"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_8537e2e7cd6d74f0c8035a11d27307ec",
+          "source": "case",
+          "recordId": "m3audit_8537e2e7cd6d74f0c8035a11d27307ec",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 21,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 17",
+              "to": "Explicit authored revision 18"
+            }
+          }
+        },
+        {
+          "id": "case:m3audit_cbb28244e8fea4686d12e8c2926ea8c3",
+          "source": "case",
+          "recordId": "m3audit_cbb28244e8fea4686d12e8c2926ea8c3",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+          "aggregateKind": "case",
+          "version": 25,
+          "actorAccountId": "manager",
+          "occurredAt": "2026-11-29T12:00:00.000Z",
+          "category": "material",
+          "action": "edit",
+          "description": "edit",
+          "details": {
+            "description": {
+              "from": "Explicit authored revision 21",
+              "to": "Explicit authored revision 22"
+            }
+          }
+        }
+      ],
+      "coverage": "bounded-source-stream",
+      "complete": false,
+      "historicalCoverage": "validated-observed-events",
+      "limitations": [
+        "independent-source-continuation",
+        "page-local-chronology-not-complete-global-order",
+        "eventual-index-may-overlap-or-omit",
+        "no-provider-traversal"
+      ]
+    }
+  }
+}

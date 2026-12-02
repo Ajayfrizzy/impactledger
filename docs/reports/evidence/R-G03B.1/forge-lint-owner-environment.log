@@ -1,0 +1,125 @@
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.0.0 to 16.0.0.
+
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
+Press Ctrl+C to cancel.
+
+▶️  GraphQL https://api.atlassian.com/graphql
+Query: 
+    mutation forge_cli_createAppManifestUploadUrl($input: CreateAppManifestUploadUrlInput!) {
+  createAppManifestUploadUrl(input: $input) {
+    success
+    preSignedUrl
+    errors {
+      message
+      extensions {
+        errorType
+        statusCode
+      }
+    }
+  }
+}
+    
+Variables: {
+  "input": {
+    "appId": "ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f",
+    "environmentKey": "default"
+  }
+}
+◀️  GraphQL
+Request ID: b15eb303c6b34de2bccbfc69d144632e
+Result: {
+  "createAppManifestUploadUrl": {
+    "success": true,
+    "preSignedUrl": "[REDACTED: temporary signed upload URL emitted by Forge CLI lint]",
+    "errors": null
+  }
+}
+▶️  GraphQL https://api.atlassian.com/graphql
+Query: 
+    query forge_cli_appPreDeploymentCheck($input: AppPreDeploymentCheckInput!) {
+  appPreDeploymentCheck(input: $input) {
+    outcome {
+      rule
+      category
+      value
+      reason
+      changes {
+        key
+        added
+        removed
+      }
+      errors {
+        key
+        message
+        line
+        column
+      }
+    }
+  }
+}
+    
+Variables: {
+  "input": {
+    "appId": "ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f",
+    "environmentKey": "default",
+    "manifestUrl": "[REDACTED: repeated temporary signed upload URL]",
+    "bypassRules": []
+  }
+}
+◀️  GraphQL
+Request ID: cc9a1355815b4b3885f3ea7d51dddeb2
+Result: {
+  "appPreDeploymentCheck": {
+    "outcome": [
+      {
+        "rule": "MAJOR_VERSION_RULE",
+        "category": "APPROVAL",
+        "value": true,
+        "reason": "This deployment triggers a major version upgrade in the default environment because: Change due to scope modification\nFor more information, see: https://go.atlassian.com/forge-major-app-version-upgrades",
+        "changes": [
+          {
+            "key": "permissions",
+            "added": [
+              "read:jira-work",
+              "storage:app",
+              "read:graph:issue:jira",
+              "read:graph:goal:atlassian",
+              "read:graph:project:jira",
+              "read:graph:team:atlassian"
+            ],
+            "removed": null
+          },
+          {
+            "key": "requiresLicense",
+            "added": null,
+            "removed": null
+          }
+        ],
+        "errors": null
+      },
+      {
+        "rule": "SYSTEM_USER_CHANGE_RULE",
+        "category": "APPROVAL",
+        "value": false,
+        "reason": "No system user changes detected",
+        "changes": null,
+        "errors": null
+      },
+      {
+        "rule": "MANIFEST_INVALID_RULE",
+        "category": "ERROR",
+        "value": false,
+        "reason": "Manifest is valid",
+        "changes": null,
+        "errors": null
+      }
+    ]
+  }
+}
+/Users/oluwaseun/Desktop/impactledger/manifest.yml
+0:0     approval This deployment triggers a major version upgrade in the default environment because: Change due to scope modification
+For more information, see: https://go.atlassian.com/forge-major-app-version-upgrades  MAJOR_VERSION_RULE
+
+⚠ 1 issue (0 errors, 0 warnings, 1 approval)
+  Issue found is not automatically fixable with forge lint.

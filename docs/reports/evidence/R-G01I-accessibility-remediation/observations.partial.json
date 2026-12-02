@@ -1,0 +1,3279 @@
+{
+  "observations": [
+    {
+      "name": "automated-tab-order",
+      "details": {
+        "forward": [
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "Create decision",
+            "labels": [],
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "View my assignments",
+            "labels": [],
+            "focusVisible": true
+          },
+          {
+            "tag": "SELECT",
+            "id": "status-filter",
+            "name": "All statusesDraftProposedApprovedSupersededArchived",
+            "labels": [
+              "Status"
+            ],
+            "focusVisible": true
+          },
+          {
+            "tag": "INPUT",
+            "id": "project-filter",
+            "name": "",
+            "labels": [
+              "Project key"
+            ],
+            "focusVisible": true
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "name": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "Apply filters",
+            "labels": [],
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "View details",
+            "labels": [],
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "Load more",
+            "labels": [],
+            "focusVisible": true
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "name": "Fictional local accessibility harnessNo Forge/Jira connection. Fixture capabilit",
+            "labels": [],
+            "focusVisible": false
+          },
+          {
+            "tag": "SELECT",
+            "id": "scenario",
+            "name": "populateddraft-editdraft-edit-unauthorizedproposed-editimmutable-supersededimmut",
+            "labels": [
+              "Scenario"
+            ],
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "release",
+            "name": "Release held responses",
+            "labels": [],
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "id": "unsupported",
+            "name": "Probe unsupported call",
+            "labels": [],
+            "focusVisible": true
+          }
+        ],
+        "reverse": [
+          {
+            "tag": "BUTTON",
+            "id": "unsupported",
+            "name": "Probe unsupported call"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "release",
+            "name": "Release held responses"
+          },
+          {
+            "tag": "SELECT",
+            "id": "scenario",
+            "name": "populateddraft-editdraft-edit-unauthorizedproposed-editimmutable-supersededimmut"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "Load more"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "View details"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "name": "Apply filters"
+          }
+        ]
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "Apply filters",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "enter-opens-decision",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nApproved successor decision ID\nMove to Superseded\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nOpen follow-through\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "View details",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "successor-decision",
+            "labels": [
+              "Approved successor decision ID"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "escape-on-nonmodal-decision",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nApproved successor decision ID\nMove to Superseded\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nOpen follow-through\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "View details",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "successor-decision",
+            "labels": [
+              "Approved successor decision ID"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "space-opens-commitment-focus",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nData lifecycle\n\nNo data-lifecycle changes are available to you.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\nObserved progress\nRefresh observed progress\nClose commitment detailsRefresh commitment details\nFictional follow-through\nSUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: consenting independent reviewer. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nSubmitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available.\n\nAuthored completion note: Fictional submitted work\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAccept completion independentlyReject completion with reason\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Submitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available."
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "commitment-escape-restoration",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nData lifecycle\n\nNo data-lifecycle changes are available to you.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\nObserved progress\nRefresh observed progress\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty-form-native-validation",
+      "details": {
+        "validationMessage": "Please fill out this field.",
+        "valid": false
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\n\nNEW RECORD\n\nCreate a decision\nCheck the highlighted fields.\nTitle\n\nUse a supported value.\n\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nCreate decision\nCancel\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Create decision-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "text": "Check the highlighted fields."
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "true",
+            "describedby": "Create decision-title-error",
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "scripted-validation-rejection",
+      "details": {
+        "title": "reject",
+        "description": "Only deterministic fictional data.",
+        "rationale": "Accessibility verification."
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\n\nNEW RECORD\n\nCreate a decision\nCheck the highlighted fields.\nTitle\n\nChoose another fictional title.\n\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nCreate decision\nCancel\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Create decision-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "text": "Check the highlighted fields."
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "true",
+            "describedby": "Create decision-title-error",
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "corrected-input-not-submitted",
+      "details": {
+        "reason": "Successful creation unsupported; no corrected create mutation invoked."
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\n\nNEW RECORD\n\nCreate a decision\nCheck the highlighted fields.\nTitle\n\nChoose another fictional title.\n\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nCreate decision\nCancel\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Create decision-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "text": "Check the highlighted fields."
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "true",
+            "describedby": "Create decision-title-error",
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Create decision-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "create-cancel-focus",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "Create decision",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "loading-status",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nLoading decisions…\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BODY",
+          "role": null,
+          "id": "",
+          "text": "Fictional local accessibility harnessNo Forge/Jira connection. Fixture capabilities are not authorization evidence.Scenariopopulateddraft-editdraft-edit-unauthorizedproposed-editim",
+          "outline": "rgb(23, 43, 77) none 3px",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Loading decisions…"
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "loading-explicit-release",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BODY",
+          "role": null,
+          "id": "",
+          "text": "Fictional local accessibility harnessNo Forge/Jira connection. Fixture capabilities are not authorization evidence.Scenariopopulateddraft-editdraft-edit-unauthorizedproposed-editim",
+          "outline": "rgb(23, 43, 77) none 3px",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "permission-error",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDecisions are unavailable\n\nFictional permission denied.\n\nTry again\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BODY",
+          "role": null,
+          "id": "",
+          "text": "Fictional local accessibility harnessNo Forge/Jira connection. Fixture capabilities are not authorization evidence.Scenariopopulateddraft-editdraft-edit-unauthorizedproposed-editim",
+          "outline": "rgb(23, 43, 77) none 3px",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "text": "Decisions are unavailableFictional permission denied.Try again"
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "permission-explicit-retry",
+      "details": {
+        "before": 2,
+        "after": 3,
+        "result": "The supported persistent permission denial remains an error; no success fabricated."
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDecisions are unavailable\n\nFictional permission denied.\n\nTry again\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "DIV",
+          "role": "alert",
+          "id": "",
+          "text": "Decisions are unavailableFictional permission denied.Try again",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "text": "Decisions are unavailableFictional permission denied.Try again"
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "stale-retry-visible-state",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BODY",
+          "role": null,
+          "id": "",
+          "text": "Fictional local accessibility harnessNo Forge/Jira connection. Fixture capabilities are not authorization evidence.Scenariopopulateddraft-editdraft-edit-unauthorizedproposed-editim",
+          "outline": "rgb(23, 43, 77) none 3px",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "evidence-progress-loading",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nApproved successor decision ID\nMove to Superseded\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nCreate commitment\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nInitial assignment proposes yourself; it is not acceptance. Cross-account assignment requires a self-offer, manager confirmation and fresh assignee acceptance.\n\nNew commitment scope\nCommitment title\nCommitment description (optional)\nDue date (UTC day, optional)\nInitial evidence work-link ID (optional)\n\nUse an active evidence work-link ID shown in this decision’s Jira links. Selection is a reference, never proof of completion.\n\nCreate commitment\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through OPEN\nObserved progress\nRefresh observed progress\n\nObserving at most 150 records…\n\nClose commitment detailsRefresh commitment details\nFictional follow-through\nOPEN\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: decision manager. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAuthored completion note\nActive decision evidence work-link ID (optional; explicit selection)\nSubmit for independent reviewCancel commitment — not fulfilled\nEdit scope\nScope title\nScope description\nScope due date (UTC)\nScope evidence work-link ID (leave blank to retain)\nRemove current evidence associationSave commitment scope\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: accepted; version 1; consent cycle 1. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nWithdraw my consentExisting participant offer\nSelect an observed participant\nfictional-owner — assignee — accepted — cycle 1\nfictional-reviewer — reviewer — accepted — cycle 1\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\n\nVerifying Jira evidence…\n\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Observing at most 150 records…"
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Verifying Jira evidence…"
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "successor-decision",
+            "labels": [
+              "Approved successor decision ID"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Commitment title"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Commitment description (optional)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Due date (UTC day, optional)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Initial evidence work-link ID (optional)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Authored completion note"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Active decision evidence work-link ID (optional; explicit selection)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope title"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope description"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope due date (UTC)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope evidence work-link ID (leave blank to retain)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Remove current evidence association"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Existing participant offerSelect an observed participantfictional-owner — assignee — accepted — cycle 1fictional-reviewer — reviewer — accepted — cycle 1"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "evidence-progress-released",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nApproved successor decision ID\nMove to Superseded\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nCreate commitment\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nInitial assignment proposes yourself; it is not acceptance. Cross-account assignment requires a self-offer, manager confirmation and fresh assignee acceptance.\n\nNew commitment scope\nCommitment title\nCommitment description (optional)\nDue date (UTC day, optional)\nInitial evidence work-link ID (optional)\n\nUse an active evidence work-link ID shown in this decision’s Jira links. Selection is a reference, never proof of completion.\n\nCreate commitment\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through OPEN\nObserved progress\nRefresh observed progress\n\nObserved figure: 0%. Not a certified completion rate or an exact decision-wide total.\n\n1 observed commitments; 0 fulfilled; 0 ordinary cancellations; 0 closed without independent verification.\n\n1 pages; observed 2026-11-20T12:00:00.000Z. Coverage: bounded observation. Even an exhausted cursor cannot rule out index lag.\n\nClose commitment detailsRefresh commitment details\nFictional follow-through\nOPEN\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: decision manager. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAuthored completion note\nActive decision evidence work-link ID (optional; explicit selection)\nSubmit for independent reviewCancel commitment — not fulfilled\nEdit scope\nScope title\nScope description\nScope due date (UTC)\nScope evidence work-link ID (leave blank to retain)\nRemove current evidence associationSave commitment scope\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: accepted; version 1; consent cycle 1. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nWithdraw my consentExisting participant offer\nSelect an observed participant\nfictional-owner — assignee — accepted — cycle 1\nfictional-reviewer — reviewer — accepted — cycle 1\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\n\nJira evidence unavailable or not visible to you.\n\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Observed figure: 0%. Not a certified completion rate or an exact decision-wide total.1 observed commitments; 0 fulfilled; 0 ordinary cancellations; 0 closed without independent verification.1 pages; observed 2026-11-20T12:00:00.000Z. Coverage: bounded observation. Even an exhausted cursor cannot rule out index lag."
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Jira evidence unavailable or not visible to you."
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "successor-decision",
+            "labels": [
+              "Approved successor decision ID"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Commitment title"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Commitment description (optional)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Due date (UTC day, optional)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Initial evidence work-link ID (optional)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Authored completion note"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Active decision evidence work-link ID (optional; explicit selection)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope title"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope description"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope due date (UTC)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Scope evidence work-link ID (leave blank to retain)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Remove current evidence association"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Existing participant offerSelect an observed participantfictional-owner — assignee — accepted — cycle 1fictional-reviewer — reviewer — accepted — cycle 1"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "rendered-color-contrast",
+      "details": {
+        "samples": [
+          {
+            "selector": ".summary",
+            "text": "Capture accountable decisions, their rationale, and lifecycle in one auditable register.",
+            "foreground": "rgb(68, 84, 111)",
+            "background": [
+              247,
+              248,
+              249
+            ],
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "ratio": 7.1988363778226665,
+            "opacity": "1"
+          },
+          {
+            "selector": ".decision-card__footer span",
+            "text": "Updated Nov 20, 2026, 1:00 PM",
+            "foreground": "rgb(98, 111, 134)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "fontSize": "12.8px",
+            "fontWeight": "400",
+            "ratio": 5.075705426460873,
+            "opacity": "1"
+          },
+          {
+            "selector": ".button--primary",
+            "text": "Create decision",
+            "foreground": "rgb(255, 255, 255)",
+            "background": [
+              12,
+              102,
+              228
+            ],
+            "fontSize": "16px",
+            "fontWeight": "600",
+            "ratio": 5.202567845713788,
+            "opacity": "1"
+          },
+          {
+            "selector": ".lozenge--approved",
+            "text": "Approved",
+            "foreground": "rgb(33, 110, 78)",
+            "background": [
+              220,
+              255,
+              241
+            ],
+            "fontSize": "11.04px",
+            "fontWeight": "700",
+            "ratio": 5.7612372863274075,
+            "opacity": "1"
+          },
+          {
+            "selector": ".export-warning",
+            "text": "Decision export v2 contains decision data and its existing history and work links. It does",
+            "foreground": "rgb(93, 74, 0)",
+            "background": [
+              255,
+              247,
+              214
+            ],
+            "fontSize": "12.8px",
+            "fontWeight": "400",
+            "ratio": 7.986817750161087,
+            "opacity": "1"
+          },
+          {
+            "selector": ".button--link",
+            "text": "View details",
+            "foreground": "rgb(12, 102, 228)",
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "fontSize": "12.8px",
+            "fontWeight": "600",
+            "ratio": 5.202567845713788,
+            "opacity": "1"
+          },
+          {
+            "selector": "View details keyboard outline",
+            "focusVisible": true,
+            "outline": "rgb(12, 102, 228) solid 3px",
+            "outlineOffset": "2px",
+            "outlineColor": "rgb(12, 102, 228)",
+            "adjacentBackground": [
+              255,
+              255,
+              255
+            ],
+            "ratio": 5.202567845713788
+          }
+        ]
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nApproved successor decision ID\nMove to Superseded\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nOpen follow-through\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "View details",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "successor-decision",
+            "labels": [
+              "Approved successor decision ID"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "error-color-sample",
+      "details": {
+        "foreground": "rgb(174, 42, 25)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "24px",
+        "fontWeight": "700"
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDecisions are unavailable\n\nFictional permission denied.\n\nTry again\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BODY",
+          "role": null,
+          "id": "",
+          "text": "Fictional local accessibility harnessNo Forge/Jira connection. Fixture capabilities are not authorization evidence.Scenariopopulateddraft-editdraft-edit-unauthorizedproposed-editim",
+          "outline": "rgb(23, 43, 77) none 3px",
+          "outlineOffset": "0px",
+          "focusVisible": false
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "alert",
+            "live": null,
+            "text": "Decisions are unavailableFictional permission denied.Try again"
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "creation-cancel-restoration-populated",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "Create decision",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "creation-cancel-restoration-empty",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nNo decisions yet\n\nCreate the first decision or adjust the active filters.\n\nCreate decision\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "Create decision",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "edit-cancel-restoration",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nDRAFT\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nEdit\nMove to Proposed\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nOpen follow-through\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "Edit",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "decision-close-restoration",
+      "details": {},
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nSelect a decision\n\nReview its rationale, lifecycle, ownership, and audit history.",
+        "active": {
+          "tag": "BUTTON",
+          "role": null,
+          "id": "",
+          "text": "View details",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-draft-edit-320",
+      "details": {
+        "width": 320,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nDRAFT\nFictional local decision\n×\nTitle\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nSave changes\nCancel",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Save changes-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-review-320",
+      "details": {
+        "width": 320,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nData lifecycle\n\nNo data-lifecycle changes are available to you.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\nObserved progress\nRefresh observed progress\nClose commitment detailsRefresh commitment details\nFictional follow-through\nSUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: consenting independent reviewer. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nSubmitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available.\n\nAuthored completion note: Fictional submitted work\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAccept completion independentlyReject completion with reason\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Submitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available."
+          }
+        ],
+        "viewport": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-draft-edit-400",
+      "details": {
+        "width": 400,
+        "clientWidth": 400,
+        "scrollWidth": 400,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nDRAFT\nFictional local decision\n×\nTitle\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nSave changes\nCancel",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Save changes-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 400,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 400
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-review-400",
+      "details": {
+        "width": 400,
+        "clientWidth": 400,
+        "scrollWidth": 400,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nData lifecycle\n\nNo data-lifecycle changes are available to you.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\nObserved progress\nRefresh observed progress\nClose commitment detailsRefresh commitment details\nFictional follow-through\nSUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: consenting independent reviewer. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nSubmitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available.\n\nAuthored completion note: Fictional submitted work\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAccept completion independentlyReject completion with reason\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Submitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available."
+          }
+        ],
+        "viewport": {
+          "width": 400,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 400
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-draft-edit-640",
+      "details": {
+        "width": 640,
+        "clientWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nDRAFT\nFictional local decision\n×\nTitle\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nSave changes\nCancel",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Save changes-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 640,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 640
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-review-640",
+      "details": {
+        "width": 640,
+        "clientWidth": 640,
+        "scrollWidth": 640,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nData lifecycle\n\nNo data-lifecycle changes are available to you.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\nObserved progress\nRefresh observed progress\nClose commitment detailsRefresh commitment details\nFictional follow-through\nSUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: consenting independent reviewer. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nSubmitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available.\n\nAuthored completion note: Fictional submitted work\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAccept completion independentlyReject completion with reason\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Submitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available."
+          }
+        ],
+        "viewport": {
+          "width": 640,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 640
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-draft-edit-1280",
+      "details": {
+        "width": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nDRAFT\nFictional local decision\n×\nTitle\nDescription\nRationale\nJira project key (optional)\nOwner\n\nOwnership is assigned from your trusted Forge identity.\n\nSave changes\nCancel",
+        "active": {
+          "tag": "INPUT",
+          "role": null,
+          "id": "Save changes-title",
+          "text": "",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-title",
+            "labels": [
+              "Title"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-description",
+            "labels": [
+              "Description"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-rationale",
+            "labels": [
+              "Rationale"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": true,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-project",
+            "labels": [
+              "Jira project key (optional)"
+            ],
+            "invalid": "false",
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "Save changes-owner",
+            "labels": [
+              "Owner"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "reflow-review-1280",
+      "details": {
+        "width": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "overflowing": []
+      },
+      "dom": {
+        "text": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nAPPROVED\nDEMO\nFictional local decision\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nAPPROVED\nFictional local decision\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n1\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nData lifecycle\n\nNo data-lifecycle changes are available to you.\n\nDecision follow-through\nClose follow-through\n\nAuthored commitments and history are readable by signed-in installation readers. Project association does not make this content private. Server authorization is authoritative.\n\nReload commitments\n\nOne observed index page; index lag may omit recent work.\n\nFictional follow-through SUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\nObserved progress\nRefresh observed progress\nClose commitment detailsRefresh commitment details\nFictional follow-through\nSUBMITTED — INDEPENDENT REVIEW PENDING; NOT FULFILLED.\n\nASSIGNEE\nfictional-owner\nREVIEWER NOMINEE\nfictional-reviewer\nREVISION\n1\nDUE DATE (UTC)\nNone\n\nCurrent authority: consenting independent reviewer. Consent bindings: assignee 1, reviewer 1.\n\nAccount IDs identify authenticated accounts, not verified employees or Jira project members. Manager confirmation is a human assertion. If every manager is unavailable, work remains readable; administrative takeover is not supported.\n\nSubmitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available.\n\nAuthored completion note: Fictional submitted work\n\nCommitment actions\nReason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)\nAccept completion independentlyReject completion with reason\nParticipation and reviewer consent\n\nSelf-offer → manager confirmation → explicit acceptance. Reassignment, replacement and reopening require fresh consent; old acceptance grants no authority.\n\nParticipation controls\nParticipation role\nAssignee\nIndependent reviewer\n\nYour assignee participation: not observed on this page. Offered means pending manager confirmation; confirmed means acceptance pending.\n\nfictional-owner: assignee, accepted, version 1, consent cycle 1\nfictional-reviewer: reviewer, accepted, version 1, consent cycle 1\nCurrent-viewer Jira evidence\n\nEvidence is a permission-checked observation, not continuing authorization. Done never submits or fulfills work.\n\nRefresh Jira evidence\nCommitment history\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nNo commitment history observed on this page.\n\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nNo Jira work items are linked to this decision.\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\n\nNo audit events available.",
+        "active": {
+          "tag": "H4",
+          "role": null,
+          "id": "",
+          "text": "Fictional follow-through",
+          "outline": "rgb(12, 102, 228) solid 3px",
+          "outlineOffset": "2px",
+          "focusVisible": true
+        },
+        "regions": [
+          {
+            "role": "status",
+            "live": null,
+            "text": ""
+          },
+          {
+            "role": "status",
+            "live": null,
+            "text": "Submitted — independent review pending; not fulfilled. Nominate a separate consenting reviewer or explicitly close without independent verification. Self-review is never available."
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1280
+        },
+        "fields": [
+          {
+            "id": "scenario",
+            "labels": [
+              "Scenario"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "status-filter",
+            "labels": [
+              "Status"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "project-filter",
+            "labels": [
+              "Project key"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Owned by me"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Reason (required for decline, reassignment, rejection, cancellation, reopening, withdrawal, revocation and reviewer replacement)"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          },
+          {
+            "id": "",
+            "labels": [
+              "Participation roleAssigneeIndependent reviewer"
+            ],
+            "invalid": null,
+            "describedby": null,
+            "required": false,
+            "disabled": false
+          }
+        ]
+      }
+    }
+  ]
+}

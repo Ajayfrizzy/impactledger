@@ -1,0 +1,60 @@
+
+> impactledger-custom-ui@0.1.83 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+
+ ❯ src/commitments/Commitments.test.tsx (61 tests | 1 failed) 2315ms
+   ❯ M24-39/41: mutation, errors and focus (5)
+     × retains a completion note and focuses safe error feedback on a stale submission 156ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/commitments/Commitments.test.tsx > M24-39/41: mutation, errors and focus > retains a completion note and focuses safe error feedback on a stale submission
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <div
+  class="banner banner--error"
+  role="alert"
+  tabindex="-1"
+>
+  <p>
+    The record changed. Reload before trying again.
+  </p>
+  <p>
+    The result may be uncertain or versions may be stale. Your input is retained. No mutation is retried automatically. Retry uses the identical request and original request ID.
+  </p>
+  <button
+    type="button"
+  >
+    Retry same request
+  </button>
+</div>
+Received element with focus:
+  <h4
+  tabindex="-1"
+>
+  Authored commitment
+</h4>
+ ❯ src/commitments/Commitments.test.tsx:163:46
+    161|     );
+    162|     fireEvent.click(screen.getByRole('button', { name: 'Submit for ind…
+    163|     expect(await screen.findByRole('alert')).toHaveFocus();
+       |                                              ^
+    164|     expect(screen.getByLabelText('Authored completion note')).toHaveVa…
+    165|       'Authored evidence and outcome',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 199 passed (200)
+   Start at  22:00:44
+   Duration  5.27s (tests 47%, environment 38%, setup 6%, transform 5%, import 4%)
+
+Environment  jsdom was created 18 times · 11.73s total, 38% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

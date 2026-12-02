@@ -1,0 +1,16 @@
+
+> impactledger-custom-ui@0.1.83 build
+> tsc -b && vite build && node scripts/verify-build.mjs
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 176 modules transformed.
+rendering chunks...
+computing gzip size...
+build/index.html                           0.51 kB │ gzip:   0.31 kB
+build/assets/index-BiI93Tqv.css           14.21 kB │ gzip:   3.46 kB
+build/assets/iframe-resizer-CS3cFH72.js   29.18 kB │ gzip:  10.27 kB
+build/assets/index-DfCIq--S.js           458.52 kB │ gzip: 128.98 kB
+
+✓ built in 100ms
+Verified 2 relative Forge Custom UI asset references.

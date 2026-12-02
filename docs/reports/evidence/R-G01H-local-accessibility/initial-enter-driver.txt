@@ -1,0 +1,10 @@
+Browser failure evidence: /var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/harness-browser-NS6wMt/failure.json
+file:///private/tmp/rg01h-execution.mjs:114
+      throw Error(JSON.stringify(r.exceptionDetails));
+            ^
+
+Error: {"exceptionId":1,"text":"Uncaught (in promise) Error: DOM journey timeout","lineNumber":3,"columnNumber":69,"scriptId":"4","stackTrace":{"callFrames":[{"functionName":"","scriptId":"4","url":"","lineNumber":2,"columnNumber":68}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: DOM journey timeout\n    at <anonymous>:3:69","objectId":"-8280248121974322825.2.1"}}
+    at evaluate (file:///private/tmp/rg01h-execution.mjs:114:13)
+    at async file:///private/tmp/rg01h-execution.mjs:271:3
+
+Node.js v24.22.1

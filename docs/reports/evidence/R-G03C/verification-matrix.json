@@ -1,0 +1,147 @@
+[
+  {
+    "requirement": "Financial owner evidence",
+    "status": "PASS",
+    "evidenceOrGap": "No card is no longer a standalone blocker;owner-attributed zero usage/free development allocation documented."
+  },
+  {
+    "requirement": "Conservative aggregate resources",
+    "status": "PASS",
+    "evidenceOrGap": "Atomic lease/resource reservations;adjacent windows;all profiles share ceilings;no refunds or resets;denial headroom limitation explicit."
+  },
+  {
+    "requirement": "Billing/denial/hosted quotas",
+    "status": "PARTIAL",
+    "evidenceOrGap": "Exact platform billing,condition metering,unbounded pre-authorization denial traffic and real remaining allowance require hosted/operator evidence."
+  },
+  {
+    "requirement": "cross-spawn/glob/minimatch",
+    "status": "PASS",
+    "evidenceOrGap": "Four exact lock nodes changed per boundary;official audits and installed paths retained."
+  },
+  {
+    "requirement": "Residual ProseMirror security",
+    "status": "FAIL",
+    "evidenceOrGap": "FiveHIGH remain;independent expiring exact-candidate exception or supported fixed tree required;no self-approval."
+  },
+  {
+    "requirement": "Disabled default/exact production authority",
+    "status": "PASS",
+    "evidenceOrGap": "Exact trusted synthetic production grant positive;disabled/unapproved/wrong actor/install/version/expiry/revocation negatives."
+  },
+  {
+    "requirement": "Onboarding primitives/initialization",
+    "status": "PASS",
+    "evidenceOrGap": "Local executable strict maintenance/TEST/JUDGING union;ordinary reads cannot create authority."
+  },
+  {
+    "requirement": "Actual installation/bootstrap/index readiness",
+    "status": "NOT RUN",
+    "evidenceOrGap": "Requires separately authorized existing-app deployment,administrator installation and real supported context/drain evidence."
+  },
+  {
+    "requirement": "Dynamic authoring/child scope",
+    "status": "PASS",
+    "evidenceOrGap": "All24writer families,actual parent/receipt ownership,dynamic future keys and historical replay."
+  },
+  {
+    "requirement": "Wide lists/personal/overview",
+    "status": "PASS",
+    "evidenceOrGap": "Four selectors restored only for JUDGING;actor partition,cursor input/actor/generation/private-malformed exclusions tested."
+  },
+  {
+    "requirement": "Current-user provider and export contracts",
+    "status": "PASS",
+    "evidenceOrGap": "Complete local regressions;synthetic Graph-candidate case workflow;all three actual local browser downloads;maximum consequence export admitted."
+  },
+  {
+    "requirement": "Genuine Jira/Graph acceptance",
+    "status": "NOT RUN",
+    "evidenceOrGap": "No live providers;Preview/scopes/empty-result ambiguity/multi-user permission and genuine fixtures require hosted evidence."
+  },
+  {
+    "requirement": "Monitoring continuation",
+    "status": "PASS",
+    "evidenceOrGap": "Maximum7phases;1,249keys;192new/page;final revalidation;interruption/retry/tamper/actor/root/drift/expiry/generation/permission negatives."
+  },
+  {
+    "requirement": "Two overlapping maximum observations",
+    "status": "PASS",
+    "evidenceOrGap": "Seven paired phases,max2inflight;reservations stay within original80MBpool;actual data under per-page ceilings."
+  },
+  {
+    "requirement": "Hosted latency/rate/SDK semantics",
+    "status": "NOT RUN",
+    "evidenceOrGap": "Cold/warm p95/p99,one/two overlapping page viability,20s actual deadline,platform batch/transaction behavior remain unverified."
+  },
+  {
+    "requirement": "Maximum mutations",
+    "status": "PASS",
+    "evidenceOrGap": "Native closure21items/48,390bytes;fulfillment22items/19,016bytes;one final positive fence."
+  },
+  {
+    "requirement": "Emergency closure/maintenance fence",
+    "status": "PASS",
+    "evidenceOrGap": "Two leases,closure-before-final-business commit,unknown outcomes,original maintenance generation+lease proofs retained."
+  },
+  {
+    "requirement": "Compatible handoff",
+    "status": "PASS",
+    "evidenceOrGap": "Exact CLOSED predecessor,IDLEslots,monotonic generation,private authority/remaining pool/consistency preserved;no force unlock."
+  },
+  {
+    "requirement": "Real all-version termination/recovery",
+    "status": "NOT RUN",
+    "evidenceOrGap": "No supported definitive real drain evidence;unknown occupied leases remain CLOSED pending platform assistance."
+  },
+  {
+    "requirement": "Complete backend regression",
+    "status": "PASS",
+    "evidenceOrGap": "1,424/1,424;zero failures/skips/cancellations;final source fixture generation precedes frontend verification."
+  },
+  {
+    "requirement": "Complete frontend regression",
+    "status": "PASS",
+    "evidenceOrGap": "222/222 across21files."
+  },
+  {
+    "requirement": "Formatting/lint/typecheck/build/release config",
+    "status": "PASS",
+    "evidenceOrGap": "Both lints,format/check,typecheck,production build and release invariants;500kB chunk warning retained."
+  },
+  {
+    "requirement": "Forge manifest validation",
+    "status": "PARTIAL",
+    "evidenceOrGap": "Current offline installed SDK validation PASS;current CLI KeychainFAIL. AcceptedB.1 actual0errors/0warnings/1MAJOR_VERSION_RULE approval,exit1 preserved;approval not syntax error."
+  },
+  {
+    "requirement": "Actual nine-screen browser product",
+    "status": "PASS",
+    "evidenceOrGap": "9screens,15journeys,8width/theme combinations,20Tab captures,3export schemas;synthetic JUDGING only."
+  },
+  {
+    "requirement": "Human accessibility/hosted product acceptance F10",
+    "status": "PARTIAL",
+    "evidenceOrGap": "Local automation is not human screen-reader/keyboard review or genuine hosted user/performance/multi-user acceptance."
+  },
+  {
+    "requirement": "M24-42",
+    "status": "NOT RUN",
+    "evidenceOrGap": "No genuine execution;remains explicitly NOT RUN."
+  },
+  {
+    "requirement": "Repository consolidation/package",
+    "status": "PASS",
+    "evidenceOrGap": "Cumulative allowlist/inventory,verified baseline reconstruction patches and SHA inventory;no staging/commit/push."
+  },
+  {
+    "requirement": "Organizer/installation-link arrangement",
+    "status": "NOT RUN",
+    "evidenceOrGap": "Owner-operated draft only;two-stage activation/admin-consent/Preview/judge allowances unresolved."
+  },
+  {
+    "requirement": "Production release",
+    "status": "FAIL",
+    "evidenceOrGap": "BLOCKED until independent security/local review,organizer/hosted/human gates and separate release permissions. No real profiles or activation."
+  }
+]

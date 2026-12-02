@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern=actual createImpactCase",
+    "tests/judging-writers.test.mjs"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 1,
+  "durationSeconds": 1.241
+}

@@ -1,0 +1,164 @@
+{
+  "fictionalLocalFixture": true,
+  "sdk": {
+    "gets": 19,
+    "pages": 0,
+    "rawRows": 14,
+    "claimAttempts": 4,
+    "transactions": 1,
+    "transactionSets": 7,
+    "transactionChecks": 3
+  },
+  "requestLedgers": [
+    {
+      "storageReads": 14,
+      "claims": 4,
+      "transaction": {
+        "items": 10
+      }
+    },
+    {
+      "storageReads": 5,
+      "claims": 0
+    }
+  ],
+  "transaction": {
+    "items": 10,
+    "bytes": 16688,
+    "entries": [
+      {
+        "entity": "impactledger-m3-case",
+        "key": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "operation": "set",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentGeneration"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-proposal",
+        "key": "impactproposal_7187e999714752d960135a2668d3a0da",
+        "operation": "set",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "state",
+          "termsDigest"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-audit",
+        "key": "m3audit_cc74614bc85cf4030cb3ec737a0c9231",
+        "operation": "set",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-mutation",
+        "key": "m3mutation_3572377bac924d57a71e2c3103ed3698",
+        "operation": "set",
+        "conditions": [
+          "state",
+          "creationToken",
+          "fingerprint",
+          "actorAccountId",
+          "operation",
+          "aggregateId",
+          "decisionId",
+          "expectedVersion",
+          "parentDecisionVersion"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "key": "commitment_65f610b5ab1cfbc21ca2943250d00010",
+        "operation": "set",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "decisionId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "key": "commitmentaudit_71065b40ef2c5f2bc750f6f07805a7e9",
+        "operation": "set",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-mutation",
+        "key": "commitmentmutation_f31eed8ebda0cc0c4006b837f7e78992",
+        "operation": "set",
+        "conditions": [
+          "state",
+          "creationToken",
+          "fingerprint",
+          "actorAccountId",
+          "operation",
+          "decisionId",
+          "commitmentId",
+          "expectedVersion",
+          "parentDecisionVersion"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "key": "decision_c63703202f66c589878f7e06a80dde7a",
+        "operation": "check",
+        "conditions": [
+          "version",
+          "status",
+          "ownerAccountId",
+          "createdByAccountId",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "key": "commitmentparticipant_9e8a020554b5f01e34807e72c87d1099",
+        "operation": "check",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "key": "casemembership_0302556462d09b22be55a191b266c5dd",
+        "operation": "check",
+        "conditions": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "caseId",
+          "commitmentId"
+        ]
+      }
+    ]
+  }
+}

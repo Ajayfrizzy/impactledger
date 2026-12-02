@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/Users/oluwaseun/Desktop/impactledger/node_modules/.bin/prettier",
+    "--ignore-path",
+    "/dev/null",
+    "--check",
+    "docs/releases/R-G03B-remaining-release-gates.md",
+    "docs/security/R-G03B-financial-and-judge-access-prerequisites.md",
+    "docs/architecture/R-G03B-executable-record-and-capability-contract.md",
+    "docs/architecture/R-G03B-hosted-admission-and-maintenance-contract.md",
+    "docs/reports/R-G03B-transaction-and-resource-ledger.md",
+    "docs/reports/R-G03B-control-lease-transition-and-recovery-matrix.md",
+    "docs/reports/R-G03B-hosted-admission-implementation-report.md",
+    "docs/reports/R-G03B-admission-coverage-matrix.md",
+    "docs/releases/R-G03-hosted-cutover-and-verification-runbook.md",
+    "docs/testing/R-G04A-verification-matrix.md",
+    "docs/security/R-G03A-platform-financial-assurance.md",
+    "docs/releases/R-G04A-remaining-release-gates.md"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger",
+  "exitCode": 0,
+  "durationSeconds": 0.222
+}

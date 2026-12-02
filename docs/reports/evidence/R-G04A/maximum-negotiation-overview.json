@@ -1,0 +1,78 @@
+{
+  "sdk": {
+    "gets": 5,
+    "pages": 1,
+    "rawRows": 25,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "ledger": {
+    "queries": 1,
+    "directReads": 5,
+    "rawRows": 20,
+    "writes": 0,
+    "providerCalls": 0,
+    "responseBytes": 1420,
+    "operation": "overview"
+  },
+  "data": {
+    "contractVersion": 1,
+    "panel": "negotiations",
+    "observedAt": "2026-11-29T12:00:00.000Z",
+    "coverage": "bounded-observed-page",
+    "complete": false,
+    "coherence": "individual-record-observations",
+    "values": [
+      {
+        "id": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "kind": "case",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "title": "Assess service migration",
+        "version": 11,
+        "status": "assessing",
+        "explanation": "Authoritative outstanding proposal references require explicit response or application.",
+        "health": "requires-detailed-assessment",
+        "historicalVerified": false,
+        "related": [
+          {
+            "id": "impactproposal_f241f8db6ed0b086265982ae69fd2239",
+            "kind": "proposal",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+            "state": "awaiting-response"
+          },
+          {
+            "id": "impactproposal_93f018e6cdfaf5c31bbf23149c90bebd",
+            "kind": "proposal",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+            "state": "awaiting-response"
+          },
+          {
+            "id": "impactproposal_88470f7ad996dcac368aaac97795bb01",
+            "kind": "proposal",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+            "state": "awaiting-response"
+          },
+          {
+            "id": "impactproposal_4d7c83a81cbc0a6f54d868700b9cc052",
+            "kind": "proposal",
+            "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+            "state": "awaiting-response"
+          }
+        ]
+      }
+    ],
+    "observedMetrics": {
+      "records": 1,
+      "byState": {
+        "assessing": 1
+      }
+    },
+    "limitations": [
+      "counts-of-observed-page-not-installation-totals",
+      "eventual-index-empty-is-not-absence",
+      "detailed-health-not-hydrated"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "resolver": "actImpactCase",
+  "keys": 5,
+  "bytes": 6531,
+  "conditions": [
+    {
+      "entity": "impactledger-m3-case",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint",
+        "version",
+        "decisionId"
+      ]
+    },
+    {
+      "entity": "impactledger-m3-audit",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-m3-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "creationToken",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "aggregateId",
+        "parentDecisionVersion",
+        "expectedVersion"
+      ]
+    },
+    {
+      "entity": "impactledger-decision",
+      "kind": "check",
+      "fields": [
+        "version",
+        "status",
+        "ownerAccountId",
+        "createdByAccountId",
+        "deletionState"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "actImpactCase",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 5,
+        "bytes": 6531,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-m3-case",
+          "impactledger-m3-audit",
+          "impactledger-m3-mutation",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "ee13ffc56cccd895dabe2ce1fca9b5177a7a6d27d94d065f5b3a63cf42ece508",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "control": 67,
+    "business": 13,
+    "phases": 9,
+    "projection": 1,
+    "bytes": 49111,
+    "detail": {
+      "controlReads": 65,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 5,
+      "businessClaims": 2,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 3,
+      "businessTransactionChecks": 2,
+      "providerPhases": 0
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

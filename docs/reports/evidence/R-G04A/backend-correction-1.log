@@ -1,0 +1,437 @@
+EG01C_MEMORY {"mode":"valid","calls":14,"pages":12,"rows":600,"validatedRows":350,"materializedBytes":15672501,"resultBytes":129336,"elapsedMs":52,"startRssBytes":63258624,"endRssBytes":104890368,"maxRssBytes":104890368,"sampledPeakHeapBytes":27341528,"heapLimitSettingMiB":128,"limitations":["m35a-installation-consistency-identity-and-fenced-historical-proofs-unverified","m35-workspace-membership-and-private-enrollment-markers-unverified","m35-cross-decision-inbound-dependencies-unverified","m35-edge-review-proof-reservations-and-shared-receipts-unverified","m34-proposals-participation-requests-and-reservations-unverified","m34-acceptance-application-and-shared-receipt-references-unverified","m3-case-records-and-reservations-unverified","m3-case-audits-unverified","m3-case-receipts-and-reservations-unverified","m3-case-membership-and-reservations-unverified","raw-unindexed-records-unverified","inbound-references-unverified","index-consistency-unverified","non-atomic-observation","retention-policy-unresolved"]}
+EG01C_MEMORY {"mode":"caps","calls":14,"pages":12,"rows":600,"validatedRows":0,"materializedBytes":73622501,"resultBytes":61282,"elapsedMs":149,"startRssBytes":63275008,"endRssBytes":207257600,"maxRssBytes":215236608,"sampledPeakHeapBytes":110103744,"heapLimitSettingMiB":128,"limitations":["m35a-installation-consistency-identity-and-fenced-historical-proofs-unverified","m35-workspace-membership-and-private-enrollment-markers-unverified","m35-cross-decision-inbound-dependencies-unverified","m35-edge-review-proof-reservations-and-shared-receipts-unverified","m34-proposals-participation-requests-and-reservations-unverified","m34-acceptance-application-and-shared-receipt-references-unverified","m3-case-records-and-reservations-unverified","m3-case-audits-unverified","m3-case-receipts-and-reservations-unverified","m3-case-membership-and-reservations-unverified","raw-unindexed-records-unverified","inbound-references-unverified","index-consistency-unverified","non-atomic-observation","retention-policy-unresolved"]}
+EG01C_MEMORY {"mode":"oversized","calls":14,"pages":12,"rows":600,"validatedRows":0,"materializedBytes":149398501,"resultBytes":61282,"elapsedMs":284,"startRssBytes":62980096,"endRssBytes":187285504,"maxRssBytes":236945408,"sampledPeakHeapBytes":92995592,"heapLimitSettingMiB":128,"limitations":["m35a-installation-consistency-identity-and-fenced-historical-proofs-unverified","m35-workspace-membership-and-private-enrollment-markers-unverified","m35-cross-decision-inbound-dependencies-unverified","m35-edge-review-proof-reservations-and-shared-receipts-unverified","m34-proposals-participation-requests-and-reservations-unverified","m34-acceptance-application-and-shared-receipt-references-unverified","m3-case-records-and-reservations-unverified","m3-case-audits-unverified","m3-case-receipts-and-reservations-unverified","m3-case-membership-and-reservations-unverified","raw-unindexed-records-unverified","inbound-references-unverified","index-consistency-unverified","non-atomic-observation","retention-policy-unresolved"]}
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.unknown',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ C1 / EG01-46-01/06/19: actual approved decision, consent, independent review, freeze and inventory (29.128666ms)
+✔ C2 / EG01-46-15: child-first real competing lifecycle and deletion transactions (3.398709ms)
+✔ C2 / EG01-46-15: freeze-first real competing lifecycle and deletion transactions (3.479042ms)
+✔ C3 / EG01-46-07/17: receipt interruption, real B01 recovery and frozen history (3.445208ms)
+✔ C3 / EG01-46-07/17: commitment interruption, real B01 recovery and frozen history (4.711041ms)
+✔ C3 / EG01-46-07/17: participant interruption, real B01 recovery and frozen history (3.2525ms)
+✔ C3 / EG01-46-07/17: audit interruption, real B01 recovery and frozen history (3.141875ms)
+✔ C3 / EG01-46-07/17: final-before interruption, real B01 recovery and frozen history (3.928833ms)
+✔ C3 / EG01-46-07/17: final-after interruption, real B01 recovery and frozen history (3.360542ms)
+✔ C3 / EG01-46-07/17/18/20: impactledger-commitment abandoned claims never expire, transfer or rebase (3.028042ms)
+✔ C3 / EG01-46-07/17/18/20: impactledger-commitment-participant abandoned claims never expire, transfer or rebase (2.576625ms)
+✔ C3 / EG01-46-07/17/18/20: impactledger-commitment-audit abandoned claims never expire, transfer or rebase (2.200666ms)
+✔ C2/C4 / EG01-46-16: cancel-rerequest during actual indexed observation (2.403084ms)
+✔ C2/C4 / EG01-46-16: version during actual indexed observation (2.460041ms)
+✔ C2/C4 / EG01-46-16: metadata during actual indexed observation (2.227792ms)
+✔ C2/C4 / EG01-46-16: disappearance during actual indexed observation (1.545333ms)
+✔ C4 / EG01-46-19/20: real archived resolution, unverified closure and frozen observation (5.904625ms)
+✔ C4 / EG01-46-19/20: real superseded resolution, unverified closure and frozen observation (4.694583ms)
+✔ C4 / EG01-46-09/19: reassignment requires fresh consent and inventory reports the current cycle (4.755792ms)
+✔ C4/C7 / EG01-46-09/12: four actual children, three selected pages, omitted participants never absence (2.868959ms)
+✔ C5 / EG01-46-05/08/10/11/15: missing-index below actual repository adapters (1.835458ms)
+✔ C5 / EG01-46-05/08/10/11/15: rejected-read below actual repository adapters (1.146208ms)
+✔ C5 / EG01-46-05/08/10/11/15: malformed-envelope below actual repository adapters (1.589917ms)
+✔ C5 / EG01-46-05/08/10/11/15: invalid-cursor below actual repository adapters (1.527458ms)
+✔ C5 / EG01-46-05/08/10/11/15: empty-cursor below actual repository adapters (1.452417ms)
+✔ C5 / EG01-46-05/08/10/11/15: stale-index below actual repository adapters (3.330041ms)
+✔ C5 / EG01-46-05/08/10/11/15: malformed-record below actual repository adapters (1.660083ms)
+✔ C5 / EG01-46-05/08/10/11/15: indexed-placeholder below actual repository adapters (2.065625ms)
+✔ C5 / EG01-46-05/08/10/11/15: duplicate below actual repository adapters (1.742625ms)
+✔ C5 / EG01-46-05/08/10/11/15: cross-parent below actual repository adapters (2.048708ms)
+✔ C5 / EG01-46-05/08/10/11/15: wrong-child below actual repository adapters (1.533709ms)
+✔ C6 / EG01-46-02/14: denied cannot read through actual adapters (1.216125ms)
+✔ C6 / EG01-46-02/14: false cannot read through actual adapters (1.132958ms)
+✔ C6 / EG01-46-02/14: role-spoof cannot read through actual adapters (1.190792ms)
+✔ C6 / EG01-46-02/14: account-spoof cannot read through actual adapters (1.222959ms)
+✔ C6 / EG01-46-14/18: equal deterministic keys in installation-scoped adapters never cross-read (4.782791ms)
+✔ C7 / EG01-46-12/13: repeat valid maximum materialization profile without raised budgets (107.343375ms)
+✔ C7 / EG01-46-12/13: repeat caps maximum materialization profile without raised budgets (204.791125ms)
+✔ C7 / EG01-46-12/13: repeat oversized maximum materialization profile without raised budgets (337.470541ms)
+✔ C8 / EG01-46-19/20: original 53 IDs, private registration and schema remain compatibility gates (1.138834ms)
+✔ C3 / EG01-46-17: completed lifecycle replay interleaved with planning adds only reads (2.309041ms)
+✔ C3 / EG01-46-17: interrupted lifecycle receipt cannot resume after actual freeze cancellation (2.598333ms)
+✔ C6 / EG01-46-14: foreign cursor text cannot select another installation namespace (3.399959ms)
+✔ C1/C8 / EG01-46-01/19: actual active/removed work links and reserved/completed legacy receipts survive inventory (4.009917ms)
+✔ C8 / EG01-46-20: absent retention/erasure/manager recovery authority never becomes deletion eligibility (2.520584ms)
+✔ M24-25: 403 returns identical neutral evidence with no protected fields (8.062291ms)
+✔ M24-25: 404 returns identical neutral evidence with no protected fields (3.3955ms)
+✔ M24-25: 429 fails closed (0.927416ms)
+✔ M24-25: 500 fails closed (0.689958ms)
+✔ M24-25: 502 fails closed (0.682959ms)
+✔ M24-25: 503 fails closed (0.5615ms)
+✔ M24-25: malformed provider payload undefined is redacted (0.641417ms)
+✔ M24-25: malformed provider payload null is redacted (0.574875ms)
+✔ M24-25: malformed provider payload {} is redacted (0.6065ms)
+✔ M24-25: malformed provider payload [] is redacted (1.051833ms)
+✔ M24-25: malformed provider payload {"id":"12345","fields":{}} is redacted (0.680709ms)
+✔ M24-25: malformed provider payload {"id":"12345","key":"SECRET-1","fields":{"summary":"Protected canary","status":{},"project":{"key":"SECRET"}}} is redacted (0.572916ms)
+✔ M24-25: network exception contains no raw text (1.657542ms)
+✔ M24-25: json exception contains no raw text (0.969542ms)
+✔ M24-26/36: Done evidence is one current-user call, six reads and zero writes (0.705834ms)
+✔ M24-26: permission revocation discards former evidence without undoing authored fulfillment (0.750334ms)
+✔ M24-27: frozen parent (requested) performs zero Jira calls (0.434458ms)
+✔ M24-27: frozen parent (unknown) performs zero Jira calls (0.380541ms)
+✔ M24-27: frozen parent (null) performs zero Jira calls (0.348833ms)
+✔ M24-27/53: delayed parent version discards all evidence (0.561125ms)
+✔ M24-27/53: delayed parent status discards all evidence (0.421084ms)
+✔ M24-27/53: delayed parent freeze discards all evidence (0.418833ms)
+✔ M24-27/53: delayed parent missing discards all evidence (0.60675ms)
+✔ M24-27/53: delayed commitment missing discards all evidence (0.600875ms)
+✔ M24-27/53: delayed reassignment discards all evidence (1.116042ms)
+✔ M24-27/53: delayed reviewer replacement discards all evidence (0.600875ms)
+✔ M24-27/53: delayed consent cycle discards all evidence (0.793292ms)
+✔ M24-27/53: delayed lifecycle discards all evidence (0.467291ms)
+✔ M24-27/53: delayed link removal discards all evidence (0.446125ms)
+✔ M24-27/53: delayed link missing discards all evidence (0.441708ms)
+✔ M24-27/53: delayed link version discards all evidence (0.430375ms)
+✔ M24-27/53: delayed link association discards all evidence (0.471459ms)
+✔ M24-27/53: delayed link target discards all evidence (0.423875ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.37025ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.355334ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.63925ms)
+✔ M24-28: invalid or absent evidence association makes zero Jira calls (0.343833ms)
+✔ M24-36: getCommitmentJiraEvidence missing actor denies before provider (0.459916ms)
+✔ M24-36: getCommitmentJiraEvidence spoofed authority denies before provider (1.090291ms)
+✔ M24-36: getCommitmentJiraEvidence missing parent denies before provider (0.72125ms)
+✔ M24-36: getDecisionCommitmentProgress missing actor denies before provider (0.495875ms)
+✔ M24-36: getDecisionCommitmentProgress spoofed authority denies before provider (0.382083ms)
+✔ M24-36: getDecisionCommitmentProgress missing parent denies before provider (0.3245ms)
+✔ M24-27: cross-parent and malformed child are unavailable with no provider call (1.037916ms)
+✔ M24-36: initial parent storage exception is safe and bounded (0.957167ms)
+✔ M24-36: child storage exception is safe and bounded (0.47725ms)
+✔ M24-36: link storage exception is safe and bounded (0.425334ms)
+✔ M24-36: final parent storage exception is safe and bounded (0.720791ms)
+✔ M24-36: final child storage exception is safe and bounded (0.739417ms)
+✔ M24-36: final link storage exception is safe and bounded (0.453375ms)
+✔ M24-30: empty observed progress (0.703917ms)
+✔ M24-30: mixed observed progress (6.121334ms)
+✔ M24-30: cancelled only observed progress (0.626834ms)
+✔ M24-30: fulfilled only observed progress (1.041083ms)
+✔ M24-30: unfinished observed progress (0.52125ms)
+✔ M24-31: 151 records stops at three pages, 150 records and five storage calls (2.828708ms)
+✔ M24-31: raw reserved/malformed rows consume a page without a fill loop or false exactness (1.046542ms)
+✔ M24-31: duplicate IDs and repeated cursors remain bounded (0.621459ms)
+✔ M24-31: duplicate IDs and empty continuing cursors remain bounded (0.472ms)
+✔ M24-31: parent drift is explicitly reported even for complete observed page (0.461542ms)
+✔ M24-31/36: oversized adapter page is processed at most 50, never a hidden fill loop (0.590917ms)
+✔ M24-29: authored history, lists, participants and completed replay redact evidence/ownership (1.4175ms)
+✔ M24-28: submission link guard rejects removed link without provider calls (2.023459ms)
+✔ M24-36: exactly two additive read-only registrations compose with unchanged 25 B/C/legacy definitions (9.465375ms)
+✔ M24-37/53: existing export v2 document and query plan are identical with new follow-through data (2.010542ms)
+✔ M24-31: progress final parent removed retains only bounded drift-labelled observation (0.440875ms)
+✔ M24-31: progress final parent frozen retains only bounded drift-labelled observation (0.419125ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.529834ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (1.097292ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.549125ms)
+✔ M24-36: malformed progress page fails closed without unbounded scanning (0.446833ms)
+✔ M24-30: ordinary and unverified closures are counted independently, never as fulfillment (0.458709ms)
+✔ M24-31: duplicate, cross-parent and malformed rows never inflate observed progress (0.458792ms)
+✔ M24-25: a syntactically valid provider response for the wrong issue fails closed (0.461292ms)
+✔ M24-36: progress initial parent failure keeps diagnostics private and calls bounded (0.482959ms)
+✔ M24-36: progress page failure keeps diagnostics private and calls bounded (0.338542ms)
+✔ M24-36: progress final parent failure keeps diagnostics private and calls bounded (0.37775ms)
+✖ M24-44: exact additive schema, types, indexes and legacy manifest section are preserved (2.472291ms)
+✔ M24-02/24/49 foundation: create assigned self-offer, one audit, exact cycles and no presumed consent (4.694333ms)
+✔ M24-02/17/52: completed replay stays historical and immutable after freeze, reassignment and archive (3.345958ms)
+✔ M24-14: changed normalized intent conflicts {"title":"Different"} (1.295792ms)
+✔ M24-14: changed normalized intent conflicts {"expectedDecisionVersion":2} (0.785166ms)
+✔ M24-14: changed normalized intent conflicts {"description":"New scope"} (0.645167ms)
+✔ M24-14: changed normalized intent conflicts {"assigneeAccountId":"someone"} (0.585125ms)
+✔ M24-14: changed normalized intent conflicts {"decisionId":"decision_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"} (0.517ms)
+✔ M24-01/09/13: reject invalid or forged create {"title":""} (0.167292ms)
+✔ M24-01/09/13: reject invalid or forged create {"title":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (0.153875ms)
+✔ M24-01/09/13: reject invalid or forged create {"description":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (0.131167ms)
+✔ M24-01/09/13: reject invalid or forged create {"dueDate":"2026-02-29"} (0.119083ms)
+✔ M24-01/09/13: reject invalid or forged create {"dueDate":"2026-13-01"} (0.108583ms)
+✔ M24-01/09/13: reject invalid or forged create {"dueDate":"1999-12-31"} (0.099584ms)
+✔ M24-01/09/13: reject invalid or forged create {"expectedDecisionVersion":2147483648} (0.080167ms)
+✔ M24-01/09/13: reject invalid or forged create {"expectedDecisionVersion":0} (0.084208ms)
+✔ M24-01/09/13: reject invalid or forged create {"clientRequestId":"invalid"} (0.0865ms)
+✔ M24-01/09/13: reject invalid or forged create {"actorAccountId":"manager"} (0.08175ms)
+✔ M24-01/09/13: reject invalid or forged create {"tenantId":"other"} (0.080041ms)
+✔ M24-01/09/13: reject invalid or forged create {"createdAt":"2020"} (0.069916ms)
+✔ M24-01/09/13: reject invalid or forged create {"status":"fulfilled"} (0.07225ms)
+✔ M24-01/09/13: reject invalid or forged create {"description":null} (0.068167ms)
+✔ M24-01/09/13: reject invalid or forged create {"assigneeAccountId":"other"} (0.12075ms)
+✔ M24-09: unauthenticated and non-manager requests do not reserve (0.219833ms)
+✔ M24-15/44: parent create guard {"deletionState":"requested"} (0.135291ms)
+✔ M24-15/44: parent create guard {"deletionState":"unexpected"} (0.631708ms)
+✔ M24-15/44: parent create guard {"version":2} (0.109084ms)
+✔ M24-15/44: parent create guard {"status":"archived"} (0.231375ms)
+✔ M24-15/44: parent create guard {"status":"superseded"} (0.243584ms)
+✔ M24-15/16/24: fault reservation.before leaves at most reservation, explicit equivalent retry only (1.071416ms)
+✔ M24-15/16/24: fault reservation.after leaves at most reservation, explicit equivalent retry only (1.06ms)
+✔ M24-15/16/24: fault transaction.before leaves at most reservation, explicit equivalent retry only (1.051208ms)
+✔ M24-15/16/24: fault condition leaves at most reservation, explicit equivalent retry only (0.719375ms)
+✔ M24-15/16/24: fault transaction.commit leaves at most reservation, explicit equivalent retry only (0.662125ms)
+✔ M24-17: ambiguous transaction acknowledgement recovers only completed receipt (0.47825ms)
+✔ M24-15/35: racing deletion condition prevents all aggregate writes; retry cannot resume frozen reservation (0.434417ms)
+✔ M24-16/35: simultaneous equivalent creates commit exactly once (0.943083ms)
+✔ M24-12/33/44: bounded parent, actor, history and participant query paths with legacy empty state (1.511333ms)
+✔ M24-10: installation namespaces with equal IDs cannot leak records or receipts (0.659291ms)
+✔ M24-24/35: evidence is private, active same-parent guarded locally, no Jira provider exists (0.731958ms)
+✔ M24-34/49: UTF-8 budgets and positive consent-cycle versions enforce strict boundaries (6.596833ms)
+✔ M24-01: blank optional description is omitted and normalized UUID/title replay deterministically (0.657209ms)
+✔ M24-44: six B resolver contracts preserved alongside exactly three reviewed C commands (8.287542ms)
+✔ M24-16/24: failing impactledger-commitment condition leaves no partial aggregate (1.145041ms)
+✔ M24-16/24: failing impactledger-commitment-participant condition leaves no partial aggregate (0.987334ms)
+✔ M24-16/24: failing impactledger-commitment-audit condition leaves no partial aggregate (0.452459ms)
+✔ M24-16/24: failing impactledger-commitment-mutation condition leaves no partial aggregate (0.469959ms)
+✔ M24-15/52: reserved request cannot resume after stale parent change or manager revocation (0.560083ms)
+✔ M24-17/52: missing child or failed receipt read cannot cause completed execution replay (1.237833ms)
+✔ M24-14/52: foreign actor does not obtain another actor receipt, UUID domain is isolated (0.670708ms)
+✔ M24-33: cross-parent cursor never changes query partition and nextCursor is preserved (7.484875ms)
+✔ M24-34: full response byte limit fails safely instead of returning or truncating authored data (4.37625ms)
+✔ M24-12/35: invalid evidence association rejects before reservation undefined (0.345791ms)
+✔ M24-12/35: invalid evidence association rejects before reservation {"decisionId":"decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","status":"removed","version":1} (0.250666ms)
+✔ M24-12/35: invalid evidence association rejects before reservation {"decisionId":"decision_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","status":"active","version":1} (0.135167ms)
+✔ M24-35: removal racing evidence-associated create cannot commit (0.556833ms)
+✔ M24-01: valid maximum text, calendar edges and IDs; invalid field shapes have no writes (1.127292ms)
+✔ M24-34: pure transaction preflight fails before any durable reservation (0.457583ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision no-fields is never overwritten (0.919458ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-state is never overwritten (0.771709ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-token is never overwritten (0.734ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-receipt is never overwritten (0.971208ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision missing-fingerprint is never overwritten (0.92725ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision wrong-token is never overwritten (1.743541ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision wrong-receipt is never overwritten (1.2ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision wrong-fingerprint is never overwritten (1.480708ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision unexpected is never overwritten (0.712125ms)
+✔ M24-16/24/35 B02: impactledger-commitment collision already-committed is never overwritten (0.665792ms)
+✔ M24-16 B02: fresh impactledger-commitment pre-existing malformed deterministic key cannot be claimed (0.68525ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision no-fields is never overwritten (0.847167ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-state is never overwritten (0.749584ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-token is never overwritten (0.926833ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-receipt is never overwritten (1.209917ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision missing-fingerprint is never overwritten (0.729166ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision wrong-token is never overwritten (0.758916ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision wrong-receipt is never overwritten (0.729125ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision wrong-fingerprint is never overwritten (0.662667ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision unexpected is never overwritten (1.022209ms)
+✔ M24-16/24/35 B02: impactledger-commitment-participant collision already-committed is never overwritten (0.616584ms)
+✔ M24-16 B02: fresh impactledger-commitment-participant pre-existing malformed deterministic key cannot be claimed (0.596209ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision no-fields is never overwritten (0.602375ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-state is never overwritten (0.579583ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-token is never overwritten (0.617125ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-receipt is never overwritten (0.826125ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision missing-fingerprint is never overwritten (0.670459ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision wrong-token is never overwritten (0.623958ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision wrong-receipt is never overwritten (0.590667ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision wrong-fingerprint is never overwritten (0.59025ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision unexpected is never overwritten (0.572625ms)
+✔ M24-16/24/35 B02: impactledger-commitment-audit collision already-committed is never overwritten (0.960166ms)
+✔ M24-16 B02: fresh impactledger-commitment-audit pre-existing malformed deterministic key cannot be claimed (0.591708ms)
+✔ M24-15/16/17 B02: impactledger-commitment-mutation reservation.before stops, explicit retry retains winning identity (0.533792ms)
+✔ M24-15/16/17 B02: impactledger-commitment-mutation reservation.after stops, explicit retry retains winning identity (0.415916ms)
+✔ M24-15/16/17 B02: impactledger-commitment reservation.before stops, explicit retry retains winning identity (0.4255ms)
+✔ M24-15/16/17 B02: impactledger-commitment reservation.after stops, explicit retry retains winning identity (0.429916ms)
+✔ M24-15/16/17 B02: impactledger-commitment-participant reservation.before stops, explicit retry retains winning identity (0.434083ms)
+✔ M24-15/16/17 B02: impactledger-commitment-participant reservation.after stops, explicit retry retains winning identity (0.475959ms)
+✔ M24-15/16/17 B02: impactledger-commitment-audit reservation.before stops, explicit retry retains winning identity (0.667917ms)
+✔ M24-15/16/17 B02: impactledger-commitment-audit reservation.after stops, explicit retry retains winning identity (0.506542ms)
+✔ M24-16/35 B02: freeze during impactledger-commitment claim retains hidden claims without final publication (0.480125ms)
+✔ M24-16/35 B02: freeze during impactledger-commitment-participant claim retains hidden claims without final publication (0.382125ms)
+✔ M24-16/35 B02: freeze during impactledger-commitment-audit claim retains hidden claims without final publication (0.384917ms)
+✔ M24-35 B02: positive ownership guards and write/read counts for fresh and recovered finalization (0.875833ms)
+✔ M24-33 B02: reserved raw index rows yield empty filtered pages with nextCursor, no fill loop (0.469417ms)
+✔ M24-12/33/52 B02: reserved and malformed records are excluded from every B read and historical replay (2.404167ms)
+✔ M24-24/49 B02: all public responses and logs omit marker identity, even historical replay (0.900792ms)
+✔ M24-14/16 B02: conflicting concurrent request cannot alter winning receipt or aggregate (0.493083ms)
+✔ M24-15/52 B02: malformed durable receipt creationToken cannot authorize recovery (0.371291ms)
+✔ M24-15/52 B02: malformed durable receipt fingerprint cannot authorize recovery (0.334541ms)
+✔ M24-15/52 B02: malformed durable receipt state cannot authorize recovery (0.347125ms)
+✔ M24-15/52 B02: malformed durable receipt createdAt cannot authorize recovery (0.467625ms)
+✔ M24-15/52 B02: malformed durable receipt extra cannot authorize recovery (0.447333ms)
+✔ M24-15/52 B02: malformed durable receipt resultCommitment cannot authorize recovery (0.356292ms)
+✔ M24-52 B02: malformed completed snapshot fails rather than disclosing or executing (0.443417ms)
+✔ M24-35 B02: impactledger-commitment positive creationState guard rejects changed ownership at finalization (0.349916ms)
+✔ M24-35 B02: impactledger-commitment positive creationToken guard rejects changed ownership at finalization (0.278625ms)
+✔ M24-35 B02: impactledger-commitment positive creationReceiptId guard rejects changed ownership at finalization (0.290041ms)
+✔ M24-35 B02: impactledger-commitment positive creationFingerprint guard rejects changed ownership at finalization (0.282083ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationState guard rejects changed ownership at finalization (0.267708ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationToken guard rejects changed ownership at finalization (0.279084ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationReceiptId guard rejects changed ownership at finalization (0.265084ms)
+✔ M24-35 B02: impactledger-commitment-participant positive creationFingerprint guard rejects changed ownership at finalization (0.268625ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationState guard rejects changed ownership at finalization (0.831458ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationToken guard rejects changed ownership at finalization (0.327084ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationReceiptId guard rejects changed ownership at finalization (0.294791ms)
+✔ M24-35 B02: impactledger-commitment-audit positive creationFingerprint guard rejects changed ownership at finalization (0.2765ms)
+✔ M24-35 B02: fresh budgets are two/three reads and exactly four claims, no target probes (0.564958ms)
+✔ M24-33 B02: stale reserved and malformed audit/participant pages preserve cursors and exclude metadata (0.6045ms)
+✔ M24-16/17 B02: two equivalent recovery transactions race and commit one creation event (0.861834ms)
+✔ M24-35 B02: installed SDK serializes supported positive conditions and no transaction keyPolicy (1.166708ms)
+✔ M24-10 B02: reserved ownership cannot be recovered across local installation namespaces (0.723ms)
+✔ M24-33 B02: fake storage NOT_EXISTS is attribute absence, not an invented key guard (0.308875ms)
+✖ checkpoint A contract declarations retain resolver, request, error, manifest and response types (10.077666ms)
+✔ checkpoint A limits and coverage compatibility remain explicit (0.717583ms)
+✔ checkpoint A happy export v2 and owner/viewer capability shapes match the recorded baseline (5.15175ms)
+✔ S1: getDecision read failure is safe, classified and never retried (20.620667ms)
+✔ S1: createDecision read failure is safe, classified and never retried (0.951292ms)
+✖ S2: stale decision and link versions preserve complete winning state (4.2555ms)
+✔ S3/S11: create reservation.before fails with only legitimate reservation state (0.7845ms)
+✔ S3/S11: create transaction.before fails with only legitimate reservation state (1.0125ms)
+✔ S3/S11: create condition fails with only legitimate reservation state (0.447625ms)
+✔ S3/S11: create transaction.commit fails with only legitimate reservation state (0.3935ms)
+✔ S3/S11: update reservation.before fails with only legitimate reservation state (0.323375ms)
+✔ S3/S11: update transaction.before fails with only legitimate reservation state (1.084416ms)
+✔ S3/S11: update condition fails with only legitimate reservation state (0.6335ms)
+✔ S3/S11: update transaction.commit fails with only legitimate reservation state (0.783833ms)
+✔ S3/S11: link-create reservation.before fails with only legitimate reservation state (0.350917ms)
+✔ S3/S11: link-create transaction.before fails with only legitimate reservation state (0.431292ms)
+✔ S3/S11: link-create condition fails with only legitimate reservation state (0.277583ms)
+✔ S3/S11: link-create transaction.commit fails with only legitimate reservation state (0.240625ms)
+✔ S3/S11: link-remove reservation.before fails with only legitimate reservation state (0.13775ms)
+✔ S3/S11: link-remove transaction.before fails with only legitimate reservation state (0.221291ms)
+✔ S3/S11: link-remove condition fails with only legitimate reservation state (0.211625ms)
+✔ S3/S11: link-remove transaction.commit fails with only legitimate reservation state (0.284917ms)
+✔ S4/S5: interrupted link creation recovers both equivalent receipts in one aggregate commit (1.321209ms)
+✔ S6: actor operation decision and fingerprint mismatches cannot recover reserved receipts (1.019833ms)
+✔ S6: distinct receipts cannot take over another link reservation or mismatched owner receipt (0.589833ms)
+✔ S7: historical completed decision and link receipts replay after later freeze without writes (1.30275ms)
+✖ S8: deletion wins before create remove and equivalent recovery commits (0.4645ms)
+✔ S9/S10: unauthorized mutations and forged context selectors leave all state and Jira untouched (1.008209ms)
+✔ S11/S12: lost transaction acknowledgement recovers committed result without retrying the write (1.8345ms)
+✔ S3/S4/S11: every individual transaction participant can fail before the atomic region (6.509333ms)
+✖ S11: lost reservation acknowledgements reconcile existing reservations without partial commits (0.535292ms)
+✔ S12: failed precommit request stays reserved until an explicit equivalent replay (0.706291ms)
+✔ S1: work-link read rejection is public-safe and allowlisted platform codes stay classified (0.220458ms)
+✔ S4/S11: work-link reservation write rejection leaves only the owning durable receipt (0.195584ms)
+ℹ tests 288
+ℹ suites 0
+ℹ pass 283
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 928.92675
+
+✖ failing tests:
+
+test at tests/commitment-persistence.test.mjs:51:1
+✖ M24-44: exact additive schema, types, indexes and legacy manifest section are preserved (2.472291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   4,
+  -   3,
+      2,
+      1,
+      1
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/commitment-persistence.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 4, 2, 1, 1 ],
+    expected: [ 3, 2, 1, 1 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/compatibility-baseline.test.mjs:16:1
+✖ checkpoint A contract declarations retain resolver, request, error, manifest and response types (10.077666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  41 !== 40
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/compatibility-baseline.test.mjs:25:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 41,
+    expected: 40,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/storage-resilience.test.mjs:100:1
+✖ S2: stale decision and link versions preserve complete winning state (4.2555ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      'impactledger-audit-event': [
+        [
+          'audit_00000000000000000000000000000000',
+          {
+  ...
+        ],
+  +     [
+  +       'audit_d031cd25a6694ae593d5beb59f16e0ae',
+  +       {
+  +         creationFingerprint: 'd227d791f728947d3531676cff8f8ab6fa2b3fef7ecfc07cb0d633eb89c2d4eb',
+  +         creationReceiptId: 'mutation_40272ef34e52bce1070211e8dbc26b39',
+  +         creationState: 'reserved',
+  +         creationToken: '750303c3ec9f55e919ecbce51ccb364d9650344ceab1528d9b45ab51887d1e77'
+  +       }
+  +     ]
+      ],
+      'impactledger-decision': [
+        [
+          'decision_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+          {
+  
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/storage-resilience.test.mjs:135:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'impactledger-audit-event': [ [Array], [Array] ], 'impactledger-decision': [ [Array] ], 'impactledger-decision-change': [], 'impactledger-dependency-consistency': [], 'impactledger-mutation': [], 'impactledger-work-link': [ [Array] ] },
+    expected: { 'impactledger-audit-event': [ [Array] ], 'impactledger-decision': [ [Array] ], 'impactledger-decision-change': [], 'impactledger-dependency-consistency': [], 'impactledger-mutation': [], 'impactledger-work-link': [ [Array] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/storage-resilience.test.mjs:312:1
+✖ S8: deletion wins before create remove and equivalent recovery commits (0.4645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'audit_5fcc362e3065ca5fbe99ce5b9b1c5925'
+  - 'audit_74dceea366d844c94ea83a702b398882'
+           ^
+  
+      at file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/rg03a-snapshot.mjs:27:249
+      at Array.filter (<anonymous>)
+      at supportedSnapshot (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/rg03a-snapshot.mjs:22:84)
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/storage-resilience.test.mjs:363:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'audit_5fcc362e3065ca5fbe99ce5b9b1c5925',
+    expected: 'audit_74dceea366d844c94ea83a702b398882',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/storage-resilience.test.mjs:518:1
+✖ S11: lost reservation acknowledgements reconcile existing reservations without partial commits (0.535292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'audit_5fcc362e3065ca5fbe99ce5b9b1c5925'
+  - 'audit_74dceea366d844c94ea83a702b398882'
+           ^
+  
+      at file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/rg03a-snapshot.mjs:27:249
+      at Array.filter (<anonymous>)
+      at supportedSnapshot (file:///Users/oluwaseun/Desktop/impactledger/tests/helpers/rg03a-snapshot.mjs:22:84)
+      at assertCommitted (file:///Users/oluwaseun/Desktop/impactledger/tests/storage-resilience.test.mjs:69:20)
+      at TestContext.<anonymous> (file:///Users/oluwaseun/Desktop/impactledger/tests/storage-resilience.test.mjs:534:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'audit_5fcc362e3065ca5fbe99ce5b9b1c5925',
+    expected: 'audit_74dceea366d844c94ea83a702b398882',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

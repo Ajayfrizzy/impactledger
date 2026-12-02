@@ -1,0 +1,916 @@
+{
+  "scope": "LOCAL implementation coverage;not hosted acceptance",
+  "inventory": {
+    "entities": 20,
+    "indexes": 28,
+    "resolvers": 53,
+    "product": 51,
+    "conditionallyScopeable": 47
+  },
+  "resolvers": [
+    {
+      "resolver": "exportDecisionConsequences",
+      "classification": "authored-export",
+      "serviceEntries": [
+        "consequenceExport.exportDecisionConsequences"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getConsequenceOverview",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "consequences.getConsequenceOverview"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "TEST denied; JUDGING exact dynamic committed rows/index/actor/continuation",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listConsequenceTimeline",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "consequences.listConsequenceTimeline"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getDecisionMonitoring",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "monitoring.getDecisionMonitoring"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getText",
+      "classification": "public",
+      "serviceEntries": [],
+      "shippedState": "PURE PUBLIC",
+      "conditionalState": "PURE PUBLIC",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "admissionOperator",
+      "classification": "operator",
+      "serviceEntries": [],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact compiled operator;strict seven-action union (including admit-judging and handoff)",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "createDependencyWorkspace",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "dependencies.createDependencyWorkspace"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listDependencyWorkspaces",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "dependencies.listDependencyWorkspaces"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "TEST denied; JUDGING exact dynamic committed rows/index/actor/continuation",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getDependencyWorkspace",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "dependencies.getDependencyWorkspace"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "enrollDependencyCommitment",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "dependencies.enrollDependencyCommitment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "mutateDependencyEdge",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "dependencies.mutateDependencyEdge"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listDependencyHistory",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "dependencies.listDependencyHistory"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "createImpactProposal",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "negotiation.createImpactProposal"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "getImpactProposal",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "negotiation.getImpactProposal"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listImpactProposals",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "negotiation.listImpactProposals"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "actImpactProposal",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "negotiation.actImpactProposal"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "applyImpactProposal",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "negotiation.applyImpactProposal"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "createImpactCase",
+      "classification": "mutation/replay/provider",
+      "serviceEntries": [
+        "cases.createImpactCase"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listImpactCases",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "cases.listImpactCases"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getImpactCase",
+      "classification": "viewer-context-read",
+      "serviceEntries": [
+        "cases.getImpactCase"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "actImpactCase",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "cases.actImpactCase"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "linkImpactCaseCommitment",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "cases.linkImpactCaseCommitment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listImpactCaseAudit",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "cases.listImpactCaseAudit"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getDecisionGraphContext",
+      "classification": "viewer-context-read",
+      "serviceEntries": [
+        "graphContext.getDecisionGraphContext"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listDecisionChanges",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "changes.listDecisionChanges"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "compareDecisionChange",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "changes.compareDecisionChange"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "exportDecisionFollowThrough",
+      "classification": "authored-export",
+      "serviceEntries": [
+        "followThroughExport.exportDecisionFollowThrough"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "createDecision",
+      "classification": "mutation/replay/project-jira",
+      "serviceEntries": [
+        "decision.createDecision"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listDecisions",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "decision.listDecisions"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "TEST denied; JUDGING exact dynamic committed rows/index/actor/continuation",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getDecision",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "decision.getDecision"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listDecisionAudit",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "decision.listDecisionAudit"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "updateDecision",
+      "classification": "mutation/replay/project-jira",
+      "serviceEntries": [
+        "decision.updateDecision"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "transitionDecision",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "decision.transitionDecision"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "requestDecisionDeletion",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "decision.requestDecisionDeletion"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "cancelDecisionDeletion",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "decision.cancelDecisionDeletion"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "createDecisionWorkLink",
+      "classification": "mutation/replay/jira",
+      "serviceEntries": [
+        "workLink.createWorkLink"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listDecisionWorkLinks",
+      "classification": "jira-read",
+      "serviceEntries": [
+        "workLink.listWorkLinks"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getDecisionWorkLink",
+      "classification": "jira-read",
+      "serviceEntries": [
+        "workLink.getWorkLink"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listDecisionRelationshipEvidence",
+      "classification": "jira-read",
+      "serviceEntries": [
+        "workLink.listRelationshipEvidence"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "removeDecisionWorkLink",
+      "classification": "mutation/replay/jira",
+      "serviceEntries": [
+        "workLink.removeWorkLink"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "generateDecisionImpactAssessment",
+      "classification": "jira-read",
+      "serviceEntries": [
+        "impact.generateImpactAssessment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "exportDecisionData",
+      "classification": "export/jira",
+      "serviceEntries": [
+        "export.exportDecision"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "createDecisionCommitment",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "commitment.createDecisionCommitment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "listDecisionCommitments",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "commitment.listDecisionCommitments"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listMyCommitments",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "commitment.listMyCommitments"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "TEST denied; JUDGING exact dynamic committed rows/index/actor/continuation",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getDecisionCommitment",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "commitment.getDecisionCommitment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listCommitmentAudit",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "commitment.listCommitmentAudit"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "listCommitmentParticipants",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "commitment.listCommitmentParticipants"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "updateDecisionCommitment",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "lifecycle.updateDecisionCommitment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "actOnDecisionCommitment",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "lifecycle.actOnDecisionCommitment"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "manageCommitmentParticipation",
+      "classification": "mutation/replay",
+      "serviceEntries": [
+        "lifecycle.manageCommitmentParticipation"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": true
+    },
+    {
+      "resolver": "getDecisionCommitmentProgress",
+      "classification": "authored-read",
+      "serviceEntries": [
+        "observation.getDecisionCommitmentProgress"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    },
+    {
+      "resolver": "getCommitmentJiraEvidence",
+      "classification": "jira-read",
+      "serviceEntries": [
+        "observation.getCommitmentJiraEvidence"
+      ],
+      "shippedState": "DENIED:disabled artifact",
+      "conditionalState": "Exact TEST finite plan OR JUDGING request-local committed parent/intent scope; both require trusted authority,lease,resource reservation and domain guards",
+      "sdkWrites": false
+    }
+  ],
+  "services": [
+    {
+      "service": "consequenceExport",
+      "method": "exportDecisionConsequences",
+      "resolver": "exportDecisionConsequences"
+    },
+    {
+      "service": "consequences",
+      "method": "getConsequenceOverview",
+      "resolver": "getConsequenceOverview"
+    },
+    {
+      "service": "consequences",
+      "method": "listConsequenceTimeline",
+      "resolver": "listConsequenceTimeline"
+    },
+    {
+      "service": "monitoring",
+      "method": "getDecisionMonitoring",
+      "resolver": "getDecisionMonitoring"
+    },
+    {
+      "service": "dependencies",
+      "method": "createDependencyWorkspace",
+      "resolver": "createDependencyWorkspace"
+    },
+    {
+      "service": "dependencies",
+      "method": "listDependencyWorkspaces",
+      "resolver": "listDependencyWorkspaces"
+    },
+    {
+      "service": "dependencies",
+      "method": "getDependencyWorkspace",
+      "resolver": "getDependencyWorkspace"
+    },
+    {
+      "service": "dependencies",
+      "method": "enrollDependencyCommitment",
+      "resolver": "enrollDependencyCommitment"
+    },
+    {
+      "service": "dependencies",
+      "method": "mutateDependencyEdge",
+      "resolver": "mutateDependencyEdge"
+    },
+    {
+      "service": "dependencies",
+      "method": "listDependencyHistory",
+      "resolver": "listDependencyHistory"
+    },
+    {
+      "service": "negotiation",
+      "method": "createImpactProposal",
+      "resolver": "createImpactProposal"
+    },
+    {
+      "service": "negotiation",
+      "method": "getImpactProposal",
+      "resolver": "getImpactProposal"
+    },
+    {
+      "service": "negotiation",
+      "method": "listImpactProposals",
+      "resolver": "listImpactProposals"
+    },
+    {
+      "service": "negotiation",
+      "method": "actImpactProposal",
+      "resolver": "actImpactProposal"
+    },
+    {
+      "service": "negotiation",
+      "method": "applyImpactProposal",
+      "resolver": "applyImpactProposal"
+    },
+    {
+      "service": "cases",
+      "method": "createImpactCase",
+      "resolver": "createImpactCase"
+    },
+    {
+      "service": "cases",
+      "method": "listImpactCases",
+      "resolver": "listImpactCases"
+    },
+    {
+      "service": "cases",
+      "method": "getImpactCase",
+      "resolver": "getImpactCase"
+    },
+    {
+      "service": "cases",
+      "method": "actImpactCase",
+      "resolver": "actImpactCase"
+    },
+    {
+      "service": "cases",
+      "method": "linkImpactCaseCommitment",
+      "resolver": "linkImpactCaseCommitment"
+    },
+    {
+      "service": "cases",
+      "method": "listImpactCaseAudit",
+      "resolver": "listImpactCaseAudit"
+    },
+    {
+      "service": "graphContext",
+      "method": "getDecisionGraphContext",
+      "resolver": "getDecisionGraphContext"
+    },
+    {
+      "service": "changes",
+      "method": "listDecisionChanges",
+      "resolver": "listDecisionChanges"
+    },
+    {
+      "service": "changes",
+      "method": "compareDecisionChange",
+      "resolver": "compareDecisionChange"
+    },
+    {
+      "service": "decision",
+      "method": "createDecision",
+      "resolver": "createDecision"
+    },
+    {
+      "service": "decision",
+      "method": "listDecisions",
+      "resolver": "listDecisions"
+    },
+    {
+      "service": "decision",
+      "method": "getDecision",
+      "resolver": "getDecision"
+    },
+    {
+      "service": "decision",
+      "method": "listDecisionAudit",
+      "resolver": "listDecisionAudit"
+    },
+    {
+      "service": "decision",
+      "method": "updateDecision",
+      "resolver": "updateDecision"
+    },
+    {
+      "service": "decision",
+      "method": "transitionDecision",
+      "resolver": "transitionDecision"
+    },
+    {
+      "service": "decision",
+      "method": "requestDecisionDeletion",
+      "resolver": "requestDecisionDeletion"
+    },
+    {
+      "service": "decision",
+      "method": "cancelDecisionDeletion",
+      "resolver": "cancelDecisionDeletion"
+    },
+    {
+      "service": "commitment",
+      "method": "createDecisionCommitment",
+      "resolver": "createDecisionCommitment"
+    },
+    {
+      "service": "commitment",
+      "method": "listDecisionCommitments",
+      "resolver": "listDecisionCommitments"
+    },
+    {
+      "service": "commitment",
+      "method": "listMyCommitments",
+      "resolver": "listMyCommitments"
+    },
+    {
+      "service": "commitment",
+      "method": "getDecisionCommitment",
+      "resolver": "getDecisionCommitment"
+    },
+    {
+      "service": "commitment",
+      "method": "listCommitmentAudit",
+      "resolver": "listCommitmentAudit"
+    },
+    {
+      "service": "commitment",
+      "method": "listCommitmentParticipants",
+      "resolver": "listCommitmentParticipants"
+    },
+    {
+      "service": "lifecycle",
+      "method": "updateDecisionCommitment",
+      "resolver": "updateDecisionCommitment"
+    },
+    {
+      "service": "lifecycle",
+      "method": "actOnDecisionCommitment",
+      "resolver": "actOnDecisionCommitment"
+    },
+    {
+      "service": "lifecycle",
+      "method": "manageCommitmentParticipation",
+      "resolver": "manageCommitmentParticipation"
+    },
+    {
+      "service": "observation",
+      "method": "getDecisionCommitmentProgress",
+      "resolver": "getDecisionCommitmentProgress"
+    },
+    {
+      "service": "observation",
+      "method": "getCommitmentJiraEvidence",
+      "resolver": "getCommitmentJiraEvidence"
+    },
+    {
+      "service": "workLink",
+      "method": "createWorkLink",
+      "resolver": "createDecisionWorkLink"
+    },
+    {
+      "service": "workLink",
+      "method": "listWorkLinks",
+      "resolver": "listDecisionWorkLinks"
+    },
+    {
+      "service": "workLink",
+      "method": "getWorkLink",
+      "resolver": "getDecisionWorkLink"
+    },
+    {
+      "service": "workLink",
+      "method": "listRelationshipEvidence",
+      "resolver": "listDecisionRelationshipEvidence"
+    },
+    {
+      "service": "workLink",
+      "method": "removeWorkLink",
+      "resolver": "removeDecisionWorkLink"
+    },
+    {
+      "service": "impact",
+      "method": "generateImpactAssessment",
+      "resolver": "generateDecisionImpactAssessment"
+    },
+    {
+      "service": "followThroughExport",
+      "method": "exportDecisionFollowThrough",
+      "resolver": "exportDecisionFollowThrough"
+    },
+    {
+      "service": "export",
+      "method": "exportDecision",
+      "resolver": "exportDecisionData"
+    },
+    {
+      "service": "inventory",
+      "method": "planDecisionDeletion",
+      "resolver": "planDecisionDeletion"
+    }
+  ],
+  "internalEdges": [
+    {
+      "from": "actImpactCase(action=join)",
+      "to": "createImpactProposal(kind=participation)",
+      "bindings": "same actor/installation/decision;only nested edge"
+    }
+  ],
+  "unregistered": [
+    {
+      "operation": "planDecisionDeletion",
+      "state": "Not a resolver;no hosted internal grant;local planner retained"
+    }
+  ],
+  "businessTransactionCallers": [
+    {
+      "path": "src/changes/atomic.mjs",
+      "entry": "finalizeChange",
+      "family": "decision create/revise/transition/freeze/cancel/supersede",
+      "fence": "scoped-storage final execute",
+      "evidence": "writer-createDecision.json;writer-updateDecision.json;writer-transitionDecision.json;writer-requestDecisionDeletion.json;writer-cancelDecisionDeletion.json"
+    },
+    {
+      "path": "src/decisions/forge-repository.mjs",
+      "entry": "executeWithConsistency",
+      "family": "work-link creation/removal/reactivation",
+      "fence": "scoped-storage final execute",
+      "evidence": "writer-createDecisionWorkLink.json;writer-removeDecisionWorkLink.json;writer-work-link-reactivation.json"
+    },
+    {
+      "path": "src/decisions/forge-repository.mjs",
+      "entry": "#completeEquivalentWorkLinkMutation",
+      "family": "equivalent work-link receipt-only completion",
+      "fence": "scoped-storage final execute",
+      "evidence": "writer-work-link-equivalent-receipt-only.json"
+    },
+    {
+      "path": "src/commitments/forge-repository.mjs",
+      "entry": "createWithAudit",
+      "family": "commitment creation",
+      "fence": "scoped-storage final execute",
+      "evidence": "writer-createDecisionCommitment.json"
+    },
+    {
+      "path": "src/commitments/lifecycle-repository.mjs",
+      "entry": "mutateWithAudit",
+      "family": "commitment/participation/lifecycle/independent fulfillment",
+      "fence": "inherited scoped-storage final execute",
+      "evidence": "writer-updateDecisionCommitment.json;writer-actOnDecisionCommitment.json;writer-manageCommitmentParticipation.json;hosted-maximum-fulfillment-ledger.json"
+    },
+    {
+      "path": "src/cases/repository.mjs",
+      "entry": "execute",
+      "family": "cases/negotiation/dependencies/combined commitment application",
+      "fence": "scoped-storage final execute",
+      "evidence": "writer-createImpactCase.json;writer-actImpactCase.json;writer-linkImpactCaseCommitment.json;writer-createImpactProposal.json;writer-actImpactProposal.json;writer-applyImpactProposal.json;writer-createDependencyWorkspace.json;writer-enrollDependencyCommitment.json;writer-mutateDependencyEdge.json;writer-composed-participation.json;writer-combined-commitment-application.json;hosted-maximum-closure-ledger.json"
+    }
+  ],
+  "standaloneClaims": [
+    [
+      "src/decisions/ownership.mjs",
+      "actual decision/audit ownership claims"
+    ],
+    [
+      "src/changes/atomic.mjs",
+      "canonical change reservation"
+    ],
+    [
+      "src/decisions/forge-repository.mjs",
+      "receipt/work-association/audit reservations"
+    ],
+    [
+      "src/commitments/forge-repository.mjs",
+      "receipt and target reservations"
+    ],
+    [
+      "src/cases/repository.mjs",
+      "case/proposal/dependency receipt/target reservations"
+    ]
+  ],
+  "controlMaintenanceWriters": [
+    {
+      "path": "src/admission/hosted-controller.mjs",
+      "entry": "initialize",
+      "guard": "Authenticated operator only;actual-key FAIL_IF_EXISTS;validate winning control/slots;no ordinary read initialization"
+    },
+    {
+      "path": "src/admission/hosted-controller.mjs",
+      "entry": "transition",
+      "guard": "Exact private authority+release/configuration+generation/revision CAS;ack recovery only exact winner"
+    },
+    {
+      "path": "src/admission/hosted-controller.mjs",
+      "entry": "reserve",
+      "guard": "Atomic control budget CAS+exact idle-slot CAS;fixed two slots;no automatic retry/refund"
+    },
+    {
+      "path": "src/admission/hosted-controller.mjs",
+      "entry": "release",
+      "guard": "Definitive completion only;exact authority/revision/generation/invocation/token;no unconditional finally"
+    },
+    {
+      "path": "src/admission/maintenance.mjs",
+      "entry": "probe writes",
+      "guard": "Exact compiled23keys;current maintenance lease;control-fenced21/22key shapes;negative condition invariant;no provider"
+    },
+    {
+      "path": "src/dependencies/consistency.mjs",
+      "entry": "initializeConsistency",
+      "guard": "Only reviewed maintenance entry in runtime;tracked fixed operation with current lease/proof/evidence/quiescence;actual-key winner validated;no reset"
+    }
+  ],
+  "testOnly": [
+    "InMemoryDecisionRepository",
+    "local demo harness",
+    "createLocalTestAdmission fixtures:never read from request/configuration or imported as active Forge authorization"
+  ]
+}

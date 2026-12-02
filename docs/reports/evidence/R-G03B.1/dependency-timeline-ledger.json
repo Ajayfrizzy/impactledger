@@ -1,0 +1,135 @@
+{
+  "ledger": {
+    "queries": 1,
+    "directReads": 2,
+    "rawRows": 6,
+    "writes": 0,
+    "providerCalls": 0,
+    "responseBytes": 3689,
+    "operation": "timeline"
+  },
+  "data": {
+    "contractVersion": 1,
+    "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+    "source": "dependency",
+    "observedAt": "2026-11-29T12:00:00.000Z",
+    "events": [
+      {
+        "id": "dependency:m3audit_1f04a0a53cb3c6e65067d954eaedc6f5",
+        "source": "dependency",
+        "recordId": "m3audit_1f04a0a53cb3c6e65067d954eaedc6f5",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "aggregateKind": "workspace",
+        "version": 2,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "dependency",
+        "action": "dependency.enroll",
+        "description": "dependency · enroll",
+        "details": {
+          "command": "enroll",
+          "commitmentId": "commitment_9e574a09fea368f9c2a380f580e0aaf4"
+        }
+      },
+      {
+        "id": "dependency:m3audit_2f7b4420ee8a5421cb7a53329b81976a",
+        "source": "dependency",
+        "recordId": "m3audit_2f7b4420ee8a5421cb7a53329b81976a",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "aggregateKind": "workspace",
+        "version": 3,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "dependency",
+        "action": "dependency.enroll",
+        "description": "dependency · enroll",
+        "details": {
+          "command": "enroll",
+          "commitmentId": "commitment_64a80d636a8089daabaf9d73d87bc7f1"
+        }
+      },
+      {
+        "id": "dependency:m3audit_5f0b2caba1d8b27c3dd8b7cf86652867",
+        "source": "dependency",
+        "recordId": "m3audit_5f0b2caba1d8b27c3dd8b7cf86652867",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "aggregateKind": "workspace",
+        "version": 4,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "dependency",
+        "action": "dependency.propose",
+        "description": "dependency · propose",
+        "details": {
+          "command": "propose",
+          "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"
+        }
+      },
+      {
+        "id": "dependency:m3audit_c29269483a94e4dea73c48c647c7c24b",
+        "source": "dependency",
+        "recordId": "m3audit_c29269483a94e4dea73c48c647c7c24b",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "aggregateKind": "workspace",
+        "version": 5,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "dependency",
+        "action": "dependency.approve",
+        "description": "dependency · approve",
+        "details": {
+          "command": "approve",
+          "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"
+        }
+      },
+      {
+        "id": "dependency:m3audit_dfa64189b32e51dd96d1033f36312d2e",
+        "source": "dependency",
+        "recordId": "m3audit_dfa64189b32e51dd96d1033f36312d2e",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "aggregateKind": "workspace",
+        "version": 1,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "dependency",
+        "action": "dependency.create",
+        "description": "dependency · create",
+        "details": {
+          "command": "create"
+        }
+      },
+      {
+        "id": "dependency:m3audit_fa2ce47d83163241d3bcbb1c8c12c2cf",
+        "source": "dependency",
+        "recordId": "m3audit_fa2ce47d83163241d3bcbb1c8c12c2cf",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "dependencyworkspace_ad2a8de0c4ee11df48c3a6b34d1d22da",
+        "aggregateKind": "workspace",
+        "version": 6,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "dependency",
+        "action": "dependency.activate",
+        "description": "dependency · activate",
+        "details": {
+          "command": "activate",
+          "edgeId": "dependencyedge_5b4b7e7fe682be51578434d7dca57cc9"
+        }
+      }
+    ],
+    "coverage": "bounded-source-stream",
+    "complete": false,
+    "historicalCoverage": "validated-observed-events",
+    "limitations": [
+      "independent-source-continuation",
+      "page-local-chronology-not-complete-global-order",
+      "eventual-index-may-overlap-or-omit",
+      "no-provider-traversal"
+    ]
+  }
+}

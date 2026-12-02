@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/verification/client.test.tsx",
+    "src/App.test.tsx",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=/Users/oluwaseun/Desktop/impactledger/docs/reports/evidence/R-G03B.1/frontend-affected-results.json"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 6.982
+}

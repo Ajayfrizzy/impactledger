@@ -1,0 +1,2113 @@
+{
+  "scope": "Actual native SDK boundary construction/instrumented local FakeStorage;no hosted or billing evidence",
+  "single": {
+    "overlappingObservations": 1,
+    "scope": "Actual maximum local authored fixture under synthetic JUDGING,not unrestricted local admission;no hosted timing claim",
+    "pages": [
+      {
+        "page": 1,
+        "progress": {
+          "status": "partial",
+          "pages": 1,
+          "observedKeys": 192,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8wNDg2YWY3OWYwZWU3NmQ5M2Y4YTM1YTBmMjAyMmE5NjQ0ODA4ZjJhNWNmMTRkYTQ2ZjE3ZmFjMjBlYTBhZTJjIiwxLCI1YWEyMzNjMmY2ZDMzODI1ZjViMjJiOGQ4YmQ4NDllZDlmNzc2Mzk4NzBiYmQ3NTMxYzhmODI5MDU1M2FjMjE0Il0"
+        },
+        "physical": {
+          "requests": 233,
+          "readRequests": 230,
+          "roundedReadUnits": 236,
+          "writeRequests": 3,
+          "roundedWriteUnits": 6,
+          "requestBytes": 147326,
+          "responseBytes": 852900,
+          "batches": 220,
+          "batchMembers": 855,
+          "singles": 6,
+          "queries": 4,
+          "transactions": 2,
+          "maxInFlight": 1,
+          "criticalPathRequests": 233
+        },
+        "resources": {
+          "sdkRequests": 233,
+          "readUnits": 236,
+          "writeUnits": 6,
+          "readBytes": 852888,
+          "writeBytes": 35956,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 2,
+        "progress": {
+          "status": "partial",
+          "pages": 2,
+          "observedKeys": 384,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8wNDg2YWY3OWYwZWU3NmQ5M2Y4YTM1YTBmMjAyMmE5NjQ0ODA4ZjJhNWNmMTRkYTQ2ZjE3ZmFjMjBlYTBhZTJjIiwyLCIwOWM1MGNmMDIwOTk3Y2MxNWFkZDEzOWY1MTJlYmU2NmZlOTI1ZjYzM2Q3YjVlNmYxYTg0YzdmMDRjMmY0ZGExIl0"
+        },
+        "physical": {
+          "requests": 267,
+          "readRequests": 264,
+          "roundedReadUnits": 292,
+          "writeRequests": 3,
+          "roundedWriteUnits": 9,
+          "requestBytes": 205919,
+          "responseBytes": 1189972,
+          "batches": 252,
+          "batchMembers": 1108,
+          "singles": 7,
+          "queries": 5,
+          "transactions": 3,
+          "maxInFlight": 1,
+          "criticalPathRequests": 267
+        },
+        "resources": {
+          "sdkRequests": 267,
+          "readUnits": 292,
+          "writeUnits": 9,
+          "readBytes": 1189960,
+          "writeBytes": 68096,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 3,
+        "progress": {
+          "status": "partial",
+          "pages": 3,
+          "observedKeys": 576,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8wNDg2YWY3OWYwZWU3NmQ5M2Y4YTM1YTBmMjAyMmE5NjQ0ODA4ZjJhNWNmMTRkYTQ2ZjE3ZmFjMjBlYTBhZTJjIiwzLCI0ZmIzMmMzNDlmYzE5ZDllOWY2YTlmZDExY2M1Y2Y1Nzk4NzRmZDg4NTZlYzhmYjg5NGFhOTk2ZWMzNzM3NTEwIl0"
+        },
+        "physical": {
+          "requests": 311,
+          "readRequests": 308,
+          "roundedReadUnits": 362,
+          "writeRequests": 3,
+          "roundedWriteUnits": 12,
+          "requestBytes": 268865,
+          "responseBytes": 1566855,
+          "batches": 296,
+          "batchMembers": 1396,
+          "singles": 7,
+          "queries": 5,
+          "transactions": 3,
+          "maxInFlight": 1,
+          "criticalPathRequests": 311
+        },
+        "resources": {
+          "sdkRequests": 311,
+          "readUnits": 362,
+          "writeUnits": 12,
+          "readBytes": 1566843,
+          "writeBytes": 98014,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 4,
+        "progress": {
+          "status": "partial",
+          "pages": 4,
+          "observedKeys": 768,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8wNDg2YWY3OWYwZWU3NmQ5M2Y4YTM1YTBmMjAyMmE5NjQ0ODA4ZjJhNWNmMTRkYTQ2ZjE3ZmFjMjBlYTBhZTJjIiw0LCIyMWRiOGQyODQ2NTgxZGViZTk5ZWY2MTYxNTQ0NWVhMTM2MGM2MDhiZTg4MzExODU0NDllMGM3NTQzNTc3NmYxIl0"
+        },
+        "physical": {
+          "requests": 344,
+          "readRequests": 341,
+          "roundedReadUnits": 417,
+          "writeRequests": 3,
+          "roundedWriteUnits": 15,
+          "requestBytes": 326832,
+          "responseBytes": 1872810,
+          "batches": 328,
+          "batchMembers": 1648,
+          "singles": 7,
+          "queries": 6,
+          "transactions": 3,
+          "maxInFlight": 1,
+          "criticalPathRequests": 344
+        },
+        "resources": {
+          "sdkRequests": 344,
+          "readUnits": 417,
+          "writeUnits": 15,
+          "readBytes": 1872798,
+          "writeBytes": 127971,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 5,
+        "progress": {
+          "status": "partial",
+          "pages": 5,
+          "observedKeys": 960,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8wNDg2YWY3OWYwZWU3NmQ5M2Y4YTM1YTBmMjAyMmE5NjQ0ODA4ZjJhNWNmMTRkYTQ2ZjE3ZmFjMjBlYTBhZTJjIiw1LCJlMWFkM2FjM2ZjZmJlZGUwYWZmNjdiNDk1YWI4MzIxOGQzMjY1ZGIyOTQ1OTk4YTM5NTQ1ODJmOTE3ZTEzZTZmIl0"
+        },
+        "physical": {
+          "requests": 386,
+          "readRequests": 383,
+          "roundedReadUnits": 482,
+          "writeRequests": 3,
+          "roundedWriteUnits": 18,
+          "requestBytes": 389010,
+          "responseBytes": 2246127,
+          "batches": 370,
+          "batchMembers": 1930,
+          "singles": 7,
+          "queries": 6,
+          "transactions": 3,
+          "maxInFlight": 1,
+          "criticalPathRequests": 386
+        },
+        "resources": {
+          "sdkRequests": 386,
+          "readUnits": 482,
+          "writeUnits": 18,
+          "readBytes": 2246115,
+          "writeBytes": 157923,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 6,
+        "progress": {
+          "status": "partial",
+          "pages": 6,
+          "observedKeys": 1152,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8wNDg2YWY3OWYwZWU3NmQ5M2Y4YTM1YTBmMjAyMmE5NjQ0ODA4ZjJhNWNmMTRkYTQ2ZjE3ZmFjMjBlYTBhZTJjIiw2LCJjODliN2EwMmU0ODVlZjg4NGJiOWFiN2ExNDEwMTVhNDgyZDc1NDNhOTU4NTg3ZTc0NDgyZTdmNTZkNDJkY2RlIl0"
+        },
+        "physical": {
+          "requests": 455,
+          "readRequests": 452,
+          "roundedReadUnits": 575,
+          "writeRequests": 3,
+          "roundedWriteUnits": 21,
+          "requestBytes": 461551,
+          "responseBytes": 2686716,
+          "batches": 431,
+          "batchMembers": 2276,
+          "singles": 7,
+          "queries": 14,
+          "transactions": 3,
+          "maxInFlight": 1,
+          "criticalPathRequests": 455
+        },
+        "resources": {
+          "sdkRequests": 455,
+          "readUnits": 575,
+          "writeUnits": 21,
+          "readBytes": 2686704,
+          "writeBytes": 188683,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 7,
+        "progress": {
+          "status": "complete",
+          "pages": 7,
+          "observedKeys": 1249
+        },
+        "physical": {
+          "requests": 585,
+          "readRequests": 582,
+          "roundedReadUnits": 862,
+          "writeRequests": 3,
+          "roundedWriteUnits": 22,
+          "requestBytes": 626285,
+          "responseBytes": 4596211,
+          "batches": 548,
+          "batchMembers": 3699,
+          "singles": 7,
+          "queries": 27,
+          "transactions": 3,
+          "maxInFlight": 1,
+          "criticalPathRequests": 585
+        },
+        "resources": {
+          "sdkRequests": 585,
+          "readUnits": 862,
+          "writeUnits": 22,
+          "readBytes": 4596199,
+          "writeBytes": 203913,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      }
+    ],
+    "physical": {
+      "requests": 2581,
+      "readRequests": 2560,
+      "roundedReadUnits": 3226,
+      "writeRequests": 21,
+      "roundedWriteUnits": 103,
+      "requestBytes": 2425788,
+      "responseBytes": 15011591,
+      "batches": 2445,
+      "batchMembers": 12912,
+      "singles": 48,
+      "queries": 67,
+      "transactions": 20,
+      "maxInFlight": 1,
+      "criticalPathRequests": 2581
+    },
+    "result": {
+      "contractVersion": 1,
+      "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+      "decisionVersion": 1,
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "generation": "cbceac36ec3e1d06f4659e937be762e17e3df2fe81d4fcd9997a6216d427af6f",
+      "indicators": [
+        {
+          "kind": "decision-change",
+          "id": "decisionchange_01c09e58860242ee581acf74dda11664",
+          "version": 1,
+          "classification": "baseline",
+          "changedFields": [
+            "status"
+          ]
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_fdb61330fc69f176ada9bc2b01df2ad1",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_9ff4a7ef280ee1451739fda7a8b1f8e3",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_b9a6eb38b88a4db03aad37965cde8f93",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_02936cea2acb5edaf955f577c2ff02d3",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_820173fb9098d249be501a2eae6b9c7a",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_8f81dc5114c9f0d9487d73eef5268612",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_13b7d9149ac6f388d936f511e058d3b2",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_5718bf2fa7a3eed40ce230f3aa50b54a",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_1258ad0b6d9d1b361c1e775e93d3fed0",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_26914d0ba011c6ca2c81006b66ae9777",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_64e059ed4b9e3f93bedee45dd17c1f56",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_4e9007ef703b5ab898bba74605470ad3",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_4759a2c48a81f947ea853882fbf0b5e5",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_6a29220f0be8726575c42854e71f1006",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_c135e508d84b013d8f47d77e92c43974",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_776747bb68c55537735676567795781c",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_0022b44a302043881dda66719936aa3f",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_e2db57e3af39113a83c02cd1e7cee385",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_75a58b13571bfc83eec77b0832db4b6f",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_8ac9272be7d1f6cb2739f83cbfae2b9c",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_1a6b848f3ea76bdaf4c764df2a3ec9f1",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_7e4f64455d4be728931db8899c0546f3",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_a020d5cd22539e607e5253be7ce7d6c5",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_ed6fe935d70307812fb8314610186bb2",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_bb7500ab573dfb968b8454a08a0bfda7",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_ad5e994a8a1d641275025ed07d9e8d32",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_b5eb9240ef9e7350ea13e9a7c9d4b399",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_ac09de7789cfe7e31ebcc2e9997d4992",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_db12d047f976d1b1b91674c848896101",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_0ce71f702c1f6f5918f30e04b784db24",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_9814b2da9f49f060e5ad9605ed76c7c1",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_a63be22ba04368d7f429898842bedf39",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_0ec78cf596af53aaa8a864c11975e825",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_5d42253357cc1106bb11b8a1b5928098",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_2ba1b1f61a6f29d6183d83e005ffb7a5",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        }
+      ],
+      "cases": [
+        {
+          "id": "impactcase_96c2c727705e466ef096c1bc4c44a722",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 10,
+          "state": "resolved",
+          "health": {
+            "state": "healthy",
+            "historicalVerified": true,
+            "reasons": [],
+            "historicalDependencyProof": "recorded"
+          },
+          "proposals": [],
+          "coverage": "bounded-observed-page"
+        },
+        {
+          "id": "impactcase_8722ec2181b5090af3e064d197b3b7eb",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 10,
+          "state": "resolved",
+          "health": {
+            "state": "healthy",
+            "historicalVerified": true,
+            "reasons": [],
+            "historicalDependencyProof": "recorded"
+          },
+          "proposals": [],
+          "coverage": "bounded-observed-page"
+        },
+        {
+          "id": "impactcase_0e575cf79c1a5090e29dc04398650ceb",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 10,
+          "state": "resolved",
+          "health": {
+            "state": "healthy",
+            "historicalVerified": true,
+            "reasons": [],
+            "historicalDependencyProof": "recorded"
+          },
+          "proposals": [],
+          "coverage": "bounded-observed-page"
+        }
+      ],
+      "commitments": [
+        {
+          "id": "commitment_caa1f189d43951612178fdaa86d63188",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        }
+      ],
+      "historicalCoverage": "bounded-verified-history",
+      "coverage": "bounded-observation",
+      "complete": false,
+      "limitations": [
+        "no-global-metrics",
+        "no-deletion-inference",
+        "no-provider-refresh",
+        "historical-pages-not-exhaustive",
+        "individual-version-bound-observations-not-installation-snapshot"
+      ],
+      "observation": {
+        "status": "complete",
+        "pages": 7,
+        "observedKeys": 1249
+      }
+    }
+  },
+  "overlapping": {
+    "overlappingObservations": 2,
+    "scope": "Actual maximum local authored fixture under synthetic JUDGING,not unrestricted local admission;no hosted timing claim",
+    "pages": [
+      {
+        "page": 1,
+        "progress": {
+          "status": "partial",
+          "pages": 1,
+          "observedKeys": 192,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4IiwxLCIxNGY3ZDhhZmE1ZGQwNzI2MDU5Zjg2NTNlMGNiYmQ2MzBhNTZkNzYxZDg3MDY4Mjc5ODUyMDZhYWJjYWI1ZDcwIl0"
+        },
+        "overlappingProgress": [
+          {
+            "status": "partial",
+            "pages": 1,
+            "observedKeys": 192,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4IiwxLCIxNGY3ZDhhZmE1ZGQwNzI2MDU5Zjg2NTNlMGNiYmQ2MzBhNTZkNzYxZDg3MDY4Mjc5ODUyMDZhYWJjYWI1ZDcwIl0"
+          },
+          {
+            "status": "partial",
+            "pages": 1,
+            "observedKeys": 192,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl82ODdhMTE2MTE3YTkzZDE1NDVlZjlkNGUwNDIzNTgzNTU1NmZjZDJiYWY2Yjc2NjhkZGY0MzJkMjUwNTBkMThjIiwxLCIyNGMxM2JkYmFlZmE4NDBlMDY1YzJiNWMzMjQ5MTgxY2U3ZTlmYWVjNmUwMzRmMTQyZjQ4ZTU0ODI1NTk2YjFlIl0"
+          }
+        ],
+        "physical": {
+          "requests": 473,
+          "readRequests": 466,
+          "roundedReadUnits": 478,
+          "writeRequests": 7,
+          "roundedWriteUnits": 13,
+          "requestBytes": 297673,
+          "responseBytes": 1710098,
+          "batches": 440,
+          "batchMembers": 1710,
+          "singles": 18,
+          "queries": 8,
+          "transactions": 5,
+          "maxInFlight": 2,
+          "criticalPathRequests": 473
+        },
+        "resources": {
+          "sdkRequests": 240,
+          "readUnits": 242,
+          "writeUnits": 7,
+          "readBytes": 857182,
+          "writeBytes": 39650,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 2,
+        "progress": {
+          "status": "partial",
+          "pages": 2,
+          "observedKeys": 384,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4IiwyLCI3ZmMxYTI5NjczZjhjMjQ4ZDU1MzA0MzhhNGYyZTg2MjJiNDI4MTE3ZWI1NDExM2EwMjVmYjI0NGYyNWRlYjBkIl0"
+        },
+        "overlappingProgress": [
+          {
+            "status": "partial",
+            "pages": 2,
+            "observedKeys": 384,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4IiwyLCI3ZmMxYTI5NjczZjhjMjQ4ZDU1MzA0MzhhNGYyZTg2MjJiNDI4MTE3ZWI1NDExM2EwMjVmYjI0NGYyNWRlYjBkIl0"
+          },
+          {
+            "status": "partial",
+            "pages": 2,
+            "observedKeys": 384,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl82ODdhMTE2MTE3YTkzZDE1NDVlZjlkNGUwNDIzNTgzNTU1NmZjZDJiYWY2Yjc2NjhkZGY0MzJkMjUwNTBkMThjIiwyLCIwZTJlOTBhZmYyMTEwOTk2NWJjNDI1OGMwYTFlNWQwNzEzY2RiZjY3YTIwZTljMmQ5YzI0OGI1MmMwMDJhYjU1Il0"
+          }
+        ],
+        "physical": {
+          "requests": 541,
+          "readRequests": 534,
+          "roundedReadUnits": 590,
+          "writeRequests": 7,
+          "roundedWriteUnits": 19,
+          "requestBytes": 414843,
+          "responseBytes": 2380402,
+          "batches": 504,
+          "batchMembers": 2216,
+          "singles": 20,
+          "queries": 10,
+          "transactions": 7,
+          "maxInFlight": 2,
+          "criticalPathRequests": 541
+        },
+        "resources": {
+          "sdkRequests": 274,
+          "readUnits": 298,
+          "writeUnits": 10,
+          "readBytes": 1192334,
+          "writeBytes": 71782,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 3,
+        "progress": {
+          "status": "partial",
+          "pages": 3,
+          "observedKeys": 576,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4IiwzLCJhN2E5MGY3ODNhYTJkMTI5ZTU1MWNhMjdkNDU1MjgyYzM1NzAzNjczNjk2NmQzMWI5MGRiN2ZkMjAxYjNkMTMzIl0"
+        },
+        "overlappingProgress": [
+          {
+            "status": "partial",
+            "pages": 3,
+            "observedKeys": 576,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4IiwzLCJhN2E5MGY3ODNhYTJkMTI5ZTU1MWNhMjdkNDU1MjgyYzM1NzAzNjczNjk2NmQzMWI5MGRiN2ZkMjAxYjNkMTMzIl0"
+          },
+          {
+            "status": "partial",
+            "pages": 3,
+            "observedKeys": 576,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl82ODdhMTE2MTE3YTkzZDE1NDVlZjlkNGUwNDIzNTgzNTU1NmZjZDJiYWY2Yjc2NjhkZGY0MzJkMjUwNTBkMThjIiwzLCJhNDZhMDI3YjBjYTBlYzllNjY0OGIzNWIyMDMzY2JlNzM0YmU0YzViMjQ3MmNmMDMzYWQxNjYyZThkMzgzNzE5Il0"
+          }
+        ],
+        "physical": {
+          "requests": 629,
+          "readRequests": 622,
+          "roundedReadUnits": 730,
+          "writeRequests": 7,
+          "roundedWriteUnits": 25,
+          "requestBytes": 540734,
+          "responseBytes": 3133353,
+          "batches": 592,
+          "batchMembers": 2792,
+          "singles": 20,
+          "queries": 10,
+          "transactions": 7,
+          "maxInFlight": 2,
+          "criticalPathRequests": 629
+        },
+        "resources": {
+          "sdkRequests": 318,
+          "readUnits": 368,
+          "writeUnits": 13,
+          "readBytes": 1568674,
+          "writeBytes": 101697,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 4,
+        "progress": {
+          "status": "partial",
+          "pages": 4,
+          "observedKeys": 768,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4Iiw0LCIxMjY2NjhiMGUxNmMwYThkYjI1YTk5ZDM2YTU2ZjYzMGZjYTdlYzQ3NWRkMDE1ZjZiYTdmMDVjM2ZiNzY1ZTg0Il0"
+        },
+        "overlappingProgress": [
+          {
+            "status": "partial",
+            "pages": 4,
+            "observedKeys": 768,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4Iiw0LCIxMjY2NjhiMGUxNmMwYThkYjI1YTk5ZDM2YTU2ZjYzMGZjYTdlYzQ3NWRkMDE1ZjZiYTdmMDVjM2ZiNzY1ZTg0Il0"
+          },
+          {
+            "status": "partial",
+            "pages": 4,
+            "observedKeys": 768,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl82ODdhMTE2MTE3YTkzZDE1NDVlZjlkNGUwNDIzNTgzNTU1NmZjZDJiYWY2Yjc2NjhkZGY0MzJkMjUwNTBkMThjIiw0LCJhZWEyNDFlMTJmOGU3MTIyY2U5ZWY0YjlmOGVkYzY0MWJhN2UwNWU1NzRmOWQ1MGY3OTZmZWU0MmNkMWUyNTM5Il0"
+          }
+        ],
+        "physical": {
+          "requests": 695,
+          "readRequests": 688,
+          "roundedReadUnits": 840,
+          "writeRequests": 7,
+          "roundedWriteUnits": 31,
+          "requestBytes": 656668,
+          "responseBytes": 3744923,
+          "batches": 656,
+          "batchMembers": 3296,
+          "singles": 20,
+          "queries": 12,
+          "transactions": 7,
+          "maxInFlight": 2,
+          "criticalPathRequests": 695
+        },
+        "resources": {
+          "sdkRequests": 351,
+          "readUnits": 423,
+          "writeUnits": 16,
+          "readBytes": 1874449,
+          "writeBytes": 131654,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 5,
+        "progress": {
+          "status": "partial",
+          "pages": 5,
+          "observedKeys": 960,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4Iiw1LCJiN2Q4ZjBiOTYxMzRiMmY3MDBiYjRhNjE2YjQyNWJkZmM3MjQ5MmE0NjMxMWFmNzMxMGRiOTM5M2NlMjA2NTdlIl0"
+        },
+        "overlappingProgress": [
+          {
+            "status": "partial",
+            "pages": 5,
+            "observedKeys": 960,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4Iiw1LCJiN2Q4ZjBiOTYxMzRiMmY3MDBiYjRhNjE2YjQyNWJkZmM3MjQ5MmE0NjMxMWFmNzMxMGRiOTM5M2NlMjA2NTdlIl0"
+          },
+          {
+            "status": "partial",
+            "pages": 5,
+            "observedKeys": 960,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl82ODdhMTE2MTE3YTkzZDE1NDVlZjlkNGUwNDIzNTgzNTU1NmZjZDJiYWY2Yjc2NjhkZGY0MzJkMjUwNTBkMThjIiw1LCI1Y2ExNzdhM2FjMGRhY2UxMDlkZjY1MTRmYjM2N2I5NGZkYzhlNTdiOWQ5MjBmN2EwNjZiM2RkOWI2YTgzYjY0Il0"
+          }
+        ],
+        "physical": {
+          "requests": 779,
+          "readRequests": 772,
+          "roundedReadUnits": 970,
+          "writeRequests": 7,
+          "roundedWriteUnits": 37,
+          "requestBytes": 781026,
+          "responseBytes": 4491370,
+          "batches": 740,
+          "batchMembers": 3860,
+          "singles": 20,
+          "queries": 12,
+          "transactions": 7,
+          "maxInFlight": 2,
+          "criticalPathRequests": 779
+        },
+        "resources": {
+          "sdkRequests": 386,
+          "readUnits": 482,
+          "writeUnits": 18,
+          "readBytes": 2243523,
+          "writeBytes": 157915,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 6,
+        "progress": {
+          "status": "partial",
+          "pages": 6,
+          "observedKeys": 1152,
+          "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4Iiw2LCJmMDU1YzJjNjhmZjI4ZWU0MjNiMTRiZGRiM2RlZDBlNjQzZWM4ZDkyOGYyZDcyOTNlNWYxNjdjZmY1YjE2NTQxIl0"
+        },
+        "overlappingProgress": [
+          {
+            "status": "partial",
+            "pages": 6,
+            "observedKeys": 1152,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl8xZWMzYmM0NDAzYzk4ZmM4NjNjMTk3Y2ZhZDM0M2YyOWFlNWFhODY3Y2FjNzQ4ZWI4Y2I4MDY1NTU2NWFlMDk4Iiw2LCJmMDU1YzJjNjhmZjI4ZWU0MjNiMTRiZGRiM2RlZDBlNjQzZWM4ZDkyOGYyZDcyOTNlNWYxNjdjZmY1YjE2NTQxIl0"
+          },
+          {
+            "status": "partial",
+            "pages": 6,
+            "observedKeys": 1152,
+            "continuation": "WyJhZG1pc3Npb25vYnNlcnZhdGlvbl82ODdhMTE2MTE3YTkzZDE1NDVlZjlkNGUwNDIzNTgzNTU1NmZjZDJiYWY2Yjc2NjhkZGY0MzJkMjUwNTBkMThjIiw2LCJlZjgwYmQ3OTQzODhmYjczNzMwMmQwMTI5MjFlZTg1NmM5MTNiMDZiNWVmODZhZTJjNzk1YzBlMzk0OGJhNWEwIl0"
+          }
+        ],
+        "physical": {
+          "requests": 917,
+          "readRequests": 910,
+          "roundedReadUnits": 1156,
+          "writeRequests": 7,
+          "roundedWriteUnits": 43,
+          "requestBytes": 926108,
+          "responseBytes": 5371767,
+          "batches": 862,
+          "batchMembers": 4552,
+          "singles": 20,
+          "queries": 28,
+          "transactions": 7,
+          "maxInFlight": 2,
+          "criticalPathRequests": 917
+        },
+        "resources": {
+          "sdkRequests": 455,
+          "readUnits": 575,
+          "writeUnits": 21,
+          "readBytes": 2683721,
+          "writeBytes": 188675,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      },
+      {
+        "page": 7,
+        "progress": {
+          "status": "complete",
+          "pages": 7,
+          "observedKeys": 1249
+        },
+        "overlappingProgress": [
+          {
+            "status": "complete",
+            "pages": 7,
+            "observedKeys": 1249
+          },
+          {
+            "status": "complete",
+            "pages": 7,
+            "observedKeys": 1249
+          }
+        ],
+        "physical": {
+          "requests": 1177,
+          "readRequests": 1170,
+          "roundedReadUnits": 1730,
+          "writeRequests": 7,
+          "roundedWriteUnits": 45,
+          "requestBytes": 1255575,
+          "responseBytes": 9189566,
+          "batches": 1096,
+          "batchMembers": 7398,
+          "singles": 20,
+          "queries": 54,
+          "transactions": 7,
+          "maxInFlight": 2,
+          "criticalPathRequests": 1177
+        },
+        "resources": {
+          "sdkRequests": 592,
+          "readUnits": 868,
+          "writeUnits": 23,
+          "readBytes": 4596917,
+          "writeBytes": 207600,
+          "computeGBMillis": 0,
+          "logBytes": 0,
+          "retainedBytes": 0
+        }
+      }
+    ],
+    "physical": {
+      "requests": 5211,
+      "readRequests": 5162,
+      "roundedReadUnits": 6494,
+      "writeRequests": 49,
+      "roundedWriteUnits": 213,
+      "requestBytes": 4872627,
+      "responseBytes": 30021479,
+      "batches": 4890,
+      "batchMembers": 25824,
+      "singles": 138,
+      "queries": 134,
+      "transactions": 47,
+      "maxInFlight": 2,
+      "criticalPathRequests": 5211
+    },
+    "result": {
+      "contractVersion": 1,
+      "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+      "decisionVersion": 1,
+      "observedAt": "2026-11-29T12:00:00.000Z",
+      "generation": "cbceac36ec3e1d06f4659e937be762e17e3df2fe81d4fcd9997a6216d427af6f",
+      "indicators": [
+        {
+          "kind": "decision-change",
+          "id": "decisionchange_01c09e58860242ee581acf74dda11664",
+          "version": 1,
+          "classification": "baseline",
+          "changedFields": [
+            "status"
+          ]
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_fdb61330fc69f176ada9bc2b01df2ad1",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_9ff4a7ef280ee1451739fda7a8b1f8e3",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_b9a6eb38b88a4db03aad37965cde8f93",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_02936cea2acb5edaf955f577c2ff02d3",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_820173fb9098d249be501a2eae6b9c7a",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_8f81dc5114c9f0d9487d73eef5268612",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_13b7d9149ac6f388d936f511e058d3b2",
+          "commitmentId": "commitment_caa1f189d43951612178fdaa86d63188",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_5718bf2fa7a3eed40ce230f3aa50b54a",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_1258ad0b6d9d1b361c1e775e93d3fed0",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_26914d0ba011c6ca2c81006b66ae9777",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_64e059ed4b9e3f93bedee45dd17c1f56",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_4e9007ef703b5ab898bba74605470ad3",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_4759a2c48a81f947ea853882fbf0b5e5",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_6a29220f0be8726575c42854e71f1006",
+          "commitmentId": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_c135e508d84b013d8f47d77e92c43974",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_776747bb68c55537735676567795781c",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_0022b44a302043881dda66719936aa3f",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_e2db57e3af39113a83c02cd1e7cee385",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_75a58b13571bfc83eec77b0832db4b6f",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_8ac9272be7d1f6cb2739f83cbfae2b9c",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_1a6b848f3ea76bdaf4c764df2a3ec9f1",
+          "commitmentId": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_7e4f64455d4be728931db8899c0546f3",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_a020d5cd22539e607e5253be7ce7d6c5",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_ed6fe935d70307812fb8314610186bb2",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_bb7500ab573dfb968b8454a08a0bfda7",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_ad5e994a8a1d641275025ed07d9e8d32",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_b5eb9240ef9e7350ea13e9a7c9d4b399",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_ac09de7789cfe7e31ebcc2e9997d4992",
+          "commitmentId": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_db12d047f976d1b1b91674c848896101",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.created"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_0ce71f702c1f6f5918f30e04b784db24",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_9814b2da9f49f060e5ad9605ed76c7c1",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.submitted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_a63be22ba04368d7f429898842bedf39",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.offered"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_0ec78cf596af53aaa8a864c11975e825",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.confirmed"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_5d42253357cc1106bb11b8a1b5928098",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.participation.accepted"
+        },
+        {
+          "kind": "commitment-change",
+          "id": "commitmentaudit_2ba1b1f61a6f29d6183d83e005ffb7a5",
+          "commitmentId": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "classification": "lifecycle",
+          "action": "commitment.completion-accepted"
+        }
+      ],
+      "cases": [
+        {
+          "id": "impactcase_96c2c727705e466ef096c1bc4c44a722",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 10,
+          "state": "resolved",
+          "health": {
+            "state": "healthy",
+            "historicalVerified": true,
+            "reasons": [],
+            "historicalDependencyProof": "recorded"
+          },
+          "proposals": [],
+          "coverage": "bounded-observed-page"
+        },
+        {
+          "id": "impactcase_8722ec2181b5090af3e064d197b3b7eb",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 10,
+          "state": "resolved",
+          "health": {
+            "state": "healthy",
+            "historicalVerified": true,
+            "reasons": [],
+            "historicalDependencyProof": "recorded"
+          },
+          "proposals": [],
+          "coverage": "bounded-observed-page"
+        },
+        {
+          "id": "impactcase_0e575cf79c1a5090e29dc04398650ceb",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 10,
+          "state": "resolved",
+          "health": {
+            "state": "healthy",
+            "historicalVerified": true,
+            "reasons": [],
+            "historicalDependencyProof": "recorded"
+          },
+          "proposals": [],
+          "coverage": "bounded-observed-page"
+        }
+      ],
+      "commitments": [
+        {
+          "id": "commitment_caa1f189d43951612178fdaa86d63188",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_33000af43e381eed75d1f7ece4c29a8a",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_03bb0eb33e2eb17419c6eec2aee50523",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_c0bf327ae464e1d77ac96c2b2e7dffff",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        },
+        {
+          "id": "commitment_15cf3f79ffc2842dfd3c01c28d12fd5a",
+          "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+          "version": 7,
+          "status": "fulfilled",
+          "overdue": false
+        }
+      ],
+      "historicalCoverage": "bounded-verified-history",
+      "coverage": "bounded-observation",
+      "complete": false,
+      "limitations": [
+        "no-global-metrics",
+        "no-deletion-inference",
+        "no-provider-refresh",
+        "historical-pages-not-exhaustive",
+        "individual-version-bound-observations-not-installation-snapshot"
+      ],
+      "observation": {
+        "status": "complete",
+        "pages": 7,
+        "observedKeys": 1249
+      }
+    }
+  },
+  "maximumClosure": {
+    "resolver": "actImpactCase",
+    "keys": 21,
+    "bytes": 48390,
+    "conditions": [
+      {
+        "entity": "impactledger-m3-case",
+        "kind": "set",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "decisionId"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-audit",
+        "kind": "set",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-mutation",
+        "kind": "set",
+        "fields": [
+          "state",
+          "creationToken",
+          "fingerprint",
+          "actorAccountId",
+          "operation",
+          "decisionId",
+          "aggregateId",
+          "parentDecisionVersion",
+          "expectedVersion"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "kind": "check",
+        "fields": [
+          "version",
+          "status",
+          "ownerAccountId",
+          "createdByAccountId",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "commitmentVersion",
+          "actorAccountId",
+          "action"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "caseId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "commitmentVersion",
+          "actorAccountId",
+          "action"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "caseId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "consentCycle",
+          "state"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "commitmentVersion",
+          "actorAccountId",
+          "action"
+        ]
+      },
+      {
+        "entity": "impactledger-m3-case-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "caseId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-consistency",
+        "kind": "check",
+        "fields": [
+          "schemaVersion",
+          "installationBinding",
+          "creationIdentity",
+          "revision"
+        ]
+      },
+      {
+        "entity": "impactledger-admission-control",
+        "kind": "check",
+        "fields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "resource": {
+      "event": "admitted-invocation",
+      "mode": "JUDGING",
+      "resolver": "actImpactCase",
+      "generation": 4,
+      "slot": 0,
+      "uncertain": false,
+      "transactions": [
+        {
+          "keys": 21,
+          "bytes": 48390,
+          "entities": [
+            "impactledger-decision",
+            "impactledger-m3-case",
+            "impactledger-m3-audit",
+            "impactledger-m3-mutation",
+            "impactledger-commitment",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-audit",
+            "impactledger-m3-case-membership",
+            "impactledger-commitment",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-audit",
+            "impactledger-m3-case-membership",
+            "impactledger-commitment",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-audit",
+            "impactledger-m3-case-membership",
+            "impactledger-dependency-consistency",
+            "impactledger-admission-control"
+          ],
+          "fenceConditionDigest": "c4e5e0f8bb8faf4f5f6c014f6803367a4be66e89501b900ef3db987d5f657a8f",
+          "fenceFields": [
+            "schemaVersion",
+            "binding",
+            "release",
+            "configurationDigest",
+            "authority",
+            "generation",
+            "state"
+          ]
+        }
+      ],
+      "usage": {
+        "sdkRequests": 152,
+        "readUnits": 147,
+        "writeUnits": 9,
+        "readBytes": 428344,
+        "writeBytes": 54258,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 149,
+      "business": 90,
+      "phases": 70,
+      "projection": 1,
+      "bytes": 544856,
+      "detail": {
+        "controlReads": 429,
+        "controlBatches": 141,
+        "coReadBusiness": 66,
+        "coReadDeduplicated": 1,
+        "controlClaims": 0,
+        "controlTransactions": 2,
+        "controlTransactionSets": 3,
+        "businessReads": 66,
+        "businessClaims": 2,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 1,
+        "businessTransactionSets": 3,
+        "businessTransactionChecks": 18,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 356021,
+        "writeDataBytes": 34708,
+        "emptyReads": 3,
+        "transactionConditionMetering": "not established locally"
+      },
+      "resourceReservation": {
+        "sdkRequests": 1024,
+        "readUnits": 1536,
+        "writeUnits": 128,
+        "readBytes": 8000000,
+        "writeBytes": 512000,
+        "computeGBMillis": 16000,
+        "logBytes": 204800,
+        "retainedBytes": 512000
+      }
+    },
+    "replay": {
+      "ok": true,
+      "duplicate": true
+    }
+  },
+  "maximumFulfillment": {
+    "resolver": "actOnDecisionCommitment",
+    "keys": 22,
+    "bytes": 19016,
+    "conditions": [
+      {
+        "entity": "impactledger-commitment",
+        "kind": "set",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-audit",
+        "kind": "set",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-mutation",
+        "kind": "set",
+        "fields": [
+          "state",
+          "creationToken",
+          "fingerprint",
+          "actorAccountId",
+          "operation",
+          "decisionId",
+          "commitmentId",
+          "expectedVersion",
+          "parentDecisionVersion"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-consistency",
+        "kind": "set",
+        "fields": [
+          "schemaVersion",
+          "installationBinding",
+          "creationIdentity",
+          "revision"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "kind": "check",
+        "fields": [
+          "version",
+          "status",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "decisionId",
+          "consentCycle",
+          "state",
+          "accountId",
+          "role",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment-participant",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "state",
+          "consentCycle"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-workspace",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "workspaceId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "workspaceId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "kind": "check",
+        "fields": [
+          "version",
+          "status",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "workspaceId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "kind": "check",
+        "fields": [
+          "version",
+          "status",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "workspaceId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "kind": "check",
+        "fields": [
+          "version",
+          "status",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-commitment",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "version",
+          "status",
+          "decisionId",
+          "dependencyWorkspaceId"
+        ]
+      },
+      {
+        "entity": "impactledger-dependency-membership",
+        "kind": "check",
+        "fields": [
+          "creationState",
+          "creationToken",
+          "creationReceiptId",
+          "creationFingerprint",
+          "workspaceId",
+          "commitmentId"
+        ]
+      },
+      {
+        "entity": "impactledger-decision",
+        "kind": "check",
+        "fields": [
+          "version",
+          "status",
+          "deletionState"
+        ]
+      },
+      {
+        "entity": "impactledger-admission-control",
+        "kind": "check",
+        "fields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "resource": {
+      "event": "admitted-invocation",
+      "mode": "JUDGING",
+      "resolver": "actOnDecisionCommitment",
+      "generation": 4,
+      "slot": 0,
+      "uncertain": false,
+      "transactions": [
+        {
+          "keys": 22,
+          "bytes": 19016,
+          "entities": [
+            "impactledger-decision",
+            "impactledger-commitment",
+            "impactledger-commitment-audit",
+            "impactledger-commitment-mutation",
+            "impactledger-commitment-participant",
+            "impactledger-commitment-participant",
+            "impactledger-dependency-workspace",
+            "impactledger-dependency-membership",
+            "impactledger-commitment",
+            "impactledger-dependency-membership",
+            "impactledger-decision",
+            "impactledger-commitment",
+            "impactledger-dependency-membership",
+            "impactledger-decision",
+            "impactledger-commitment",
+            "impactledger-dependency-membership",
+            "impactledger-decision",
+            "impactledger-commitment",
+            "impactledger-dependency-membership",
+            "impactledger-decision",
+            "impactledger-dependency-consistency",
+            "impactledger-admission-control"
+          ],
+          "fenceConditionDigest": "337af1746083af0076dd2a99f361e05e5dea5ec0682616a1642159f5fe339719",
+          "fenceFields": [
+            "schemaVersion",
+            "binding",
+            "release",
+            "configurationDigest",
+            "authority",
+            "generation",
+            "state"
+          ]
+        }
+      ],
+      "usage": {
+        "sdkRequests": 60,
+        "readUnits": 55,
+        "writeUnits": 6,
+        "readBytes": 147907,
+        "writeBytes": 24963,
+        "computeGBMillis": 0,
+        "logBytes": 0,
+        "retainedBytes": 0
+      },
+      "control": 57,
+      "business": 45,
+      "phases": 24,
+      "projection": 1,
+      "bytes": 185942,
+      "detail": {
+        "controlReads": 153,
+        "controlBatches": 49,
+        "coReadBusiness": 20,
+        "coReadDeduplicated": 1,
+        "controlClaims": 0,
+        "controlTransactions": 2,
+        "controlTransactionSets": 3,
+        "businessReads": 20,
+        "businessClaims": 2,
+        "businessQueries": 0,
+        "businessRawRows": 0,
+        "businessTransactions": 1,
+        "businessTransactionSets": 4,
+        "businessTransactionChecks": 18,
+        "providerPhases": 0
+      },
+      "billableEstimate": {
+        "readDataBytes": 123112,
+        "writeDataBytes": 6141,
+        "emptyReads": 1,
+        "transactionConditionMetering": "not established locally"
+      },
+      "resourceReservation": {
+        "sdkRequests": 1024,
+        "readUnits": 1536,
+        "writeUnits": 128,
+        "readBytes": 8000000,
+        "writeBytes": 512000,
+        "computeGBMillis": 16000,
+        "logBytes": 204800,
+        "retainedBytes": 512000
+      }
+    },
+    "replay": {
+      "ok": true,
+      "duplicate": true
+    }
+  },
+  "limits": {
+    "entityCount": 20,
+    "indexCount": 28,
+    "resolvers": 53,
+    "transactionItems": 25,
+    "transactionBytes": 524288,
+    "checkedInvocationMs": 20000,
+    "newKeysPerPage": 192,
+    "journalKeys": 1536,
+    "journalPages": 32,
+    "journalBytes": 235000,
+    "journalAgeMs": 900000
+  },
+  "reservedPerMonitoringPage": {
+    "sdkRequests": 1024,
+    "readUnits": 1536,
+    "readBytes": 5000000,
+    "writeBytes": 512000
+  },
+  "hostedLatency": "NOT RUN",
+  "singleCriticalPathMaximum": 585,
+  "overlapCriticalPath": "Pair aggregate includes concurrent chains and safe acquisition retry;not a single ordered path"
+}

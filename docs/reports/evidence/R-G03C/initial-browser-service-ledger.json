@@ -1,0 +1,206 @@
+[
+  {
+    "name": "listDecisions",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 25.82695899999817
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.997833000001265
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.622833000001265
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 54.3348330000008
+  },
+  {
+    "name": "getConsequenceOverview",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 24.835500000001048
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 40.510332999998354
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 41.667709000001196
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 35.08929200000421
+  },
+  {
+    "name": "compareDecisionChange",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 60.19487500000105
+  },
+  {
+    "name": "generateDecisionImpactAssessment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 35.87645799999882
+  },
+  {
+    "name": "getDecision",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 42.158957999999984
+  },
+  {
+    "name": "listDecisionChanges",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 41.3050840000069
+  },
+  {
+    "name": "listDecisionWorkLinks",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 53.31837500000256
+  },
+  {
+    "name": "compareDecisionChange",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 59.322749999992084
+  },
+  {
+    "name": "generateDecisionImpactAssessment",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 52.694209000008414
+  },
+  {
+    "name": "getDecisionGraphContext",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 268.7924580000108
+  },
+  {
+    "name": "createImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 175.18641700000444
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 120.96295900001132
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 109.5470420000056
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 115.17004100000486
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 104.73383299999114
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 117.75800000000163
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 105.56500000000233
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 132.36670899999444
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 107.6033749999915
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 118.26454200000444
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 105.51537500000268
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 118.00700000001234
+  },
+  {
+    "name": "actImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 104.3044579999987
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 177.60949999999139
+  },
+  {
+    "name": "createImpactProposal",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 128.92254200000025
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 117.93824999999197
+  },
+  {
+    "name": "actImpactProposal",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 116.20249999999942
+  },
+  {
+    "name": "getImpactCase",
+    "admission": "JUDGING",
+    "ok": true,
+    "milliseconds": 115.94974999999977
+  }
+]

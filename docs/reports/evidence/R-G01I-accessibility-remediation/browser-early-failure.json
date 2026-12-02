@@ -1,0 +1,137 @@
+{
+  "error": {
+    "exceptionId": 1,
+    "text": "Uncaught (in promise) Error: Save removed focused control without handoff",
+    "lineNumber": 38,
+    "columnNumber": 15,
+    "scriptId": "40",
+    "stackTrace": {
+      "callFrames": [
+        {
+          "functionName": "",
+          "scriptId": "40",
+          "url": "",
+          "lineNumber": 37,
+          "columnNumber": 14
+        }
+      ]
+    },
+    "exception": {
+      "type": "object",
+      "subtype": "error",
+      "className": "Error",
+      "description": "Error: Save removed focused control without handoff\n    at <anonymous>:38:15",
+      "objectId": "3760812939917661436.2.1"
+    }
+  },
+  "diagnostic": {
+    "body": "Fictional local accessibility harness\n\nNo Forge/Jira connection. Fixture capabilities are not authorization evidence.\n\nScenario\npopulated\ndraft-edit\ndraft-edit-unauthorized\nproposed-edit\nimmutable-superseded\nimmutable-archived\nloading\nempty\nvalidation\npermission\nidentity-failure\nassignment\nreview\nreview-revoked\nreview-old-cycle\nreview-replaced\nreview-wrong-role\nreview-not-independent\nreview-stale-version\nreview-frozen\nreview-withdrawn\nevidence-loading\nstale-retry\nexport-failure\ndeletion\nRelease held responsesProbe unsupported call\n\nIMPACTLEDGER\n\nDecision register\n\nCapture accountable decisions, their rationale, and lifecycle in one auditable register.\n\nCreate decision\nDecision updated.\n×\nMy work\nView my assignments\nStatus\nAll statuses\nDraft\nProposed\nApproved\nSuperseded\nArchived\nProject key\nOwned by me\nApply filters\nDRAFT\nDEMO\nFictional revised\n\nOnly deterministic fictional data.\n\nUpdated Nov 20, 2026, 1:00 PM\nView details\nLoad more\nDRAFT\nFictional revised\n×\nOWNER\nfictional-owner\nPROJECT\nDEMO\nVERSION\n2\nUPDATED\nNov 20, 2026, 1:00 PM\nDescription\n\nOnly deterministic fictional data.\n\nRationale\n\nAccessibility verification.\n\nEdit\nMove to Proposed\nMove to Archived\nData lifecycle\nRequest deletion review\nExport decision data\n\nDownload a JSON copy of this decision, permitted audit history, and permission-checked explicit Jira links.\n\nDownload JSON\n\nDecision export v2 contains decision data and its existing history and work links. It does not include commitments, assignments, participant confirmations, completion reviews or commitment audit history. Commitment data cannot currently be downloaded as a supported backup or portability export. Do not rely on decision export v2 to preserve follow-through records.\n\nStored decision content and lifecycle metadata\nBounded audit history\nExplicit links only when Jira visibility is currently verified\n\nMutation receipts, reservation secrets, Jira relationship evidence, and organization-wide data are excluded. Downloaded files are no longer protected by Forge access controls.\n\nDecision follow-through\nOpen follow-through\nLinked Jira work items\n\nExplicit links are confirmed; Jira metadata is permission-checked for each viewer.\n\nAdd Jira link\n\nLoading Jira links…\n\nImpact assessment\n\nReview bounded, permission-checked Jira evidence without assuming causation.\n\nGenerate assessment\n\nGenerate an assessment to find visible first-degree Jira relationships that may warrant review.\n\nAudit history\nupdated\nVersion 2 · Nov 20, 2026, 1:00 PM\nActor fictional-owner",
+    "phase": "scenario:draft-edit:edit:save",
+    "ledger": [
+      {
+        "name": "listDecisions",
+        "payload": {
+          "limit": 20
+        }
+      },
+      {
+        "name": "listDecisions",
+        "payload": {
+          "limit": 20
+        }
+      },
+      {
+        "name": "getDecision",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888"
+        }
+      },
+      {
+        "name": "listDecisionWorkLinks",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888",
+          "limit": 20
+        }
+      },
+      {
+        "name": "listDecisionWorkLinks",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888",
+          "limit": 20
+        }
+      },
+      {
+        "name": "updateDecision",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888",
+          "expectedVersion": 1,
+          "patch": {
+            "title": "Fictional revised",
+            "description": "Only deterministic fictional data.",
+            "rationale": "Accessibility verification.",
+            "projectKey": "DEMO"
+          },
+          "clientRequestId": "18b1ebcd-7252-4a84-9814-147fa42291d3"
+        }
+      },
+      {
+        "name": "listDecisions",
+        "payload": {
+          "limit": 20
+        }
+      },
+      {
+        "name": "getDecision",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888"
+        }
+      },
+      {
+        "name": "listDecisionWorkLinks",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888",
+          "limit": 20
+        }
+      },
+      {
+        "name": "listDecisionWorkLinks",
+        "payload": {
+          "decisionId": "decision_88888888888888888888888888888888",
+          "limit": 20
+        }
+      }
+    ]
+  },
+  "requests": [
+    "http://127.0.0.1:5173/",
+    "http://127.0.0.1:5173/@vite/client",
+    "http://127.0.0.1:5173/main.tsx",
+    "http://127.0.0.1:5173/@react-refresh",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=4644f8cd",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=224b1668",
+    "http://127.0.0.1:5173/app/App.tsx",
+    "http://127.0.0.1:5173/app/styles.css",
+    "http://127.0.0.1:5173/controller.ts",
+    "http://127.0.0.1:5173/scenarios.ts",
+    "http://127.0.0.1:5173/bridge.ts",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=4644f8cd",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-DgVJeC5g.js?v=b3e23f2f",
+    "http://127.0.0.1:5173/app/decisions/api.ts",
+    "http://127.0.0.1:5173/app/data-export/DecisionExport.tsx",
+    "http://127.0.0.1:5173/app/impact-assessment/ImpactAssessmentPanel.tsx",
+    "http://127.0.0.1:5173/app/commitments/Commitments.tsx",
+    "http://127.0.0.1:5173/app/work-links/WorkLinks.tsx",
+    "http://127.0.0.1:5173/validation.ts",
+    "http://127.0.0.1:5173/app/commitments/PortabilityDisclosure.tsx",
+    "http://127.0.0.1:5173/app/data-export/api.ts",
+    "http://127.0.0.1:5173/app/impact-assessment/api.ts",
+    "http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs",
+    "http://127.0.0.1:5173/app/commitments/api.ts",
+    "http://127.0.0.1:5173/app/commitments/presentation.ts",
+    "http://127.0.0.1:5173/app/work-links/api.ts",
+    "http://127.0.0.1:5173/app/work-links/RelationshipEvidence.tsx",
+    "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom-CFuoV50Q.js?v=b3e23f2f",
+    "http://127.0.0.1:5173/favicon.ico"
+  ],
+  "blocked": []
+}

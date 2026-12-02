@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01 Africa/Lagos",
+  "branch": "develop",
+  "HEAD": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "compiledReleaseDigest": "b656f2b366315cbb14c41b3c4500fb6ca98f1b5980daeacedf9d3608a73f601f",
+  "reviewedSourceConfigTestHashesMatched": 290,
+  "sourceManifestPackagesAndLockfilesUnchanged": true,
+  "selectedPathCount": 1999,
+  "individuallyHashedConsolidationFiles": 1997,
+  "inventorySelfMetadataFiles": 2,
+  "freshAudits": {
+    "root": {
+      "findings": 0,
+      "exit": 0
+    },
+    "frontend": {
+      "high": 5,
+      "moderate": 0,
+      "critical": 0,
+      "exit": 1
+    }
+  },
+  "moderateReconciliation": "Current minimatch11.0.8 outside both direct advisory ranges;eight ancestor records propagate these leaves;historical14finding audit retained,no contemporaneous lock hash;registry inconsistency not proved",
+  "securityAcceptance": "Architecture lead:exact disabled consolidation/preparation only;expires2026-12-15T23:59:00Z;enabled candidate separate review;judging renewed disposition",
+  "documentationFormatting": "PASS",
+  "releaseConfiguration": "PASS",
+  "applicationRegressionRerun": false,
+  "staging": "NOT RUN;separate owner permission required",
+  "commit": "NOT RUN;separate owner permission required",
+  "readiness": "CONDITIONAL;source/path integrity verified;173-file raw-evidence whitespace gate FAIL;exact-path-only proposal external and NOT applied",
+  "newBlocker": {
+    "kind": "Consolidation whitespace policy",
+    "rawEvidenceFiles": 173,
+    "applicationSourceAffected": false,
+    "proposalSimulation": "PASS on exact173paths;source whitespace remains unspecified",
+    "requires": "Review/approve narrow evidence exception or another byte-preserving solution,refresh inventory/snapshot,then separately authorize staging/commit and run actual staged --check"
+  },
+  "production": "BLOCKED",
+  "F10": "PARTIAL",
+  "M24-42": "NOT RUN",
+  "remoteReleaseOrBillingOperations": false
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01 Africa/Lagos",
+  "officialRegistry": "https://registry.npmjs.org",
+  "sourceHashesMatched": 290,
+  "compiledReleaseDigest": "b656f2b366315cbb14c41b3c4500fb6ca98f1b5980daeacedf9d3608a73f601f",
+  "locks": {
+    "package-lock.json": {
+      "sha256": "954a3e3027b7a17c5d5baf857e8b13aed52f96d4d9f7c5bbf2339778abe1b310",
+      "unchangedFromAcceptedArchive": true
+    },
+    "static/hello-world/package-lock.json": {
+      "sha256": "278a4343b773a906c9ef86b8f8469da498385abf7f4d28393b69cb8cde1db38f",
+      "unchangedFromAcceptedArchive": true
+    }
+  },
+  "changesDuringAudits": "No dependency/source changes;verified before and after",
+  "authoritativeRanges": [
+    {
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+      "affected": ">=7.4.0 <=11.0.7",
+      "patched": "11.0.8"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+      "affected": ">=11.0.3 <=11.0.7",
+      "patched": "11.0.8"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-c8x8-7fp4-3x9w",
+      "affected": "<1.42.3",
+      "patched": "1.42.3",
+      "installed": "1.41.5"
+    }
+  ]
+}

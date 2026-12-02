@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "selectedPaths": 2009,
+  "trackedDiffCheck": "PASS",
+  "newSelectedPathsChecked": 1866,
+  "newSelectedPathIssues": [],
+  "commandForNewPaths": "git diff --no-index --check -- /dev/null <selected-relative-path>",
+  "actualRepositoryAttributesUsed": true,
+  "temporaryGlobalAttributesOverride": false,
+  "exactExceptions": 173,
+  "sourceTestConfigurationNegativeControls": "PASS;see approved-exception-verification.json",
+  "stagedCheck": "NOT RUN;no staging authorized"
+}

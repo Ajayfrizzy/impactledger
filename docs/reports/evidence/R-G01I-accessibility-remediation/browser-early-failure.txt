@@ -1,0 +1,10 @@
+Browser failure evidence: /var/folders/5p/vmd8v0515xs5x1ls24z523yc0000gp/T/harness-browser-J2Ehk6/failure.json
+file:///private/tmp/rg01i-browser.mjs:116
+      throw Error(JSON.stringify(r.exceptionDetails));
+            ^
+
+Error: {"exceptionId":1,"text":"Uncaught (in promise) Error: Save removed focused control without handoff","lineNumber":38,"columnNumber":15,"scriptId":"40","stackTrace":{"callFrames":[{"functionName":"","scriptId":"40","url":"","lineNumber":37,"columnNumber":14}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Save removed focused control without handoff\n    at <anonymous>:38:15","objectId":"3760812939917661436.2.1"}}
+    at evaluate (file:///private/tmp/rg01i-browser.mjs:116:13)
+    at async file:///private/tmp/rg01i-browser.mjs:177:7
+
+Node.js v24.22.1

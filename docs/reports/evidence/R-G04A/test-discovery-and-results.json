@@ -1,0 +1,554 @@
+{
+  "backend": {
+    "command": "npm test",
+    "files": 40,
+    "tests": 1266,
+    "passed": 1266,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "log": "backend-complete-verified.log",
+    "execution": "backend-complete-verified.execution.json"
+  },
+  "frontend": {
+    "command": "npm test -- --reporter=default --reporter=json --outputFile=<R-G04A>/frontend-complete-verified-results.json",
+    "files": 18,
+    "tests": 203,
+    "passed": 203,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "actualAppTests": 67,
+    "log": "frontend-complete-verified.log",
+    "execution": "frontend-complete-verified.execution.json"
+  },
+  "reconciliation": [
+    "All original40backend and18frontend maintained files discovered.",
+    "Accepted historical frontend193 included57App tests;initial complete execution ran all57 without selection.",
+    "R-G04A adds10actual App scenarios to67,203frontend total. Existing Changes test gains genuine callback assertions without an extra test.",
+    "No test-name/file filter,no deleted family,no unexpected skip/cancel.",
+    "Initial backend28andfrontend12failures are preserved,not summed into final counts. Targeted and repeat runs overlap and are not added."
+  ],
+  "files": [
+    {
+      "path": "static/hello-world/src/App.test.tsx",
+      "sha256": "321ffd2740386840f72fad796c145890e7d71ec3530b14d1ea924814834cec32",
+      "bytes": 93255,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 67,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/cases/Negotiation.test.tsx",
+      "sha256": "ab52d9d13f670063eff9bc255a705417fac250589b3703706a47302ca0443c82",
+      "bytes": 7441,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/cases/ResolutionCases.test.tsx",
+      "sha256": "c39a291ef890b88b0b483506886d0131e7474a7ebc2e3e74540936078a4a31b2",
+      "bytes": 9741,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/commitments/Commitments.test.tsx",
+      "sha256": "f754c3b35aabd1441fbe4aba605c19989f7989f70be30105a06706809e06e9ca",
+      "bytes": 36738,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 61,
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/consequences/AppNavigation.test.tsx",
+      "sha256": "d175bd701a9ddaa33cb727bd82a1af7d480a148b2fe5002eabd22523a2e55456",
+      "bytes": 3513,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/consequences/Consequences.test.tsx",
+      "sha256": "30575e39a395c16b3b1c0ec2bf96b3fa2fe8d00914e0160f6e378957bfe91ff8",
+      "bytes": 9258,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/data-export/ConsequenceExport.test.tsx",
+      "sha256": "6bd41234f7d22c7589057d0586b85d29519b8d31bca01726ef08262b228745d4",
+      "bytes": 4145,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/data-export/FollowThroughExport.test.tsx",
+      "sha256": "45952e95b93df6a9c405bd7bc03aa6c6bffe6c2ce494fce12999b81f95446d65",
+      "bytes": 5349,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/data-export/follow-through-validation.test.ts",
+      "sha256": "6f6085e4a598971ef512fa03ddc49f7d81377a4cd6549493abc47aac38974689",
+      "bytes": 2441,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/decisions/Changes.test.tsx",
+      "sha256": "5d173d11349672397e880883c869983cb3a89bea92c5680e43734c0f1fef046d",
+      "bytes": 4228,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/dependencies/DependencyWorkspaces.test.tsx",
+      "sha256": "714f7a908cd8b8baac08fafeb0bf88cb34f1ef70254a00ffed91820a3ec415f5",
+      "bytes": 11224,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/ImpactAssessmentPanel.test.tsx",
+      "sha256": "4fdfe6e8ccaceea7f12b8beac683ec0a9a66df5b5c3c73137b39dc22f822ed75",
+      "bytes": 12666,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/ImpactMap.test.tsx",
+      "sha256": "7fadc44cbfd595ddf8221af2053fa421223fce76239c7685af168b50c5871f0e",
+      "bytes": 8050,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/impact-assessment/OrganizationalContext.test.tsx",
+      "sha256": "4a82e596eac211d49663c9f7b7f378900c79b4f6bf69ae4fe4eed55c0c6ab6a7",
+      "bytes": 2682,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/monitoring/Monitoring.test.tsx",
+      "sha256": "7f151cb960413e2069307872f298f242efb7caa861d0d37077b464e4fea5eb1e",
+      "bytes": 3549,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/monitoring/Reassessment.test.tsx",
+      "sha256": "da3e29fa9a256424ffe878f001c8c99fd6c9fb769de317bbf7c8f591f0968635",
+      "bytes": 2209,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/shell/ProductShell.test.tsx",
+      "sha256": "9683b7c95d737c27fa118edbbf78b36d6003c31a7ef1f9ee5a0adc7ea69b6229",
+      "bytes": 3606,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "static/hello-world/src/shell/ViewerBoundary.test.tsx",
+      "sha256": "96991ea491394b942676668cd1882e47f106a31236f4086f19def86cec515f8d",
+      "bytes": 6782,
+      "discoveredBy": "frontend Vitest default discovery",
+      "result": "PASS LOCAL",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "path": "tests/admission.test.mjs",
+      "sha256": "40d7c78f1bb4532ee9bd833d24f377a273a9279562f751ad554e94abca667386",
+      "bytes": 24827,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/change-intelligence.test.mjs",
+      "sha256": "383625374f6d9cfe60ebc51f5b60a1a7878879ce762671a6fb98ca552d0dc289",
+      "bytes": 17045,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/commitment-deletion-integrated.test.mjs",
+      "sha256": "c2dbbcca24f1d287cddd3d68c055e57762cca95a39153d51d3ba949cc137c16e",
+      "bytes": 30901,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/commitment-deletion-inventory.test.mjs",
+      "sha256": "36720e24802222b6ecc3f86ba883a44a25ca512d53c59532ff080c77708dd671",
+      "bytes": 38342,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/commitment-integrated-closure.test.mjs",
+      "sha256": "a6104d5c1277dae27be46c04a288012b97d5dfd05e2af06716f772bd7086853e",
+      "bytes": 21462,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/commitment-lifecycle.test.mjs",
+      "sha256": "ee8d12af66d42f7b143fea439dddc8e61b3c1737ea060a9a0d701f0fdd3c7a9f",
+      "bytes": 41531,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/commitment-observation.test.mjs",
+      "sha256": "68b9d69b243d0f8cf4b5c8c6dcb528af85bd733c1301d13d9afd895327e8fd0e",
+      "bytes": 27716,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/commitment-persistence.test.mjs",
+      "sha256": "c81f489badfe8282bca14f8109e0ffdebfe36fb92843cbb79537323b852b26ab",
+      "bytes": 46494,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/compatibility-baseline.test.mjs",
+      "sha256": "8fc70ab8614957bf1b254732af80e6c9f089b56d7cc7544c55a145f1fdc8fd0d",
+      "bytes": 5316,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/consequence-export.test.mjs",
+      "sha256": "179e59bce21067b83c6fe27258b28eea8e8188d70d2ec123c186d2dacaa69c90",
+      "bytes": 11435,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/consequences.test.mjs",
+      "sha256": "6302f74a8562987b7c49a69db6c8a60ae4fb73344888375f45219c64ea7055e0",
+      "bytes": 28110,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/decision-service.test.mjs",
+      "sha256": "eb28d21d4af3d572c66467491c93b3d5f651100c9fae37f8c102593772c5864d",
+      "bytes": 32106,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/dependency-consistency.test.mjs",
+      "sha256": "db8fd4cde486365d162b7f32cb1c4309be7fa75a3b640ac2347350725da00425",
+      "bytes": 26562,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/dependency.test.mjs",
+      "sha256": "0c844ab7fb4a63e45d85e1f9b5d6835e5846b5b36d7d9195cdde9c10cc47c4fc",
+      "bytes": 30837,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/evidence.test.mjs",
+      "sha256": "394c80b3c5e710fe1a6dbb55763302de989456e4426b7c78102337b8eb1a39db",
+      "bytes": 2060,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/export-resilience.test.mjs",
+      "sha256": "cd29164a1d4c54be5075ff51c483626ca1d5fa0fbc485bc9f8d38ae0e225e856",
+      "bytes": 20560,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/export-service.test.mjs",
+      "sha256": "3fe6b510e0e74cdcd60c3efcfd0c2e4a8f4eb343705ed5bba52e8c289cf3de3b",
+      "bytes": 23241,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/failure-fixtures.test.mjs",
+      "sha256": "0a65e42f86c16f726fcfa5d7b750fb8664606f43deb0386bed8f0d5c86d27fb7",
+      "bytes": 6755,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/failure-inventory.test.mjs",
+      "sha256": "5104bee20d488c13a9c3eb443665694831720a6789dbbe6ef44f6838c0d80276",
+      "bytes": 1596,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/follow-through-export-contract.test.mjs",
+      "sha256": "161149cdaf1fe411465ae1f6b9428f189aa8dd48e30bc3e916a5d2abe59c9855",
+      "bytes": 1824,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/follow-through-export-service.test.mjs",
+      "sha256": "2d342681ad9dda355bba578e40e4d3ed9787197e74bf56af71c3f9f6adc38574",
+      "bytes": 11310,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/forge-manifest-dependency-compatibility.test.mjs",
+      "sha256": "7ed9136bee5e109a1180b720882428ce4378fe3db7805102e69f2517dece041a",
+      "bytes": 2174,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/forge-repository.test.mjs",
+      "sha256": "f8db7024f670cb41fb8883c091782223663a3fea84ea9f80d10246ca3ca890b5",
+      "bytes": 22565,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/get-text.test.mjs",
+      "sha256": "e59f02172d4846d52245ec44b713e3bb637143cf18cb419a4e5eb6d4e1c14cca",
+      "bytes": 351,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/impact-assessment-service.test.mjs",
+      "sha256": "c56a9a17c5fda01eac168fd7c85093a416ad9def90243f07c842ce7f4bfff9b6",
+      "bytes": 17240,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/impact-case.test.mjs",
+      "sha256": "140e580db7f8aaa956662d7cdc36a28d8f97d93f0e15708f9fc8a4216a472e81",
+      "bytes": 31413,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/impact-map.test.mjs",
+      "sha256": "afef09665822dba2a9552a95b514bc58aa4f4bdc666d55bc7cb2f3bb92f1c052",
+      "bytes": 7848,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/internal-diagnostics.test.mjs",
+      "sha256": "fcd8ab0e160046b054921e6184d44bdf5ae1b7a18f20b8d8d62602d750854588",
+      "bytes": 5567,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/jira-resilience.test.mjs",
+      "sha256": "62cf8cb0051d37160d990c53506aeec340923abd5d2406d265a4d9a73063ad29",
+      "bytes": 26520,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/jira-work-item-provider.test.mjs",
+      "sha256": "eae9e0ef6c3d6d91a62fb7a6eac5812f80c21b76826b254c42611cd0e05a5ff4",
+      "bytes": 14453,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/lifecycle-planner.test.mjs",
+      "sha256": "c506cd3dec3a2ddcc9c4fd1ceb2db6094a1a79b68e1a8e27ec1463e166b36e3a",
+      "bytes": 4924,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/m35-safeguards.test.mjs",
+      "sha256": "e367e2437437cf40a6c84c7772f6b7a9643080568f325901d3e681eb37205ee2",
+      "bytes": 5112,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/monitoring.test.mjs",
+      "sha256": "0da6c98ac051b11cc5e8746e3a06bf98a4737ef71025d06536ee58c5b84c1dd3",
+      "bytes": 21268,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/negotiation.test.mjs",
+      "sha256": "a2099d507584abe4b96236727cb58687d4ba852e40ba441c6c6d0b0cd5a1e5d2",
+      "bytes": 32926,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/product-journey.test.mjs",
+      "sha256": "6507c1a7e4de48831a4e807febec91fc8a7512b898576cc1367edd6ab03f7009",
+      "bytes": 16123,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/project-authorizer.test.mjs",
+      "sha256": "cc5d899ae85b62d02a0bcbf5132e54d7256716d67e67bb381b6837e583a2717d",
+      "bytes": 1569,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/rg03a-hardening.test.mjs",
+      "sha256": "f5b86ed66e7af7c3ef55da6bc370173438486f28d1f52b0f56e54e9b6eb95f85",
+      "bytes": 20151,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/storage-resilience.test.mjs",
+      "sha256": "b1eca9f855618eaa5cb88e486d7e356ffc6ebe5459a30820f606b73ba42f0880",
+      "bytes": 25592,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/teamwork-graph.test.mjs",
+      "sha256": "66effebf041405ca921cfbd924f58d9e255ea9c6928b5aeafe37c10b7af5181b",
+      "bytes": 11603,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    },
+    {
+      "path": "tests/work-link-service.test.mjs",
+      "sha256": "78c3e5332fe2794c80e5d4879f5a0a7a30ef0433b5291fe5bae6a9070e547930",
+      "bytes": 36177,
+      "discoveredBy": "root npm test glob",
+      "result": "PASS LOCAL",
+      "countNote": "Backend spec reporter reports aggregate counts and every test name;no invented per-file count."
+    }
+  ]
+}

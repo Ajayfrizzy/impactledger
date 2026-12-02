@@ -1,0 +1,27 @@
+impactledger-custom-ui@0.1.83 /Users/oluwaseun/Desktop/impactledger/static/hello-world
+├─┬ @forge/bridge@7.2.1
+│ ├─┬ @atlaskit/adf-schema@56.7.3
+│ │ ├─┬ @atlaskit/adf-schema-generator@4.0.4
+│ │ │ └─┬ @atlaskit/editor-prosemirror@9.0.0
+│ │ │   └── prosemirror-view@1.41.5 deduped
+│ │ └─┬ @atlaskit/editor-prosemirror@8.0.3
+│ │   ├─┬ prosemirror-dropcursor@1.8.2
+│ │   │ └── prosemirror-view@1.41.5 deduped
+│ │   ├─┬ prosemirror-history@1.5.0
+│ │   │ └── prosemirror-view@1.41.5 deduped
+│ │   ├─┬ prosemirror-state@1.4.4
+│ │   │ └── prosemirror-view@1.41.5 deduped
+│ │   └── prosemirror-view@1.41.5
+│ └─┬ @forge/manifest@13.8.0
+│   └─┬ glob@14.0.6 overridden
+│     └── minimatch@11.0.8 deduped
+├─┬ eslint@10.13.0
+│ ├─┬ @eslint/config-array@0.23.5
+│ │ └── minimatch@11.0.8 deduped
+│ ├── cross-spawn@7.1.2
+│ └─┬ minimatch@11.0.8 overridden
+│   └── @isaacs/nonrecursive-glob-match@1.1.0
+└─┬ typescript-eslint@8.72.1
+  └─┬ @typescript-eslint/typescript-estree@8.72.1
+    └── minimatch@11.0.8 deduped
+

@@ -1,0 +1,70 @@
+{
+  "checked": "2026-12-01 Africa/Lagos",
+  "primarySources": {
+    "invocation": "https://developer.atlassian.com/platform/forge/limits-invocation/",
+    "storage": "https://developer.atlassian.com/platform/forge/limits-kvs-ce/",
+    "batch": "https://developer.atlassian.com/platform/forge/storage-reference/entities-batch/",
+    "distribution": "https://developer.atlassian.com/platform/forge/distribute-your-apps/",
+    "rules": "https://codegeist2026.devpost.com/rules",
+    "graph": "https://developer.atlassian.com/platform/teamwork-graph/call-the-teamwork-graph-api/",
+    "graphScopes": "https://developer.atlassian.com/platform/teamwork-graph/scopes/"
+  },
+  "SDK": {
+    "kvs": "2.1.1",
+    "bridge": "7.2.1",
+    "batchGet": "KvsImpl -> StorageApi -> /api/v1/batch/get with entityName/key array",
+    "semantics": [
+      "Parallel/unordered member completion,partial failures reported",
+      "No transactional snapshot or stronger consistency option established",
+      "KEY_NOT_FOUND is installed SDK missing-key error;other/missing metadata fails closed",
+      "Bridge InvokeResponse<T> includes T or body/metadata wrapper;new client validates both"
+    ]
+  },
+  "sourceHashes": [
+    {
+      "path": "node_modules/@forge/kvs/out/kvs.js",
+      "sha256": "d6cff790c2d047dd7eb24cf80c5ae9e1570abaf0f5fd25f79b70c374e9946f55"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/storage-api.js",
+      "sha256": "5409321d80f8cd088696dc5f00d001daaac6b515ed0222b5b1879821247f3d52"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/interfaces/kvs.d.ts",
+      "sha256": "2a285fe6313a02f95fcdc174c4990ded25f9dca3eeb757357e1f56e535a91ac3"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/interfaces/types.d.ts",
+      "sha256": "f0afc3445db8f6d1f8c85100f02e3b49d1e8b4f7930747cd281fd48d55306f7a"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/interfaces/kvs-api.d.ts",
+      "sha256": "2d1205ff843cd42f04806ba5dbe514c8f976e7f7431b1816284882f53cc1414a"
+    },
+    {
+      "path": "node_modules/@forge/kvs/out/__test__/index.test.js",
+      "sha256": "02845f367b7c4d41241a25e362e1ed9d439e105907da597dc7ee3d64d65602c2"
+    },
+    {
+      "path": "static/hello-world/node_modules/@forge/bridge/out/invoke/invoke.d.ts",
+      "sha256": "d27eb1949eea95697b5a316f196185f1d556a5226e6fb2c0cee884f2b58c37b6"
+    },
+    {
+      "path": "static/hello-world/node_modules/@forge/bridge/out/types.d.ts",
+      "sha256": "4073ac8ca9b31fcaaa8d9d999b7b8bdba03835a08597717a3d95c71d5b058563"
+    }
+  ],
+  "limits": {
+    "uiRuntimeSeconds": 25,
+    "read10KBPerMinute": 4000,
+    "requestsPerSecond": 1000,
+    "maxCustomEntities": 20,
+    "maxTransactionOperations": 25
+  },
+  "rules": {
+    "installationLinkRequired": true,
+    "configurationInstructionsRequired": true,
+    "judgingPeriod": "2027-01-05 through2027-02-03 per current official rules"
+  },
+  "liveProductCalls": false
+}

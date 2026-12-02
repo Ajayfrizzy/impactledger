@@ -6,12 +6,15 @@ export default [
   },
   eslint.configs.recommended,
   {
-    files: ['src/**/*.js', 'src/**/*.mjs', 'tests/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'src/**/*.js', 'src/**/*.mjs', 'tests/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
         console: 'readonly',
+        process: 'readonly',
+        structuredClone: 'readonly',
+        URL: 'readonly',
       },
     },
   },

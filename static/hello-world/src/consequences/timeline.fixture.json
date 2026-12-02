@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "data": {
+    "contractVersion": 1,
+    "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+    "source": "case",
+    "observedAt": "2026-11-29T12:00:00.000Z",
+    "events": [
+      {
+        "id": "case:m3audit_11ea4d6f861a8ee5f0e21035cc8a20aa",
+        "source": "case",
+        "recordId": "m3audit_11ea4d6f861a8ee5f0e21035cc8a20aa",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateKind": "case",
+        "version": 3,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "response",
+        "action": "nominate",
+        "description": "nominate",
+        "details": {
+          "response": {
+            "accountId": "manager",
+            "action": "nominate",
+            "generation": 2,
+            "reason": "Manager explicitly requires this participant",
+            "from": "unset",
+            "to": "joined",
+            "participantVersion": 1
+          }
+        }
+      },
+      {
+        "id": "case:m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+        "source": "case",
+        "recordId": "m3audit_1ed453c038e24ca1aeda52ac2aada11d",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateKind": "case",
+        "version": 1,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "lifecycle",
+        "action": "created",
+        "description": "created",
+        "details": {}
+      },
+      {
+        "id": "case:m3audit_a21e2fb61605c12358d974131f70af9a",
+        "source": "case",
+        "recordId": "m3audit_a21e2fb61605c12358d974131f70af9a",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateKind": "case",
+        "version": 2,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "lifecycle",
+        "action": "assess",
+        "description": "assess",
+        "details": {}
+      },
+      {
+        "id": "case:m3audit_bf630fe35c0f3f2e09ed5dc61f0e786b",
+        "source": "case",
+        "recordId": "m3audit_bf630fe35c0f3f2e09ed5dc61f0e786b",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateKind": "case",
+        "version": 4,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "response",
+        "action": "accept-responsibility",
+        "description": "accept responsibility",
+        "details": {
+          "response": {
+            "accountId": "manager",
+            "action": "accept-responsibility",
+            "generation": 2,
+            "resultingGeneration": 2,
+            "reason": "",
+            "from": "joined",
+            "to": "accepted",
+            "participantVersion": 2
+          }
+        }
+      },
+      {
+        "id": "case:m3audit_fdbb1af492da54faec238a665a9523e8",
+        "source": "case",
+        "recordId": "m3audit_fdbb1af492da54faec238a665a9523e8",
+        "decisionId": "decision_c63703202f66c589878f7e06a80dde7a",
+        "aggregateId": "impactcase_fdfccf144d50aa8affe94439ab2dfe3f",
+        "aggregateKind": "case",
+        "version": 5,
+        "actorAccountId": "manager",
+        "occurredAt": "2026-11-29T12:00:00.000Z",
+        "category": "negotiation",
+        "action": "proposal-created",
+        "description": "proposal created",
+        "details": {
+          "proposalId": "impactproposal_792133ad9d7ca9b64047d0c2bb0fe11b",
+          "proposalKind": "case"
+        }
+      }
+    ],
+    "coverage": "bounded-source-stream",
+    "complete": false,
+    "historicalCoverage": "validated-observed-events",
+    "limitations": [
+      "independent-source-continuation",
+      "page-local-chronology-not-complete-global-order",
+      "eventual-index-may-overlap-or-omit",
+      "no-provider-traversal"
+    ]
+  }
+}

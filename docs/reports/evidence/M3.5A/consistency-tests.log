@@ -1,0 +1,34 @@
+✔ actual-key quiescent initialization, competing initializers and foreign/malformed records (10.331459ms)
+✔ fenced maximum closure succeeds with four shared prerequisites (formerly31 items) (89.607625ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fenced maximum closure succeeds with 12 distinct prerequisites across three workspaces (81.443084ms)
+✔ concurrent upstream reopening after collection aborts closure atomically (54.178ms)
+✔ revision drift before-dependency-collection cannot be attached to stale closure evidence (53.054375ms)
+✔ revision drift before-finalization cannot be attached to stale closure evidence (50.449625ms)
+✔ enrolled participant/lifecycle commands advance once and completed replay never advances (4.776125ms)
+✔ every decision update/deletion freeze/cancel advances even without dependency index participation (0.913917ms)
+✔ lost closure acknowledgement recovers equivalent immutable history without a second transaction (49.861833ms)
+✔ a prerequisite parent freeze in a distinct workspace invalidates the captured fence (78.723083ms)
+✔ concurrent dependency activate prevents false verified closure (51.52375ms)
+✔ concurrent dependency remove prevents false verified closure (51.398084ms)
+✔ M3.4 enrolled amendment application advances the fence in its combined transaction (7.886ms)
+✔ eight retained dependency closures keep exact historical proofs within explicit record and wire allocations (280.479125ms)
+✔ actual full-capacity workspace detail reads 32 children, 32 memberships, six parents and 64 edges (281.627792ms)
+✔ A reopened after B fulfillment exposes indirect risk to C without changing direct policy or history (16.063ms)
+✔ all enrolled participant and independent fulfillment transactions advance atomically;maximum completion uses21 native SDK keys (33.686833ms)
+✔ M3.4 combined application racing closure invalidates its captured revision (62.366708ms)
+✔ legacy ordinary closure retains exact marker absence against real concurrent enrollment (9.107625ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1408.488375

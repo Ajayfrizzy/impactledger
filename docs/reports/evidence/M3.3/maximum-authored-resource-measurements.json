@@ -1,0 +1,89 @@
+{
+  "ledger": {
+    "storageReads": 16,
+    "jiraCalls": 5,
+    "graphCalls": 4,
+    "rawNodes": 6,
+    "graphBytes": 1209,
+    "writes": 0,
+    "responseBytes": 48699
+  },
+  "sdk": {
+    "gets": 13,
+    "pages": 3,
+    "rawRows": 22,
+    "writes": 0,
+    "operations": [
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-decision"
+      },
+      {
+        "operation": "query.getMany",
+        "entity": "impactledger-commitment"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-decision"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-decision-change"
+      },
+      {
+        "operation": "query.getMany",
+        "entity": "impactledger-work-link"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-work-link"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-work-link"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-commitment"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-commitment"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-commitment"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-commitment"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-commitment"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-decision"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-decision-change"
+      },
+      {
+        "operation": "query.getMany",
+        "entity": "impactledger-work-link"
+      },
+      {
+        "operation": "entity.get",
+        "entity": "impactledger-decision"
+      }
+    ]
+  },
+  "graph": {
+    "nodes": 15,
+    "edges": 21,
+    "paths": 24,
+    "evidence": 24
+  }
+}

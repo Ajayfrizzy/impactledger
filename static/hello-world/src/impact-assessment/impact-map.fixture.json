@@ -1,0 +1,1266 @@
+{
+  "ok": true,
+  "data": {
+    "decisionId": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+    "decisionVersion": 4,
+    "observedAt": "2026-11-28T12:00:00.000Z",
+    "findings": [
+      {
+        "id": "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "explicit-link",
+        "source": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+        "target": {
+          "id": "1",
+          "type": "JiraWorkItem",
+          "label": "API-12 · Migrate gateway token issuer",
+          "key": "API-12"
+        },
+        "path": ["worklink_11111111111111111111111111111111"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "explicit-link",
+        "source": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+        "target": {
+          "id": "2",
+          "type": "JiraWorkItem",
+          "label": "WEB-8 · Update browser session handling",
+          "key": "WEB-8"
+        },
+        "path": ["worklink_22222222222222222222222222222222"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-project",
+        "source": "1",
+        "target": {
+          "id": "10",
+          "type": "JiraSpace",
+          "label": "API · Gateway platform"
+        },
+        "path": ["worklink_11111111111111111111111111111111"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "aca3d4f7287d8c703d38868e60609b8b1d5261e2bd5a657b3ca8ab979db71c91",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-project",
+        "source": "2",
+        "target": {
+          "id": "20",
+          "type": "JiraSpace",
+          "label": "WEB · Web experience"
+        },
+        "path": ["worklink_22222222222222222222222222222222"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "36e8d8ce4a5ef26c7af11090ef81d1984339cd83c7b12e8243e37f2b7801727a",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-relationship",
+        "source": "1",
+        "target": {
+          "id": "3",
+          "type": "JiraWorkItem",
+          "label": "SEC-4 · Validate short-lived token verifier",
+          "key": "SEC-4"
+        },
+        "path": ["worklink_11111111111111111111111111111111", "outward"],
+        "relationship": {
+          "direction": "outward",
+          "typeId": "10000",
+          "relationshipId": "11",
+          "type": "Blocks",
+          "label": "blocks"
+        },
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "5738d543ce0e5cb1403c0c1ff65942873bd19ed0d5ae52ed1015bb49a4958f29",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-project",
+        "source": "3",
+        "target": {
+          "id": "30",
+          "type": "JiraSpace",
+          "label": "SEC · Security review"
+        },
+        "path": ["worklink_11111111111111111111111111111111", "11"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "caad106d52cc6b2c173ebac228bf4458635bb9f757f9f5375f71185caebb1826",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-relationship",
+        "source": "1",
+        "target": {
+          "id": "3",
+          "type": "JiraWorkItem",
+          "label": "SEC-4 · Validate short-lived token verifier",
+          "key": "SEC-4"
+        },
+        "path": ["worklink_11111111111111111111111111111111", "outward"],
+        "relationship": {
+          "direction": "outward",
+          "typeId": "10001",
+          "relationshipId": "12",
+          "type": "Relates",
+          "label": "relates to"
+        },
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "16e3c600fc4109edce1e634abbd236dd42e6db5d3407171a21e9cab35971611b",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-project",
+        "source": "3",
+        "target": {
+          "id": "30",
+          "type": "JiraSpace",
+          "label": "SEC · Security review"
+        },
+        "path": ["worklink_11111111111111111111111111111111", "12"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "5d0cdf986bd5841951846a492004b7b99c69c0163c2b135920eea3cd42b2154c",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-relationship",
+        "source": "2",
+        "target": {
+          "id": "3",
+          "type": "JiraWorkItem",
+          "label": "SEC-4 · Validate short-lived token verifier",
+          "key": "SEC-4"
+        },
+        "path": ["worklink_22222222222222222222222222222222", "outward"],
+        "relationship": {
+          "direction": "outward",
+          "typeId": "10000",
+          "relationshipId": "21",
+          "type": "Blocks",
+          "label": "blocks"
+        },
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "da0c546ce1d397b6aab5714ddd580386389fd82732377c922292b35dfd656e4b",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-project",
+        "source": "3",
+        "target": {
+          "id": "30",
+          "type": "JiraSpace",
+          "label": "SEC · Security review"
+        },
+        "path": ["worklink_22222222222222222222222222222222", "21"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "ec0e0c6f8a74812ff213772bc5e3f563101477679a23e268446b5e678068fa80",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-relationship",
+        "source": "2",
+        "target": {
+          "id": "3",
+          "type": "JiraWorkItem",
+          "label": "SEC-4 · Validate short-lived token verifier",
+          "key": "SEC-4"
+        },
+        "path": ["worklink_22222222222222222222222222222222", "outward"],
+        "relationship": {
+          "direction": "outward",
+          "typeId": "10001",
+          "relationshipId": "22",
+          "type": "Relates",
+          "label": "relates to"
+        },
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "99a6d898355e0dd97121df5cb19c76c18ad458d1c35c3dd64c0e85338f0456a5",
+        "provider": "jira-rest",
+        "contractVersion": 2,
+        "kind": "issue-project",
+        "source": "3",
+        "target": {
+          "id": "30",
+          "type": "JiraSpace",
+          "label": "SEC · Security review"
+        },
+        "path": ["worklink_22222222222222222222222222222222", "22"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "380847a30360d50e267bcfaf9827d68854a5da0d1994889274a615ce886b872e",
+        "provider": "teamwork-graph",
+        "contractVersion": 2,
+        "kind": "issue-goal",
+        "source": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:issue/1",
+        "target": {
+          "id": "ari:cloud:townsquare:11111111-1111-4111-8111-111111111111:goal/safer-tokens",
+          "type": "AtlassianGoal",
+          "label": "Safer credential lifetime"
+        },
+        "path": ["worklink_11111111111111111111111111111111"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "8f846f1d7f4ae562d1358476176c1605d376a389afb5e545b1060f9099b65e7d",
+        "provider": "teamwork-graph",
+        "contractVersion": 2,
+        "kind": "issue-goal",
+        "source": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:issue/2",
+        "target": {
+          "id": "ari:cloud:townsquare:11111111-1111-4111-8111-111111111111:goal/safer-tokens",
+          "type": "AtlassianGoal",
+          "label": "Safer credential lifetime"
+        },
+        "path": ["worklink_22222222222222222222222222222222"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb",
+        "provider": "teamwork-graph",
+        "contractVersion": 2,
+        "kind": "space-team",
+        "source": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/10",
+        "target": {
+          "id": "ari:cloud:identity::team/platform-security",
+          "type": "AtlassianTeam",
+          "label": "Platform security"
+        },
+        "path": ["worklink_11111111111111111111111111111111"],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "c21592f67b6a4b2d2ac959ccd065223294176f4dcecd5e6f810210882de453c7",
+        "provider": "teamwork-graph",
+        "contractVersion": 2,
+        "kind": "team-space",
+        "source": "ari:cloud:identity::team/platform-security",
+        "target": {
+          "id": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/10",
+          "type": "JiraSpace",
+          "label": "Gateway platform"
+        },
+        "path": [
+          "worklink_11111111111111111111111111111111",
+          "ari:cloud:identity::team/platform-security"
+        ],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "293b24fe2b79516a11aeecba4578f34ee860154e5197bab3b9fd410ba6b8ba26",
+        "provider": "teamwork-graph",
+        "contractVersion": 2,
+        "kind": "team-space",
+        "source": "ari:cloud:identity::team/platform-security",
+        "target": {
+          "id": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/20",
+          "type": "JiraSpace",
+          "label": "Web experience"
+        },
+        "path": [
+          "worklink_11111111111111111111111111111111",
+          "ari:cloud:identity::team/platform-security"
+        ],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      },
+      {
+        "id": "b6be8c5cc3f26e18b860ff9c9486ed9be00a9eefd79d46c643589ea72528a46b",
+        "provider": "teamwork-graph",
+        "contractVersion": 2,
+        "kind": "team-space",
+        "source": "ari:cloud:identity::team/platform-security",
+        "target": {
+          "id": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/30",
+          "type": "JiraSpace",
+          "label": "Security review"
+        },
+        "path": [
+          "worklink_11111111111111111111111111111111",
+          "ari:cloud:identity::team/platform-security"
+        ],
+        "observedAt": "2026-11-28T12:00:00.000Z",
+        "coverage": "observed"
+      }
+    ],
+    "branches": [
+      {
+        "kind": "goals",
+        "coverage": "observed"
+      },
+      {
+        "kind": "goals",
+        "coverage": "observed"
+      },
+      {
+        "kind": "teams",
+        "coverage": "observed"
+      },
+      {
+        "kind": "spaces",
+        "coverage": "observed"
+      }
+    ],
+    "coverage": "bounded-observation",
+    "complete": false,
+    "limitations": [
+      "current-viewer-only",
+      "scope-withheld-empty-is-ambiguous",
+      "non-transactional",
+      "no-causation",
+      "no-persistent-snapshot",
+      "source-associations-sampled",
+      "jira-relationships-sampled",
+      "project-team-sampled",
+      "commitments-sampled",
+      "inbound-predecessors-not-enumerated",
+      "association-index-eventually-consistent"
+    ],
+    "contractVersion": 3,
+    "siteId": "11111111-1111-4111-8111-111111111111",
+    "sourceBindings": [
+      {
+        "workLinkId": "worklink_11111111111111111111111111111111",
+        "version": 1
+      },
+      {
+        "workLinkId": "worklink_22222222222222222222222222222222",
+        "version": 1
+      }
+    ],
+    "generation": "c7b5fadfce9d63ea312894248ab09afc9773d9d14414e70c6ac196f5cf7fcaa4",
+    "graph": {
+      "contractVersion": 2,
+      "binding": "5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e",
+      "siteId": "11111111-1111-4111-8111-111111111111",
+      "nodes": [
+        {
+          "id": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:commitment_d4de797fbe7a8702de96fd79c690663c",
+          "type": "commitment",
+          "recordId": "commitment_d4de797fbe7a8702de96fd79c690663c",
+          "label": "Validate gateway migration",
+          "version": 1,
+          "status": "assigned"
+        },
+        {
+          "id": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_48698d34db0b57398a889fe77219d8ca",
+          "type": "decision",
+          "recordId": "decision_48698d34db0b57398a889fe77219d8ca",
+          "label": "Introduce short-lived signed tokens",
+          "version": 3,
+          "status": "approved"
+        },
+        {
+          "id": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "type": "decision",
+          "recordId": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "label": "Retain synchronous token validation",
+          "version": 4,
+          "status": "superseded"
+        },
+        {
+          "id": "goal:11111111-1111-4111-8111-111111111111:safer-tokens",
+          "type": "goal",
+          "recordId": "safer-tokens",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "Safer credential lifetime"
+        },
+        {
+          "id": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "type": "work-item",
+          "recordId": "1",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "API-12 · Migrate gateway token issuer",
+          "issueKey": "API-12"
+        },
+        {
+          "id": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "type": "work-item",
+          "recordId": "2",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "WEB-8 · Update browser session handling",
+          "issueKey": "WEB-8"
+        },
+        {
+          "id": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "type": "work-item",
+          "recordId": "3",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "SEC-4 · Validate short-lived token verifier",
+          "issueKey": "SEC-4"
+        },
+        {
+          "id": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "type": "space",
+          "recordId": "10",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "API · Gateway platform"
+        },
+        {
+          "id": "jira:11111111-1111-4111-8111-111111111111:project:20",
+          "type": "space",
+          "recordId": "20",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "WEB · Web experience"
+        },
+        {
+          "id": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "type": "space",
+          "recordId": "30",
+          "siteId": "11111111-1111-4111-8111-111111111111",
+          "label": "SEC · Security review"
+        },
+        {
+          "id": "team:platform-security",
+          "type": "team",
+          "recordId": "platform-security",
+          "label": "Platform security"
+        }
+      ],
+      "edges": [
+        {
+          "id": "16c98f60b941258d39e3427f52024e0b5784804542565b441be899a93a5f67ea",
+          "kind": "space-team",
+          "source": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "target": "team:platform-security",
+          "provider": "teamwork-graph",
+          "label": "space team",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb"],
+          "pathIds": ["8c173d77f9d62fb3f6b74ca7ceca0b677889ccfeca7d07fdea08a0c8df3767c9"]
+        },
+        {
+          "id": "1ef717762d23e41ce3ecf5b12f887fa325cdac2aca910b185ac919e5c9bc8d87",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:20",
+          "provider": "jira-rest",
+          "label": "issue project",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["aca3d4f7287d8c703d38868e60609b8b1d5261e2bd5a657b3ca8ab979db71c91"],
+          "pathIds": ["75c03985f77e6f7a725da4770eb72728c2c3a6bd9e4a0e08493953cce8aa4e23"]
+        },
+        {
+          "id": "234429c93eddeed831d9f9e00bdf2e9625f224ca9ed91a33cc32090f054b79aa",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "provider": "jira-rest",
+          "label": "blocks",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["5d0cdf986bd5841951846a492004b7b99c69c0163c2b135920eea3cd42b2154c"],
+          "pathIds": ["3c32c98340d4f5f12e81bb494b34d8e5af13069c7ac8ab9d3399f0940d4569a8"]
+        },
+        {
+          "id": "2695bf8d482e8da5ebcdc0159beb1c5a716cebc5b686b36f83b77c53a243bc93",
+          "kind": "team-space",
+          "source": "team:platform-security",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "provider": "teamwork-graph",
+          "label": "team space",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["c21592f67b6a4b2d2ac959ccd065223294176f4dcecd5e6f810210882de453c7"],
+          "pathIds": ["06af30840c62af05bb4fd9880f7200a12af24cd9a023c80f11f4239bb742744d"]
+        },
+        {
+          "id": "3918e9e0edf65b9274528a8b3b4913b3997da7a23a83b603d18ac353004601fd",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "provider": "jira-rest",
+          "label": "relates to",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["ec0e0c6f8a74812ff213772bc5e3f563101477679a23e268446b5e678068fa80"],
+          "pathIds": ["5128e89fbfed16084ade71624935acc4cf6f50c77013545bd54afe32342011a8"]
+        },
+        {
+          "id": "6f3213bbb9eee7edc23fe8c1d898915da162d26c1e728d64cb04c840788f4312",
+          "kind": "team-space",
+          "source": "team:platform-security",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:20",
+          "provider": "teamwork-graph",
+          "label": "team space",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["293b24fe2b79516a11aeecba4578f34ee860154e5197bab3b9fd410ba6b8ba26"],
+          "pathIds": ["f3be42c0e0a235ff85d06fb9c2bc0463f8367fcc60d82f5409688918e5800d39"]
+        },
+        {
+          "id": "79bf11a00fe85d6a2b8589b0a8fc91d61088b153433057d99c9a9bf3f6b3abc4",
+          "kind": "issue-goal",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "goal:11111111-1111-4111-8111-111111111111:safer-tokens",
+          "provider": "teamwork-graph",
+          "label": "issue goal",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["380847a30360d50e267bcfaf9827d68854a5da0d1994889274a615ce886b872e"],
+          "pathIds": ["9e66f42b69ba0a445b70debd1acdf72907f207b48308f9344a3566e42f358624"]
+        },
+        {
+          "id": "8168c2bbb1781799ed52f82aa93ba9ab5ee1fdc8e6bb8905b2b33b47d3347878",
+          "kind": "successor",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_48698d34db0b57398a889fe77219d8ca",
+          "provider": "authored",
+          "label": "successor",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["249fe0848f42a50ff876f91c8514cfd7d81d382a8a447037b7e510e767596071"],
+          "pathIds": ["9aca2e0d10afe72b1531cbe078034264060d9a90db7699cebfce6956946aac8c"]
+        },
+        {
+          "id": "a1fe88d20c287166c9f62e52f03ff9114a6f57659b5dee0143224768930f1eef",
+          "kind": "explicit-link",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "provider": "jira-rest",
+          "label": "explicit link",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c"],
+          "pathIds": ["69ea7d220e4a9c093b4df8d9d61029f8c16b78920e4671536f5d3f84cda7433b"]
+        },
+        {
+          "id": "ae013162b680852ce82be135a0b518f73b82105326835649f3bb457401bed03d",
+          "kind": "explicit-link",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "provider": "jira-rest",
+          "label": "explicit link",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f"],
+          "pathIds": ["bdd00cb2c5b12c482225d6a4969ac2c7c0ece4462d940625367a63aaeb3f5dbe"]
+        },
+        {
+          "id": "b976a8020b8d5dca5c86514f233aedaab0de6125c1984dc02e14b75896da0dbe",
+          "kind": "team-space",
+          "source": "team:platform-security",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "provider": "teamwork-graph",
+          "label": "team space",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["b6be8c5cc3f26e18b860ff9c9486ed9be00a9eefd79d46c643589ea72528a46b"],
+          "pathIds": ["2249b13d551e8bd5f4c84b7dad63931b86a4815a320ad639ec6ead368be2e13a"]
+        },
+        {
+          "id": "c264bf04cb751fd35d0f9bdcc1275a442ef562eb3e62160eef9061745b3feefe",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "provider": "jira-rest",
+          "label": "relates to",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["caad106d52cc6b2c173ebac228bf4458635bb9f757f9f5375f71185caebb1826"],
+          "pathIds": ["79dba25861b473fc4d7356c5e8ce46bf4770379d0d0f9eb343a9a5abc6f4cba6"]
+        },
+        {
+          "id": "db6e40ee61d6f6a83fff8ed9a1115dc75de073fff015d4c060a3acc9b77b25eb",
+          "kind": "issue-goal",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "goal:11111111-1111-4111-8111-111111111111:safer-tokens",
+          "provider": "teamwork-graph",
+          "label": "issue goal",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["8f846f1d7f4ae562d1358476176c1605d376a389afb5e545b1060f9099b65e7d"],
+          "pathIds": ["ef9c234269fe9bd048cfcb48e22e1e1b05b590fe414b73faf645ba37792d335c"]
+        },
+        {
+          "id": "e10f6a8c3f797f2da8f685de00702abb56da07a193b0f7adf603cedb44bf27cc",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "provider": "jira-rest",
+          "label": "issue project",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758"],
+          "pathIds": ["84e60b93493e3ce9008eef48984a2fef12fb2595155190ab3e097b97181c2094"]
+        },
+        {
+          "id": "e6c897243b3ca87c5484cd9143310ef1ee25f4b03244f1e61dced077cc33a7c3",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "provider": "jira-rest",
+          "label": "blocks",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["36e8d8ce4a5ef26c7af11090ef81d1984339cd83c7b12e8243e37f2b7801727a"],
+          "pathIds": ["f22c53fbb6800cc7e827cb37c9e03f69d1f26ad608cffad98420df46c19fbda0"]
+        },
+        {
+          "id": "e72ae20d80537ef9256b1dc963b591c6c8a91dd7eafc4de3b15517e24e0ed051",
+          "kind": "commitment",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:commitment_d4de797fbe7a8702de96fd79c690663c",
+          "provider": "authored",
+          "label": "commitment",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": ["2d1c69fd1c0458741eda906b3403186f8831c1cd79d6b3df768cd011f7c2969c"],
+          "pathIds": ["9701562bfe8d0502b9bc72e9073620a5a3fb29673a2a9a3dda9e9dad94820057"]
+        },
+        {
+          "id": "f8162f228392433bc2d94ac5765833442e27dace8a97a12ef6abc94abbbcc747",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "provider": "jira-rest",
+          "label": "issue project",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "evidenceRefs": [
+            "5738d543ce0e5cb1403c0c1ff65942873bd19ed0d5ae52ed1015bb49a4958f29",
+            "16e3c600fc4109edce1e634abbd236dd42e6db5d3407171a21e9cab35971611b",
+            "da0c546ce1d397b6aab5714ddd580386389fd82732377c922292b35dfd656e4b",
+            "99a6d898355e0dd97121df5cb19c76c18ad458d1c35c3dd64c0e85338f0456a5"
+          ],
+          "pathIds": [
+            "d271f50155b714957af5a9f2bd468c8b36fc09735329a051d1301c1e49d89cee",
+            "bee480bed888a533638a357dd2e3dd7314086739a5ec6da7c8c8dfa8297d0fe8",
+            "5f09fbe8cb872972b7e3c94e6f966211b3a49e7694f893ee28c44d347f506120",
+            "a35bdec0f23b629140af7023e84bc1ed32927c096197196609ea7ab240c3339d"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+          "provider": "jira-rest",
+          "kind": "explicit-link",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "explicit-link",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "targetId": "1"
+          }
+        },
+        {
+          "id": "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+          "provider": "jira-rest",
+          "kind": "explicit-link",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "explicit-link",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "targetId": "2"
+          }
+        },
+        {
+          "id": "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758",
+          "provider": "jira-rest",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-project",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "1",
+            "targetId": "10"
+          }
+        },
+        {
+          "id": "aca3d4f7287d8c703d38868e60609b8b1d5261e2bd5a657b3ca8ab979db71c91",
+          "provider": "jira-rest",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:20",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-project",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "2",
+            "targetId": "20"
+          }
+        },
+        {
+          "id": "36e8d8ce4a5ef26c7af11090ef81d1984339cd83c7b12e8243e37f2b7801727a",
+          "provider": "jira-rest",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-relationship",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "1",
+            "targetId": "3",
+            "direction": "outward",
+            "relationshipType": "10000",
+            "relationshipId": "11"
+          }
+        },
+        {
+          "id": "5738d543ce0e5cb1403c0c1ff65942873bd19ed0d5ae52ed1015bb49a4958f29",
+          "provider": "jira-rest",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-project",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "3",
+            "targetId": "30"
+          }
+        },
+        {
+          "id": "caad106d52cc6b2c173ebac228bf4458635bb9f757f9f5375f71185caebb1826",
+          "provider": "jira-rest",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-relationship",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "1",
+            "targetId": "3",
+            "direction": "outward",
+            "relationshipType": "10001",
+            "relationshipId": "12"
+          }
+        },
+        {
+          "id": "16e3c600fc4109edce1e634abbd236dd42e6db5d3407171a21e9cab35971611b",
+          "provider": "jira-rest",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-project",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "3",
+            "targetId": "30"
+          }
+        },
+        {
+          "id": "5d0cdf986bd5841951846a492004b7b99c69c0163c2b135920eea3cd42b2154c",
+          "provider": "jira-rest",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-relationship",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "2",
+            "targetId": "3",
+            "direction": "outward",
+            "relationshipType": "10000",
+            "relationshipId": "21"
+          }
+        },
+        {
+          "id": "da0c546ce1d397b6aab5714ddd580386389fd82732377c922292b35dfd656e4b",
+          "provider": "jira-rest",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-project",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "3",
+            "targetId": "30"
+          }
+        },
+        {
+          "id": "ec0e0c6f8a74812ff213772bc5e3f563101477679a23e268446b5e678068fa80",
+          "provider": "jira-rest",
+          "kind": "issue-relationship",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-relationship",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "2",
+            "targetId": "3",
+            "direction": "outward",
+            "relationshipType": "10001",
+            "relationshipId": "22"
+          }
+        },
+        {
+          "id": "99a6d898355e0dd97121df5cb19c76c18ad458d1c35c3dd64c0e85338f0456a5",
+          "provider": "jira-rest",
+          "kind": "issue-project",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:3",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "jira-rest",
+            "kind": "issue-project",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "3",
+            "targetId": "30"
+          }
+        },
+        {
+          "id": "380847a30360d50e267bcfaf9827d68854a5da0d1994889274a615ce886b872e",
+          "provider": "teamwork-graph",
+          "kind": "issue-goal",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:1",
+          "target": "goal:11111111-1111-4111-8111-111111111111:safer-tokens",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "teamwork-graph",
+            "kind": "issue-goal",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:issue/1",
+            "targetId": "ari:cloud:townsquare:11111111-1111-4111-8111-111111111111:goal/safer-tokens",
+            "queryContractVersion": 1
+          }
+        },
+        {
+          "id": "8f846f1d7f4ae562d1358476176c1605d376a389afb5e545b1060f9099b65e7d",
+          "provider": "teamwork-graph",
+          "kind": "issue-goal",
+          "source": "jira:11111111-1111-4111-8111-111111111111:issue:2",
+          "target": "goal:11111111-1111-4111-8111-111111111111:safer-tokens",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "teamwork-graph",
+            "kind": "issue-goal",
+            "workLinkId": "worklink_22222222222222222222222222222222",
+            "sourceId": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:issue/2",
+            "targetId": "ari:cloud:townsquare:11111111-1111-4111-8111-111111111111:goal/safer-tokens",
+            "queryContractVersion": 1
+          }
+        },
+        {
+          "id": "a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb",
+          "provider": "teamwork-graph",
+          "kind": "space-team",
+          "source": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "target": "team:platform-security",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "teamwork-graph",
+            "kind": "space-team",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/10",
+            "targetId": "ari:cloud:identity::team/platform-security",
+            "queryContractVersion": 1
+          }
+        },
+        {
+          "id": "c21592f67b6a4b2d2ac959ccd065223294176f4dcecd5e6f810210882de453c7",
+          "provider": "teamwork-graph",
+          "kind": "team-space",
+          "source": "team:platform-security",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:10",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "teamwork-graph",
+            "kind": "team-space",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "ari:cloud:identity::team/platform-security",
+            "targetId": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/10",
+            "queryContractVersion": 1,
+            "firstHopTeamId": "ari:cloud:identity::team/platform-security"
+          }
+        },
+        {
+          "id": "293b24fe2b79516a11aeecba4578f34ee860154e5197bab3b9fd410ba6b8ba26",
+          "provider": "teamwork-graph",
+          "kind": "team-space",
+          "source": "team:platform-security",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:20",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "teamwork-graph",
+            "kind": "team-space",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "ari:cloud:identity::team/platform-security",
+            "targetId": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/20",
+            "queryContractVersion": 1,
+            "firstHopTeamId": "ari:cloud:identity::team/platform-security"
+          }
+        },
+        {
+          "id": "b6be8c5cc3f26e18b860ff9c9486ed9be00a9eefd79d46c643589ea72528a46b",
+          "provider": "teamwork-graph",
+          "kind": "team-space",
+          "source": "team:platform-security",
+          "target": "jira:11111111-1111-4111-8111-111111111111:project:30",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "teamwork-graph",
+            "kind": "team-space",
+            "workLinkId": "worklink_11111111111111111111111111111111",
+            "sourceId": "ari:cloud:identity::team/platform-security",
+            "targetId": "ari:cloud:jira:11111111-1111-4111-8111-111111111111:project/30",
+            "queryContractVersion": 1,
+            "firstHopTeamId": "ari:cloud:identity::team/platform-security"
+          }
+        },
+        {
+          "id": "2d1c69fd1c0458741eda906b3403186f8831c1cd79d6b3df768cd011f7c2969c",
+          "provider": "authored",
+          "kind": "commitment",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:commitment_d4de797fbe7a8702de96fd79c690663c",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "authored",
+            "kind": "commitment",
+            "decisionId": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "targetId": "commitment_d4de797fbe7a8702de96fd79c690663c",
+            "version": 1
+          }
+        },
+        {
+          "id": "249fe0848f42a50ff876f91c8514cfd7d81d382a8a447037b7e510e767596071",
+          "provider": "authored",
+          "kind": "successor",
+          "source": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+          "target": "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_48698d34db0b57398a889fe77219d8ca",
+          "observedAt": "2026-11-28T12:00:00.000Z",
+          "coverage": "observed",
+          "reference": {
+            "provider": "authored",
+            "kind": "successor",
+            "decisionId": "decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "targetId": "decision_48698d34db0b57398a889fe77219d8ca",
+            "version": 3
+          }
+        }
+      ],
+      "paths": [
+        {
+          "id": "bdd00cb2c5b12c482225d6a4969ac2c7c0ece4462d940625367a63aaeb3f5dbe",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1"
+          ],
+          "evidenceRefs": ["c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f"]
+        },
+        {
+          "id": "69ea7d220e4a9c093b4df8d9d61029f8c16b78920e4671536f5d3f84cda7433b",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2"
+          ],
+          "evidenceRefs": ["ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c"]
+        },
+        {
+          "id": "84e60b93493e3ce9008eef48984a2fef12fb2595155190ab3e097b97181c2094",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:project:10"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758"
+          ]
+        },
+        {
+          "id": "75c03985f77e6f7a725da4770eb72728c2c3a6bd9e4a0e08493953cce8aa4e23",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2",
+            "jira:11111111-1111-4111-8111-111111111111:project:20"
+          ],
+          "evidenceRefs": [
+            "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+            "aca3d4f7287d8c703d38868e60609b8b1d5261e2bd5a657b3ca8ab979db71c91"
+          ]
+        },
+        {
+          "id": "f22c53fbb6800cc7e827cb37c9e03f69d1f26ad608cffad98420df46c19fbda0",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "36e8d8ce4a5ef26c7af11090ef81d1984339cd83c7b12e8243e37f2b7801727a"
+          ]
+        },
+        {
+          "id": "d271f50155b714957af5a9f2bd468c8b36fc09735329a051d1301c1e49d89cee",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3",
+            "jira:11111111-1111-4111-8111-111111111111:project:30"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "36e8d8ce4a5ef26c7af11090ef81d1984339cd83c7b12e8243e37f2b7801727a",
+            "5738d543ce0e5cb1403c0c1ff65942873bd19ed0d5ae52ed1015bb49a4958f29"
+          ]
+        },
+        {
+          "id": "79dba25861b473fc4d7356c5e8ce46bf4770379d0d0f9eb343a9a5abc6f4cba6",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "caad106d52cc6b2c173ebac228bf4458635bb9f757f9f5375f71185caebb1826"
+          ]
+        },
+        {
+          "id": "bee480bed888a533638a357dd2e3dd7314086739a5ec6da7c8c8dfa8297d0fe8",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3",
+            "jira:11111111-1111-4111-8111-111111111111:project:30"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "caad106d52cc6b2c173ebac228bf4458635bb9f757f9f5375f71185caebb1826",
+            "16e3c600fc4109edce1e634abbd236dd42e6db5d3407171a21e9cab35971611b"
+          ]
+        },
+        {
+          "id": "3c32c98340d4f5f12e81bb494b34d8e5af13069c7ac8ab9d3399f0940d4569a8",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3"
+          ],
+          "evidenceRefs": [
+            "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+            "5d0cdf986bd5841951846a492004b7b99c69c0163c2b135920eea3cd42b2154c"
+          ]
+        },
+        {
+          "id": "5f09fbe8cb872972b7e3c94e6f966211b3a49e7694f893ee28c44d347f506120",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3",
+            "jira:11111111-1111-4111-8111-111111111111:project:30"
+          ],
+          "evidenceRefs": [
+            "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+            "5d0cdf986bd5841951846a492004b7b99c69c0163c2b135920eea3cd42b2154c",
+            "da0c546ce1d397b6aab5714ddd580386389fd82732377c922292b35dfd656e4b"
+          ]
+        },
+        {
+          "id": "5128e89fbfed16084ade71624935acc4cf6f50c77013545bd54afe32342011a8",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3"
+          ],
+          "evidenceRefs": [
+            "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+            "ec0e0c6f8a74812ff213772bc5e3f563101477679a23e268446b5e678068fa80"
+          ]
+        },
+        {
+          "id": "a35bdec0f23b629140af7023e84bc1ed32927c096197196609ea7ab240c3339d",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2",
+            "jira:11111111-1111-4111-8111-111111111111:issue:3",
+            "jira:11111111-1111-4111-8111-111111111111:project:30"
+          ],
+          "evidenceRefs": [
+            "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+            "ec0e0c6f8a74812ff213772bc5e3f563101477679a23e268446b5e678068fa80",
+            "99a6d898355e0dd97121df5cb19c76c18ad458d1c35c3dd64c0e85338f0456a5"
+          ]
+        },
+        {
+          "id": "9e66f42b69ba0a445b70debd1acdf72907f207b48308f9344a3566e42f358624",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "goal:11111111-1111-4111-8111-111111111111:safer-tokens"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "380847a30360d50e267bcfaf9827d68854a5da0d1994889274a615ce886b872e"
+          ]
+        },
+        {
+          "id": "ef9c234269fe9bd048cfcb48e22e1e1b05b590fe414b73faf645ba37792d335c",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:2",
+            "goal:11111111-1111-4111-8111-111111111111:safer-tokens"
+          ],
+          "evidenceRefs": [
+            "ee9de4a52e949817a9cddae1aa358e395af231604ae678a238739f677116ac3c",
+            "8f846f1d7f4ae562d1358476176c1605d376a389afb5e545b1060f9099b65e7d"
+          ]
+        },
+        {
+          "id": "8c173d77f9d62fb3f6b74ca7ceca0b677889ccfeca7d07fdea08a0c8df3767c9",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:project:10",
+            "team:platform-security"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758",
+            "a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb"
+          ]
+        },
+        {
+          "id": "06af30840c62af05bb4fd9880f7200a12af24cd9a023c80f11f4239bb742744d",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:project:10",
+            "team:platform-security",
+            "jira:11111111-1111-4111-8111-111111111111:project:10"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758",
+            "a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb",
+            "c21592f67b6a4b2d2ac959ccd065223294176f4dcecd5e6f810210882de453c7"
+          ]
+        },
+        {
+          "id": "f3be42c0e0a235ff85d06fb9c2bc0463f8367fcc60d82f5409688918e5800d39",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:project:10",
+            "team:platform-security",
+            "jira:11111111-1111-4111-8111-111111111111:project:20"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758",
+            "a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb",
+            "293b24fe2b79516a11aeecba4578f34ee860154e5197bab3b9fd410ba6b8ba26"
+          ]
+        },
+        {
+          "id": "2249b13d551e8bd5f4c84b7dad63931b86a4815a320ad639ec6ead368be2e13a",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "jira:11111111-1111-4111-8111-111111111111:issue:1",
+            "jira:11111111-1111-4111-8111-111111111111:project:10",
+            "team:platform-security",
+            "jira:11111111-1111-4111-8111-111111111111:project:30"
+          ],
+          "evidenceRefs": [
+            "c584b87494c04b17c3e90f8c161150f4aaf17fe8af380f5883a2a6cb6c29cb4f",
+            "a0278c98eeeb7cf728188e0342800c69ab414ec64b99d7487462032f06277758",
+            "a089d6bf9d1fcec30ef402725a6e9a6f37cdc87cd72d9be7c45c48b155c468eb",
+            "b6be8c5cc3f26e18b860ff9c9486ed9be00a9eefd79d46c643589ea72528a46b"
+          ]
+        },
+        {
+          "id": "9701562bfe8d0502b9bc72e9073620a5a3fb29673a2a9a3dda9e9dad94820057",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:commitment_d4de797fbe7a8702de96fd79c690663c"
+          ],
+          "evidenceRefs": ["2d1c69fd1c0458741eda906b3403186f8831c1cd79d6b3df768cd011f7c2969c"]
+        },
+        {
+          "id": "9aca2e0d10afe72b1531cbe078034264060d9a90db7699cebfce6956946aac8c",
+          "nodes": [
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_8c0e1edf89a4974dd0f9a566957e0a58",
+            "app:5d4dea50dd9bf686a385cb061aea8772ce17c4271a925757ca1228085355e75e:decision_48698d34db0b57398a889fe77219d8ca"
+          ],
+          "evidenceRefs": ["249fe0848f42a50ff876f91c8514cfd7d81d382a8a447037b7e510e767596071"]
+        }
+      ],
+      "limitations": []
+    }
+  }
+}

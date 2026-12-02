@@ -1,0 +1,12 @@
+docs/releases/R-G03B-remaining-release-gates.md 20ms
+docs/security/R-G03B-financial-and-judge-access-prerequisites.md 7ms (unchanged)
+docs/architecture/R-G03B-executable-record-and-capability-contract.md 9ms
+docs/architecture/R-G03B-hosted-admission-and-maintenance-contract.md 13ms
+docs/reports/R-G03B-transaction-and-resource-ledger.md 14ms
+docs/reports/R-G03B-control-lease-transition-and-recovery-matrix.md 6ms
+docs/reports/R-G03B-hosted-admission-implementation-report.md 16ms
+docs/reports/R-G03B-admission-coverage-matrix.md 17ms
+docs/releases/R-G03-hosted-cutover-and-verification-runbook.md 21ms
+docs/testing/R-G04A-verification-matrix.md 8ms
+docs/security/R-G03A-platform-financial-assurance.md 13ms
+docs/releases/R-G04A-remaining-release-gates.md 4ms

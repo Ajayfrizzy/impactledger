@@ -1,0 +1,135 @@
+{
+  "resolver": "updateDecision",
+  "keys": 6,
+  "bytes": 6967,
+  "conditions": [
+    {
+      "entity": "impactledger-decision",
+      "kind": "set",
+      "fields": [
+        "version",
+        "ownerAccountId",
+        "createdByAccountId",
+        "deletionState",
+        "status",
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-audit-event",
+      "kind": "set",
+      "fields": [
+        "creationState",
+        "creationToken",
+        "creationReceiptId",
+        "creationFingerprint"
+      ]
+    },
+    {
+      "entity": "impactledger-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "changeEvidenceVersion",
+        "creationToken"
+      ]
+    },
+    {
+      "entity": "impactledger-decision-change",
+      "kind": "set",
+      "fields": [
+        "state",
+        "token",
+        "fingerprint",
+        "intentDigest"
+      ]
+    },
+    {
+      "entity": "impactledger-dependency-consistency",
+      "kind": "set",
+      "fields": [
+        "schemaVersion",
+        "installationBinding",
+        "creationIdentity",
+        "revision"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "updateDecision",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 6,
+        "bytes": 6967,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-audit-event",
+          "impactledger-mutation",
+          "impactledger-decision-change",
+          "impactledger-dependency-consistency",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "1c0e0ee46e7aac86aed0771a685ab3cb2b14e7dbf5adbc26dcd65f37001240f0",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "control": 22,
+    "business": 15,
+    "phases": 3,
+    "projection": 1,
+    "bytes": 48968,
+    "detail": {
+      "controlReads": 50,
+      "controlBatches": 15,
+      "coReadBusiness": 5,
+      "coReadDeduplicated": 1,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 5,
+      "businessClaims": 3,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 5,
+      "businessTransactionChecks": 1,
+      "providerPhases": 0
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

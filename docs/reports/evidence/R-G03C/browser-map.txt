@@ -1,0 +1,72 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Impact map
+Impact map
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Change monitoring and reassessment
+
+Read-only authored indicators. Provider reassessment shares the current-user observation and impact map. No automatic provider refresh.
+
+Review authored changes
+
+Authored dependencies use a separately bounded dependency workspace observation;they are observed separately from this22-read provider assessment.
+
+Organizational context
+
+Explicit current-user Teamwork Graph observations. Empty results may reflect withheld scopes or permissions, not organizational absence. Associations do not confirm impact or team-member responsibility.
+
+Discover organizational context
+Impact map
+
+Discover organizational context to assess the current bounded map. Refresh after source associations or permissions change.
+
+Impact assessment
+
+Review bounded, permission-checked Jira evidence without assuming causation.
+
+Refresh assessment
+
+Generated Nov 29, 2026, 1:00 PM
+
+Results reflect the Jira relationships available to your current account. Jira permissions may limit what appears, so the absence of a relationship does not guarantee that none exists.
+Jira relationships may identify work to review. They do not establish that this decision caused a downstream change.
+Explicit associations
+EXPLICIT ASSOCIATION
+IMP-1
+
+Simulated Jira migration work
+
+This decision is explicitly associated with IMP-1 using the “implements” intent.
+
+Source: ImpactLedger work link · implements
+Work that may warrant review
+
+No visible first-degree Jira relationships were found.
+
+Visible Jira projects
+
+Project keys group visible work; they do not identify a team or imply ownership.
+
+IMP
+IMP-1 — Simulated Jira migration work

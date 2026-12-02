@@ -1,0 +1,71 @@
+Skip to page content
+
+ImpactLedger
+
+Decision consequences, owned.
+
+Overview
+Decisions
+Impact map
+Resolution cases
+Commitments
+Dependency workspaces
+My work
+Consequence timeline
+Data and lifecycle
+Decision register
+/ Fictional credential migration · v1
+/ Dependency workspaces
+Dependency workspaces
+Selected decision
+Select an observed decision
+Fictional credential migration
+Reviewable browser decision
+DRAFT
+Fictional credential migration
+×
+Dependency workspaces
+Open selected consequence workspace
+
+Separate bounded authored dependency observation for the unified impact map. No Jira or Teamwork Graph refresh is performed here. Direction is prerequisite → dependent. Existing20-read impact assessment omits this independently requested context.
+
+Up to32commitments,64active edges,6decision parents and4prerequisites per dependent. Membership is permanent;no silent transfer or recycling. Existing exports exclude dependency records and private metadata.
+
+Workspace title
+Workspace description
+Create dependency workspace
+Discover dependency workspaces
+Migration workspace · v4
+
+Dependency command confirmed by the server.
+
+Migration workspace
+
+Authored coordinated migration · workspace v5 · complete bounded workspace record
+
+Refresh workspace observation
+Enroll existing commitments
+
+Creator and current commitment manager must authorize enrollment. Public child version is preserved;private CAS prevents races. Select another decision to enroll its commitments into this same workspace.
+
+Choose commitment from selected decision
+Directed dependency map
+Use dependency list
+Prerequisite reviewed work
+fulfilled-historically
+Dependent migration work
+ready
+Propose prerequisite → dependent
+Prerequisite commitment
+Select commitment
+Prerequisite reviewed work · v7
+Dependent migration work · v1
+Dependent commitment
+Select commitment
+Prerequisite reviewed work · v7
+Dependent migration work · v1
+Dependency rationale
+Submit dependency proposal
+Load dependency proposals and relationships
+Dependency decision reason
+Load attributable dependency history

@@ -12,11 +12,25 @@
 ## Code quality
 
 - Use idiomatic TypeScript for frontend code and idiomatic JavaScript for Forge backend code.
+- Use the root Prettier configuration as the permanent formatting standard: two-space indentation, single quotes for JavaScript and TypeScript, semicolons, trailing commas, and a 100-character print width.
+- Run `npm run format` after changing maintained source, tests, or configuration. Run `npm run format:check` as part of final verification. Do not format generated assets, dependency directories, lockfiles, or unrelated historical milestone documents.
+- Keep ESLint focused on code correctness and Prettier focused on formatting. Do not add conflicting stylistic ESLint rules.
 - Add explanatory comments where Forge-specific behavior, security decisions, or non-obvious trade-offs need context. Do not add comments that merely restate the code.
 - Use reputable npm packages only when the platform or standard library does not provide a simpler solution.
 - Use the project's existing npm package boundaries and commit their lockfiles whenever dependencies change.
 - Never install dependencies with `--force` or `--legacy-peer-deps`. Resolve peer dependency conflicts deliberately.
-- Add or update tests for changed behavior. Before handing work over, run the relevant build, typecheck, lint, tests, and dependency audits.
+- Add or update tests for changed behavior. Before handing work over, run the relevant formatting check, build, typecheck, lint, tests, and dependency audits.
+
+## Git and release workflow
+
+- Use `develop` as the active development and integration branch unless the user explicitly requests
+  a different short-lived branch.
+- Promote releases only through reviewed pull requests using `develop -> staging -> main`.
+- Keep Git promotion separate from Forge deployment. A branch update never authorizes a Forge deploy,
+  install, upgrade, or Marketplace submission.
+- Never force-push, rewrite, or directly reset `staging` or `main`. Do not update either branch unless
+  the user explicitly authorizes that promotion.
+- Require the repository CI checks and an independent review before promotion to `staging` or `main`.
 
 ## Cost and external services
 

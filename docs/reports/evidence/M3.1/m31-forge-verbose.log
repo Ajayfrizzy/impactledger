@@ -1,0 +1,14 @@
+Failed to fetch Forge dynamic configurations. Some preview features may be unavailable. Rerun the command to retry.
+
+Error: Keytar error detected: An unknown error occurred.
+Something went wrong while accessing Keychain Access. Try locking and unlocking the login keychain.
+
+Error: Keytar error detected: An unknown error occurred.
+Something went wrong while accessing Keychain Access. Try locking and unlocking the login keychain.
+    at CredentialStoreImpl.wrapKeytarError (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/node_modules/@forge/cli-shared/out/auth/personal/credential-store.js:90:15)
+    at CredentialStoreImpl.getCredentialsKeytar (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/node_modules/@forge/cli-shared/out/auth/personal/credential-store.js:115:18)
+    at async CredentialStoreImpl.getCredentials (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/node_modules/@forge/cli-shared/out/auth/personal/credential-store.js:154:22)
+    at async Command.actionProcessor (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/out/command-line/command.js:309:13)
+    at async Command.parseAsync (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/node_modules/commander/lib/command.js:1122:5)
+    at async Command.parse (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/out/command-line/command.js:198:13)
+    at async main (/Users/oluwaseun/.nvm/versions/node/v24.22.1/lib/node_modules/@forge/cli/out/command-line/index.js:132:5)

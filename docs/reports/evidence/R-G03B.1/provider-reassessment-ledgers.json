@@ -1,0 +1,31 @@
+{
+  "sdk": {
+    "gets": 10,
+    "pages": 8,
+    "rawRows": 14,
+    "claimAttempts": 0,
+    "transactions": 0,
+    "transactionSets": 0,
+    "transactionChecks": 0
+  },
+  "ledgers": [
+    {
+      "storageReads": 9,
+      "jiraCalls": 3,
+      "graphCalls": 3,
+      "rawNodes": 3,
+      "graphBytes": 300,
+      "writes": 0,
+      "responseBytes": 19441
+    },
+    {
+      "storageReads": 9,
+      "jiraCalls": 3,
+      "graphCalls": 3,
+      "rawNodes": 3,
+      "graphBytes": 300,
+      "writes": 0,
+      "responseBytes": 19441
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "baseline": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "acceptedArchiveSha256": "2a19544ea300e7c7d327b9043a1df5879a8f9ad49f1753b6d9e31d7f094ab849",
+  "acceptedArchiveLocation": "/tmp/impactledger-rg03b1-review.zip",
+  "desktopArchive": "absent;verified tmp copy used",
+  "locks": {
+    "package-lock.json": "78ed416b6aa8a9bfe987a38c6332f9ef78c0b2ab01f12f1d48bfbdef8e15ff88",
+    "static/hello-world/package-lock.json": "05cc6a94691e805b365abc50993ea4cc06a954e6a223859661930a2b75194fec"
+  }
+}

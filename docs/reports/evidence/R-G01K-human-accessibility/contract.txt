@@ -1,0 +1,8 @@
+10 adapter assertions passed
+11 differential description assertions passed
+302 registry/field/differential matrix assertions passed
+Approved immutability, two unsupported deletion cases, and six export/reset/deferred/pagination/review cases passed
+10 contextual script/policy comparisons passed; original revoked regression retained
+9 unsupported/consumed-step checks passed; no generic lifecycle fallback
+10 decision service/envelope/capability/state comparisons passed
+Sequential draft success/stale/unsupported checks passed

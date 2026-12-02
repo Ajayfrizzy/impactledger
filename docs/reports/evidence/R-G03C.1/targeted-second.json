@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "src/App.test.tsx",
+    "-t",
+    "R-G03C.1"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 1,
+  "durationSeconds": 2.247,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 test\n> vitest run src/App.test.tsx -t R-G03C.1\n\n\n RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world\n\n \u276f src/App.test.tsx (80 tests | 1 failed | 67 skipped) 880ms\n   \u276f R-G03C.1 decision register consistency (13)\n     \u00d7 C: successful mutation refresh retains applied criteria, not edited draft filters 59ms\n\n Test Files  1 failed (1)\n      Tests  1 failed | 12 passed | 67 skipped (80)\n   Start at  12:59:00\n   Duration  1.72s (tests 54%, environment 31%, transform 7%, setup 6%, import 3%)\n\n",
+  "stderr": "\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  src/App.test.tsx > R-G03C.1 decision register consistency > C: successful mutation refresh retains applied criteria, not edited draft filters\nAssertionError: expected { limit: 20 } to deeply equal { projectKey: 'IMP', limit: 20 }\n\n- Expected\n+ Received\n\n  {\n    \"limit\": 20,\n-   \"projectKey\": \"IMP\",\n  }\n\n \u276f src/App.test.tsx:2212:186\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+}

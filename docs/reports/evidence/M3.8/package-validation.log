@@ -1,0 +1,6 @@
+PASS: approved baseline commit/tree and develop verified.
+PASS: tracked diff and additive untracked patches apply cleanly in an isolated temporary baseline.
+PASS: every packaged repository file reconstructs byte-for-byte.
+PASS: all accepted prior verification evidence is retained byte-for-byte.
+PASS: ZIP integrity, per-file SHA-256 inventory and exclusions verified.
+No tests rerun to prepare this archive;no repository Git mutation or remote action.

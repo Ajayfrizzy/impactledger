@@ -1,0 +1,9 @@
+{
+  "evidenceType": "Selected fields transcribed from read-only CDP diagnostic tool output; not original raw stdout",
+  "pageUrl": "http://127.0.0.1:5173/",
+  "documentHidden": true,
+  "documentHasFocus": true,
+  "activeElement": "BODY",
+  "otherTargetUrl": "chrome://settings/help",
+  "testBrowserEndpointClosedAfterInterruption": true
+}

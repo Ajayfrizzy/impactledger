@@ -1,0 +1,37 @@
+✔ actual-key quiescent initialization, competing initializers and foreign/malformed records (10.637792ms)
+✔ fenced maximum closure succeeds with four shared prerequisites (formerly31 items) (98.814875ms)
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'commitment.act',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ fenced maximum closure succeeds with 12 distinct prerequisites across three workspaces (89.428875ms)
+✔ concurrent upstream reopening after collection aborts closure atomically (59.11375ms)
+✔ revision drift before-dependency-collection cannot be attached to stale closure evidence (55.737542ms)
+✔ revision drift before-finalization cannot be attached to stale closure evidence (55.592958ms)
+✔ enrolled participant/lifecycle commands advance once and completed replay never advances (5.901125ms)
+✔ every decision update/deletion freeze/cancel advances even without dependency index participation (1.233125ms)
+✔ lost closure acknowledgement recovers equivalent immutable history without a second transaction (54.863833ms)
+✔ a prerequisite parent freeze in a distinct workspace invalidates the captured fence (81.486084ms)
+✔ concurrent dependency activate prevents false verified closure (56.517625ms)
+✔ concurrent dependency remove prevents false verified closure (55.413ms)
+✔ M3.4 enrolled amendment application advances the fence in its combined transaction (8.180083ms)
+✔ eight retained dependency closures keep exact historical proofs within explicit record and wire allocations (293.54825ms)
+✔ actual full-capacity workspace detail reads 32 children, 32 memberships, six parents and 64 edges (277.46375ms)
+✔ A reopened after B fulfillment exposes indirect risk to C without changing direct policy or history (17.104917ms)
+✔ all enrolled participant and independent fulfillment transactions advance atomically;maximum completion uses21 native SDK keys (37.978458ms)
+✔ M3.4 combined application racing closure invalidates its captured revision (59.955458ms)
+✔ legacy ordinary closure retains exact marker absence against real concurrent enrollment (10.645417ms)
+✔ M3.8 large retained closure histories remain navigable as exact single-event timeline evidence (335.477625ms)
+✔ R-G03B actual maximum distinct closure retains all20 original SDK keys plus one admission condition (97.306125ms)
+✔ R-G03B actual four-prerequisite independent fulfillment retains21 SDK keys plus one admission condition (36.942666ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1935.399917

@@ -1,0 +1,103 @@
+{
+  "resolver": "createDecisionWorkLink",
+  "keys": 4,
+  "bytes": 3232,
+  "conditions": [
+    {
+      "entity": "impactledger-mutation",
+      "kind": "set",
+      "fields": [
+        "state",
+        "fingerprint",
+        "actorAccountId",
+        "operation",
+        "decisionId",
+        "auditIdentityVersion",
+        "creationToken"
+      ]
+    },
+    {
+      "entity": "impactledger-decision",
+      "kind": "check",
+      "fields": [
+        "version",
+        "deletionState"
+      ]
+    },
+    {
+      "entity": "impactledger-work-link",
+      "kind": "check",
+      "fields": [
+        "status",
+        "version",
+        "creationFingerprint",
+        "creationActorAccountId"
+      ]
+    },
+    {
+      "entity": "impactledger-admission-control",
+      "kind": "check",
+      "fields": [
+        "schemaVersion",
+        "binding",
+        "release",
+        "configurationDigest",
+        "authority",
+        "generation",
+        "state"
+      ]
+    }
+  ],
+  "resource": {
+    "event": "admitted-invocation",
+    "resolver": "createDecisionWorkLink",
+    "generation": 4,
+    "slot": 0,
+    "uncertain": false,
+    "transactions": [
+      {
+        "keys": 4,
+        "bytes": 3232,
+        "entities": [
+          "impactledger-decision",
+          "impactledger-work-link",
+          "impactledger-mutation",
+          "impactledger-admission-control"
+        ],
+        "fenceConditionDigest": "c9f53ac749bb7f20031161bb1e326a044f4df532e3225e236509851f0eeff1fc",
+        "fenceFields": [
+          "schemaVersion",
+          "binding",
+          "release",
+          "configurationDigest",
+          "authority",
+          "generation",
+          "state"
+        ]
+      }
+    ],
+    "control": 58,
+    "business": 14,
+    "phases": 5,
+    "projection": 1,
+    "bytes": 40434,
+    "detail": {
+      "controlReads": 56,
+      "controlClaims": 0,
+      "controlTransactions": 2,
+      "controlTransactionSets": 3,
+      "businessReads": 6,
+      "businessClaims": 2,
+      "businessQueries": 0,
+      "businessRawRows": 0,
+      "businessTransactions": 1,
+      "businessTransactionSets": 1,
+      "businessTransactionChecks": 3,
+      "providerPhases": 1
+    }
+  },
+  "replay": {
+    "ok": true,
+    "duplicate": true
+  }
+}

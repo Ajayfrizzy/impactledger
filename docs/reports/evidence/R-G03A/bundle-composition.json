@@ -1,0 +1,139 @@
+{
+  "scope": "Local write:false production transform;transformed module sizes are not minified bytes,network transfer,parse time or embedded performance",
+  "chunks": [
+    {
+      "file": "assets/index-BoqEgpO9.js",
+      "entry": true,
+      "imports": [],
+      "dynamicImports": [
+        "assets/iframe-resizer-Bmcl36cB.js"
+      ],
+      "moduleCount": 184,
+      "largestTransformedModules": [
+        {
+          "module": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "transformedBytes": 529555
+        },
+        {
+          "module": "static/hello-world/src/commitments/Commitments.tsx",
+          "transformedBytes": 47314
+        },
+        {
+          "module": "static/hello-world/src/App.tsx",
+          "transformedBytes": 45381
+        },
+        {
+          "module": "static/hello-world/src/cases/ResolutionCases.tsx",
+          "transformedBytes": 25348
+        },
+        {
+          "module": "static/hello-world/src/dependencies/DependencyWorkspaces.tsx",
+          "transformedBytes": 25012
+        },
+        {
+          "module": "static/hello-world/src/data-export/consequence-validation.ts",
+          "transformedBytes": 18104
+        },
+        {
+          "module": "node_modules/tslib/tslib.es6.mjs",
+          "transformedBytes": 17734
+        },
+        {
+          "module": "static/hello-world/src/impact-assessment/ImpactMap.tsx",
+          "transformedBytes": 17713
+        },
+        {
+          "module": "static/hello-world/src/cases/Negotiation.tsx",
+          "transformedBytes": 17539
+        },
+        {
+          "module": "node_modules/react/cjs/react.production.js",
+          "transformedBytes": 15998
+        },
+        {
+          "module": "static/hello-world/src/cases/api.ts",
+          "transformedBytes": 13953
+        },
+        {
+          "module": "static/hello-world/src/work-links/WorkLinks.tsx",
+          "transformedBytes": 12648
+        },
+        {
+          "module": "static/hello-world/src/consequences/Overview.tsx",
+          "transformedBytes": 12214
+        },
+        {
+          "module": "static/hello-world/src/dependencies/api.ts",
+          "transformedBytes": 12187
+        },
+        {
+          "module": "static/hello-world/src/data-export/follow-through-validation.ts",
+          "transformedBytes": 11328
+        },
+        {
+          "module": "static/hello-world/src/commitments/api.ts",
+          "transformedBytes": 10931
+        },
+        {
+          "module": "static/hello-world/src/impact-assessment/ImpactAssessmentPanel.tsx",
+          "transformedBytes": 10353
+        },
+        {
+          "module": "static/hello-world/src/consequences/Timeline.tsx",
+          "transformedBytes": 10303
+        },
+        {
+          "module": "static/hello-world/src/impact-assessment/map-contract.ts",
+          "transformedBytes": 10294
+        },
+        {
+          "module": "node_modules/scheduler/cjs/scheduler.production.js",
+          "transformedBytes": 9063
+        },
+        {
+          "module": "static/hello-world/src/consequences/api.ts",
+          "transformedBytes": 8891
+        },
+        {
+          "module": "static/hello-world/src/impact-assessment/OrganizationalContext.tsx",
+          "transformedBytes": 6861
+        },
+        {
+          "module": "static/hello-world/src/data-export/DecisionExport.tsx",
+          "transformedBytes": 6550
+        },
+        {
+          "module": "static/hello-world/src/impact-assessment/graph-context-contract.ts",
+          "transformedBytes": 6534
+        },
+        {
+          "module": "node_modules/@forge/bridge/out/permissions/permissionsUtil.js",
+          "transformedBytes": 6445
+        }
+      ]
+    },
+    {
+      "file": "assets/iframe-resizer-Bmcl36cB.js",
+      "entry": false,
+      "imports": [
+        "assets/index-BoqEgpO9.js"
+      ],
+      "dynamicImports": [],
+      "moduleCount": 3,
+      "largestTransformedModules": [
+        {
+          "module": "node_modules/iframe-resizer/js/iframeResizer.js",
+          "transformedBytes": 30578
+        },
+        {
+          "module": "node_modules/iframe-resizer/js/iframeResizer.contentWindow.js",
+          "transformedBytes": 29190
+        },
+        {
+          "module": "node_modules/iframe-resizer/index.js",
+          "transformedBytes": 318
+        }
+      ]
+    }
+  ]
+}

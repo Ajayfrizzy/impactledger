@@ -1,0 +1,10 @@
+✔ actual full-capacity workspace detail reads 32 children, 32 memberships, six parents and 64 edges (289.440667ms)
+✔ A reopened after B fulfillment exposes indirect risk to C without changing direct policy or history (16.643791ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 401.30325

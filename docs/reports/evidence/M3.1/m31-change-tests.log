@@ -1,0 +1,69 @@
+actual SDK wire bytes 3488 operations 4
+actual SDK wire bytes 3560 operations 4
+actual SDK wire bytes 183446 operations 4
+actual SDK wire bytes 243838 operations 4
+change record bytes 60968
+actual SDK wire bytes 93446 operations 4
+actual SDK wire bytes 213838 operations 4
+change record bytes 30968
+actual SDK wire bytes 63446 operations 4
+actual SDK wire bytes 203838 operations 4
+change record bytes 20968
+actual SDK wire bytes 3488 operations 4
+actual SDK wire bytes 3429 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3429 operations 4
+actual SDK wire bytes 3488 operations 4
+actual SDK wire bytes 3438 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 3438 operations 4
+actual SDK wire bytes 3488 operations 4
+actual SDK wire bytes 3426 operations 4
+actual SDK wire bytes 183446 operations 4
+actual SDK wire bytes 183446 operations 4
+actual SDK wire bytes 123541 operations 4
+actual SDK wire bytes 123547 operations 4
+actual SDK wire bytes 123541 operations 4
+actual SDK wire bytes 123547 operations 4
+actual SDK wire bytes 244944 operations 5
+actual SDK wire bytes 183446 operations 4
+actual SDK wire bytes 183446 operations 4
+actual SDK wire bytes 123541 operations 4
+actual SDK wire bytes 123547 operations 4
+actual SDK wire bytes 123541 operations 4
+actual SDK wire bytes 123547 operations 4
+actual SDK wire bytes 244944 operations 5
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ baseline and compact revision commit atomically and compare exact audit values (10.534125ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (7.10725ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (1.311792ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (0.972541ms)
+✔ lost acknowledgement recovers committed evidence without another success (0.5395ms)
+✔ future evidence read remains default denied before dependencies (0.097834ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (11.093375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.320583

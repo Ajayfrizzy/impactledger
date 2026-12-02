@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-30",
+  "branch": "develop",
+  "baseline": "1f509e291f12a341d67b5fc0317059399a91ea3e",
+  "approvedTree": "146a8d03ea69b1fb9e6638e598f081fa09043fcc",
+  "inventory": {
+    "entities": 18,
+    "indexes": 28,
+    "resolvers": 52,
+    "additivePrivateAttributes": 10
+  },
+  "backend": {
+    "status": "PASS",
+    "tests": 320,
+    "files": 12,
+    "atomicAdmission": 191,
+    "affectedReadersCompatibility": 129,
+    "scope": "Targeted only,not complete historical regression"
+  },
+  "frontend": {
+    "status": "PASS",
+    "focusedTests": 11,
+    "focusedFiles": 4,
+    "selectedAppTests": 3,
+    "unselectedAppTests": 54,
+    "newViewerTests": 4
+  },
+  "checks": {
+    "format": "PASS",
+    "documentationFormat": "PASS",
+    "backendLint": "PASS",
+    "frontendLint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS with retained500kBwarning",
+    "releaseConfiguration": "PASS",
+    "forgeLint": "FAIL:environment Keytar/Keychain",
+    "rootDependencyAudit": "PASS:official registry0findings",
+    "frontendDependencyAudit": "FAIL:official registry5high findings;exact upstream pins unresolved"
+  },
+  "production": "BLOCKED",
+  "F10": "PARTIAL",
+  "M24-42": "NOT RUN",
+  "comprehensiveR_G04": "NOT RUN",
+  "hostedVerification": "NOT RUN",
+  "financialZeroChargeAssurance": "PARTIAL / no enforceable boundary established",
+  "hostedAdmissionMaintenanceExecutor": "NOT IMPLEMENTED; separate reviewed authorization required",
+  "dependencyRemediation": "No compatible supported upstream fix established;no overrides/upgrades applied",
+  "ownerActions": [
+    "Secure interactive Keychain recovery and exact-candidate forge lint",
+    "Upstream dependency fix or independently reviewed exact-pin override decision",
+    "Exact billing/sandbox/zero-charge evidence and support clarification",
+    "Independent local correction review before comprehensive verification or any separately authorized hosted operation"
+  ],
+  "bundle": {
+    "m38BaselineMainKB": 513.48,
+    "m38BaselineGzipKB": 142.24,
+    "candidateMainKB": 514.53,
+    "candidateGzipKB": 142.54,
+    "entryModules": 184,
+    "realHostedPerformance": "NOT RUN"
+  },
+  "liveJiraGraphCalls": 0,
+  "remoteDeploymentInstallationActivationBillingChanges": false,
+  "commitPushPRMerge": false,
+  "packageLockChanges": false,
+  "priorEvidenceFilesPreserved": 305,
+  "localDecisionLedger": {
+    "rows": [
+      {
+        "scenario": "fresh-create",
+        "gets": 3,
+        "pages": 0,
+        "rawRows": 0,
+        "claimAttempts": 4,
+        "transactions": 1,
+        "transactionSets": 4,
+        "transactionChecks": 0,
+        "apiRequests": 8,
+        "logicalRecordOperations": 11
+      },
+      {
+        "scenario": "interrupted-create-recovery",
+        "gets": 5,
+        "pages": 0,
+        "rawRows": 5,
+        "claimAttempts": 2,
+        "transactions": 1,
+        "transactionSets": 4,
+        "transactionChecks": 0,
+        "apiRequests": 8,
+        "logicalRecordOperations": 11
+      },
+      {
+        "scenario": "lost-ack-create",
+        "gets": 6,
+        "pages": 0,
+        "rawRows": 3,
+        "claimAttempts": 4,
+        "transactions": 1,
+        "transactionSets": 4,
+        "transactionChecks": 0,
+        "apiRequests": 11,
+        "logicalRecordOperations": 14
+      },
+      {
+        "scenario": "completed-create-replay",
+        "gets": 3,
+        "pages": 0,
+        "rawRows": 3,
+        "claimAttempts": 0,
+        "transactions": 0,
+        "transactionSets": 0,
+        "transactionChecks": 0,
+        "apiRequests": 3,
+        "logicalRecordOperations": 3
+      },
+      {
+        "scenario": "fresh-update",
+        "gets": 5,
+        "pages": 0,
+        "rawRows": 3,
+        "claimAttempts": 3,
+        "transactions": 1,
+        "transactionSets": 5,
+        "transactionChecks": 0,
+        "apiRequests": 9,
+        "logicalRecordOperations": 13
+      },
+      {
+        "scenario": "lost-ack-update",
+        "gets": 8,
+        "pages": 0,
+        "rawRows": 6,
+        "claimAttempts": 3,
+        "transactions": 1,
+        "transactionSets": 5,
+        "transactionChecks": 0,
+        "apiRequests": 12,
+        "logicalRecordOperations": 16
+      }
+    ],
+    "analyticalMaximum": {
+      "directReads": 11,
+      "standaloneClaimAttempts": 4,
+      "transactionOperations": 6,
+      "apiRequests": 15,
+      "logicalRecordOperations": 20
+    },
+    "note": "Independent maxima are not all simultaneously reachable. Supersession/recovery paths derive from fixed branches;not hosted billing or execution."
+  }
+}

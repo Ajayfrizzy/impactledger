@@ -1,0 +1,104 @@
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5294 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 245572 operations 4
+change record bytes 60968
+actual SDK wire bytes 95202 operations 4
+actual SDK wire bytes 215572 operations 4
+change record bytes 30968
+actual SDK wire bytes 65202 operations 4
+actual SDK wire bytes 205572 operations 4
+change record bytes 20968
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5163 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5163 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5172 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5172 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5160 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 246682 operations 5
+max supersession comparison envelope bytes 120894
+max supersession record bytes 121377
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 185202 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 125279 operations 4
+actual SDK wire bytes 125285 operations 4
+actual SDK wire bytes 246682 operations 5
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.transition',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5184 operations 4
+actual SDK wire bytes 5184 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5175 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'decision.update',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5244 operations 4
+actual SDK wire bytes 5211 operations 4
+actual SDK wire bytes 5211 operations 4
+actual SDK wire bytes 5244 operations 4
+{
+  event: 'impactledger.unexpected_error',
+  operation: 'change.list',
+  stage: 'unclassified',
+  category: 'unclassified',
+  platformCode: 'UNCLASSIFIED'
+}
+✔ baseline and compact revision commit atomically and compare exact audit values (11.8915ms)
+✔ maximum escaped and multibyte legacy inputs retain field limits (8.857625ms)
+✔ transaction failure leaves only reservations and equivalent request resumes (1.191958ms)
+✔ foreign authoritative reservation is never overwritten; distinct abandoned request does not occupy version (1.10325ms)
+✔ lost acknowledgement recovers committed evidence without another success (0.6185ms)
+✔ future evidence read remains default denied before dependencies (0.1095ms)
+✔ supersession binds distinct approved successor and rejects a raced successor (13.743458ms)
+✔ concurrent same-version requests commit exactly one complete aggregate (0.77125ms)
+✔ deletion freeze racing final revision prevents all four final writes (0.588208ms)
+✔ unavailable historical interval is explicitly observational (0.828167ms)
+✔ local history adapter isolates installations with identical public decision IDs (1.499208ms)
+✔ M3 receipt marker prevents missing evidence replay; historical legacy receipt remains compatible (0.385709ms)
+✔ same-request concurrent finalization returns one success and equivalent replay (0.650834ms)
+✔ explicit pages navigate bounded local history and selected ID compares outside latest page (2.607959ms)
+✔ malformed snapshot or mismatched mutation key is not publicly projected (0.471958ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.581791

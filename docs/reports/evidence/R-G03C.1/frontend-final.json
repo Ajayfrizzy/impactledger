@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 15.263,
+  "stdout": "\n> impactledger-custom-ui@0.1.83 test\n> vitest run --maxWorkers=1\n\n\n RUN  v5.0.5 /Users/oluwaseun/Desktop/impactledger/static/hello-world\n\n\n Test Files  21 passed (21)\n      Tests  237 passed (237)\n   Start at  13:10:46\n   Duration  14.90s (tests 53%, environment 38%, setup 5%, import 3%, transform 1%)\n\nEnvironment  jsdom was created 21 times \u00b7 5.15s total, 38% of tracked time\n             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)\n             learn more: https://vitest.dev/guide/improving-performance#test-environments\n\n",
+  "stderr": ""
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "npm",
+    "ls",
+    "cross-spawn",
+    "glob",
+    "minimatch",
+    "@isaacs/nonrecursive-glob-match",
+    "@forge/bridge",
+    "@atlaskit/adf-schema",
+    "@atlaskit/editor-prosemirror",
+    "prosemirror-view",
+    "--all"
+  ],
+  "cwd": "/Users/oluwaseun/Desktop/impactledger/static/hello-world",
+  "exitCode": 0,
+  "durationSeconds": 1.018
+}

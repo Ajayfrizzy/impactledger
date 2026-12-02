@@ -1,0 +1,14 @@
+{
+  "version": "57.7.68",
+  "dependencies": {
+    "linkify-it": "^5.0.2",
+    "memoize-one": "^6.0.0",
+    "@babel/runtime": "^7.0.0",
+    "css-color-names": "0.0.4",
+    "@atlaskit/editor-prosemirror": "^9.0.0",
+    "@atlaskit/tmp-editor-statsig": "^286.0.0",
+    "@atlaskit/adf-schema-generator": "^4.0.0",
+    "@atlaskit/platform-feature-flags": "^2.2.0",
+    "@atlaskit/platform-feature-experiments": "^0.3.0"
+  }
+}
