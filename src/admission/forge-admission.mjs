@@ -6,6 +6,11 @@ const hosted = createHostedController({
   storage: kvs,
   configuration: HOSTED_AUTHORIZATION,
   getRuntime: getAppContext,
+  onLedger: (event) => {
+    // Only the bounded bootstrap classification is emitted, never native errors or identities.
+    if (['bootstrap-write-error', 'bootstrap-readback-missing'].includes(event.event))
+      console.warn('ImpactLedger bootstrap write:', event.entity, event.category);
+  },
 });
 export const invokeHosted = (name, request, fn) => hosted.invoke(name, request, fn);
 export const operatorHosted = (request) => hosted.operator(request);

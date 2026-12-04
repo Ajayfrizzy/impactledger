@@ -6,6 +6,8 @@ import { validateResources } from './resource-window.mjs';
 import { APP_ID, normalizeForgeContext } from './policy.mjs';
 export const CONTROL = 'impactledger-admission-control';
 export const LEASE = 'impactledger-admission-lease';
+// Forge Custom Entity string attributes cannot be empty or whitespace-only.
+export const IDLE_SENTINEL = '-';
 export const fail = () => {
   throw new DecisionError('INTERNAL_ERROR', 'ImpactLedger operations are temporarily unavailable.');
 };
@@ -253,8 +255,8 @@ export function validateLease(v, binding, slot) {
     fail();
   if (
     v.state === 'IDLE'
-      ? v.invocation !== '' || v.token !== '' || v.data !== ''
-      : !text(v.invocation) || !hex(v.token)
+      ? v.invocation !== IDLE_SENTINEL || v.token !== IDLE_SENTINEL || v.data !== IDLE_SENTINEL
+      : !text(v.invocation) || v.invocation === IDLE_SENTINEL || !hex(v.token)
   )
     fail();
   if (v.state === 'OCCUPIED') {

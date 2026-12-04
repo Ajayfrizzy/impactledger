@@ -1,3 +1,4 @@
+import predecessorRecord from './development-predecessors.json' with { type: 'json' };
 import { DecisionError } from '../decisions/errors.mjs';
 import { runMonitoringPage } from '../monitoring/continuation.mjs';
 import { setTimeout as pause } from 'node:timers/promises';
@@ -24,6 +25,7 @@ import { runRequest, responseBytes } from './request-scope.mjs';
 import {
   CONTROL,
   LEASE,
+  IDLE_SENTINEL,
   fail,
   canonical,
   hash,
@@ -123,12 +125,17 @@ function validateConfiguration(input) {
     'expiresAt',
     ...(c.judging ? ['allocationReviewed', 'basis'] : ['zeroPersonalCharge']),
   ]);
+  const noWriter = c.drain?.kind === 'existing-no-writer-capability';
+  const fencedPredecessor = c.drain?.kind === 'existing-fenced-predecessor';
   exact(c.drain, [
     'digest',
     'binding',
     'release',
     'expiresAt',
-    'allVersionsTerminated',
+    ...(noWriter || fencedPredecessor
+      ? ['kind', 'sourceEvidenceDigest']
+      : ['allVersionsTerminated']),
+    ...(fencedPredecessor ? ['controlDigest'] : []),
     'inventoryDigest',
   ]);
   if (
@@ -145,7 +152,37 @@ function validateConfiguration(input) {
     c.drain.binding !== b ||
     c.drain.release !== c.release ||
     !utc(c.drain.expiresAt) ||
-    c.drain.allVersionsTerminated !== true
+    (noWriter
+      ? predecessorRecord.classificationEnabled !== true ||
+        b !== bindingFor(predecessorRecord) ||
+        c.identity.appVersion !== '3.1.0' ||
+        c.judging?.approved !== false ||
+        c.judging?.predecessor !== undefined ||
+        c.judging.initialization?.kind !== c.drain.kind ||
+        c.drain.inventoryDigest !== hash(predecessorRecord.inventory) ||
+        c.drain.sourceEvidenceDigest !== hash(predecessorRecord.sourceEvidence) ||
+        c.drain.digest !== hash(predecessorRecord)
+      : fencedPredecessor
+        ? c.identity.environmentType !== 'DEVELOPMENT' ||
+          c.identity.appVersion !== '3.2.0' ||
+          c.judging?.approved !== false ||
+          !c.judging?.predecessor ||
+          !hex(c.drain.sourceEvidenceDigest) ||
+          !hex(c.drain.controlDigest) ||
+          c.judging.predecessor.drainDigest !== c.drain.digest ||
+          c.drain.digest !==
+            hash({
+              kind: c.drain.kind,
+              binding: c.drain.binding,
+              expiresAt: c.drain.expiresAt,
+              inventoryDigest: c.drain.inventoryDigest,
+              sourceEvidenceDigest: c.drain.sourceEvidenceDigest,
+              controlDigest: c.drain.controlDigest,
+              predecessorRelease: c.judging.predecessor.release,
+              predecessorConfigurationDigest: c.judging.predecessor.configurationDigest,
+              predecessorAuthorityDigest: c.judging.predecessor.authorityDigest,
+            })
+        : c.drain.allVersionsTerminated !== true)
   )
     fail();
   exact(c.budget, ['requests', 'operations', 'bytes']);
@@ -432,9 +469,9 @@ export function createHostedController({
           revision: 1,
           state: 'IDLE',
           generation: 0,
-          invocation: '',
-          token: '',
-          data: '',
+          invocation: IDLE_SENTINEL,
+          token: IDLE_SENTINEL,
+          data: IDLE_SENTINEL,
         },
       ]),
     ];
@@ -446,8 +483,32 @@ export function createHostedController({
         try {
           sdkUsage(m, 'write', { entityName: entity, key, value, keyPolicy: 'FAIL_IF_EXISTS' });
           await storage.entity(entity).set(key, value, { keyPolicy: 'FAIL_IF_EXISTS' });
-        } catch {
-          /* Only the actual winner, never a lost acknowledgement, establishes initialization. */
+        } catch (error) {
+          // A write may have committed despite a lost acknowledgement. A validated readback below
+          // is the only way to accept it; never expose the native error or private key in logs.
+          const code = typeof error?.code === 'string' ? error.code : '';
+          const category = /VALIDATION|INVALID/.test(code)
+            ? 'validation'
+            : /CONFLICT|EXISTS|CONDITION/.test(code)
+              ? 'conflict'
+              : /RATE|THROTTL/.test(code)
+                ? 'rate-limited'
+                : 'unknown-write';
+          onLedger({
+            event: 'bootstrap-write-error',
+            category,
+            entity: entity === CONTROL ? 'control' : 'lease',
+          });
+          const observed = await read(entity, key, m);
+          if (observed === undefined) {
+            onLedger({
+              event: 'bootstrap-readback-missing',
+              category: 'missing-record',
+              entity: entity === CONTROL ? 'control' : 'lease',
+            });
+            fail();
+          }
+          if (canonical(observed) !== canonical(value)) fail();
         }
       }
     }
@@ -765,9 +826,9 @@ export function createHostedController({
       ...l,
       revision: l.revision + 1,
       state: 'IDLE',
-      invocation: '',
-      token: '',
-      data: '',
+      invocation: IDLE_SENTINEL,
+      token: IDLE_SENTINEL,
+      data: IDLE_SENTINEL,
     };
     counted(m, 'control', Buffer.byteLength(canonical(idle)), 1, cap.limits);
     m.detail.controlTransactions++;
@@ -945,9 +1006,15 @@ export function createHostedController({
           ok: true,
           data: {
             state: c?.state ?? 'CLOSED',
+            controlInitialized: Boolean(c),
+            idleLeases: ls.filter((v) => v?.state === 'IDLE').length,
+            missingLeases: ls.filter((v) => !v).length,
             generation: c?.generation ?? 0,
             expiresAt: c?.expiresAt ?? null,
             activeLeases: ls.filter((v) => v?.state === 'OCCUPIED').length,
+            ...(c && controlData(c).resourceRemaining
+              ? { resourceRemaining: controlData(c).resourceRemaining }
+              : {}),
             authorizationDigest,
             ...(c && c.release !== config.release ? { handoffRequired: true } : {}),
           },
@@ -1072,6 +1139,40 @@ export function createHostedController({
           d.budgetGranted = true;
           if (config.judging) {
             d.resourceRemaining = { ...config.judging.resourceBudget };
+            // Recovery reserves its bounded pre-admission and diagnostic consumption as debt.
+            // Apply it exactly once, when this installation's allocation is first granted.
+            if (d.resourceDebt) {
+              for (const [key, amount] of Object.entries(d.resourceDebt)) {
+                if (amount > d.resourceRemaining[key]) fail();
+                d.resourceRemaining[key] -= amount;
+              }
+              // The final recovery transaction may have been submitted long before its
+              // acknowledgement. Rebook its full prepaid debt in the first grant's actual
+              // window, rather than trusting a timestamp from a possibly delayed write.
+              const epoch = Math.floor(time() / 60000);
+              if (epoch < d.rate.epoch) fail();
+              const oldRate = d.rate;
+              const prepaid = {
+                sdkRequests: d.resourceDebt.sdkRequests,
+                readUnits: d.resourceDebt.readUnits,
+                writeUnits: d.resourceDebt.writeUnits,
+              };
+              d.rate = {
+                epoch,
+                current: Object.fromEntries(
+                  Object.keys(prepaid).map((key) => [
+                    key,
+                    Math.max(prepaid[key], epoch === oldRate.epoch ? oldRate.current[key] : 0),
+                  ]),
+                ),
+                previous:
+                  epoch === oldRate.epoch
+                    ? oldRate.previous
+                    : epoch === oldRate.epoch + 1
+                      ? oldRate.current
+                      : { sdkRequests: 0, readUnits: 0, writeUnits: 0 },
+              };
+            }
             reserveResources(d, { ...CONTROL_RESOURCES, retainedBytes: 32768 }, time());
           }
         }

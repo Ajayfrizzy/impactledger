@@ -1,0 +1,9 @@
+# Staging dependency disposition — review required
+
+As of 4 December 2026, fresh npm production audits report zero root findings and five HIGH frontend findings, all in the `@forge/bridge` → Atlaskit schema/editor → `prosemirror-view` chain. The underlying [paste-handling XSS advisory](https://github.com/advisories/GHSA-c8x8-7fp4-3x9w) affects versions before 1.42.3. The installed chain includes pinned 1.41.x editor views. npm proposes a major-version bridge downgrade to 5.8.0, which is not an established compatible fix.
+
+Current registry metadata shows bridge 7.4.0 still uses the 56.x schema family; current editor-prosemirror 9.0.2 pins prosemirror-view 1.41.7. This does not establish a supported patched combination. No forced override, downgrade or broad upgrade was made. Recheck upstream before an enabled staging candidate and validate any proposed correction against Forge and product behavior.
+
+The ordinary production build completed; its JavaScript has no literal ProseMirror, prosemirror-view or clipboardParser markers. Product source contains no direct ProseMirror import, contentEditable, paste handler, DOMParser or dangerouslySetInnerHTML use. These observations do not prove dependency code absent or prove exploitability impossible; React's compiled bundle contains a dangerouslySetInnerHTML string. Four account-related values found in the private fixture observation were checked against the compiled assets and none appeared. Build produced a chunk-size warning.
+
+The development-only exception expired at TEST closure. No staging exception is granted. Before staging activation, an independent reviewer must assess current package and bundle evidence, actual reachable rendering/paste paths and a time-limited, bounded staging-specific exception or a supported fix; define scope, expiry and revocation conditions. Production remains blocked.

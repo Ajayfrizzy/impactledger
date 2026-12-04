@@ -1,17 +1,10 @@
 import { graphContext } from '../impact-assessment/graph-context-contract';
 import { candidate, type ResolutionCandidate } from '../impact-assessment/map-contract';
 import { mutation as parseCaseMutation, detail as parseCaseDetail } from '../cases/api';
-import { invoke } from '../bridge';
+import { invoke, view } from '../bridge';
 
-// Fictional fixture inputs. No installation identity or actor is supplied as resolver authority.
-export const FIXTURE = Object.freeze({
-  decisionId: 'decision_ca601c49075270143c6fd95b8cbbbb9b',
-  expectedDecisionVersion: 1,
-  approvalDigest: 'a'.repeat(64),
-  financeDigest: 'b'.repeat(64),
-  drainEvidenceDigest: 'c'.repeat(64),
-  testPlanDigest: 'd'.repeat(64),
-});
+import { FIXTURE } from './config';
+export { FIXTURE };
 export const PRODUCT_SCENARIOS = Object.freeze({
   'Create fictional fixture decision': {
     resolver: 'createDecision',
@@ -27,7 +20,7 @@ export const PRODUCT_SCENARIOS = Object.freeze({
     payload: {
       decisionId: FIXTURE.decisionId,
       clientRequestId: '00000302-1111-4111-8111-111111111111',
-      jiraIssue: 'VERIFY-1',
+      jiraIssue: FIXTURE.jiraIssue,
       relationshipIntent: 'implements',
     },
   },
@@ -53,8 +46,151 @@ export type OperatorAction =
   | 'admit-test'
   | 'verify-supported-primitives'
   | 'initialize-consistency';
+const meters = [
+  'sdkRequests',
+  'readUnits',
+  'writeUnits',
+  'readBytes',
+  'writeBytes',
+  'computeGBMillis',
+  'logBytes',
+  'retainedBytes',
+] as const;
+type Inspection = {
+  state: string;
+  activeLeases: number;
+  controlInitialized: boolean;
+  idleLeases: number;
+  missingLeases: number;
+  remaining?: string;
+};
+function inspection(value: unknown): Inspection | undefined {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    !('state' in value) ||
+    typeof value.state !== 'string' ||
+    !['CLOSED', 'MAINTENANCE', 'TEST', 'JUDGING'].includes(value.state) ||
+    !('activeLeases' in value) ||
+    typeof value.activeLeases !== 'number' ||
+    ![0, 1, 2].includes(value.activeLeases) ||
+    !('controlInitialized' in value) ||
+    typeof value.controlInitialized !== 'boolean' ||
+    !('idleLeases' in value) ||
+    typeof value.idleLeases !== 'number' ||
+    ![0, 1, 2].includes(value.idleLeases) ||
+    !('missingLeases' in value) ||
+    typeof value.missingLeases !== 'number' ||
+    ![0, 1, 2].includes(value.missingLeases) ||
+    value.activeLeases + value.idleLeases + value.missingLeases !== 2
+  )
+    return;
+  const pool = 'resourceRemaining' in value ? value.resourceRemaining : undefined;
+  const entries = meters.map(
+    (key) => [key, pool && typeof pool === 'object' ? Reflect.get(pool, key) : undefined] as const,
+  );
+  return {
+    state: value.state,
+    activeLeases: value.activeLeases,
+    controlInitialized: value.controlInitialized,
+    idleLeases: value.idleLeases,
+    missingLeases: value.missingLeases,
+    ...(entries.every(([, v]) => Number.isSafeInteger(v) && v >= 0)
+      ? { remaining: entries.map(([k, v]) => k + '=' + v).join(', ') }
+      : {}),
+  };
+}
+type MaintenanceEvidence = {
+  operation: string;
+  verified: true;
+  counts: Record<string, number>;
+  fixtureVersion?: number;
+  fixtureKeys?: number;
+  shapes?: { distinctKeys: number; bytes: number; invalid: boolean; rejected: boolean }[];
+  digests?: { probe: number; before: string; after: string }[];
+  revision?: number;
+  authorityDigest?: string;
+  primitiveProof?: string;
+};
+function maintenanceEvidence(value: unknown, operation: string): MaintenanceEvidence {
+  if (!value || typeof value !== 'object') throw Error('Invalid maintenance evidence');
+  const v = value as Record<string, unknown>;
+  const hex = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+  const count = (x: unknown, max: number): x is number =>
+    typeof x === 'number' && Number.isSafeInteger(x) && x >= 0 && x <= max;
+  if (v.operation !== operation || v.verified !== true || !v.counts || typeof v.counts !== 'object')
+    throw Error('Invalid maintenance evidence');
+  const c = v.counts as Record<string, unknown>;
+  if (
+    !count(c.reads, 128) ||
+    !count(c.claims, 32) ||
+    !count(c.transactions, 8) ||
+    !count(c.bytes, 8388608)
+  )
+    throw Error('Invalid maintenance evidence');
+  const counts = { reads: c.reads, claims: c.claims, transactions: c.transactions, bytes: c.bytes };
+  if (operation === 'initialize-consistency') {
+    if (
+      !count(v.revision, 2147483647) ||
+      v.revision < 1 ||
+      !hex(v.authorityDigest) ||
+      !hex(v.primitiveProof)
+    )
+      throw Error('Invalid maintenance evidence');
+    return {
+      operation,
+      verified: true,
+      counts,
+      revision: v.revision,
+      authorityDigest: v.authorityDigest,
+      primitiveProof: v.primitiveProof,
+    };
+  }
+  if (
+    operation !== 'verify-supported-primitives' ||
+    v.fixtureVersion !== 1 ||
+    v.fixtureKeys !== 23 ||
+    !Array.isArray(v.shapes) ||
+    v.shapes.length !== 3 ||
+    !Array.isArray(v.digests) ||
+    v.digests.length !== 23
+  )
+    throw Error('Invalid maintenance evidence');
+  const shapes = v.shapes.map((x: unknown, i: number) => {
+    if (!x || typeof x !== 'object') throw Error('Invalid maintenance evidence');
+    const shape = x as Record<string, unknown>;
+    if (
+      shape.distinctKeys !== (i === 0 ? 21 : 22) ||
+      !count(shape.bytes, 524288) ||
+      shape.bytes === 0 ||
+      shape.invalid !== (i === 2) ||
+      shape.rejected !== (i === 2)
+    )
+      throw Error('Invalid maintenance evidence');
+    return {
+      distinctKeys: shape.distinctKeys as number,
+      bytes: shape.bytes,
+      invalid: shape.invalid as boolean,
+      rejected: shape.rejected as boolean,
+    };
+  });
+  const digests = v.digests.map((x: unknown, i: number) => {
+    if (!x || typeof x !== 'object') throw Error('Invalid maintenance evidence');
+    const d = x as Record<string, unknown>;
+    if (d.probe !== i || !hex(d.before) || !hex(d.after))
+      throw Error('Invalid maintenance evidence');
+    return { probe: i, before: d.before, after: d.after };
+  });
+  return { operation, verified: true, counts, fixtureVersion: 1, fixtureKeys: 23, shapes, digests };
+}
 type Envelope = { ok: boolean; data?: { generation?: number }; error?: { code?: string } };
-export type Receipt = { status: 'PASS' | 'DENIED'; code?: string; generation?: number };
+export type Receipt = {
+  status: 'PASS' | 'DENIED' | 'INCOMPLETE';
+  code?: string;
+  generation?: number;
+  inspection?: Inspection;
+  maintenance?: MaintenanceEvidence;
+};
 const receipt = (input: unknown): Receipt => {
   // Bridge's installed response union also permits an explicit metadata envelope.
   const value = input && typeof input === 'object' && 'body' in input ? input.body : input;
@@ -81,25 +217,111 @@ export function createVerificationClient(transport: typeof invoke = invoke) {
   let selected: ResolutionCandidate | undefined;
   let currentCase: { id: string; version: number; state: string } | undefined;
   let pending = false;
+  let closing = false;
   const run = async (
     resolver: string,
     payload: Record<string, unknown>,
     observe?: (value: unknown) => void,
   ) => {
-    if (pending) throw Error('A verification step is already running');
-    pending = true;
+    const emergency = resolver === 'admissionOperator' && payload.action === 'close';
+    if (closing || (pending && !emergency)) throw Error('A verification step is already running');
+    if (emergency) closing = true;
+    else pending = true;
     try {
       const raw = await transport<Envelope>(resolver, payload);
       const result = receipt(raw);
       const envelope = raw && typeof raw === 'object' && 'body' in raw ? raw.body : raw;
       if (result.status === 'PASS' && observe) observe(envelope.data);
-      if (result.generation !== undefined) generation = result.generation;
+      if (
+        result.status === 'PASS' &&
+        resolver === 'admissionOperator' &&
+        payload.action === 'inspect'
+      ) {
+        const summary = inspection(envelope.data);
+        if (summary) result.inspection = summary;
+      }
+      if (
+        result.status === 'PASS' &&
+        resolver === 'admissionOperator' &&
+        payload.action === 'run-maintenance'
+      )
+        result.maintenance = maintenanceEvidence(envelope.data, String(payload.operation));
+      if (result.generation !== undefined && resolver === 'admissionOperator')
+        generation = Math.max(generation ?? 0, result.generation);
       return result;
     } finally {
-      pending = false;
+      if (emergency) closing = false;
+      else pending = false;
     }
   };
   return Object.freeze({
+    async participant(
+      action: 'Nominate participant' | 'Accept responsibility' | 'Check non-manager denial',
+    ) {
+      // This prevents a wrong-browser click; the resolver remains authoritative for the actor.
+      const context = await view.getContext();
+      const expected =
+        action === 'Nominate participant'
+          ? FIXTURE.operatorAccountId
+          : FIXTURE.participantAccountId;
+      if (context.accountId !== expected) throw Error('Open this step in the assigned account');
+      const common = {
+        decisionId: FIXTURE.decisionId,
+        expectedDecisionVersion: 1,
+        caseId: FIXTURE.caseId,
+      };
+      if (action === 'Check non-manager denial')
+        return run('actImpactCase', {
+          ...common,
+          expectedVersion: 1,
+          clientRequestId: '00000307-1111-4111-8111-111111111111',
+          action: 'assess',
+        }).then((result) =>
+          result.status === 'DENIED' && result.code === 'FORBIDDEN'
+            ? result
+            : { status: 'INCOMPLETE' as const },
+        );
+      const nominate = action === 'Nominate participant';
+      if (!nominate && action !== 'Accept responsibility')
+        throw Error('Unknown participant action');
+      return run(
+        'actImpactCase',
+        nominate
+          ? {
+              ...common,
+              expectedVersion: 2,
+              clientRequestId: '00000305-1111-4111-8111-111111111111',
+              action: 'nominate',
+              participantAccountId: FIXTURE.participantAccountId,
+              expectedParticipantVersion: 0,
+              required: true,
+              reason: 'Bounded functional participation',
+            }
+          : {
+              ...common,
+              expectedVersion: 3,
+              clientRequestId: '00000306-1111-4111-8111-111111111111',
+              action: 'accept-responsibility',
+              expectedParticipantVersion: 1,
+              consentGeneration: 2,
+            },
+        (value) => {
+          const record = parseCaseMutation(value, FIXTURE.decisionId).case;
+          const person = record.participants.find(
+            (p) => p.accountId === FIXTURE.participantAccountId,
+          );
+          if (
+            record.id !== FIXTURE.caseId ||
+            record.version !== (nominate ? 3 : 4) ||
+            record.consentGeneration !== 2 ||
+            !person ||
+            person.version !== (nominate ? 1 : 2) ||
+            person.state !== (nominate ? 'joined' : 'accepted')
+          )
+            throw Error('Unexpected participant result');
+        },
+      );
+    },
     workflow(
       action:
         | 'Read fixture history'
@@ -201,7 +423,35 @@ export function createVerificationClient(transport: typeof invoke = invoke) {
     product(scenario: Scenario) {
       if (!Object.hasOwn(PRODUCT_SCENARIOS, scenario)) throw Error('Unknown verification scenario');
       const step = PRODUCT_SCENARIOS[scenario];
-      return run(step.resolver, structuredClone(step.payload));
+      let verified = true;
+      return run(step.resolver, structuredClone(step.payload), (value) => {
+        if (scenario === 'Discover current-user graph context') {
+          const context = graphContext(
+            { ok: true, data: value },
+            FIXTURE.decisionId,
+            FIXTURE.expectedDecisionVersion,
+          );
+          verified = context.graph.edges.some(
+            (edge) =>
+              edge.kind === 'issue-goal' && edge.coverage === 'observed' && edge.pathIds.length > 0,
+          );
+        }
+        if (scenario === 'Link reviewed Jira fixture') {
+          const view = value as {
+            link?: { decisionId?: string; status?: string };
+            workItem?: { availability?: string; key?: string };
+          };
+          verified =
+            view?.link?.decisionId === FIXTURE.decisionId &&
+            view.link.status === 'active' &&
+            view.workItem?.availability === 'available' &&
+            view.workItem.key === FIXTURE.jiraIssue;
+        }
+      }).then((result) =>
+        result.status === 'PASS' && !verified
+          ? { ...result, status: 'INCOMPLETE' as const }
+          : result,
+      );
     },
     operator(action: OperatorAction) {
       if (

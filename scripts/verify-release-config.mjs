@@ -254,7 +254,8 @@ console.log(
   `Verified release configuration: ${manifestEntities.length} entities, ${manifestIndexes.length} indexes, ${resolverNames.length} resolvers, ${assetReferences.length} relative assets, and no ProseMirror/editor bundle marker.`,
 );
 
-// This review package must never ship a real operator/test-opening authorization.
+// Enabled staging candidates require a separately reviewed release-validation contract.
+assert.equal(process.argv.length, 2, 'Unknown release verification mode.');
 assert.deepEqual(HOSTED_AUTHORIZATION, { enabled: false });
 assert.match(
   await read('static/hello-world/src/verification/config.ts'),

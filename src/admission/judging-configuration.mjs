@@ -25,6 +25,7 @@ export function validateJudging(c) {
   )
     fail();
   const a = j.initialization;
+  const fencedPredecessor = c.drain.kind === 'existing-fenced-predecessor';
   exact(a, [
     'kind',
     'binding',
@@ -33,17 +34,28 @@ export function validateJudging(c) {
     'digest',
     'writerInventoryDigest',
     'expiresAt',
-    'noPriorOrPendingWriters',
+    ...(fencedPredecessor ? ['fenceEvidenceDigest'] : ['noPriorOrPendingWriters']),
   ]);
   if (
-    !['new-installation', 'existing-drained'].includes(a.kind) ||
+    !(fencedPredecessor
+      ? a.kind === c.drain.kind &&
+        a.writerInventoryDigest === c.drain.inventoryDigest &&
+        a.digest === c.drain.digest &&
+        a.expiresAt === c.drain.expiresAt &&
+        a.fenceEvidenceDigest === c.drain.sourceEvidenceDigest
+      : c.drain.kind === 'existing-no-writer-capability'
+        ? a.kind === c.drain.kind &&
+          a.writerInventoryDigest === c.drain.inventoryDigest &&
+          a.digest === c.drain.digest &&
+          a.expiresAt === c.drain.expiresAt
+        : ['new-installation', 'existing-drained'].includes(a.kind)) ||
     a.binding !== bindingFor(c.identity) ||
     a.release !== c.release ||
     a.appVersion !== c.identity.appVersion ||
     !hex(a.digest) ||
     !hex(a.writerInventoryDigest) ||
     !utc(a.expiresAt) ||
-    a.noPriorOrPendingWriters !== true
+    (!fencedPredecessor && a.noPriorOrPendingWriters !== true)
   )
     fail();
   validateResources(j.resourceBudget);
