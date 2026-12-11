@@ -240,7 +240,7 @@ export class ForgeDecisionRepository extends DecisionRepository {
     }
     if (filters.cursor) query = query.cursor(filters.cursor);
 
-    const page = await query.getMany();
+    const page = await withInternalStage('storage.decision.register.query', () => query.getMany());
     return {
       values: page.results.flatMap((row) => {
         const value = committedDecision(row.value);

@@ -1,3 +1,4 @@
+import { recoveryJournal, type PendingCommand } from './recovery';
 import { useEffect, useRef, useState } from 'react';
 import type { Decision } from '../decisions/types';
 import { commitmentApi } from '../commitments/api';
@@ -17,6 +18,7 @@ import {
   type DependencyEvent,
 } from './api';
 export function DependencyWorkspaces(props: {
+  recoveryScope?: string;
   decision: Decision;
   selectedWorkspaceId?: string;
   onOpenCommitment: (decisionId: string, commitmentId: string) => void;
@@ -24,9 +26,15 @@ export function DependencyWorkspaces(props: {
   onSelected?: (workspaceId: string) => void;
   canManage?: boolean;
 }) {
-  return <Selected key={`${props.decision.id}:${props.decision.version}`} {...props} />;
+  return (
+    <Selected
+      key={`${props.recoveryScope}:${props.decision.id}:${props.decision.version}`}
+      {...props}
+    />
+  );
 }
 function Selected({
+  recoveryScope,
   decision,
   selectedWorkspaceId,
   onOpenCommitment,
@@ -34,6 +42,7 @@ function Selected({
   onSelected,
   canManage = false,
 }: {
+  recoveryScope?: string;
   decision: Decision;
   selectedWorkspaceId?: string;
   onOpenCommitment: (decisionId: string, commitmentId: string) => void;
@@ -63,8 +72,9 @@ function Selected({
     [error, setError] = useState(''),
     [notice, setNotice] = useState('');
   const epoch = useRef(0),
-    lock = useRef(false),
-    intentRef = useRef<{ intent: string; id: string } | undefined>(undefined);
+    lock = useRef(false);
+  const journal = recoveryJournal(recoveryScope, decision.id);
+  const [pending, setPending] = useState(() => journal.peek());
   useEffect(() => {
     const lifetime = epoch;
     return () => {
@@ -76,15 +86,17 @@ function Selected({
     lock.current = true;
     setBusy(true);
     setError('');
+    setNotice('');
     const n = ++epoch.current;
     try {
       await fn(n);
     } catch (e) {
+      if (n === epoch.current) setNotice('');
       if (n === epoch.current)
         setError(
           e instanceof DependencyApiError
             ? e.message
-            : 'Dependency operation failed or context changed. Refresh workspace and retry explicitly. Cycles,stale approvals and unverified prerequisites are rejected.',
+            : 'Dependency operation could not be confirmed.',
         );
     } finally {
       if (n === epoch.current) {
@@ -95,6 +107,8 @@ function Selected({
   }
   async function open(id: string, n: number) {
     const result = observation(await call('getDependencyWorkspace', { workspaceId: id }));
+    if (result.workspace.id !== id)
+      throw new DependencyApiError('Workspace detail identity could not be confirmed.');
     if (n === epoch.current) {
       setData(result);
       onSelected?.(result.workspace.id);
@@ -102,6 +116,19 @@ function Selected({
       setEvents(undefined);
       setSelected(undefined);
     }
+  }
+  // An ordinary read of the acknowledged workspace can finish the same recovery.
+  // Never replay an uncertain mutation from a discovery or refresh button.
+  async function openOrRecover(id: string, n: number) {
+    if (journal.peek()?.workspaceId !== id) {
+      await open(id, n);
+      return;
+    }
+    await journal.exclusively(async () => {
+      const entry = journal.peek();
+      if (entry?.workspaceId === id) await submit(n, entry, false);
+      else await open(id, n);
+    });
   }
   async function discover(cursor?: string) {
     await perform(async (n) => {
@@ -115,30 +142,72 @@ function Selected({
       }
     });
   }
-  async function command(method: string, fields: Record<string, unknown>) {
-    await perform(async (n) => {
-      const payload = {
-        decisionId: decision.id,
-        expectedDecisionVersion: decision.version,
-        ...fields,
-      };
-      const intent = JSON.stringify([method, payload]);
-      if (intentRef.current?.intent !== intent)
-        intentRef.current = { intent, id: crypto.randomUUID() };
-      const result = mutation(
-        await call(method, { ...payload, clientRequestId: intentRef.current!.id }),
-      );
+  async function submit(n: number, entry: PendingCommand, fresh: boolean) {
+    let workspaceId = entry.workspaceId;
+    if (!workspaceId) {
+      try {
+        const result = mutation(await call(entry.method, entry.payload));
+        workspaceId = result.workspace.id;
+      } catch (e) {
+        if (
+          fresh &&
+          e instanceof DependencyApiError &&
+          ['VALIDATION_ERROR', 'FORBIDDEN', 'DELETION_PENDING'].includes(e.code)
+        ) {
+          journal.clear(entry);
+          if (n === epoch.current) setPending(undefined);
+          throw e;
+        }
+        throw new DependencyApiError(
+          'Workspace submission outcome is uncertain. Recover the saved request before submitting another command.' +
+            (e instanceof DependencyApiError ? ' ' + e.message : ''),
+        );
+      }
+      try {
+        journal.acknowledge(entry, workspaceId);
+      } catch {
+        if (n === epoch.current) setPending({ ...entry, workspaceId });
+        throw new DependencyApiError(
+          'Workspace command acknowledged. The browser could not save its acknowledgement. Keep this tab open and retrieve the workspace detail.',
+        );
+      }
       if (n !== epoch.current) return;
-      intentRef.current = undefined;
-      setNotice(
-        result.historical
-          ? 'Historical completed result recovered;current workspace is reloaded.'
-          : 'Dependency command confirmed by the server.',
-      );
+      setPending(journal.peek());
+      setNotice('Dependency command confirmed by the server.');
       onChanged?.();
-      setData(undefined);
-      await open(result.workspace.id, n);
-    });
+    }
+    if (n !== epoch.current) return;
+    try {
+      await open(workspaceId, n);
+    } catch (e) {
+      throw new DependencyApiError(
+        'Workspace command acknowledged. Workspace detail retrieval failed.' +
+          (e instanceof DependencyApiError ? ' ' + e.message : ''),
+      );
+    }
+    // The validated detail read completed while the journal lock was held. Resolve the
+    // exact acknowledged entry even if navigation unmounted this component meanwhile.
+    journal.clear(entry);
+    if (n === epoch.current) setPending(journal.peek());
+  }
+  async function command(method: string, fields: Record<string, unknown>) {
+    await perform((n) =>
+      journal.exclusively(async () => {
+        const existing = journal.peek();
+        if (existing) {
+          setPending(existing);
+          throw new DependencyApiError('Recover the saved workspace command first.');
+        }
+        const entry = journal.begin(method, {
+          decisionId: decision.id,
+          expectedDecisionVersion: decision.version,
+          ...fields,
+        });
+        setPending(entry);
+        setNotice('Submitting workspace command.');
+        await submit(n, entry, true);
+      }),
+    );
   }
   const w = data?.workspace;
   const base = () => ({ workspaceId: w!.id, expectedVersion: w!.version });
@@ -205,24 +274,54 @@ function Selected({
   return (
     <section className="dependency-workspaces" aria-labelledby="dependency-workspaces-heading">
       <h3 id="dependency-workspaces-heading">Dependency workspaces</h3>
+      {pending && (
+        <p>
+          Saved command {pending.method} · original decision version{' '}
+          {String(pending.payload.expectedDecisionVersion)}
+        </p>
+      )}
+      {pending && (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            void perform((n) =>
+              journal.exclusively(async () => {
+                const entry = journal.peek();
+                if (
+                  pending.workspaceId &&
+                  (!entry || entry.payload.clientRequestId === pending.payload.clientRequestId)
+                )
+                  await submit(n, pending, false);
+                else if (entry) await submit(n, entry, false);
+                else setPending(undefined);
+              }),
+            )
+          }
+        >
+          {pending.workspaceId
+            ? 'Retrieve acknowledged workspace detail'
+            : 'Recover saved workspace command'}
+        </button>
+      )}
       {selectedWorkspaceId && (
         <button
           type="button"
           disabled={busy}
-          onClick={() => void perform((n) => open(selectedWorkspaceId, n))}
+          onClick={() => void perform((n) => openOrRecover(selectedWorkspaceId, n))}
         >
           Open selected consequence workspace
         </button>
       )}
       <p>
         Separate bounded authored dependency observation for the unified impact map. No Jira or
-        Teamwork Graph refresh is performed here. Direction is prerequisite → dependent.
-        Existing20-read impact assessment omits this independently requested context.
+        Teamwork Graph refresh is performed here. Direction is prerequisite → dependent. Existing
+        20-read impact assessment omits this independently requested context.
       </p>
       <p>
-        Up to32commitments,64active edges,6decision parents and4prerequisites per dependent.
-        Membership is permanent;no silent transfer or recycling. Existing exports exclude dependency
-        records and private metadata.
+        Up to 32 commitments, 64 active edges, 6 decision parents and 4 prerequisites per dependent.
+        Membership is permanent; no silent transfer or recycling. Existing exports exclude
+        dependency records and private metadata.
       </p>
       <form
         aria-label="Create dependency workspace"
@@ -249,7 +348,11 @@ function Selected({
             onChange={(e) => setDescription(e.target.value)}
           />
         </label>
-        <button disabled={busy || !canManage} type="submit">
+        <button
+          className="button button--primary"
+          disabled={busy || !!pending || !canManage}
+          type="submit"
+        >
           Create dependency workspace
         </button>
       </form>
@@ -264,10 +367,13 @@ function Selected({
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => void perform((n) => open(v.id, n))}
+                  onClick={() => void perform((n) => openOrRecover(v.id, n))}
                 >
-                  {v.title} · v{v.version}
+                  {v.title} · v{v.version} · {v.id}
                 </button>
+                {w?.id === v.id && w.version > v.version && (
+                  <span> · newer direct observation: v{w.version}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -291,13 +397,17 @@ function Selected({
               ? 'complete bounded workspace record'
               : 'partial or unavailable observation'}
           </p>
-          <button disabled={busy} type="button" onClick={() => void perform((n) => open(w.id, n))}>
+          <button
+            disabled={busy}
+            type="button"
+            onClick={() => void perform((n) => openOrRecover(w.id, n))}
+          >
             Refresh workspace observation
           </button>
           <h5>Enroll existing commitments</h5>
           <p>
             Creator and current commitment manager must authorize enrollment. Public child version
-            is preserved;private CAS prevents races. Select another decision to enroll its
+            is preserved; private CAS prevents races. Select another decision to enroll its
             commitments into this same workspace.
           </p>
           <button disabled={busy} type="button" onClick={() => void loadChildren()}>
@@ -317,7 +427,7 @@ function Selected({
                 </select>
               </label>
               <button
-                disabled={busy || !canManage || !child}
+                disabled={busy || !!pending || !canManage || !child}
                 type="button"
                 onClick={() =>
                   void command('enrollDependencyCommitment', {
@@ -561,7 +671,12 @@ function Selected({
             </label>
             <button
               disabled={
-                busy || !canManage || !prerequisite || !dependent || prerequisite === dependent
+                busy ||
+                !!pending ||
+                !canManage ||
+                !prerequisite ||
+                !dependent ||
+                prerequisite === dependent
               }
               type="submit"
             >
@@ -607,6 +722,7 @@ function Selected({
                             key={action}
                             disabled={
                               busy ||
+                              !!pending ||
                               !canManage ||
                               (['reject', 'withdraw'].includes(action) && !reason.trim())
                             }
@@ -620,7 +736,7 @@ function Selected({
                     )}
                     {e.state === 'active' && !e.removal && (
                       <button
-                        disabled={busy || !canManage || !reason.trim()}
+                        disabled={busy || !!pending || !canManage || !reason.trim()}
                         type="button"
                         onClick={() => void edgeAction(e, 'propose-removal')}
                       >
@@ -636,14 +752,14 @@ function Selected({
                         <button
                           type="button"
                           onClick={() => void edgeAction(e, 'approve-removal')}
-                          disabled={busy || !canManage}
+                          disabled={busy || !!pending || !canManage}
                         >
                           Approve removal for my endpoint
                         </button>
                         <button
                           type="button"
                           onClick={() => void edgeAction(e, 'remove')}
-                          disabled={busy || !canManage}
+                          disabled={busy || !!pending || !canManage}
                         >
                           Remove approved dependency
                         </button>

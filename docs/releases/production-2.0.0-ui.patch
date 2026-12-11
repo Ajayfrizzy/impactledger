@@ -1,0 +1,41 @@
+--- a/static/hello-world/src/App.tsx
++++ b/static/hello-world/src/App.tsx
+@@ -1,9 +1,4 @@
+ import { NativeOnboarding } from './verification/NativeOnboarding';
+-import {
+-  HOSTED_VERIFICATION_CLIENT_MODE,
+-  NATIVE_PRODUCTION_CLIENT_MODE,
+-} from './verification/config';
+-import { VerificationClient } from './verification/VerificationClient';
+ import { ViewerBoundary } from './shell/ViewerBoundary';
+ import { viewerInvocationEpoch } from './shell/viewer-session';
+ import { ProductShell, Feature, type Screen } from './shell/ProductShell';
+@@ -1403,15 +1398,9 @@
+ export default function App() {
+   return (
+     <ViewerBoundary>
+-      {HOSTED_VERIFICATION_CLIENT_MODE ? (
+-        <VerificationClient />
+-      ) : NATIVE_PRODUCTION_CLIENT_MODE ? (
+-        <NativeOnboarding>
+-          <AppSession />
+-        </NativeOnboarding>
+-      ) : (
++      <NativeOnboarding>
+         <AppSession />
+-      )}
++      </NativeOnboarding>
+     </ViewerBoundary>
+   );
+ }
+--- a/static/hello-world/src/verification/config.ts
++++ b/static/hello-world/src/verification/config.ts
+@@ -1,7 +1,7 @@
+ // A reviewed source change and build are required to select the verification client.
+ // This flag is presentation only; the backend independently enforces every admission decision.
+ export const HOSTED_VERIFICATION_CLIENT_MODE: boolean = false;
+-export const NATIVE_PRODUCTION_CLIENT_MODE: boolean = false;
++export const NATIVE_PRODUCTION_CLIENT_MODE: boolean = true;
+
+ // Fictional fixture inputs. No installation identity or actor is supplied as resolver authority.
+ export const FIXTURE = Object.freeze({

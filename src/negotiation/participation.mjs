@@ -82,6 +82,14 @@ export function respond({ current, next, actor, input, at, invalidate }) {
     withdraw: 'withdrawn',
   };
   const old = p.state;
+  // Acknowledging impact is not an explicit withdrawal of accepted responsibility.
+  // Keep current acceptance intact; challenge, decline and withdraw remain available.
+  if (
+    input.action === 'acknowledge' &&
+    old === 'accepted' &&
+    p.generation === current.consentGeneration
+  )
+    fail();
   if (input.action !== 'accept-responsibility')
     text(input.reason ?? (input.action === 'acknowledge' ? 'Acknowledged' : ''), 1000);
   if (p.state === states[input.action] && p.generation === current.consentGeneration) fail();

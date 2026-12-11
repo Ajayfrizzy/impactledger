@@ -30,7 +30,7 @@ export function judgingHarness({ storage, patch = {}, scope, resources = {} } = 
     release: configuration.release,
     expiresAt: configuration.validUntil,
     allocationReviewed: true,
-    basis: 'owner-confirmed-zero-and-no-card',
+    basis: patch.financial?.basis ?? 'owner-confirmed-zero-and-no-card',
   };
   configuration.operations = Object.fromEntries(
     Object.keys(RESOLVER_CLASSES)

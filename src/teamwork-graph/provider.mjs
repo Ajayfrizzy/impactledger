@@ -8,7 +8,7 @@ export const QUERIES = Object.freeze({
     variable: 'id',
     limit: 10,
     document:
-      'query ImpactLedgerIssueGoals($id: ID!) { jiraWorkItemGoals(id: $id, first: 10) { edges { node { __typename ... on AtlassianGoal { id name } } } pageInfo { hasNextPage endCursor } } }',
+      'query ImpactLedger_IssueGoals($id: ID!) { jiraWorkItemGoals(id: $id, first: 10) { edges { node { __typename ... on AtlassianGoal { id name } } } pageInfo { hasNextPage endCursor } } }',
   },
   teams: {
     field: 'atlassianTeamsBySpace',
@@ -16,7 +16,7 @@ export const QUERIES = Object.freeze({
     variable: 'spaceAri',
     limit: 5,
     document:
-      'query ImpactLedgerSpaceTeams($spaceAri: ID!) { atlassianTeamsBySpace(spaceAri: $spaceAri, first: 5) { edges { node { __typename ... on AtlassianTeam { id displayName } } } pageInfo { hasNextPage endCursor } } }',
+      'query ImpactLedger_SpaceTeams($spaceAri: ID!) { atlassianTeamsBySpace(spaceAri: $spaceAri, first: 5) { edges { node { __typename ... on AtlassianTeam { id displayName } } } pageInfo { hasNextPage endCursor } } }',
   },
   spaces: {
     field: 'spacesByAtlassianTeam',
@@ -24,7 +24,7 @@ export const QUERIES = Object.freeze({
     variable: 'teamAri',
     limit: 5,
     document:
-      'query ImpactLedgerTeamSpaces($teamAri: ID!) { spacesByAtlassianTeam(teamAri: $teamAri, first: 5) { edges { node { __typename ... on JiraSpace { id name } } } pageInfo { hasNextPage endCursor } } }',
+      'query ImpactLedger_TeamSpaces($teamAri: ID!) { spacesByAtlassianTeam(teamAri: $teamAri, first: 5) { edges { node { __typename ... on JiraSpace { id name } } } pageInfo { hasNextPage endCursor } } }',
   },
 });
 const unavailable = () => new Error('Organizational context is unavailable.');

@@ -1,3 +1,11 @@
+import { randomUUID } from 'node:crypto';
+import {
+  acceptsFinancialBasis,
+  resourceCeilings,
+  STAGING_NO_WRITER,
+  reviewedStagingPredecessor,
+} from './staging-policy.mjs';
+import predecessorRecord from './development-predecessors.json' with { type: 'json' };
 import { DecisionError } from '../decisions/errors.mjs';
 import { runMonitoringPage } from '../monitoring/continuation.mjs';
 import { setTimeout as pause } from 'node:timers/promises';
@@ -9,8 +17,10 @@ import {
   emptyResources,
   reserveResources,
   sdkUsage,
+  meteredSdkRead,
   OPERATOR_RESOURCES,
   CONTROL_RESOURCES,
+  validateResources,
 } from './resource-window.mjs';
 import {
   CONSISTENCY,
@@ -24,6 +34,7 @@ import { runRequest, responseBytes } from './request-scope.mjs';
 import {
   CONTROL,
   LEASE,
+  IDLE_SENTINEL,
   fail,
   canonical,
   hash,
@@ -38,6 +49,7 @@ import {
   controlKey,
   leaseKey,
   validateControl,
+  judgingWindowMillis,
   validateLease,
   controlData,
   controlCAS,
@@ -86,6 +98,8 @@ function validateConfiguration(input) {
     'operations',
     'scope',
     ...(c.judging ? ['judging'] : []),
+    ...(c.staging ? ['staging'] : []),
+    ...(c.native ? ['native'] : []),
   ]);
   if (
     !hex(c.release) ||
@@ -115,6 +129,20 @@ function validateConfiguration(input) {
     )
   )
     fail();
+  if (c.native) {
+    exact(c.native, ['baselineDigest', 'receiptDigest', 'policyDigest']);
+    if (
+      !Object.values(c.native).every(hex) ||
+      c.identity.environmentType !== 'PRODUCTION' ||
+      c.judging?.approved !== true ||
+      c.judging.predecessor ||
+      c.staging ||
+      c.operators.length !== 1 ||
+      c.actors.length !== 1 ||
+      c.actors[0] !== c.operators[0]
+    )
+      fail();
+  }
   const b = bindingFor(c.identity, c.release);
   exact(c.financial, [
     'digest',
@@ -123,12 +151,18 @@ function validateConfiguration(input) {
     'expiresAt',
     ...(c.judging ? ['allocationReviewed', 'basis'] : ['zeroPersonalCharge']),
   ]);
+  const nativeBaseline = Boolean(c.native);
+  const noWriter = c.drain?.kind === 'existing-no-writer-capability';
+  const fencedPredecessor = c.drain?.kind === 'existing-fenced-predecessor';
   exact(c.drain, [
     'digest',
     'binding',
     'release',
     'expiresAt',
-    'allVersionsTerminated',
+    ...(c.drain.kind === STAGING_NO_WRITER || noWriter || fencedPredecessor || nativeBaseline
+      ? ['kind', 'sourceEvidenceDigest']
+      : ['allVersionsTerminated']),
+    ...(fencedPredecessor ? ['controlDigest'] : []),
     'inventoryDigest',
   ]);
   if (
@@ -137,15 +171,51 @@ function validateConfiguration(input) {
     c.financial.release !== c.release ||
     !utc(c.financial.expiresAt) ||
     (c.judging
-      ? c.financial.allocationReviewed !== true ||
-        c.financial.basis !== 'owner-confirmed-zero-and-no-card'
+      ? c.financial.allocationReviewed !== true || !acceptsFinancialBasis(c)
       : c.financial.zeroPersonalCharge !== true) ||
     !hex(c.drain.digest) ||
     !hex(c.drain.inventoryDigest) ||
     c.drain.binding !== b ||
     c.drain.release !== c.release ||
     !utc(c.drain.expiresAt) ||
-    c.drain.allVersionsTerminated !== true
+    (nativeBaseline
+      ? c.drain.kind !== 'clean-production-baseline' ||
+        c.drain.sourceEvidenceDigest !== c.native.baselineDigest ||
+        c.drain.inventoryDigest !== c.native.baselineDigest ||
+        c.drain.digest !== hash(['native-baseline', c.native, b, c.release])
+      : c.drain.kind === STAGING_NO_WRITER
+        ? !reviewedStagingPredecessor(c)
+        : noWriter
+          ? predecessorRecord.classificationEnabled !== true ||
+            b !== bindingFor(predecessorRecord) ||
+            c.identity.appVersion !== '3.1.0' ||
+            c.judging?.approved !== false ||
+            c.judging?.predecessor !== undefined ||
+            c.judging.initialization?.kind !== c.drain.kind ||
+            c.drain.inventoryDigest !== hash(predecessorRecord.inventory) ||
+            c.drain.sourceEvidenceDigest !== hash(predecessorRecord.sourceEvidence) ||
+            c.drain.digest !== hash(predecessorRecord)
+          : fencedPredecessor
+            ? c.identity.environmentType !== 'DEVELOPMENT' ||
+              c.identity.appVersion !== '3.2.0' ||
+              c.judging?.approved !== false ||
+              !c.judging?.predecessor ||
+              !hex(c.drain.sourceEvidenceDigest) ||
+              !hex(c.drain.controlDigest) ||
+              c.judging.predecessor.drainDigest !== c.drain.digest ||
+              c.drain.digest !==
+                hash({
+                  kind: c.drain.kind,
+                  binding: c.drain.binding,
+                  expiresAt: c.drain.expiresAt,
+                  inventoryDigest: c.drain.inventoryDigest,
+                  sourceEvidenceDigest: c.drain.sourceEvidenceDigest,
+                  controlDigest: c.drain.controlDigest,
+                  predecessorRelease: c.judging.predecessor.release,
+                  predecessorConfigurationDigest: c.judging.predecessor.configurationDigest,
+                  predecessorAuthorityDigest: c.judging.predecessor.authorityDigest,
+                })
+            : c.drain.allVersionsTerminated !== true)
   )
     fail();
   exact(c.budget, ['requests', 'operations', 'bytes']);
@@ -181,7 +251,7 @@ function validateConfiguration(input) {
     fail();
   if (
     !Array.isArray(c.scope.roots) ||
-    !c.scope.roots.length ||
+    (!c.native && !c.scope.roots.length) ||
     c.scope.roots.length > 64 ||
     !c.scope.roots.every((v) => /^decision_[a-f0-9]{32}$/.test(v))
   )
@@ -204,8 +274,97 @@ function validateConfiguration(input) {
     !c.scope.queries.every(text)
   )
     fail();
+  if (
+    c.native &&
+    (c.scope.roots.length ||
+      keys ||
+      c.scope.queries.length ||
+      Object.values(c.scope.providers).some((v) => v.length))
+  )
+    fail();
   if (c.judging) validateJudging(c);
+  if (c.staging) {
+    exact(c.staging, [
+      'approved',
+      'grantDigest',
+      'validFrom',
+      'validUntil',
+      'availableResources',
+      'allocationDigest',
+    ]);
+    validateResources(c.staging.availableResources);
+    if (
+      c.identity.environmentType !== 'STAGING' ||
+      c.staging.approved !== true ||
+      !hex(c.staging.allocationDigest) ||
+      Object.entries(c.judging?.resourceBudget ?? {}).some(
+        ([key, value]) => value > c.staging.availableResources[key],
+      ) ||
+      c.judging?.approved !== false ||
+      !hex(c.staging.grantDigest) ||
+      !utc(c.staging.validFrom) ||
+      !utc(c.staging.validUntil) ||
+      c.staging.validFrom < c.validFrom ||
+      c.staging.validUntil > c.validUntil ||
+      c.staging.validFrom >= c.staging.validUntil ||
+      Date.parse(c.staging.validUntil) - Date.parse(c.staging.validFrom) > 2678400000
+    )
+      fail();
+  }
   return freeze(c);
+}
+export function initialHostedRecords(i, config, now, makeToken = token) {
+  const at = new Date(now).toISOString(),
+    candidate = {
+      schemaVersion: 1,
+      binding: i.binding,
+      configurationDigest: hash(config),
+      release: config.release,
+      authority: makeToken('control'),
+      generation: 1,
+      revision: 1,
+      state: 'CLOSED',
+      openedAt: at,
+      expiresAt: at,
+      data: canonical({
+        remaining: emptyBudget(),
+        primitive: '',
+        initialized: false,
+        budgetGranted: false,
+        last: null,
+        ...(config.native ? { nativeActivated: false, nativeRevoked: false } : {}),
+        ...(config.judging
+          ? {
+              resourceRemaining: emptyResources(),
+              resourceBudgetDigest: hash(config.judging.resourceBudget),
+              rate: {
+                epoch: Math.floor(now / 60000),
+                current: { sdkRequests: 0, readUnits: 0, writeUnits: 0 },
+                previous: { sdkRequests: 0, readUnits: 0, writeUnits: 0 },
+              },
+            }
+          : {}),
+      }),
+    };
+  return [
+    [CONTROL, controlKey(i.binding), candidate],
+    ...[0, 1].map((slot) => [
+      LEASE,
+      leaseKey(i.binding, slot),
+      {
+        schemaVersion: 1,
+        binding: i.binding,
+        authority: makeToken(`lease-${slot}`),
+        slot,
+        revision: 1,
+        state: 'IDLE',
+        generation: 0,
+        invocation: IDLE_SENTINEL,
+        token: IDLE_SENTINEL,
+        data: IDLE_SENTINEL,
+      },
+    ]),
+  ];
 }
 export function createHostedController({
   storage,
@@ -214,6 +373,7 @@ export function createHostedController({
   getRuntime,
   now = () => Date.now(),
   onLedger = () => {},
+  nativeReceipt,
 }) {
   if (configuration?.profiles !== undefined) {
     let entries = [];
@@ -231,19 +391,12 @@ export function createHostedController({
       entries = configuration.profiles.map((profile) => {
         const validated = validateConfiguration(profile);
         if (!validated) fail();
-        if (!validated.judging) fail();
+        if (!validated.judging || validated.native) fail();
+        // One staging profile per artifact prevents multiplying its reviewed remaining pool.
+        if (validated.staging && configuration.profiles.length !== 1) fail();
         for (const [key, value] of Object.entries(validated.judging.resourceBudget))
           totals[key] = (totals[key] ?? 0) + value;
-        const maxima = {
-          sdkRequests: 100000,
-          readUnits: 100000,
-          writeUnits: 100000,
-          readBytes: 80000000,
-          writeBytes: 80000000,
-          computeGBMillis: 150000000,
-          logBytes: 500000000,
-          retainedBytes: 64000000,
-        };
+        const maxima = resourceCeilings(validated);
         if (Object.entries(totals).some(([key, value]) => value > maxima[key])) fail();
         const binding = bindingFor(validated.identity);
         if (bindings.has(binding)) fail();
@@ -284,6 +437,14 @@ export function createHostedController({
   try {
     config = validateConfiguration(configuration);
     if (config && config.release !== releaseIdentity) fail();
+    if (
+      config?.native &&
+      (!nativeReceipt ||
+        hash(nativeReceipt) !== config.native.receiptDigest ||
+        nativeReceipt.state !== 'NATIVE_BOUND' ||
+        nativeReceipt.binding !== bindingFor(config.identity))
+    )
+      fail();
     // The actual current release requires durable resource accounting even for a TEST-only grant.
     // Historical synthetic controller fixtures explicitly inject their own release identity.
     if (config && !config.judging && releaseIdentity === RELEASE_IDENTITY) fail();
@@ -296,7 +457,8 @@ export function createHostedController({
     const i = identity(request, getRuntime());
     if (
       Object.entries(config.identity).some(([k, v]) => i[k] !== v) ||
-      !(operator ? config.operators : config.actors).includes(i.actor) ||
+      (!(config.native && !operator) &&
+        !(operator ? config.operators : config.actors).includes(i.actor)) ||
       (i.environmentType === 'PRODUCTION' && config.judging?.approved !== true)
     )
       fail();
@@ -355,15 +517,25 @@ export function createHostedController({
   async function read(entity, key, m, limits) {
     m.detail.controlReads++;
     counted(m, 'control', 0, 1, limits);
-    const v = await storage.entity(entity).get(key);
-    sdkUsage(m, 'read', { entityName: entity, key }, v, v === undefined ? 1 : 0);
+    const v = await meteredSdkRead(
+      m,
+      { entityName: entity, key },
+      () => storage.entity(entity).get(key),
+      (value) => (value === undefined ? 1 : 0),
+    );
     counted(m, 'control', v === undefined ? 1024 : Buffer.byteLength(canonical(v)), 0, limits);
     return v;
   }
   async function getControl(i, m, limits, allowPredecessor = false) {
     const v = await read(CONTROL, controlKey(i.binding), m, limits);
     if (v === undefined) return undefined;
-    validateControl(v, i.binding);
+    validateControl(v, i.binding, Boolean(config.native));
+    if (
+      config.native &&
+      (typeof controlData(v).nativeActivated !== 'boolean' ||
+        typeof controlData(v).nativeRevoked !== 'boolean')
+    )
+      fail();
     if (v.configurationDigest !== authorizationDigest || v.release !== config.release) {
       const p = config.judging?.predecessor;
       if (
@@ -388,66 +560,67 @@ export function createHostedController({
     return values;
   }
   async function initialize(i, m) {
-    const at = new Date(time()).toISOString(),
-      candidate = {
-        schemaVersion: 1,
-        binding: i.binding,
-        configurationDigest: authorizationDigest,
-        release: config.release,
-        authority: token(),
-        generation: 1,
-        revision: 1,
-        state: 'CLOSED',
-        openedAt: at,
-        expiresAt: at,
-        data: canonical({
-          remaining: emptyBudget(),
-          primitive: '',
-          initialized: false,
-          budgetGranted: false,
-          last: null,
-          ...(config.judging
-            ? {
-                resourceRemaining: emptyResources(),
-                resourceBudgetDigest: hash(config.judging.resourceBudget),
-                rate: {
-                  epoch: Math.floor(time() / 60000),
-                  current: { sdkRequests: 0, readUnits: 0, writeUnits: 0 },
-                  previous: { sdkRequests: 0, readUnits: 0, writeUnits: 0 },
-                },
-              }
-            : {}),
-        }),
-      };
-    const targets = [
-      [CONTROL, controlKey(i.binding), candidate],
-      ...[0, 1].map((slot) => [
-        LEASE,
-        leaseKey(i.binding, slot),
-        {
-          schemaVersion: 1,
-          binding: i.binding,
-          authority: token(),
-          slot,
-          revision: 1,
-          state: 'IDLE',
-          generation: 0,
-          invocation: '',
-          token: '',
-          data: '',
-        },
-      ]),
-    ];
+    // Native bootstrap must be published atomically with its lifecycle receipt. Never repair
+    // missing native control or lease records through the legacy piecemeal initializer.
+    if (config.native) fail();
+    const staging = config.drain.kind === STAGING_NO_WRITER;
+    if (
+      staging &&
+      (time() >= Date.parse(config.drain.expiresAt) ||
+        !reviewedStagingPredecessor(config) ||
+        (await read(CONSISTENCY, consistencyIdentity(i.installationId).key, m)) !== undefined)
+    )
+      fail();
+    const targets = initialHostedRecords(
+      i,
+      config,
+      time(),
+      staging ? (label) => hash([authorizationDigest, i.binding, label]) : token,
+    );
+    if (staging) {
+      // Publish control last. Only exact grant-bound idle leases may resume a partial claim.
+      targets.push(targets.shift());
+      for (const [entity, key, value] of targets) {
+        const old = await read(entity, key, m);
+        if (old !== undefined && (entity === CONTROL || canonical(old) !== canonical(value)))
+          fail();
+      }
+    }
     for (const [entity, key, value] of targets) {
       const old = await read(entity, key, m);
+      if (staging && old !== undefined && canonical(old) !== canonical(value)) fail();
       if (old === undefined) {
         m.detail.controlClaims++;
         counted(m, 'control', Buffer.byteLength(canonical(value)));
         try {
           sdkUsage(m, 'write', { entityName: entity, key, value, keyPolicy: 'FAIL_IF_EXISTS' });
           await storage.entity(entity).set(key, value, { keyPolicy: 'FAIL_IF_EXISTS' });
-        } catch {
-          /* Only the actual winner, never a lost acknowledgement, establishes initialization. */
+        } catch (error) {
+          // A write may have committed despite a lost acknowledgement. A validated readback below
+          // is the only way to accept it; never expose the native error or private key in logs.
+          const code = typeof error?.code === 'string' ? error.code : '';
+          const category = /VALIDATION|INVALID/.test(code)
+            ? 'validation'
+            : /CONFLICT|EXISTS|CONDITION/.test(code)
+              ? 'conflict'
+              : /RATE|THROTTL/.test(code)
+                ? 'rate-limited'
+                : 'unknown-write';
+          onLedger({
+            event: 'bootstrap-write-error',
+            category,
+            entity: entity === CONTROL ? 'control' : 'lease',
+          });
+          const observed = await read(entity, key, m);
+          if (observed === undefined) {
+            onLedger({
+              event: 'bootstrap-readback-missing',
+              category: 'missing-record',
+              entity: entity === CONTROL ? 'control' : 'lease',
+            });
+            fail();
+          }
+          if (canonical(observed) !== canonical(value)) fail();
         }
       }
     }
@@ -519,7 +692,7 @@ export function createHostedController({
     )
       fail();
     let consistency;
-    if (['TEST', 'JUDGING'].includes(expectedState)) {
+    if (['TEST', 'JUDGING', 'STAGING'].includes(expectedState)) {
       const raw = await read(CONSISTENCY, consistencyIdentity(i.installationId).key, m, limits);
       if (!raw) fail();
       consistency = validateConsistency(raw, i.installationId);
@@ -530,6 +703,8 @@ export function createHostedController({
     const l = ls.find((v) => v.state === 'IDLE');
     if (!l) fail();
     const d = controlData(c);
+    if (config.native && expectedState === 'JUDGING' && (!d.nativeActivated || d.nativeRevoked))
+      fail();
     if (
       d.remaining.requests < 1 ||
       d.remaining.operations < limits.operations ||
@@ -543,7 +718,12 @@ export function createHostedController({
         ? OPERATOR_RESOURCES
         : config.judging.operationResources[resolver]
       : undefined;
-    if (resourceReservation) reserveResources(d, resourceReservation, time());
+    if (resourceReservation) {
+      reserveResources(d, resourceReservation, time());
+      // Keep lease completion capacity independent of the business invocation. This reservation
+      // is persisted atomically with acquisition and is not refunded on failure or ambiguity.
+      reserveResources(d, CONTROL_RESOURCES, time());
+    }
     d.remaining.requests--;
     d.remaining.operations -= limits.operations;
     d.remaining.bytes -= limits.bytes;
@@ -615,6 +795,9 @@ export function createHostedController({
       limits,
       scope: config.scope,
       meter: m,
+      closureMeter: resourceReservation
+        ? { ...meter(), resourceReservation: CONTROL_RESOURCES }
+        : m,
       uncertain: false,
       finished: false,
       sealed: false,
@@ -657,13 +840,12 @@ export function createHostedController({
             if (targets.some((v) => id(v) === id(business))) m.detail.coReadDeduplicated++;
           }
           counted(m, 'control', 0, 1, limits);
-          const batch = await storage.batchGet(requested);
-          sdkUsage(
+          const batch = await meteredSdkRead(
             m,
-            'read',
             requested,
-            batch,
-            batch?.failedKeys?.filter((v) => v.error?.code === 'KEY_NOT_FOUND').length ?? 0,
+            () => storage.batchGet(requested),
+            (value) =>
+              value?.failedKeys?.filter((v) => v.error?.code === 'KEY_NOT_FOUND').length ?? 0,
           );
           if (!batch || !Array.isArray(batch.successfulKeys) || !Array.isArray(batch.failedKeys))
             fail();
@@ -687,7 +869,7 @@ export function createHostedController({
           const active = values.get(id(targets[0])),
             lease = values.get(id(targets[1]));
           if (!active || !lease) fail();
-          validateControl(active, i.binding);
+          validateControl(active, i.binding, Boolean(config.native));
           validateLease(lease, i.binding, l.slot);
           if (consistency) {
             const actual = values.get(id(targets[2]));
@@ -758,16 +940,16 @@ export function createHostedController({
     if (cap.uncertain) return false;
     const i = cap.identity,
       l = cap.lease,
-      m = cap.meter;
+      m = cap.closureMeter;
     const actual = await read(LEASE, leaseKey(i.binding, l.slot), m, cap.limits);
     if (!actual || canonical(actual) !== canonical(l)) fail();
     const idle = {
       ...l,
       revision: l.revision + 1,
       state: 'IDLE',
-      invocation: '',
-      token: '',
-      data: '',
+      invocation: IDLE_SENTINEL,
+      token: IDLE_SENTINEL,
+      data: IDLE_SENTINEL,
     };
     counted(m, 'control', Buffer.byteLength(canonical(idle)), 1, cap.limits);
     m.detail.controlTransactions++;
@@ -835,6 +1017,7 @@ export function createHostedController({
       slot: cap.lease.slot,
       uncertain: cap.uncertain,
       transactions: cap.transactions ?? [],
+      ...(cap.closureMeter !== cap.meter ? { closureUsage: cap.closureMeter.usage } : {}),
       ...cap.meter,
     });
     if (error) throw error;
@@ -843,13 +1026,54 @@ export function createHostedController({
   async function invoke(name, request, fn) {
     const m = meter();
     let issued = false;
+    let authorized = false;
+    let failurePhase = 'admission';
+    function diagnosed(result) {
+      if (
+        !authorized ||
+        result?.ok !== false ||
+        !['createDependencyWorkspace', 'getDependencyWorkspace', 'listDecisions'].includes(name)
+      )
+        return result;
+      const reference = randomUUID();
+      const code = [
+        'INTERNAL_ERROR',
+        'RATE_LIMITED',
+        'ALLOCATION_EXHAUSTED',
+        'CONFLICT',
+        'VALIDATION_ERROR',
+        'FORBIDDEN',
+        'DELETION_PENDING',
+        'IDEMPOTENCY_CONFLICT',
+        'NOT_FOUND',
+        'STORAGE_UNAVAILABLE',
+        'UNAUTHENTICATED',
+      ].includes(result.error?.code)
+        ? result.error.code
+        : 'UNCLASSIFIED';
+      onLedger({
+        event: 'operation-failure',
+        resolver: name,
+        phase: failurePhase,
+        code,
+        reference,
+      });
+      return {
+        ...result,
+        error: { ...result.error, message: result.error.message + ' Reference ' + reference + '.' },
+      };
+    }
     try {
       const started = time();
       const i = trusted(request);
+      authorized = true;
       const state = config.judging ? (await getControl(i, m))?.state : 'TEST';
       if (
-        !['TEST', 'JUDGING'].includes(state) ||
+        !['TEST', 'JUDGING', 'STAGING'].includes(state) ||
+        (state === 'STAGING' && config.staging?.approved !== true) ||
+        (state === 'JUDGING' && config.judging?.approved !== true) ||
         !config.operations[name] ||
+        (config.native && state !== 'JUDGING') ||
         (state === 'TEST' && UNSCOPED_RESOLVERS.includes(name))
       )
         fail();
@@ -862,17 +1086,24 @@ export function createHostedController({
         fail();
       if (p.clientRequestId !== undefined && !uuid(p.clientRequestId)) fail();
       const cap = await reserve(i, name, config.operations[name], state, m, started);
-      if (state === 'JUDGING') cap.dynamic = createJudgingScope(cap, p, request.context);
-      issued = true;
       const admittedRequest = {
         ...request,
-        context: { ...request.context, installationId: i.installationId },
+        context: { ...request.context, installationId: i.installationId, cloudId: i.cloudId },
       };
-      return await execute(cap, () =>
-        state === 'JUDGING' && name === 'getDecisionMonitoring'
+      if (['JUDGING', 'STAGING'].includes(state))
+        cap.dynamic = createJudgingScope(cap, p, admittedRequest.context);
+      issued = true;
+      failurePhase = 'service';
+      const response = await execute(cap, async () => {
+        const result = await (['JUDGING', 'STAGING'].includes(state) &&
+        name === 'getDecisionMonitoring'
           ? runMonitoringPage({ storage, cap, request: admittedRequest, fn, now: time })
-          : fn(admittedRequest),
-      );
+          : fn(admittedRequest));
+        failurePhase = 'completion';
+        return result;
+      });
+      failurePhase = 'service';
+      return diagnosed(response);
     } catch (error) {
       if (!issued)
         onLedger({ event: 'denied-product-request', resolver: name, denied: true, ...m });
@@ -880,8 +1111,8 @@ export function createHostedController({
         error instanceof DecisionError &&
         ['RATE_LIMITED', 'ALLOCATION_EXHAUSTED'].includes(error.code)
       )
-        return { ok: false, error: { code: error.code, message: error.message } };
-      return unavailable();
+        return diagnosed({ ok: false, error: { code: error.code, message: error.message } });
+      return diagnosed(unavailable());
     }
   }
   async function operator(request) {
@@ -921,11 +1152,30 @@ export function createHostedController({
                 'judgingGrantDigest',
                 'expiresAt',
               ],
+              ...(config.staging
+                ? {
+                    'admit-staging': [
+                      'expectedGeneration',
+                      'approvalDigest',
+                      'financeDigest',
+                      'drainEvidenceDigest',
+                      'stagingGrantDigest',
+                      'expiresAt',
+                    ],
+                  }
+                : {}),
               handoff: ['expectedGeneration', 'approvalDigest', 'drainEvidenceDigest'],
             }
           : {}),
       };
       if (!Object.hasOwn(fields, p.action)) fail();
+      if (
+        config.native &&
+        !['inspect', 'close', 'enter-maintenance', 'run-maintenance', 'admit-judging'].includes(
+          p.action,
+        )
+      )
+        fail();
       exact(p, [...common, ...fields[p.action]]);
       let c = await getControl(i, m, undefined, ['handoff', 'inspect'].includes(p.action));
       if (
@@ -945,9 +1195,15 @@ export function createHostedController({
           ok: true,
           data: {
             state: c?.state ?? 'CLOSED',
+            controlInitialized: Boolean(c),
+            idleLeases: ls.filter((v) => v?.state === 'IDLE').length,
+            missingLeases: ls.filter((v) => !v).length,
             generation: c?.generation ?? 0,
             expiresAt: c?.expiresAt ?? null,
             activeLeases: ls.filter((v) => v?.state === 'OCCUPIED').length,
+            ...(c && controlData(c).resourceRemaining
+              ? { resourceRemaining: controlData(c).resourceRemaining }
+              : {}),
             authorizationDigest,
             ...(c && c.release !== config.release ? { handoffRequired: true } : {}),
           },
@@ -995,6 +1251,13 @@ export function createHostedController({
         );
         return { ok: true, data: result };
       }
+      if (
+        config.native &&
+        (!c ||
+          ((controlData(c).nativeActivated || controlData(c).nativeRevoked) &&
+            !['inspect', 'close'].includes(p.action)))
+      )
+        fail();
       if (p.action === 'close') {
         if (!text(p.reason)) fail();
         if (!c) {
@@ -1005,6 +1268,7 @@ export function createHostedController({
         const d = controlData(c),
           result = { state: 'CLOSED', generation: c.generation + 1 };
         // Closing revokes admission, not the remaining approved allocation. Never refund or reset it.
+        if (config.native && p.reason === 'Administrator requested closure') d.nativeRevoked = true;
         d.last = { requestId: p.requestId, intent, result };
         await transition(
           i,
@@ -1021,7 +1285,9 @@ export function createHostedController({
         return { ok: true, data: result };
       }
       evidence();
-      if (['enter-maintenance', 'admit-test', 'admit-judging'].includes(p.action)) {
+      if (
+        ['enter-maintenance', 'admit-test', 'admit-judging', 'admit-staging'].includes(p.action)
+      ) {
         if (
           p.approvalDigest !== config.approvalDigest ||
           p.financeDigest !== config.financial.digest ||
@@ -1032,9 +1298,17 @@ export function createHostedController({
               p.judgingGrantDigest !== config.judging?.grantDigest ||
               new Date(time()).toISOString() < config.judging.validFrom ||
               p.expiresAt > config.judging.validUntil)) ||
+          (p.action === 'admit-staging' &&
+            (config.staging?.approved !== true ||
+              p.stagingGrantDigest !== config.staging?.grantDigest ||
+              new Date(time()).toISOString() < config.staging.validFrom ||
+              p.expiresAt > config.staging.validUntil)) ||
           !utc(p.expiresAt) ||
           Date.parse(p.expiresAt) <= time() ||
-          Date.parse(p.expiresAt) - time() > (p.action === 'admit-judging' ? 2678400000 : 570000) ||
+          Date.parse(p.expiresAt) - time() >
+            (['admit-judging', 'admit-staging'].includes(p.action)
+              ? judgingWindowMillis(Boolean(config.native) && p.action === 'admit-judging')
+              : 570000) ||
           p.expiresAt > config.validUntil ||
           p.expiresAt > config.financial.expiresAt ||
           p.expiresAt > config.drain.expiresAt
@@ -1048,16 +1322,18 @@ export function createHostedController({
         if (ls.some((v) => !v || v.state !== 'IDLE') || c.state !== 'CLOSED') fail();
         const result = {
           state:
-            p.action === 'admit-judging'
-              ? 'JUDGING'
-              : p.action === 'admit-test'
-                ? 'TEST'
-                : 'MAINTENANCE',
+            p.action === 'admit-staging'
+              ? 'STAGING'
+              : p.action === 'admit-judging'
+                ? 'JUDGING'
+                : p.action === 'admit-test'
+                  ? 'TEST'
+                  : 'MAINTENANCE',
           generation: c.generation + 1,
         };
         const d = controlData(c);
         if (
-          ['admit-test', 'admit-judging'].includes(p.action) &&
+          ['admit-test', 'admit-judging', 'admit-staging'].includes(p.action) &&
           (!hex(d.primitive) || !d.initialized)
         )
           fail();
@@ -1072,11 +1348,46 @@ export function createHostedController({
           d.budgetGranted = true;
           if (config.judging) {
             d.resourceRemaining = { ...config.judging.resourceBudget };
+            // Recovery reserves its bounded pre-admission and diagnostic consumption as debt.
+            // Apply it exactly once, when this installation's allocation is first granted.
+            if (d.resourceDebt) {
+              for (const [key, amount] of Object.entries(d.resourceDebt)) {
+                if (amount > d.resourceRemaining[key]) fail();
+                d.resourceRemaining[key] -= amount;
+              }
+              // The final recovery transaction may have been submitted long before its
+              // acknowledgement. Rebook its full prepaid debt in the first grant's actual
+              // window, rather than trusting a timestamp from a possibly delayed write.
+              const epoch = Math.floor(time() / 60000);
+              if (epoch < d.rate.epoch) fail();
+              const oldRate = d.rate;
+              const prepaid = {
+                sdkRequests: d.resourceDebt.sdkRequests,
+                readUnits: d.resourceDebt.readUnits,
+                writeUnits: d.resourceDebt.writeUnits,
+              };
+              d.rate = {
+                epoch,
+                current: Object.fromEntries(
+                  Object.keys(prepaid).map((key) => [
+                    key,
+                    Math.max(prepaid[key], epoch === oldRate.epoch ? oldRate.current[key] : 0),
+                  ]),
+                ),
+                previous:
+                  epoch === oldRate.epoch
+                    ? oldRate.previous
+                    : epoch === oldRate.epoch + 1
+                      ? oldRate.current
+                      : { sdkRequests: 0, readUnits: 0, writeUnits: 0 },
+              };
+            }
             reserveResources(d, { ...CONTROL_RESOURCES, retainedBytes: 32768 }, time());
           }
         }
         if (d.remaining.requests < 1 || d.remaining.operations < 1024 || d.remaining.bytes < 16384)
           fail();
+        if (config.native && p.action === 'admit-judging') d.nativeActivated = true;
         d.last = { requestId: p.requestId, intent, result };
         await transition(
           i,

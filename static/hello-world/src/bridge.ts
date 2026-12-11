@@ -4,7 +4,7 @@ import {
   captureViewerInvocation,
   viewerInvocationEpoch,
 } from './shell/viewer-session';
-export * from '@forge/bridge';
+export { view, router } from '@forge/bridge';
 // Serialize ordinary foreground work inside the viewer boundary. Selection and export operations
 // stay independent so a stalled prior selection cannot prevent a newer one. New viewer epochs
 // get a fresh queue; interactive selection/export/closure never waits behind this auxiliary queue. Backend authority remains decisive.

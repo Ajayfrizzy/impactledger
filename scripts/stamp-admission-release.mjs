@@ -9,6 +9,7 @@ async function tree(folder) {
     if (e.isDirectory()) files.push(...(await tree(path)));
     else if (
       !excluded.has(path) &&
+      e.name !== '.DS_Store' &&
       !e.name.includes('.test.') &&
       !e.name.includes('.fixture.') &&
       !e.name.endsWith('-fixture.ts')
@@ -51,9 +52,9 @@ if (process.argv.includes('--check')) {
     'src/admission/release-identity.mjs',
     `// Generated from canonical release inputs; never an authorization or financial approval.\nexport const RELEASE_IDENTITY = '${digest}';\n`,
   );
-  await mkdir('docs/reports/evidence/R-G03C', { recursive: true });
+  await mkdir('docs/reports/evidence/development-test', { recursive: true });
   await writeFile(
-    'docs/reports/evidence/R-G03C/release-input-inventory.json',
+    'docs/reports/evidence/development-test/release-input-inventory.json',
     JSON.stringify(
       {
         algorithm: 'SHA256(UTF8(JSON.stringify(sorted [{path,sha256}])))',
@@ -66,6 +67,7 @@ if (process.argv.includes('--check')) {
           'docs',
           'build outputs',
           'dependencies',
+          '.DS_Store',
           '.git',
         ],
         releaseDigest: digest,

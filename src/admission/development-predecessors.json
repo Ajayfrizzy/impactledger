@@ -1,0 +1,31 @@
+{
+  "appId": "ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f",
+  "environmentId": "00000000-0000-4000-8000-000000000000",
+  "environmentType": "DEVELOPMENT",
+  "installationId": "00000000-0000-4000-8000-000000000001",
+  "inventory": [
+    {
+      "deployedAt": "2026-10-28T15:44:24Z",
+      "major": 2,
+      "sourceCorrespondence": "e88da3f05307088244479b2585e0b7bdb1647224"
+    },
+    {
+      "deployedAt": "2026-10-28T16:19:08Z",
+      "major": 2,
+      "sourceCorrespondence": "3967efef8393516965f282ebdead29079c757eb5"
+    },
+    {
+      "version": "3.0.0",
+      "disabledReleaseCommit": "1ba2656675ad7ba6eb42e17684098cfff3cbc135"
+    }
+  ],
+  "sourceEvidence": {
+    "m0BackendTree": "8fcb7772c4bb4f2c717fe027b283a6d7043679ce",
+    "m0ManifestBlob": "20a0db9503bde7effbd28e05b9cfd762b9922563",
+    "resolver": "getText",
+    "firstStorageWriter": "c1ae90a570384052c809a67ccbf32b149d930f13",
+    "closeout": "docs/reports/M0-completion.md",
+    "smokeTest": "docs/reports/M0.5-smoke-test-investigation.md"
+  },
+  "classificationEnabled": false
+}

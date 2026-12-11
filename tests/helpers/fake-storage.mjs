@@ -5,6 +5,24 @@ import {
   WORK_LINK_ENTITY,
 } from '../../src/decisions/forge-repository.mjs';
 import { faultPlan } from './fault-plan.mjs';
+import { readFileSync } from 'node:fs';
+
+// Only declared string attributes are constrained; strings inside JSON values are not attributes.
+const stringAttributes = new Map();
+let schemaEntity, schemaAttribute;
+for (const line of readFileSync(new URL('../../manifest.yml', import.meta.url), 'utf8').split(
+  '\n',
+)) {
+  const entity = line.match(/^ {6}- name: (impactledger-[\w-]+)$/);
+  if (entity) {
+    schemaEntity = entity[1];
+    stringAttributes.set(schemaEntity, new Set());
+  }
+  const attribute = line.match(/^ {10}([A-Za-z][\w]*):$/);
+  if (attribute) schemaAttribute = attribute[1];
+  if (line === '            type: string' && schemaEntity && schemaAttribute)
+    stringAttributes.get(schemaEntity).add(schemaAttribute);
+}
 
 const INDEX_FIELDS = {
   'by-workspace-created': 'workspaceId',
@@ -25,7 +43,7 @@ const INDEX_FIELDS = {
 };
 
 export class FakeStorage {
-  constructor({ rejectUndeclaredId = false } = {}) {
+  constructor({ rejectUndeclaredId = false, enforceStringAttributes = false } = {}) {
     this.entities = new Map([
       ['impactledger-dependency-consistency', new Map()],
       ['impactledger-decision-change', new Map()],
@@ -41,6 +59,7 @@ export class FakeStorage {
     this.transactionWaiters = [];
     this.beforeTransactionExecute = undefined;
     this.rejectUndeclaredId = rejectUndeclaredId;
+    this.enforceStringAttributes = enforceStringAttributes;
   }
 
   // SDK-shaped local batch: members complete independently and do not form a snapshot.
@@ -63,12 +82,19 @@ export class FakeStorage {
     return { successfulKeys, failedKeys };
   }
 
-  validateEntityValue(value) {
+  validateEntityValue(value, entityName) {
     if (this.rejectUndeclaredId && Object.hasOwn(value, 'id')) {
       const error = new Error('schema validation rejected sensitive fixture content');
       error.code = 'INVALID_ENTITY_VALUE';
       throw error;
     }
+    if (this.enforceStringAttributes)
+      for (const key of stringAttributes.get(entityName) ?? [])
+        if (Object.hasOwn(value, key) && (typeof value[key] !== 'string' || !value[key].trim())) {
+          const error = new Error('Invalid custom entity string attribute');
+          error.code = 'INVALID_ENTITY_VALUE';
+          throw error;
+        }
   }
 
   entity(name) {
@@ -80,7 +106,7 @@ export class FakeStorage {
       },
       set: async (key, value, options = {}) => {
         await this.faults.hit('reservation.before', { entity: name, key, value });
-        this.validateEntityValue(value);
+        this.validateEntityValue(value, name);
         if (options.keyPolicy === 'FAIL_IF_EXISTS' && values.has(key)) {
           throw new Error('key exists');
         }
@@ -209,7 +235,8 @@ export class FakeStorage {
         if (new Set(operations.map((operation) => operation.key)).size !== operations.length)
           throw new Error('duplicate transaction key');
         for (const operation of operations) {
-          if (!operation.checkOnly) this.validateEntityValue(operation.value);
+          if (!operation.checkOnly)
+            this.validateEntityValue(operation.value, operation.entity.entityName);
         }
         for (const operation of operations) await this.faults.hit('condition', { operation });
         await this.faults.hit('transaction.commit', { operations });

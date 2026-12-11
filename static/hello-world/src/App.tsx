@@ -1,4 +1,8 @@
-import { HOSTED_VERIFICATION_CLIENT_MODE } from './verification/config';
+import { NativeOnboarding } from './verification/NativeOnboarding';
+import {
+  HOSTED_VERIFICATION_CLIENT_MODE,
+  NATIVE_PRODUCTION_CLIENT_MODE,
+} from './verification/config';
 import { VerificationClient } from './verification/VerificationClient';
 import { ViewerBoundary } from './shell/ViewerBoundary';
 import { viewerInvocationEpoch } from './shell/viewer-session';
@@ -32,7 +36,7 @@ const STATUS_LABELS: Record<DecisionStatus, string> = {
 };
 type ListState =
   | { state: 'loading' }
-  | { state: 'error'; message: string; code: string }
+  | { state: 'error'; message: string; code: string; appliedFilters: Readonly<DecisionFilters> }
   | {
       state: 'ready';
       decisions: Decision[];
@@ -50,6 +54,25 @@ function newRequestId() {
   return globalThis.crypto.randomUUID();
 }
 
+function registerError(error: unknown) {
+  return (
+    'listDecisions · ' +
+    (error instanceof DecisionApiError &&
+    [
+      'INTERNAL_ERROR',
+      'STORAGE_UNAVAILABLE',
+      'RATE_LIMITED',
+      'ALLOCATION_EXHAUSTED',
+      'VALIDATION_ERROR',
+      'FORBIDDEN',
+    ].includes(error.code)
+      ? error.code
+      : 'UNAVAILABLE') +
+    (error instanceof DecisionApiError
+      ? (error.message.match(/ Reference [a-f0-9-]{36}\.$/)?.[0] ?? '')
+      : '')
+  );
+}
 function messageFrom(error: unknown) {
   return error instanceof Error ? error.message : 'ImpactLedger could not complete the request.';
 }
@@ -381,7 +404,8 @@ function AppSession() {
         listContinuation.current = undefined;
         setListState({
           state: 'error',
-          message: messageFrom(error),
+          message: registerError(error),
+          appliedFilters: queryFilters,
           code: error instanceof DecisionApiError ? error.code : 'CONNECTION_ERROR',
         });
       } finally {
@@ -415,7 +439,8 @@ function AppSession() {
         if (active && request === listRequest.current) {
           setListState({
             state: 'error',
-            message: messageFrom(error),
+            message: registerError(error),
+            appliedFilters: queryFilters,
             code: error instanceof DecisionApiError ? error.code : 'CONNECTION_ERROR',
           });
         }
@@ -788,13 +813,12 @@ function AppSession() {
                     : 'Decisions are unavailable'}
                 </h2>
                 <p>{listState.message}</p>
-                {listState.code === 'INTERNAL_ERROR' && (
-                  <p>
-                    This installation may require activation. Ask the ImpactLedger owner to
-                    recognize this installation and approve access. An installation link alone does
-                    not activate the app.
-                  </p>
-                )}
+                <p>
+                  Applied register query · Owned by me{' '}
+                  {listState.appliedFilters.ownedByMe ? 'on' : 'off'} · Status{' '}
+                  {listState.appliedFilters.status || 'all'} · Project{' '}
+                  {listState.appliedFilters.projectKey || 'all'}
+                </p>
                 <button
                   className="button button--secondary"
                   type="button"
@@ -1317,6 +1341,7 @@ function DecisionDetailPanel({
         </Feature>
         <Feature screens={['dependencies']}>
           <DependencyWorkspaces
+            recoveryScope={detail.workspaceRecoveryScope}
             onSelected={setRequestedWorkspace}
             selectedWorkspaceId={requestedWorkspace}
             canManage={
@@ -1378,7 +1403,15 @@ function DecisionDetailPanel({
 export default function App() {
   return (
     <ViewerBoundary>
-      {HOSTED_VERIFICATION_CLIENT_MODE ? <VerificationClient /> : <AppSession />}
+      {HOSTED_VERIFICATION_CLIENT_MODE ? (
+        <VerificationClient />
+      ) : NATIVE_PRODUCTION_CLIENT_MODE ? (
+        <NativeOnboarding>
+          <AppSession />
+        </NativeOnboarding>
+      ) : (
+        <AppSession />
+      )}
     </ViewerBoundary>
   );
 }

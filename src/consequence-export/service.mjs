@@ -210,7 +210,7 @@ export function createConsequenceExportService({
               category('dependencies', fence ? 'selected-records' : 'unavailable');
               category('externalReferences', 'selected-records');
               if (fence) {
-                const anchors = [],
+                const anchors = new Set(),
                   workspaceIds = new Set();
                 for (const c of data.cases)
                   for (const ref of c.commitmentRefs) {
@@ -230,7 +230,7 @@ export function createConsequenceExportService({
                         membership.decisionId !== id
                       )
                         throw new Error('Dependency anchor unavailable');
-                      anchors.push(ref.commitmentId);
+                      anchors.add(ref.commitmentId);
                       workspaceIds.add(child.dependencyWorkspaceId);
                     }
                   }
@@ -239,13 +239,14 @@ export function createConsequenceExportService({
                   const w = await get(WORKSPACE, wid);
                   if (!validDependency(WORKSPACE, w, wid) || w.installationBinding !== hash(tenant))
                     throw new Error('Dependency workspace unavailable');
+                  const parentNodes = new Set(
+                    w.nodes.filter((n) => n.decisionId === id).map((n) => n.commitmentId),
+                  );
                   const relevant = w.edges
                     .filter(
                       (e) =>
-                        [e.prerequisiteId, e.dependentId].some((key) => anchors.includes(key)) &&
-                        [e.prerequisiteId, e.dependentId].every((key) =>
-                          w.nodes.some((n) => n.commitmentId === key && n.decisionId === id),
-                        ),
+                        [e.prerequisiteId, e.dependentId].some((key) => anchors.has(key)) &&
+                        [e.prerequisiteId, e.dependentId].every((key) => parentNodes.has(key)),
                     )
                     .sort((a, b) => a.edgeId.localeCompare(b.edgeId));
                   if (relevant.length > 4) data.completeness.categories.dependencies.hasMore = true;

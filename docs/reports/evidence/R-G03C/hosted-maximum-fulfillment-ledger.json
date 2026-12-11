@@ -302,7 +302,7 @@
           "impactledger-dependency-consistency",
           "impactledger-admission-control"
         ],
-        "fenceConditionDigest": "8897bb8cd7823aaf5c5194c4831400d6f581402f5cf881cbc2e2706f2aa13a9a",
+        "fenceConditionDigest": "0fd64e22cd42787b172599b9e87207b4bf79dec3d3e2cbbf7ce02daeb9e92fb0",
         "fenceFields": [
           "schemaVersion",
           "binding",
@@ -318,8 +318,8 @@
       "sdkRequests": 59,
       "readUnits": 54,
       "writeUnits": 6,
-      "readBytes": 122251,
-      "writeBytes": 24470,
+      "readBytes": 122257,
+      "writeBytes": 24475,
       "computeGBMillis": 0,
       "logBytes": 0,
       "retainedBytes": 0
@@ -328,7 +328,7 @@
     "business": 45,
     "phases": 24,
     "projection": 1,
-    "bytes": 159797,
+    "bytes": 159806,
     "detail": {
       "controlReads": 152,
       "controlBatches": 49,
@@ -346,9 +346,10 @@
       "businessTransactionChecks": 18,
       "providerPhases": 0
     },
+    "pendingSdkReads": 0,
     "billableEstimate": {
-      "readDataBytes": 97456,
-      "writeDataBytes": 5655,
+      "readDataBytes": 97462,
+      "writeDataBytes": 5658,
       "emptyReads": 1,
       "transactionConditionMetering": "not established locally"
     }
