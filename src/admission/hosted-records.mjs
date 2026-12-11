@@ -42,7 +42,30 @@ export function identity(request, runtime) {
   const normalized = normalizeForgeContext(runtime),
     c = request?.context;
   if (!normalized || !text(c?.accountId) || !text(runtime?.invocationId)) fail();
-  const i = { ...normalized, actor: c.accountId, invocation: runtime.invocationId };
+  let cloudId;
+  if (runtime.installation !== undefined) {
+    const installation = runtime.installation;
+    if (
+      !installation ||
+      installation.ari?.installationId !== normalized.installationId ||
+      !Array.isArray(installation.contexts)
+    )
+      fail();
+    const clouds = new Set();
+    for (const context of installation.contexts) {
+      if (context?.cloudId === undefined) continue;
+      if (
+        typeof context.cloudId !== 'string' ||
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(context.cloudId)
+      )
+        fail();
+      clouds.add(context.cloudId);
+    }
+    if (clouds.size > 1) fail();
+    cloudId = [...clouds][0];
+    if (cloudId && c.cloudId !== undefined && c.cloudId !== cloudId) fail();
+  }
+  const i = { ...normalized, actor: c.accountId, invocation: runtime.invocationId, cloudId };
   for (const [k, v] of [
     ['installationId', i.installationId],
     ['environmentId', i.environmentId],
@@ -60,7 +83,7 @@ function validateOutcome(r) {
   if (r?.state !== undefined) {
     exact(r, ['state', 'generation']);
     if (
-      !['CLOSED', 'TEST', 'MAINTENANCE', 'JUDGING'].includes(r.state) ||
+      !['CLOSED', 'TEST', 'MAINTENANCE', 'JUDGING', 'STAGING'].includes(r.state) ||
       !integer(r.generation) ||
       r.generation < 1
     )
@@ -137,6 +160,8 @@ export function controlData(record) {
     'initialized',
     'budgetGranted',
     'last',
+    ...(Object.hasOwn(d, 'nativeActivated') ? ['nativeActivated'] : []),
+    ...(Object.hasOwn(d, 'nativeRevoked') ? ['nativeRevoked'] : []),
     ...(Object.hasOwn(d, 'resourceRemaining')
       ? [
           'resourceRemaining',
@@ -157,6 +182,9 @@ export function controlData(record) {
     if (d.resourceDebt) validateResources(d.resourceDebt);
     if (d.resourceBudgetDigest !== undefined && !hex(d.resourceBudgetDigest)) fail();
   }
+  if (Object.hasOwn(d, 'nativeActivated') && typeof d.nativeActivated !== 'boolean') fail();
+  if (Object.hasOwn(d, 'nativeRevoked') && typeof d.nativeRevoked !== 'boolean') fail();
+  if (d.nativeActivated && (!d.initialized || !d.budgetGranted || !hex(d.primitive))) fail();
   if (typeof d.initialized !== 'boolean' || typeof d.budgetGranted !== 'boolean') fail();
   exact(d.remaining, ['requests', 'operations', 'bytes']);
   if (
@@ -187,7 +215,12 @@ export function controlData(record) {
     fail();
   return d;
 }
-export function validateControl(v, binding) {
+// Only the receipt-bound native production controller may select the longer judging window.
+export function judgingWindowMillis(nativeProduction) {
+  return (nativeProduction === true ? 60 : 31) * 86400000;
+}
+
+export function validateControl(v, binding, nativeProduction = false) {
   exact(v, [
     'schemaVersion',
     'binding',
@@ -211,7 +244,7 @@ export function validateControl(v, binding) {
     v.generation < 1 ||
     !integer(v.revision) ||
     v.revision < 1 ||
-    !['CLOSED', 'MAINTENANCE', 'TEST', 'JUDGING'].includes(v.state) ||
+    !['CLOSED', 'MAINTENANCE', 'TEST', 'JUDGING', 'STAGING'].includes(v.state) ||
     !utc(v.openedAt) ||
     !utc(v.expiresAt) ||
     Buffer.byteLength(canonical(v)) > 16384
@@ -221,10 +254,23 @@ export function validateControl(v, binding) {
     v.state !== 'CLOSED' &&
     (v.openedAt >= v.expiresAt ||
       Date.parse(v.expiresAt) - Date.parse(v.openedAt) >
-        (v.state === 'JUDGING' ? 2678400000 : 570000))
+        (['JUDGING', 'STAGING'].includes(v.state)
+          ? judgingWindowMillis(nativeProduction && v.state === 'JUDGING')
+          : 570000))
   )
     fail();
-  controlData(v);
+  const d = controlData(v);
+  if (Object.hasOwn(d, 'nativeActivated') || Object.hasOwn(d, 'nativeRevoked')) {
+    if (
+      typeof d.nativeActivated !== 'boolean' ||
+      typeof d.nativeRevoked !== 'boolean' ||
+      !['CLOSED', 'MAINTENANCE', 'JUDGING'].includes(v.state) ||
+      (d.nativeRevoked && v.state !== 'CLOSED') ||
+      (v.state === 'JUDGING' && !d.nativeActivated) ||
+      (d.nativeActivated && v.state === 'MAINTENANCE')
+    )
+      fail();
+  }
   return v;
 }
 export function validateLease(v, binding, slot) {

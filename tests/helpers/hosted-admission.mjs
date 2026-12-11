@@ -76,6 +76,7 @@ export function hostedHarness({
     environmentAri: { environmentId: identity.environmentId },
     environmentType: config.identity.environmentType,
     installationAri: { installationId: INSTALLATION },
+    installation: { ari: { installationId: INSTALLATION }, contexts: [{ cloudId: INSTALLATION }] },
     appVersion: identity.appVersion,
     invocationId: 'synthetic-invocation',
   };

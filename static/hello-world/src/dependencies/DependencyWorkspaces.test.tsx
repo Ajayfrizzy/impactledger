@@ -7,14 +7,23 @@ import fixture from './dependency.fixture.json';
 import type { Decision } from '../decisions/types';
 import { DependencyWorkspaces } from './DependencyWorkspaces';
 import { observation, workspace } from './api';
+Object.defineProperty(navigator, 'locks', {
+  configurable: true,
+  value: {
+    request: async (_key: string, _options: unknown, run: (lock: object) => Promise<void>) =>
+      run({}),
+  },
+});
 vi.mock('@forge/bridge', () => ({ invoke: vi.fn() }));
 afterEach(() => {
   cleanup();
+  localStorage.clear();
   vi.resetAllMocks();
 });
 const mount = () =>
   render(
     <DependencyWorkspaces
+      recoveryScope={'a'.repeat(64)}
       canManage
       decision={fixture.decision as Decision}
       onOpenCommitment={vi.fn()}
@@ -74,6 +83,7 @@ it('renders genuine directed SVG/list parity and current blocked health with saf
   const open = vi.fn();
   render(
     <DependencyWorkspaces
+      recoveryScope={'a'.repeat(64)}
       canManage
       decision={fixture.decision as Decision}
       onOpenCommitment={open}
@@ -182,6 +192,7 @@ it('suppresses stale workspace response after decision navigation', async () => 
   fireEvent.click(screen.getByRole('button', { name: 'Discover dependency workspaces' }));
   view.rerender(
     <DependencyWorkspaces
+      recoveryScope={'a'.repeat(64)}
       canManage
       decision={{ ...fixture.decision, id: 'decision_' + 'f'.repeat(32) } as Decision}
       onOpenCommitment={vi.fn()}
@@ -255,4 +266,166 @@ it('activates an approved dependency and removes it only after explicit approval
       }),
     ).toBeNull(),
   );
+});
+
+it('recovers the exact submission across remount and parent revision, then retries only acknowledged detail', async () => {
+  let attempts = 0,
+    details = 0;
+  mock((name) => {
+    if (name === 'createDependencyWorkspace') {
+      if (++attempts === 1) throw Error('private transport data');
+      return fixture.created;
+    }
+    if (++details === 1) throw Error('private detail');
+    return fixture.empty;
+  });
+  const original = mount();
+  fireEvent.change(screen.getByLabelText('Workspace title'), { target: { value: 'Original' } });
+  fireEvent.change(screen.getByLabelText('Workspace description'), {
+    target: { value: 'Original description' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Create dependency workspace' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('uncertain');
+  const payload = structuredClone(vi.mocked(invoke).mock.calls[0][1]);
+  original.unmount();
+  const next = render(
+    <DependencyWorkspaces
+      recoveryScope={'a'.repeat(64)}
+      decision={{ ...fixture.decision, version: 77 } as Decision}
+      onOpenCommitment={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Recover saved workspace command' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('detail retrieval failed');
+  expect(vi.mocked(invoke).mock.calls[1][1]).toEqual(payload);
+  next.unmount();
+  mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Retrieve acknowledged workspace detail' }));
+  await screen.findByRole('article', { name: 'Dependency workspace detail' });
+  expect(attempts).toBe(2);
+  expect(details).toBe(2);
+  expect(localStorage.length).toBe(0);
+});
+it('clears a definitively rejected first submission without exposing private messages', async () => {
+  mock(() => ({ ok: false, error: { code: 'FORBIDDEN', message: 'secret user content' } }));
+  mount();
+  fireEvent.change(screen.getByLabelText('Workspace title'), { target: { value: 'Testing' } });
+  fireEvent.change(screen.getByLabelText('Workspace description'), {
+    target: { value: 'Description' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Create dependency workspace' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('authority');
+  expect(document.body.textContent).not.toContain('secret user content');
+  expect(localStorage.length).toBe(0);
+});
+it('isolates journals by trusted actor/installation scope and refuses changed fingerprints', async () => {
+  const { recoveryJournal } = await import('./recovery');
+  const a = recoveryJournal('a'.repeat(64), fixture.decision.id);
+  const b = recoveryJournal('b'.repeat(64), fixture.decision.id);
+  const entry = a.begin('createDependencyWorkspace', {
+    decisionId: fixture.decision.id,
+    expectedDecisionVersion: 1,
+    title: 'Original',
+  });
+  expect(b.peek()).toBeUndefined();
+  expect(() => a.begin(entry.method, { ...entry.payload, title: 'Changed' })).toThrow();
+  expect(() =>
+    a.acknowledge(
+      { ...entry, payload: { ...entry.payload, title: 'Changed' } },
+      fixture.created.data.workspace.id,
+    ),
+  ).toThrow();
+  expect(a.peek()?.payload).toEqual(entry.payload);
+});
+
+it('finishes acknowledged recovery through the ordinary workspace link without replaying the mutation', async () => {
+  const { recoveryJournal } = await import('./recovery');
+  const journal = recoveryJournal('a'.repeat(64), fixture.decision.id);
+  const id = fixture.oneNode.data.workspace.id;
+  const entry = journal.begin('enrollDependencyCommitment', {
+    decisionId: fixture.decision.id,
+    expectedDecisionVersion: fixture.decision.version,
+    workspaceId: id,
+    expectedVersion: 1,
+    commitmentId: fixture.oneNode.data.nodes[0].commitmentId,
+    expectedCommitmentVersion: 1,
+  });
+  journal.acknowledge(entry, id);
+  const olderList = {
+    ...fixture.list,
+    data: { ...fixture.list.data, values: [fixture.empty.data.workspace] },
+  };
+  mock((name) => (name === 'listDependencyWorkspaces' ? olderList : fixture.oneNode));
+  mount();
+  await select();
+  await waitFor(() => expect(journal.peek()).toBeUndefined());
+  expect(screen.getByText(/newer direct observation: v2/)).toBeTruthy();
+  expect(screen.queryByText(/Saved command/)).toBeNull();
+  expect(vi.mocked(invoke).mock.calls.map((v) => v[0])).toEqual([
+    'listDependencyWorkspaces',
+    'getDependencyWorkspace',
+  ]);
+});
+
+it('retains an acknowledged command after a conflicting workspace observation', async () => {
+  const { recoveryJournal } = await import('./recovery');
+  const journal = recoveryJournal('a'.repeat(64), fixture.decision.id);
+  const entry = journal.begin('enrollDependencyCommitment', {
+    decisionId: fixture.decision.id,
+    expectedDecisionVersion: fixture.decision.version,
+  });
+  journal.acknowledge(entry, fixture.empty.data.workspace.id);
+  mock((name) =>
+    name === 'listDependencyWorkspaces'
+      ? fixture.list
+      : { ok: false, error: { code: 'CONFLICT', message: 'private' } },
+  );
+  mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Discover dependency workspaces' }));
+  fireEvent.click(await screen.findByRole('button', { name: /Gateway cutover · v/ }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('detail retrieval failed');
+  expect(journal.peek()?.workspaceId).toBe(fixture.empty.data.workspace.id);
+  expect(vi.mocked(invoke).mock.calls.map((v) => v[0])).toEqual([
+    'listDependencyWorkspaces',
+    'getDependencyWorkspace',
+  ]);
+});
+
+it('does not resolve or replay an unacknowledged request through an ordinary detail read', async () => {
+  const { recoveryJournal } = await import('./recovery');
+  const journal = recoveryJournal('a'.repeat(64), fixture.decision.id);
+  const entry = journal.begin('enrollDependencyCommitment', {
+    decisionId: fixture.decision.id,
+    expectedDecisionVersion: fixture.decision.version,
+  });
+  mock((name) => (name === 'listDependencyWorkspaces' ? fixture.list : fixture.oneNode));
+  mount();
+  await select();
+  expect(journal.peek()?.payload).toEqual(entry.payload);
+  expect(screen.getByRole('button', { name: 'Recover saved workspace command' })).toBeTruthy();
+  expect(vi.mocked(invoke).mock.calls.map((v) => v[0])).toEqual([
+    'listDependencyWorkspaces',
+    'getDependencyWorkspace',
+  ]);
+});
+
+it('clears only the exact acknowledged entry after a successful detail read during navigation', async () => {
+  const { recoveryJournal } = await import('./recovery');
+  const journal = recoveryJournal('a'.repeat(64), fixture.decision.id);
+  const entry = journal.begin('enrollDependencyCommitment', {
+    decisionId: fixture.decision.id,
+    expectedDecisionVersion: fixture.decision.version,
+  });
+  journal.acknowledge(entry, fixture.oneNode.data.workspace.id);
+  let finish: (value: unknown) => void = () => {};
+  vi.mocked(invoke).mockImplementation(
+    () => new Promise((resolve) => (finish = resolve)) as ReturnType<typeof invoke>,
+  );
+  const mounted = mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Retrieve acknowledged workspace detail' }));
+  await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
+  mounted.unmount();
+  finish(fixture.oneNode);
+  await waitFor(() => expect(journal.peek()).toBeUndefined());
+  expect(vi.mocked(invoke).mock.calls[0][0]).toBe('getDependencyWorkspace');
 });
