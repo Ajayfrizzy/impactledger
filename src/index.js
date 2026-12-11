@@ -232,3 +232,6 @@ resolver.define('exportDecisionConsequences', (request) =>
 );
 
 export const handler = resolver.getDefinitions();
+
+// Trusted installation lifecycle entry point; not a Custom UI resolver.
+export { installedHosted as installed } from './admission/forge-admission.mjs';

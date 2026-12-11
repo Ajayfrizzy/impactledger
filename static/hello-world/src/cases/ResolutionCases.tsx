@@ -370,6 +370,10 @@ function Cases({
                   key={action}
                   disabled={
                     busy ||
+                    (own.generation === c.consentGeneration &&
+                      ((action === 'acknowledge' &&
+                        ['acknowledged', 'accepted'].includes(own.state)) ||
+                        (action === 'accept-responsibility' && own.state === 'accepted'))) ||
                     (!['acknowledge', 'accept-responsibility'].includes(action) && !reason.trim())
                   }
                   type="button"

@@ -98,7 +98,30 @@ export function sdkUsage(m, kind, request, result, missing = 0) {
     u.writeBytes += size(request);
     u.writeUnits += Math.max(1, Math.ceil(size(request) / 10000));
   }
-  if (m.resourceReservation && RESOURCE_KEYS.some((k) => u[k] > m.resourceReservation[k])) fail();
+  if (
+    m.resourceReservation &&
+    (u.sdkRequests + (m.pendingSdkReads ?? 0) > m.resourceReservation.sdkRequests ||
+      RESOURCE_KEYS.some((k) => u[k] > m.resourceReservation[k]))
+  )
+    fail();
+}
+
+// Reserve an SDK request before issuing a read. This accounts for concurrent in-flight reads and
+// retains a failed/unknown attempt; byte and unit safety still require a separate proven bound.
+export async function meteredSdkRead(m, request, operation, missing = () => 0) {
+  const pending = m.pendingSdkReads ?? 0;
+  if (
+    m.resourceReservation &&
+    (m.usage?.sdkRequests ?? 0) + pending >= m.resourceReservation.sdkRequests
+  )
+    fail();
+  m.pendingSdkReads = pending + 1;
+  const result = await operation();
+  const missingCount = missing(result);
+  // The completed attempt is transferred synchronously to sdkUsage before another task can run.
+  m.pendingSdkReads--;
+  sdkUsage(m, 'read', request, result, missingCount);
+  return result;
 }
 export const OPERATOR_RESOURCES = Object.freeze({
   sdkRequests: 450,

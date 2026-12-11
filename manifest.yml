@@ -5,9 +5,16 @@ modules:
       resolver:
         function: resolver
       title: impactledger
+  trigger:
+    - key: impactledger-installed
+      function: installed-handler
+      events:
+        - avi:forge:installed:app
   function:
     - key: resolver
       handler: index.handler
+    - key: installed-handler
+      handler: index.installed
 resources:
   - key: main
     path: static/hello-world/build

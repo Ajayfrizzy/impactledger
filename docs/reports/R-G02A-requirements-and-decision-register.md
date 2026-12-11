@@ -73,3 +73,7 @@ implemented. Historical A proposals above retain their provenance; they are not 
 legal, retention, erasure, inventory or platform approval. See
 [R-G02.C report](R-G02C-implementation-report.md). Production remains BLOCKED; OD-04 OBSERVE deferred;
 F10 PARTIAL and M24-42 NOT RUN. No new human accessibility execution.
+
+## Hosted development reconciliation — 4 December 2026
+
+The owner accepted the bounded 3.2.0 development exercise and its CLOSED final state. See [the scoped hosted closure](hosted-development-3.2-closure.md). This establishes selected genuine integration and multi-account functional evidence, not independent human acceptance or full-product staging. F10 remains PARTIAL; M24-42 remains NOT RUN; production remains BLOCKED. The development dependency exception has ended.

@@ -1,4 +1,4 @@
-import { sdkUsage } from './resource-window.mjs';
+import { meteredSdkRead, sdkUsage } from './resource-window.mjs';
 import { Buffer } from 'node:buffer';
 import {
   currentScope,
@@ -10,7 +10,22 @@ import {
   phase,
 } from './request-scope.mjs';
 import { CONTROL, controlKey, businessFence, canonical, hash, fail } from './hosted-records.mjs';
+import { assertChangeRecordSize } from '../changes/records.mjs';
 const wrapped = new WeakSet();
+function boundUnscopedTransaction(target) {
+  const proxy = new Proxy(target, {
+    get(object, key) {
+      const value = Reflect.get(object, key, object);
+      if (typeof value !== 'function') return value;
+      return (...args) => {
+        if (key === 'set') assertChangeRecordSize(args[2]?.entityName, args[1]);
+        const result = Reflect.apply(value, object, args);
+        return result === object ? proxy : result;
+      };
+    },
+  });
+  return proxy;
+}
 export function transactionWire(operations) {
   const condition = (f) => (f ? { [f.operator()]: f.filters() } : undefined);
   const project = (o) => ({
@@ -52,6 +67,7 @@ export function scopeStorage(raw) {
           return approved;
         }),
         set: phase(async (key, value, options) => {
+          assertChangeRecordSize(entity, value);
           if (!currentScope()) return target.set(key, value, options);
           const { capability: c } = assertScope();
           assertKey(entity, key, { write: value });
@@ -67,13 +83,11 @@ export function scopeStorage(raw) {
           } catch (error) {
             metric('businessReads');
             charge('business');
-            const actual = await target.get(key);
-            sdkUsage(
+            const actual = await meteredSdkRead(
               c.meter,
-              'read',
               { entityName: entity, key },
-              actual,
-              actual === undefined ? 1 : 0,
+              () => target.get(key),
+              (value) => (value === undefined ? 1 : 0),
             );
             charge(
               'business',
@@ -123,34 +137,22 @@ export function scopeStorage(raw) {
                       await c.check();
                       metric('businessQueries');
                       charge('business');
-                      const result = await Reflect.apply(
-                        Reflect.get(target, 'getMany', target),
-                        target,
-                        args,
-                      );
-                      sdkUsage(
+                      const result = await meteredSdkRead(
                         c.meter,
-                        'read',
                         { entityName: entity, index, partition, limit },
-                        result,
+                        () => Reflect.apply(Reflect.get(target, 'getMany', target), target, args),
                       );
                       c.observation?.query(
                         [entity, index, partition ?? null, limit, filters ?? null],
                         result,
                         async () => {
                           await c.check();
-                          const fresh = await Reflect.apply(
-                            Reflect.get(target, 'getMany', target),
-                            target,
-                            args,
-                          );
-                          sdkUsage(
+                          return meteredSdkRead(
                             c.meter,
-                            'read',
                             { entityName: entity, index, partition, limit },
-                            fresh,
+                            () =>
+                              Reflect.apply(Reflect.get(target, 'getMany', target), target, args),
                           );
-                          return fresh;
                         },
                       );
                       if (
@@ -240,12 +242,13 @@ export function scopeStorage(raw) {
       };
     },
     transact() {
-      if (!currentScope()) return raw.transact();
+      if (!currentScope()) return boundUnscopedTransaction(raw.transact());
       assertWrite();
       const { capability: c } = assertScope(),
         operations = [];
       const builder = {
         set(key, value, entity) {
+          assertChangeRecordSize(entity?.entityName, value);
           if (assertScope().capability !== c) fail();
           assertKey(entity?.entityName, key, { write: value });
           operations.push({ kind: 'set', key, value, entity });
@@ -315,13 +318,11 @@ export function scopeStorage(raw) {
             for (const o of sets) {
               metric('businessReads');
               charge('business');
-              const actual = await raw.entity(o.entity.entityName).get(o.key);
-              sdkUsage(
+              const actual = await meteredSdkRead(
                 c.meter,
-                'read',
                 { entityName: o.entity.entityName, key: o.key },
-                actual,
-                actual === undefined ? 1 : 0,
+                () => raw.entity(o.entity.entityName).get(o.key),
+                (value) => (value === undefined ? 1 : 0),
               );
               charge(
                 'business',

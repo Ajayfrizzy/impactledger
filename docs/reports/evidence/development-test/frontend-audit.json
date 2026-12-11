@@ -1,0 +1,139 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@atlaskit/adf-schema": {
+      "name": "@atlaskit/adf-schema",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@atlaskit/adf-schema-generator",
+        "@atlaskit/editor-prosemirror"
+      ],
+      "effects": [
+        "@forge/bridge"
+      ],
+      "range": ">=26.4.1",
+      "nodes": [
+        "node_modules/@atlaskit/adf-schema"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@atlaskit/adf-schema-generator": {
+      "name": "@atlaskit/adf-schema-generator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@atlaskit/editor-prosemirror"
+      ],
+      "effects": [
+        "@atlaskit/adf-schema"
+      ],
+      "range": ">=1.7.5",
+      "nodes": [
+        "node_modules/@atlaskit/adf-schema-generator"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@atlaskit/editor-prosemirror": {
+      "name": "@atlaskit/editor-prosemirror",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "prosemirror-view"
+      ],
+      "effects": [
+        "@atlaskit/adf-schema",
+        "@atlaskit/adf-schema-generator"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@atlaskit/adf-schema-generator/node_modules/@atlaskit/editor-prosemirror",
+        "node_modules/@atlaskit/editor-prosemirror"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@forge/bridge": {
+      "name": "@forge/bridge",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@atlaskit/adf-schema"
+      ],
+      "effects": [],
+      "range": "5.6.1-next.0 - 5.7.0-next.9-experimental-04e7c02 || >=5.8.1-next.0",
+      "nodes": [
+        "node_modules/@forge/bridge"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    },
+    "prosemirror-view": {
+      "name": "prosemirror-view",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1241270,
+          "name": "prosemirror-view",
+          "dependency": "prosemirror-view",
+          "title": "ProseMirror has a XSS vulnerability in prosemirror-view's paste handling",
+          "url": "https://github.com/advisories/GHSA-c8x8-7fp4-3x9w",
+          "severity": "high",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<1.42.3"
+        }
+      ],
+      "effects": [
+        "@atlaskit/editor-prosemirror"
+      ],
+      "range": "<1.42.3",
+      "nodes": [
+        "node_modules/prosemirror-view"
+      ],
+      "fixAvailable": {
+        "name": "@forge/bridge",
+        "version": "5.8.0",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 5,
+      "critical": 0,
+      "total": 5
+    },
+    "dependencies": {
+      "prod": 132,
+      "dev": 228,
+      "optional": 27,
+      "peer": 1,
+      "peerOptional": 0,
+      "total": 360
+    }
+  }
+}

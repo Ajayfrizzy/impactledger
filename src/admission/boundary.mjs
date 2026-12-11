@@ -136,7 +136,14 @@ export function protectDependencies(kind, admission, dependencies) {
                     await cap.check();
                     return result;
                   } catch (error) {
-                    cap.uncertain = true;
+                    // Jira's acknowledged hidden-or-missing response completes this read.
+                    // Ambiguous provider failures still retain the lease for reconciliation.
+                    if (!(
+                      ['getVisibleWorkItem', 'listVisibleRelationships'].includes(key) &&
+                      error instanceof DecisionError &&
+                      error.code === 'WORK_ITEM_UNAVAILABLE'
+                    ))
+                      cap.uncertain = true;
                     throw error;
                   }
                 }),

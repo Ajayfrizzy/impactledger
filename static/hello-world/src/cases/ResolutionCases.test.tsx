@@ -197,11 +197,17 @@ it('links an actual existing commitment with exact observed child and case versi
 });
 it('keeps acknowledgement distinct from responsibility and records challenge and decline reasons', async () => {
   const { default: negotiation } = await import('./negotiation.fixture.json');
-  let stage: unknown = negotiation.responses.initial;
+  const initial = structuredClone(negotiation.responses.initial);
+  const participant = initial.data.case.participants[0];
+  participant.state = 'joined';
+  Reflect.deleteProperty(participant, 'acceptedAt');
+  let stage: unknown = initial;
   calls((name, payload) => {
-    if (name === 'listImpactCases') return listing(negotiation.responses.initial.data.case);
+    if (name === 'listImpactCases') return listing(initial.data.case);
     if (name === 'actImpactCase') {
       const action = payload.action as 'acknowledge' | 'challenge' | 'decline';
+      if (action === 'challenge') expect(payload.reason).toBe('Disputed causal relationship');
+      if (action === 'decline') expect(payload.reason).toBe('Cannot own the amended scope');
       const response = negotiation.responses[action];
       expect(payload).not.toHaveProperty('participantAccountId');
       stage = response.detail;
@@ -223,4 +229,37 @@ it('keeps acknowledgement distinct from responsibility and records challenge and
   });
   fireEvent.click(screen.getByRole('button', { name: 'Decline responsibility with reason' }));
   await screen.findByText(/manager · declined · generation/);
+});
+it('protects current acceptance while retaining explicit challenge and withdrawal controls', async () => {
+  const { default: negotiation } = await import('./negotiation.fixture.json');
+  const initial = negotiation.responses.initial;
+  calls((name) => (name === 'listImpactCases' ? listing(initial.data.case) : initial));
+  mount();
+  await open();
+  await screen.findByText(/manager · accepted · generation/);
+  fireEvent.change(screen.getByLabelText('Participant response reason'), {
+    target: { value: 'Explicit change of responsibility' },
+  });
+  const acknowledge = screen.getByRole('button', {
+    name: 'Acknowledge impact myself',
+  }) as HTMLButtonElement;
+  const accept = screen.getByRole('button', {
+    name: 'Accept my responsibility for current terms',
+  }) as HTMLButtonElement;
+  await waitFor(() => {
+    expect(
+      (screen.getByRole('button', { name: 'Challenge impact with reason' }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(false);
+    expect(
+      (screen.getByRole('button', { name: 'Withdraw my responsibility' }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(false);
+  });
+  expect(acknowledge.disabled).toBe(true);
+  expect(accept.disabled).toBe(true);
+  fireEvent.click(acknowledge);
+  fireEvent.click(accept);
+  expect(vi.mocked(invoke).mock.calls.filter(([name]) => name === 'actImpactCase')).toHaveLength(0);
+  expect(screen.getByText(/manager · accepted · generation/)).toBeTruthy();
 });

@@ -153,7 +153,7 @@ describe('M24-39/41: mutation, errors and focus', () => {
     child.status = 'open';
     participants[0].state = 'accepted';
     await open();
-    fireEvent.change(screen.getByLabelText('Authored completion note'), {
+    fireEvent.change(await screen.findByLabelText('Authored completion note'), {
       target: { value: 'Authored evidence and outcome' },
     });
     mock.mockImplementation(async (name) =>
