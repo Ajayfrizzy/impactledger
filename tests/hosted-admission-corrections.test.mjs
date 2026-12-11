@@ -46,9 +46,9 @@ for (const timing of [
     };
     h.storage.batchGet = async (items) => {
       const n = ++checks;
-      if (n === 5 && timing === 'before-check') await close();
+      if (n === 4 && timing === 'before-check') await close();
       const value = await batch(items);
-      if (n === 5 && timing === 'between-check-and-read') await close();
+      if (n === 4 && timing === 'between-check-and-read') await close();
       return value;
     };
     h.storage.entity = (name) => {
@@ -57,7 +57,7 @@ for (const timing of [
         ...target,
         get: async (key) => {
           const value = await target.get(key);
-          if (name === CONTROL && checks === 5 && !fired) completionRead = true;
+          if (name === CONTROL && checks === 4 && !fired) completionRead = true;
           return value;
         },
       };
@@ -229,7 +229,7 @@ test('R-G03B.1 maintenance lease replacement prevents completion without overwri
   let count = 0;
   h.storage.batchGet = async (items) => {
     const r = await batch(items);
-    if (++count === 5) {
+    if (++count === 4) {
       const m = h.storage.entities.get(LEASE),
         key = leaseKey(h.binding, 0);
       m.set(key, { ...m.get(key), token: 'f'.repeat(64) });

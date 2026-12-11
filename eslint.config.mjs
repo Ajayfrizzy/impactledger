@@ -6,7 +6,7 @@ export default [
   },
   eslint.configs.recommended,
   {
-    files: ['scripts/**/*.mjs', 'src/**/*.js', 'src/**/*.mjs', 'tests/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'src/**/*.js', 'src/**/*.mjs', 'tests/**/*.mjs', 'tools/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

@@ -51,6 +51,7 @@ export interface DecisionPage {
 }
 
 export interface DecisionDetail {
+  workspaceRecoveryScope?: string;
   decision: Decision;
   capabilities: DecisionCapabilities;
   auditEvents: AuditEvent[];

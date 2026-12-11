@@ -16,17 +16,35 @@ const OPERATIONS: OperatorAction[] = [
 ];
 export function VerificationClient() {
   const [client] = useState(createVerificationClient);
-  const [pending, setPending] = useState(false);
+  const [pending, setPending] = useState(0);
   const [receipts, setReceipts] = useState<string[]>([]);
   const step = async (label: string, fn: () => Promise<Receipt>) => {
-    setPending(true);
+    setPending((n) => n + 1);
     try {
       const r = await fn();
-      setReceipts((v) => [...v, `${label}: ${r.status}${r.code ? ` (${r.code})` : ''}`]);
+      const details = r.inspection
+        ? ' · ' +
+          r.inspection.state +
+          ', generation ' +
+          r.generation +
+          (r.inspection.controlInitialized ? ', initialized control' : ', uninitialized control') +
+          ', idle leases ' +
+          r.inspection.idleLeases +
+          ', missing leases ' +
+          r.inspection.missingLeases +
+          ', occupied leases ' +
+          r.inspection.activeLeases +
+          (r.inspection.remaining ? ', remaining ' + r.inspection.remaining : '')
+        : '';
+      const evidence = r.maintenance ? ' ' + JSON.stringify(r.maintenance) : '';
+      setReceipts((v) => [
+        ...v,
+        `${label}: ${r.status}${r.code ? ` (${r.code})` : ''}${details}${evidence}`,
+      ]);
     } catch {
       setReceipts((v) => [...v, `${label}: ERROR`]);
     } finally {
-      setPending(false);
+      setPending((n) => n - 1);
     }
   };
   return (
@@ -41,7 +59,7 @@ export function VerificationClient() {
           <button
             type="button"
             key={action}
-            disabled={pending}
+            disabled={pending > 0 && action !== 'close'}
             onClick={() => void step(action, () => client.operator(action))}
           >
             {action}
@@ -53,8 +71,22 @@ export function VerificationClient() {
           <button
             type="button"
             key={name}
-            disabled={pending}
+            disabled={pending > 0}
             onClick={() => void step(name, () => client.product(name))}
+          >
+            {name}
+          </button>
+        ))}
+      </section>
+      <section aria-label="Participant scenarios">
+        {(
+          ['Nominate participant', 'Accept responsibility', 'Check non-manager denial'] as const
+        ).map((name) => (
+          <button
+            type="button"
+            key={name}
+            disabled={pending > 0}
+            onClick={() => void step(name, () => client.participant(name))}
           >
             {name}
           </button>
@@ -74,7 +106,7 @@ export function VerificationClient() {
           <button
             type="button"
             key={name}
-            disabled={pending}
+            disabled={pending > 0}
             onClick={() => void step(name, () => client.workflow(name))}
           >
             {name}

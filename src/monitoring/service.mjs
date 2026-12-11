@@ -153,6 +153,15 @@ export function createMonitoringService({
                 const proposals = await read(() =>
                   repository.page(PROPOSAL, current.id, undefined, 20),
                 );
+                const outstandingIds = new Set(
+                  (current.outstandingProposals ?? []).map((r) => r.proposalId),
+                );
+                const outstandingTargets = new Map();
+                for (const ref of current.outstandingProposals ?? []) {
+                  if (!outstandingTargets.has(ref.proposalId))
+                    outstandingTargets.set(ref.proposalId, new Set());
+                  outstandingTargets.get(ref.proposalId).add(ref.targetId);
+                }
                 const proposalSummaries = [];
                 for (const p of observedPage(proposals, 20)) {
                   authoredRecord(PROPOSAL, p, p.id, id, current.id);
@@ -160,11 +169,7 @@ export function createMonitoringService({
                   authoredRecord(PROPOSAL, final, p.id, id, current.id);
                   if (digest(final) !== digest(p))
                     throw new DecisionError('CONFLICT', 'Negotiation changed.');
-                  const outstanding = Boolean(
-                    current.outstandingProposals?.some(
-                      (r) => r.proposalId === p.id && r.targetId === p.targetId,
-                    ),
-                  );
+                  const outstanding = outstandingTargets.get(p.id)?.has(p.targetId) ?? false;
                   if (outstanding && !['proposed', 'accepted'].includes(p.state))
                     throw new Error('Outstanding proposal state unavailable');
                   let stale =
@@ -174,7 +179,7 @@ export function createMonitoringService({
                   if (
                     p.kind === 'commitment' &&
                     ['proposed', 'accepted'].includes(p.state) &&
-                    current.outstandingProposals?.some((r) => r.proposalId === p.id)
+                    outstandingIds.has(p.id)
                   ) {
                     const target = await read(() => commitments.getCommitment(tenant, p.targetId));
                     stale ||=

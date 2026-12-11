@@ -1,9 +1,15 @@
 import { chainHealth } from './chain-health.mjs';
 import { randomBytes } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { Filter, FilterConditions as C } from '@forge/kvs';
 import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { trustedContext } from '../decisions/service.mjs';
-import { toResolverResult } from '../decisions/errors.mjs';
+import {
+  DecisionError,
+  toResolverResult,
+  withInternalStage,
+  logInternalFailure,
+} from '../decisions/errors.mjs';
 import { requestId, cursor } from '../decisions/validation.mjs';
 import { COMMITMENT_ENTITY } from '../commitments/schema.mjs';
 import { committed } from '../commitments/storage-shapes.mjs';
@@ -169,7 +175,14 @@ export function createDependencyService({
               : method === 'listDependencyHistory'
                 ? 2
                 : 1;
-          if (++reads > limit) fail();
+          if (++reads > limit) {
+            if (method === 'getDependencyWorkspace')
+              throw new DecisionError(
+                'CONFLICT',
+                'Dependency observation exceeded its read bound.',
+              );
+            fail();
+          }
           return fn();
         };
         try {
@@ -233,7 +246,11 @@ export function createDependencyService({
               cloud: request.context.cloudId,
             });
             const finalFence = await read(() => repository.dependencyConsistency(tenant));
-            if (JSON.stringify(observationFence) !== JSON.stringify(finalFence)) fail('CONFLICT');
+            if (!isDeepStrictEqual(observationFence, finalFence))
+              throw new DecisionError(
+                'CONFLICT',
+                'Dependency consistency changed during observation.',
+              );
             if (!observationFence) {
               observation.complete = false;
               observation.limitations.push('consistency-not-initialized');
@@ -619,17 +636,21 @@ export function createDependencyService({
           const operations = mergeOperations([...ops, ...(fenceWrite ? [fenceWrite] : [])]);
           repository.prepare(operations);
           if (!recovering) {
-            await repository.claimReceipt(receipt);
+            await withInternalStage('storage.workspace.receipt.reserve', () =>
+              repository.claimReceipt(receipt),
+            );
             claims++;
           }
           for (const target of targets) {
             const raw = await read(() => repository.raw(target.entity, target.key));
-            await repository.claim(target.entity, target.key, receipt, raw);
+            await withInternalStage('storage.workspace.target.reserve', () =>
+              repository.claim(target.entity, target.key, receipt, raw),
+            );
             if (raw === undefined) claims++;
           }
           try {
             await repository.execute(operations);
-          } catch {
+          } catch (error) {
             const r = await read(() => repository.get(RECEIPT, rid));
             if (
               r?.state === 'completed' &&
@@ -638,6 +659,12 @@ export function createDependencyService({
               r.aggregateId === workspaceId
             )
               return { workspace: r.result, duplicate: true, historical: true };
+            if (create)
+              logInternalFailure(
+                'dependencies.createDependencyWorkspace',
+                'storage.workspace.transaction',
+                error,
+              );
             fail();
           }
           return {
@@ -775,7 +802,8 @@ export async function observeWorkspace({ workspace, read, repository, tenant, cl
     );
   }
   const final = await read(() => repository.get(WORKSPACE, workspace.id));
-  if (!final || final.version !== workspace.version) fail();
+  if (!final || !isDeepStrictEqual(final, workspace))
+    throw new DecisionError('CONFLICT', 'Dependency workspace changed during observation.');
   return {
     workspace: publicDependency(WORKSPACE, workspace),
     binding: hash([tenant, cloud ?? 'no-site']),

@@ -38,9 +38,13 @@ function sanitizePlatformCode(code) {
 }
 
 function errorCategory(stage) {
+  if (stage === 'storage.workspace.receipt.reserve' || stage === 'storage.workspace.target.reserve')
+    return 'storage_reservation';
+  if (stage === 'storage.decision.register.query') return 'storage_query';
   if (stage === 'storage.receipt.read') return 'storage_read';
   if (stage === 'storage.mutation.reserve') return 'storage_reservation';
-  if (stage === 'storage.decision.create.transaction') return 'storage_transaction';
+  if (stage === 'storage.workspace.transaction' || stage === 'storage.decision.create.transaction')
+    return 'storage_transaction';
   if (stage === 'jira.project.authorize') return 'jira_authorization';
   if (stage === 'resolver.response.serialize') return 'serialization';
   return 'unclassified';
@@ -67,6 +71,10 @@ function diagnosticRecord(error, operationId) {
         ? error.platformCode
         : sanitizePlatformCode(error?.code),
   };
+}
+
+export function logInternalFailure(operation, stage, error) {
+  console.error(diagnosticRecord(new InternalOperationError(stage, error?.code), operation));
 }
 
 export function toResolverResult(

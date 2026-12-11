@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { view } from '../bridge';
 import { decisionApi, DecisionApiError } from '../decisions/api';
 import type { Decision } from '../decisions/types';
@@ -221,6 +221,10 @@ function DecisionCommitments({
   const [selected, setSelected] = useState<string | undefined>(selectedCommitmentId);
   const selectionRef = useRef<HTMLButtonElement>(null);
   const [refresh, setRefresh] = useState(0);
+  const [directObservation, setDirectObservation] = useState<Commitment>();
+  const recordObservation = useCallback((value: Commitment) => {
+    setDirectObservation(value);
+  }, []);
   const [progress, setProgress] = useState<Progress>();
   const [progressError, setProgressError] = useState<string>();
   const [progressLoading, setProgressLoading] = useState(false);
@@ -325,7 +329,16 @@ function DecisionCommitments({
                 >
                   {c.title}
                 </button>{' '}
-                <Status value={c} />
+                <Status
+                  value={
+                    directObservation?.id === c.id && directObservation.version > c.version
+                      ? directObservation
+                      : c
+                  }
+                />
+                {directObservation?.id === c.id && directObservation.version > c.version && (
+                  <span> · newer direct observation (index v{c.version})</span>
+                )}
               </li>
             ))}
           </ul>
@@ -384,6 +397,7 @@ function DecisionCommitments({
           decisionId={decision.id}
           commitmentId={selected}
           actor={actor}
+          onObserved={recordObservation}
           onClose={() => {
             setSelected(undefined);
             selectionRef.current?.focus();
@@ -606,12 +620,14 @@ function CommitmentDetail({
   actor,
   onClose,
   onChanged,
+  onObserved,
 }: {
   decisionId: string;
   commitmentId: string;
   actor?: string;
   onClose: () => void;
   onChanged: () => void;
+  onObserved?: (value: Commitment) => void;
 }) {
   const generationRef = useAlive();
   const [loaded, setLoaded] = useState<{ decision: Decision; commitment: Commitment }>();
@@ -625,6 +641,7 @@ function CommitmentDetail({
       .then(([parent, child]) => {
         if (request === generationRef.current) {
           setLoaded({ decision: parent.decision, commitment: child.commitment });
+          onObserved?.(child.commitment);
           setError(undefined);
         }
       })
@@ -634,7 +651,7 @@ function CommitmentDetail({
     return () => {
       generationRef.current += 1;
     };
-  }, [decisionId, commitmentId, generationRef, refresh]);
+  }, [decisionId, commitmentId, generationRef, refresh, onObserved]);
   useLayoutEffect(() => {
     if (loaded) heading.current?.focus();
   }, [loaded]);
@@ -1298,9 +1315,18 @@ function CommitmentControls({
             <ol>
               {audit.values.map((event) => (
                 <li key={event.id}>
-                  <strong>{event.action}</strong> by {event.actorAccountId} at {event.occurredAt};
-                  commitment version {event.commitmentVersion}
-                  <pre className="audit-changes">{JSON.stringify(event.changes, null, 2)}</pre>
+                  <strong>{event.action.replace(/^commitment\./, '').replace(/-/g, ' ')}</strong>
+                  {' · '}commitment revision {event.commitmentVersion}
+                  <p>
+                    {event.actorAccountId === actor ? 'You' : 'Recorded actor'} · {event.occurredAt}
+                  </p>
+                  <details>
+                    <summary>View exact audit details</summary>
+                    <p>
+                      Event: {event.action} · Actor: {event.actorAccountId}
+                    </p>
+                    <pre className="audit-changes">{JSON.stringify(event.changes, null, 2)}</pre>
+                  </details>
                 </li>
               ))}
             </ol>

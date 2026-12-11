@@ -478,7 +478,14 @@ export function event(v: unknown): DependencyEvent {
     throw new Error('Invalid event changes');
   return v as unknown as DependencyEvent;
 }
-export class DependencyApiError extends Error {}
+export class DependencyApiError extends Error {
+  constructor(
+    message: string,
+    readonly code = 'UNAVAILABLE',
+  ) {
+    super(message);
+  }
+}
 export async function call(method: string, payload: Record<string, unknown>): Promise<unknown> {
   const raw: unknown = await invoke(method, payload);
   exact(raw, ['ok', 'data', 'error'], ['ok']);
@@ -498,14 +505,32 @@ export async function call(method: string, payload: Record<string, unknown>): Pr
     DEPENDENCY_UNAVAILABLE: 'Authoritative dependency proof is unavailable. Refresh and reassess.',
     DEPENDENCY_BUDGET:
       'This combined dependency verification exceeds the atomic allocation and cannot proceed.',
-    CONFLICT: 'Workspace,endpoint or approval context changed. Refresh before retrying.',
+    VALIDATION_ERROR: 'The workspace request failed validation.',
+    INTERNAL_ERROR: 'Dependency operation is unavailable.',
+    IDEMPOTENCY_CONFLICT: 'The request identifier conflicts with an earlier command.',
+    RATE_LIMITED: 'The reviewed request rate is exhausted.',
+    ALLOCATION_EXHAUSTED: 'The reviewed allocation is exhausted.',
+    CONFLICT: 'Workspace, endpoint or approval context changed.',
     FORBIDDEN: 'Current endpoint management authority is required.',
     DELETION_PENDING: 'A participating decision is frozen for deletion review.',
   };
-  throw new DependencyApiError(
-    messages[String(raw.error.code)] ??
-      'Dependency operation is unavailable. Retry explicitly after refreshing.',
-  );
+  const code = String(raw.error.code);
+  const message = String(raw.error.message);
+  const reference = message.match(/ Reference [a-f0-9-]{36}\.$/)?.[0] ?? '';
+  const safeReadConflicts = [
+    'Dependency consistency changed during observation.',
+    'Dependency workspace changed during observation.',
+    'Dependency observation exceeded its read bound.',
+    'Dependency consistency authority is unavailable.',
+  ];
+  const detail = reference ? message.slice(0, -reference.length) : message;
+  const text =
+    method === 'getDependencyWorkspace' && code === 'CONFLICT' && safeReadConflicts.includes(detail)
+      ? detail + ' (CONFLICT)'
+      : Object.hasOwn(messages, code)
+        ? messages[code] + ' (' + code + ')'
+        : 'Dependency operation is unavailable.';
+  throw new DependencyApiError(text + reference, code);
 }
 export function mutation(raw: unknown) {
   exact(raw, ['workspace', 'duplicate', 'historical']);

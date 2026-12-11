@@ -17,7 +17,7 @@ test('R-G03B.1 finite verification fixture preflight and six actual admitted pro
   await initializeConsistency(h.storage, INSTALLATION, { quiescentCutover: true });
   const requestId = '00000301-1111-4111-8111-111111111111',
     decisionId = stableId('decision', 'manager', requestId);
-  const source = await readFile('static/hello-world/src/verification/client.ts', 'utf8');
+  const source = await readFile('static/hello-world/src/verification/config.ts', 'utf8');
   assert.ok(source.includes(decisionId));
   const links = createWorkLinkService({
     admission: h.admission,
