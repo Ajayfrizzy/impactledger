@@ -23,9 +23,19 @@ export async function contractDeclarations() {
     // Compare the original declarations byte-for-byte while allowing only the reviewed
     // additive M2.4B definitions, which have their own strict schema/registration tests.
     if (file === 'manifest.yml')
-      source = source.split('      - name: impactledger-commitment\n')[0];
+      source = source
+        .split('      - name: impactledger-commitment\n')[0]
+        .replace(
+          '  trigger:\n    - key: impactledger-installed\n      function: installed-handler\n      events:\n        - avi:forge:installed:app\n',
+          '',
+        )
+        .replace('    - key: installed-handler\n      handler: index.installed\n', '');
     if (file === 'src/index.js')
       source = source
+        .replace(
+          "\n// Trusted installation lifecycle entry point; not a Custom UI resolver.\nexport { installedHosted as installed } from './admission/forge-admission.mjs';\n",
+          '',
+        )
         // E-G02.B changes only the private admission facade; registration declarations remain frozen.
         .replace("import { createAdmittedResolver } from './admission/boundary.mjs';\n", '')
         .replace(

@@ -141,10 +141,18 @@ export function validateFollowThrough(response: unknown, selected: string): Foll
       EXPORT_CHANGED: 'Decision data changed. Start a new export.',
       EXPORT_TOO_LARGE: 'This decision is too large to export safely.',
       VALIDATION_ERROR: 'The export request was invalid. Select the decision again.',
+      RATE_LIMITED:
+        'The reviewed request rate is exhausted. Retry only after the rate window clears.',
+      ALLOCATION_EXHAUSTED:
+        'The reviewed export allocation is exhausted. Ask the owner to review capacity.',
+      INTERNAL_ERROR: 'The server could not prepare the follow-through export. (INTERNAL_ERROR)',
+      CONFLICT: 'The server could not verify stable export records. (CONFLICT)',
     };
     throw new SafeExportError(
-      messages[response.error.code] ??
-        'ImpactLedger could not prepare this export. Check access and try again.',
+      (Object.hasOwn(messages, response.error.code)
+        ? messages[response.error.code]
+        : 'The server could not prepare the follow-through export.') +
+        (response.error.message.match(/ Reference [a-f0-9-]{36}\.$/)?.[0] ?? ''),
     );
   }
   keys(response, ['ok', 'data'], ['ok', 'data']);
@@ -374,15 +382,26 @@ export async function requestFollowThrough(
   selected: string,
   invoke: (name: string, payload: { decisionId: string }) => Promise<unknown>,
 ) {
+  let response: unknown;
   try {
-    return validateFollowThrough(
-      await invoke('exportDecisionFollowThrough', { decisionId: selected }),
-      selected,
+    response = await invoke('exportDecisionFollowThrough', { decisionId: selected });
+  } catch (error) {
+    throw new Error(
+      'ImpactLedger could not prepare the follow-through export: no usable server response.',
+      {
+        cause: error,
+      },
     );
+  }
+  try {
+    return validateFollowThrough(response, selected);
   } catch (error) {
     if (error instanceof SafeExportError) throw error;
-    throw new Error('ImpactLedger could not prepare this export. Check access and try again.', {
-      cause: error,
-    });
+    throw new Error(
+      'The follow-through export response failed validation. No file was downloaded.',
+      {
+        cause: error,
+      },
+    );
   }
 }

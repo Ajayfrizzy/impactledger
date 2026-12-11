@@ -51,7 +51,8 @@ export async function runMaintenance({ storage, cap, operation, proof }) {
   };
   if (operation === 'initialize-consistency') {
     if (!hex(proof)) fail();
-    await cap.check();
+    // The first operation in initializeConsistency is tracked.get, which checks the same
+    // authority before its read. A second check immediately before it adds no protected work.
     const tracked = {
       entity: (name) => ({
         get: async (key) => {

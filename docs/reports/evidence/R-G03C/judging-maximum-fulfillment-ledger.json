@@ -302,7 +302,7 @@
           "impactledger-dependency-consistency",
           "impactledger-admission-control"
         ],
-        "fenceConditionDigest": "d236c7dfef34911ed1cf7006d6a667c21890027bcb280010e008f6a9f494fca9",
+        "fenceConditionDigest": "41165a0a30b96c95b8bdc9ed65dc45fd479c018d7989a5325f19c54fa0084edc",
         "fenceFields": [
           "schemaVersion",
           "binding",
@@ -314,29 +314,39 @@
         ]
       }
     ],
-    "usage": {
-      "sdkRequests": 60,
-      "readUnits": 55,
-      "writeUnits": 6,
-      "readBytes": 147907,
-      "writeBytes": 24963,
+    "closureUsage": {
+      "sdkRequests": 2,
+      "readUnits": 1,
+      "writeUnits": 1,
+      "readBytes": 555,
+      "writeBytes": 1198,
       "computeGBMillis": 0,
       "logBytes": 0,
       "retainedBytes": 0
     },
-    "control": 57,
+    "usage": {
+      "sdkRequests": 58,
+      "readUnits": 54,
+      "writeUnits": 5,
+      "readBytes": 147358,
+      "writeBytes": 23770,
+      "computeGBMillis": 0,
+      "logBytes": 0,
+      "retainedBytes": 0
+    },
+    "control": 55,
     "business": 45,
     "phases": 24,
     "projection": 1,
-    "bytes": 185942,
+    "bytes": 185129,
     "detail": {
-      "controlReads": 153,
+      "controlReads": 152,
       "controlBatches": 49,
       "coReadBusiness": 20,
       "coReadDeduplicated": 1,
       "controlClaims": 0,
-      "controlTransactions": 2,
-      "controlTransactionSets": 3,
+      "controlTransactions": 1,
+      "controlTransactionSets": 2,
       "businessReads": 20,
       "businessClaims": 2,
       "businessQueries": 0,
@@ -346,9 +356,10 @@
       "businessTransactionChecks": 18,
       "providerPhases": 0
     },
+    "pendingSdkReads": 0,
     "billableEstimate": {
-      "readDataBytes": 123112,
-      "writeDataBytes": 6141,
+      "readDataBytes": 122563,
+      "writeDataBytes": 5877,
       "emptyReads": 1,
       "transactionConditionMetering": "not established locally"
     },

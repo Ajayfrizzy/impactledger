@@ -1445,7 +1445,9 @@ describe('Decision register', () => {
       .mockRejectedValueOnce(new Error('Register unavailable'))
       .mockReturnValueOnce(retry.promise);
     render(<App />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Register unavailable');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('listDecisions · UNAVAILABLE');
+    expect(alert).not.toHaveTextContent('Register unavailable');
     const button = screen.getByRole('button', { name: 'Try again' });
     button.focus();
     expect(button).toHaveFocus();
@@ -2427,12 +2429,20 @@ describe('R-G03C.1 decision register consistency', () => {
     render(<App />);
     await screen.findByRole('heading', { name: decision.title });
     fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'draft' } });
+    fireEvent.click(
+      within(screen.getByRole('form', { name: 'Decision filters' })).getByLabelText('Owned by me'),
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }));
-    await screen.findByText('Retry applied draft');
+    await screen.findByText('listDecisions · UNAVAILABLE');
+    expect(screen.getByRole('alert')).toHaveTextContent('Owned by me on');
+    fireEvent.click(
+      within(screen.getByRole('form', { name: 'Decision filters' })).getByLabelText('Owned by me'),
+    );
     fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'approved' } });
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     await screen.findByRole('heading', { name: decision.title });
     expect(mockedInvoke.mock.calls.filter(([n]) => n === 'listDecisions').at(-1)?.[1]).toEqual({
+      ownedByMe: true,
       status: 'draft',
       limit: 20,
     });

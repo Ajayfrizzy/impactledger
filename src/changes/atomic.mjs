@@ -15,6 +15,7 @@ import {
   makeChange,
   changeKey,
   bytes,
+  assertChangeRecordSize,
   validCommitted,
   canonical,
 } from './records.mjs';
@@ -164,7 +165,16 @@ export async function finalizeChange({
           }
         : {}),
     };
-    if (bytes(committedRecord) > 160 * 1024 || bytes(wire) > 512 * 1024)
+    try {
+      assertChangeRecordSize(CHANGE_ENTITY, record);
+      assertChangeRecordSize(CHANGE_ENTITY, committedRecord);
+    } catch {
+      throw new DecisionError(
+        'VALIDATION_ERROR',
+        'Change evidence exceeds its safe resource budget.',
+      );
+    }
+    if (bytes(wire) > 512 * 1024)
       throw new DecisionError(
         'VALIDATION_ERROR',
         'Change evidence exceeds its safe resource budget.',

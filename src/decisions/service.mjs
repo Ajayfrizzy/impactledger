@@ -260,6 +260,13 @@ export function createDecisionService({
         return {
           decision: publicDecision(decision),
           capabilities: decisionCapabilities(decision, actorAccountId),
+          ...(request.context.installationId && {
+            workspaceRecoveryScope: mutationFingerprint([
+              'workspace-recovery',
+              installationKey,
+              actorAccountId,
+            ]),
+          }),
           auditEvents: auditPage.values,
           auditNextCursor: auditPage.nextCursor,
         };
