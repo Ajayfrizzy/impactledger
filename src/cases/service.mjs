@@ -5,6 +5,7 @@ import { dependencyProof } from '../dependencies/historical-proof.mjs';
 import { mergeOperations, dependencyGuard } from '../dependencies/enforcement.mjs';
 import { RESPONSE_ACTIONS, nominate, respond } from '../negotiation/participation.mjs';
 import { randomBytes } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { Filter, FilterConditions as C } from '@forge/kvs';
 import { protectService, protectDependencies } from '../admission/boundary.mjs';
 import { trustedContext } from '../decisions/service.mjs';
@@ -259,7 +260,7 @@ export function createCaseService({
             health = observedHealth.state;
             const finalFence = await read(() => repository.dependencyConsistency(tenant));
             if (
-              JSON.stringify(finalFence) !== JSON.stringify(closureFence) ||
+              !isDeepStrictEqual(finalFence, closureFence) ||
               hash(await read(() => decisions.getDecision(tenant, decisionId))) !== hash(parent) ||
               hash(await read(() => repository.get(CASE, current.id))) !== hash(current)
             ) {

@@ -1,7 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { HOSTED_AUTHORIZATION } from '../src/admission/authorization.mjs';
+import { HOSTED_AUTHORIZATION, NATIVE_PRODUCTION_POLICY } from '../src/admission/authorization.mjs';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { validateStagingRelease } from '../src/admission/staging-release.mjs';
+import { RELEASE_IDENTITY } from '../src/admission/release-identity.mjs';
 
 const root = new URL('../', import.meta.url);
 
@@ -58,6 +60,17 @@ for (const requiredManifestFragment of [
     `Missing release manifest invariant: ${requiredManifestFragment}`,
   );
 }
+
+// The installation receipt can only originate from this dedicated Forge lifecycle trigger.
+assert.match(
+  manifest,
+  / {2}trigger:\n {4}- key: impactledger-installed\n {6}function: installed-handler\n {6}events:\n {8}- avi:forge:installed:app\n/,
+);
+assert.match(manifest, / {4}- key: installed-handler\n {6}handler: index\.installed\n/);
+assert.match(
+  resolver,
+  /export \{ installedHosted as installed \} from '\.\/admission\/forge-admission\.mjs';/,
+);
 
 const permissionSection = manifest.match(/permissions:\n([\s\S]*?)\napp:/)?.[1];
 assert.ok(permissionSection, 'The manifest must contain a permissions section before app.');
@@ -254,14 +267,39 @@ console.log(
   `Verified release configuration: ${manifestEntities.length} entities, ${manifestIndexes.length} indexes, ${resolverNames.length} resolvers, ${assetReferences.length} relative assets, and no ProseMirror/editor bundle marker.`,
 );
 
-// Enabled staging candidates require a separately reviewed release-validation contract.
-assert.equal(process.argv.length, 2, 'Unknown release verification mode.');
-assert.deepEqual(HOSTED_AUTHORIZATION, { enabled: false });
-assert.match(
-  await read('static/hello-world/src/verification/config.ts'),
-  /HOSTED_VERIFICATION_CLIENT_MODE: boolean = false;/,
-);
-console.log('Verified hosted verification client presentation disabled.');
+const fixtureSource = await read('static/hello-world/src/verification/config.ts');
+assert.deepEqual(NATIVE_PRODUCTION_POLICY, { enabled: false });
+assert.match(fixtureSource, /NATIVE_PRODUCTION_CLIENT_MODE: boolean = false;/);
+if (process.argv[2] === '--staging') {
+  assert.equal(process.argv.length, 4, 'Supply exact private staging review inputs.');
+  const expected = JSON.parse(await readFile(process.argv[3], 'utf8'));
+  async function bundleTree(folder, relative = '') {
+    const files = [];
+    for (const entry of await readdir(folder, { withFileTypes: true })) {
+      const path = relative ? `${relative}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) files.push(...(await bundleTree(`${folder}/${entry.name}`, path)));
+      else if (entry.isFile())
+        files.push({ path, content: await readFile(`${folder}/${entry.name}`) });
+      else throw Error('Unsupported browser bundle entry');
+    }
+    return files;
+  }
+  validateStagingRelease({
+    configuration: HOSTED_AUTHORIZATION,
+    release: RELEASE_IDENTITY,
+    fixtureSource,
+    bundleFiles: await bundleTree(new URL('../static/hello-world/build', import.meta.url).pathname),
+    expected,
+  });
+  console.log(
+    'Verified exact staging profile and ordinary browser bundle; independent review remains required.',
+  );
+} else {
+  assert.equal(process.argv.length, 2, 'Unknown release verification mode.');
+  assert.deepEqual(HOSTED_AUTHORIZATION, { enabled: false });
+  assert.match(fixtureSource, /HOSTED_VERIFICATION_CLIENT_MODE: boolean = false;/);
+  console.log('Verified hosted verification client presentation disabled.');
+}
 execFileSync(process.execPath, ['scripts/stamp-admission-release.mjs', '--check'], {
   stdio: 'inherit',
 });

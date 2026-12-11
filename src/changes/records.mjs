@@ -2,6 +2,7 @@ import { committedValue, validAuditIdentity } from '../decisions/ownership.mjs';
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 export const CHANGE_ENTITY = 'impactledger-decision-change';
+export const MAX_CHANGE_RECORD_BYTES = 160 * 1024;
 export const CHANGE_FIELDS = [
   'title',
   'description',
@@ -14,6 +15,16 @@ export const CHANGE_FIELDS = [
   'deletionRequestedByAccountId',
 ];
 export const bytes = (value) => Buffer.byteLength(JSON.stringify(value), 'utf8');
+export function assertChangeRecordSize(entity, value) {
+  if (entity !== CHANGE_ENTITY) return;
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    bytes(value) > MAX_CHANGE_RECORD_BYTES
+  )
+    throw new Error('Change evidence exceeds its safe resource budget.');
+}
 export const canonical = (value) => JSON.stringify(normalize(value));
 function normalize(value) {
   if (Array.isArray(value)) return value.map(normalize);
@@ -228,7 +239,7 @@ export function validCommitted(record, key) {
       return false;
     const intent = { ...record };
     for (const k of ['state', 'token', 'intentDigest', 'occurredAt']) delete intent[k];
-    return digest(intent) === record.intentDigest && bytes(record) <= 160 * 1024;
+    return digest(intent) === record.intentDigest && bytes(record) <= MAX_CHANGE_RECORD_BYTES;
   } catch {
     return false;
   }

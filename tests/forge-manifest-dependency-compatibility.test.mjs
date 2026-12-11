@@ -21,7 +21,7 @@ async function readResolvedPackageVersion(packageName) {
 
 test('Forge Manifest uses the reviewed patched glob dependency chain', async () => {
   assert.equal(await readResolvedPackageVersion('glob'), '14.0.6');
-  assert.equal(await readResolvedPackageVersion('minimatch'), '11.0.8');
+  assert.equal(await readResolvedPackageVersion('minimatch'), '11.0.10');
 });
 
 test('patched glob preserves Forge package extra-file validation', async (context) => {
