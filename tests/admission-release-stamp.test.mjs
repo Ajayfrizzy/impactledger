@@ -35,7 +35,25 @@ test('release identity ignores macOS metadata but detects source changes', () =>
         cwd: root,
         encoding: 'utf8',
       }).trim();
+    // Restamping this checkout must not overwrite the submitted release's archived inventory.
+    const historicalInventory = join(
+      root,
+      'docs/archive/reports/evidence/development-test/release-input-inventory.json',
+    );
+    mkdirSync(join(historicalInventory, '..'), { recursive: true });
+    writeFileSync(historicalInventory, 'historical evidence sentinel');
     const baseline = stamp();
+    assert.equal(readFileSync(historicalInventory, 'utf8'), 'historical evidence sentinel');
+    const inventory = JSON.parse(
+      readFileSync(
+        join(
+          root,
+          'docs/archive/reports/evidence/post-submission-documentation/release-input-inventory.json',
+        ),
+        'utf8',
+      ),
+    );
+    assert.equal(inventory.releaseDigest, baseline);
     writeFileSync(join(root, 'src/admission/.DS_Store'), 'metadata');
     assert.equal(stamp(), baseline);
     const file = join(root, 'src/admission/hosted-records.mjs');

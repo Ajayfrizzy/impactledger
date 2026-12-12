@@ -6,7 +6,7 @@ import { mkdtemp, writeFile, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-const evidence = new URL('../../docs/reports/evidence/R-G03C.1/', import.meta.url).pathname;
+const evidence = new URL('../../docs/archive/reports/evidence/R-G03C.1/', import.meta.url).pathname;
 const profile = await mkdtemp(join(tmpdir(), 'impactledger-rg03c1-chrome-')),
   downloads = await mkdtemp(join(tmpdir(), 'impactledger-rg03c1-downloads-'));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [

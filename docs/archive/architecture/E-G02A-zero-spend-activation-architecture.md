@@ -77,11 +77,11 @@ No Developer Console, billing, feature flag or live environment was accessed in 
 
 ## Existing system findings and preserved contracts
 
-[manifest.yml](../../manifest.yml) registers only the Jira global page and resolver function;
+[manifest.yml](../../../manifest.yml) registers only the Jira global page and resolver function;
 React/TypeScript/Vite Custom UI uses `static/hello-world/build`. App ID remains
 `ari:cloud:ecosystem::app/4add4223-b8ce-4db0-a630-41e80e1a584f`, runtime nodejs24.x/arm64/256 MB,
 scopes read:jira-work and storage:app. There are 8 entities, 14 indexes, and 27 resolver registrations,
-including two in [observation registration](../../src/commitments/observation-resolvers.mjs).
+including two in [observation registration](../../../src/commitments/observation-resolvers.mjs).
 No scheduled/background worker, automatic cleanup, external egress or activation gate is registered.
 No native backend flag dependency or recurring usage monitor exists. Git/CI publication deploys nothing.
 
@@ -91,7 +91,7 @@ limited deployment-to-source attribution. That is historical evidence, not a cur
 billing inventory. Continued non-deployment of M2.4/E-G02 does not stop that installed app or prove
 its usage zero. Do not equate this local eight-entity manifest with the deployed schema/version.
 
-[Current registration](../../src/index.js) delegates directly to services. Repositories are constructed
+[Current registration](../../../src/index.js) delegates directly to services. Repositories are constructed
 without a global admission check; services apply identity/domain authorization and existing bounds.
 Forge repositories ignore the local installation argument because storage namespace is platform-bound.
 Existing trustedContext's local-test fallback is not billing identity or evidence of sandbox status.
@@ -99,7 +99,7 @@ Installed @forge/api 8.4.0 `out/api/runtime.d.ts` declares getAppContext, appAri
 environmentType, appVersion and installationAri. Any future allowlist must use that trusted runtime
 identity and exact environment ID, not a browser environment string or a Marketplace license flag.
 
-Keep [M2.4 architecture](./M2.4-decision-follow-through.md),
+Keep [M2.4 architecture](M2.4-decision-follow-through.md),
 [security](../security/M2.4-authorization-and-data-lifecycle.md), B01 immutable ownership,
 parent deletion freeze/version/status, independent review/consent cycles, public projections and
 export v2 unchanged. E-G01 inventory remains internal/unregistered, safeToDelete false, with unknown

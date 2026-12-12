@@ -6,8 +6,8 @@ implementation authority. E-G01 remains open until separately authorized B/C evi
 No retention period, erasure policy, runtime authorization or completeness capability is approved.
 
 Baseline: develop `6be959e3d2c4759a2d69589db585d0b6cbca5819`, tree
-`d447768703d64e367a1cd5ea553ea91f3f713d71`. See [M1.8](./M1.8-data-lifecycle.md),
-[M2.4](./M2.4-decision-follow-through.md), [B01](./M2.4B-B01-creation-safety-amendment.md),
+`d447768703d64e367a1cd5ea553ea91f3f713d71`. See [M1.8](M1.8-data-lifecycle.md),
+[M2.4](M2.4-decision-follow-through.md), [B01](M2.4B-B01-creation-safety-amendment.md),
 [security](../security/M2.4-authorization-and-data-lifecycle.md),
 [E assessment](../reports/M2.4E-implementation-report.md), and
 [checkpoint plan](../plans/E-G01-commitment-deletion-inventory.md).
@@ -22,7 +22,7 @@ Baseline: develop `6be959e3d2c4759a2d69589db585d0b6cbca5819`, tree
 | D4       | Distinguish committed/public, raw, receipts, direct evidence, indexed observation and inbound references | Explicit source/coverage/validation labels; application filtering is not raw inventory or absence proof                                                                               |
 | D5       | Planning is separate from erasure                                                                        | Planner stays unregistered; injected trusted installation-admin authorizer required; no scopes, public resolver, Jira call, physical deletion or administrative bypass                |
 
-The actual [planner](../../src/lifecycle/planner.mjs) currently reads one parent and five indexed
+The actual [planner](../../../src/lifecycle/planner.mjs) currently reads one parent and five indexed
 legacy pages (six calls), returns safeToDelete false and has no production trusted admin authorizer.
 Its categories remain **auditEvents, activeWorkLinks, removedWorkLinks, reservedMutations,
 completedMutations**, with their existing projections and retention blockers. Their omission is not

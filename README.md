@@ -20,14 +20,14 @@ ImpactLedger brings that accountability into Jira for project leads, delivery te
 
 ## Key capabilities
 
-| Capability | What it delivers |
-| --- | --- |
-| Decision register | Record rationale, ownership, status, versions and linked Jira work. |
-| Impact assessment | Use Jira and Teamwork Graph context to understand affected work, projects, teams and goals. |
-| Commitments | Assign responsibilities, capture participation and review completion evidence independently. |
-| Dependency workspaces | Organize commitments and proposed dependency relationships. |
+| Capability                | What it delivers                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Decision register         | Record rationale, ownership, status, versions and linked Jira work.                                              |
+| Impact assessment         | Use Jira and Teamwork Graph context to understand affected work, projects, teams and goals.                      |
+| Commitments               | Assign responsibilities, capture participation and review completion evidence independently.                     |
+| Dependency workspaces     | Organize commitments and proposed dependency relationships.                                                      |
 | Resolution and monitoring | Coordinate downstream exceptions, preserve verified historical outcomes and flag changes requiring reassessment. |
-| Audit and exports | Trace actions and download bounded decision, follow-through and consequence records. |
+| Audit and exports         | Trace actions and download bounded decision, follow-through and consequence records.                             |
 
 ## Try it in Jira
 
@@ -57,7 +57,7 @@ Forge hosts the application, handles installation events and provides persistent
 
 ## Local development
 
-Production 2.0.0 opens the native administrator onboarding flow directly. This checkout includes that flow and its installation handler. The development UI selects its entry point by build configuration, and the checked-in backend policy disables admission. The enabled policy, release-specific identity and private recovery records stay with the sealed deployment. The [production UI patch](docs/releases/production-2.0.0-ui.patch) records the deployed onboarding entry point.
+Production 2.0.0 opens the native administrator onboarding flow directly. This checkout includes that flow and its installation handler. The development UI selects its entry point by build configuration, and the checked-in backend policy disables admission. The enabled policy, release-specific identity and private recovery records stay with the sealed deployment. The [production UI patch](docs/archive/releases/production-2.0.0-ui.patch) records the deployed onboarding entry point.
 
 Requires Node.js 24, npm 11 and the Forge CLI.
 

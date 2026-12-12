@@ -52,9 +52,9 @@ if (process.argv.includes('--check')) {
     'src/admission/release-identity.mjs',
     `// Generated from canonical release inputs; never an authorization or financial approval.\nexport const RELEASE_IDENTITY = '${digest}';\n`,
   );
-  await mkdir('docs/reports/evidence/development-test', { recursive: true });
+  await mkdir('docs/archive/reports/evidence/post-submission-documentation', { recursive: true });
   await writeFile(
-    'docs/reports/evidence/development-test/release-input-inventory.json',
+    'docs/archive/reports/evidence/post-submission-documentation/release-input-inventory.json',
     JSON.stringify(
       {
         algorithm: 'SHA256(UTF8(JSON.stringify(sorted [{path,sha256}])))',

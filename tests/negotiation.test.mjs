@@ -377,7 +377,7 @@ test('atomic commitment application measures exact installed SDK operation shape
   assert.deepEqual(h.storage.entities, snapshot);
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/commitment-application-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/commitment-application-ledger.json',
       JSON.stringify(
         {
           fictionalLocalFixture: true,
@@ -714,7 +714,7 @@ test('fresh case application measures actual SDK counts and independent inventor
   };
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/case-application-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/case-application-ledger.json',
       JSON.stringify(measurement, null, 2) + '\n',
     ),
   );

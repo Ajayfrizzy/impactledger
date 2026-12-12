@@ -72,7 +72,7 @@ test('R-G03B maintenance verifies actual21/22-key primitives and initializes exa
   assert.equal((await h.close()).ok, true);
   assert.equal((await h.open('TEST')).ok, true);
   await writeFile(
-    'docs/reports/evidence/R-G03C/maintenance-primitives-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/maintenance-primitives-ledger.json',
     JSON.stringify(
       {
         scope: 'LOCAL synthetic fixtures only;not hosted proof',

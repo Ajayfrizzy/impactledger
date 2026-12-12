@@ -159,7 +159,7 @@ test('R-G03B.1 finite verification fixture preflight and six actual admitted pro
     results.push({ resolver: name, result: 'PASS LOCAL', payload });
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/fictional-fixture-plan.json',
+    'docs/archive/reports/evidence/R-G03C/fictional-fixture-plan.json',
     JSON.stringify(
       {
         status: 'SYNTHETIC LOCAL ONLY;not real authorization',

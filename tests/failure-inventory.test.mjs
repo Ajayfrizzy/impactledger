@@ -8,7 +8,7 @@ test('checkpoint A inventory maps all 60 approved scenarios without altering cla
     await readFile(new URL('tests/fixtures/m2.3b.16-inventory.json', root), 'utf8'),
   );
   const matrix = await readFile(
-    new URL('docs/testing/M2.3B.16-failure-test-matrix.md', root),
+    new URL('docs/archive/testing/M2.3B.16-failure-test-matrix.md', root),
     'utf8',
   );
   const approved = matrix

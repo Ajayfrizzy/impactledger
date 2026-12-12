@@ -18,13 +18,13 @@ flowchart TD
 
 ## Application responsibilities
 
-| Layer | Responsibility |
-| --- | --- |
-| [Frontend](../static/hello-world/src/) | Decision, impact, commitment, dependency, monitoring, timeline and lifecycle experiences. |
-| [Backend](../src/) | Resolver operations, validation, authorization, domain state transitions and evidence projections. |
-| [Admission controls](../src/admission/) | Installation eligibility, release policy, resource controls and guarded access. |
-| [Forge manifest](../manifest.yml) | Application modules, declared permissions and storage configuration. |
-| [Tests](../tests/) | Backend verification, failure cases and integration fixtures. |
+| Layer                                   | Responsibility                                                                                     |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [Frontend](../static/hello-world/src/)  | Decision, impact, commitment, dependency, monitoring, timeline and lifecycle experiences.          |
+| [Backend](../src/)                      | Resolver operations, validation, authorization, domain state transitions and evidence projections. |
+| [Admission controls](../src/admission/) | Installation eligibility, release policy, resource controls and guarded access.                    |
+| [Forge manifest](../manifest.yml)       | Application modules, declared permissions and storage configuration.                               |
+| [Tests](../tests/)                      | Backend verification, failure cases and integration fixtures.                                      |
 
 ## Decision-to-outcome loop
 

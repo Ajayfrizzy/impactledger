@@ -3,7 +3,7 @@
 Date: 2026-11-17. **A documentation only is authorized. B/C below are proposals, not authorization.**
 Normative owner direction is D1–D5 in the
 [architecture amendment](../architecture/E-G01A-commitment-deletion-inventory.md).
-The [M2.4 plan](./M2.4-implementation-plan.md) and its unresolved gates remain in force.
+The [M2.4 plan](M2.4-implementation-plan.md) and its unresolved gates remain in force.
 
 | Checkpoint | Proposed work / prerequisites                                                                                                                                                                                                                                                                     | Acceptance and stop                                                                                                                                                                                                                                                                                                            |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -24,8 +24,8 @@
     "m0ManifestBlob": "20a0db9503bde7effbd28e05b9cfd762b9922563",
     "resolver": "getText",
     "firstStorageWriter": "c1ae90a570384052c809a67ccbf32b149d930f13",
-    "closeout": "docs/reports/M0-completion.md",
-    "smokeTest": "docs/reports/M0.5-smoke-test-investigation.md"
+    "closeout": "docs/archive/reports/M0-completion.md",
+    "smokeTest": "docs/archive/reports/M0.5-smoke-test-investigation.md"
   },
   "classificationEnabled": false
 }

@@ -117,7 +117,7 @@ test('populated consequence export validates real authored history,applied terms
   assert.equal(h.exportLedgers.at(-1).directReads, sdk.gets);
   assert.ok(bytes(result) <= 524288);
   await writeFile(
-    'docs/reports/evidence/R-G03C/consequence-export-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/consequence-export-ledger.json',
     JSON.stringify(
       {
         sdk,
@@ -234,7 +234,7 @@ test('whole-record deterministic pruning preserves all retained values and repai
         original[key].find((r) => r.id === record.id),
       );
   await writeFile(
-    'docs/reports/evidence/R-G03C/consequence-pruning-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/consequence-pruning-ledger.json',
     JSON.stringify(
       {
         initialBytes: bytes({ ok: true, data: original }),
@@ -334,7 +334,7 @@ test('actual512KiB export pruning handles maximum escaped/multibyte history and 
     );
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-consequence-export-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-consequence-export-ledger.json',
     JSON.stringify(
       {
         sdk,
@@ -358,7 +358,7 @@ test('actual512KiB export pruning handles maximum escaped/multibyte history and 
   assert.equal(admitted.ok, true, JSON.stringify({ admitted, ledger: judge.ledger.at(-1) }));
   assert.equal(admitted.data.completeness.payloadLimited, true);
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-maximum-consequence-export-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/judging-maximum-consequence-export-ledger.json',
     JSON.stringify(judge.ledger.at(-1), null, 2) + '\n',
   );
 });

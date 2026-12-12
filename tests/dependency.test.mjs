@@ -379,7 +379,7 @@ test('maximum four-prerequisite fulfillment measures20 distinct SDK operations w
   };
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/maximum-fulfillment-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/maximum-fulfillment-ledger.json',
       JSON.stringify(measurement, null, 2) + '\n',
     ),
   );
@@ -763,7 +763,7 @@ test('three linked children with four shared prerequisites stop safely when case
   assert.equal(sdk.transactions, 0);
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/blocked-case-closure-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/blocked-case-closure-ledger.json',
       JSON.stringify(
         {
           fictionalLocalFixture: true,
@@ -804,7 +804,7 @@ test('enrollment and explicit authored observation expose exact SDK ledgers with
   assert.equal(h.providerCalls.length, 0);
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/enrollment-observation-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/enrollment-observation-ledger.json',
       JSON.stringify(
         {
           fictionalLocalFixture: true,

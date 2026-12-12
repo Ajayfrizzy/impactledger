@@ -30,7 +30,7 @@ browser checker remain unchanged. Only the new files listed below constitute K's
 
 ## Versioned post-merge isolation evidence
 
-New [verify-isolation-post-merge.mjs](../../tests/accessibility-harness/verify-isolation-post-merge.mjs)
+New [verify-isolation-post-merge.mjs](../../../tests/accessibility-harness/verify-isolation-post-merge.mjs)
 is a separate **R-G01.K-post-merge-v1** procedure, pinned to the exact approved merged commit/tree.
 Its authority is local source verification, never backend authorization or release acceptance.
 [Result](evidence/R-G01K-human-accessibility/isolation.json) records the actual successful run.
@@ -80,7 +80,7 @@ The result also records verifier hash, all fixture hashes, approved source input
 asset hashes. Copy the exact commit/tree/identity into each human session and keep its isolation.json.
 Human browser, AT, operator and execution date are deliberately unrecorded until actual execution.
 
-The new [serve-human-session.mjs](../../tests/accessibility-harness/serve-human-session.mjs) reads that
+The new [serve-human-session.mjs](../../../tests/accessibility-harness/serve-human-session.mjs) reads that
 proof, checks source identity/empty index, verifies fixture hashes and the complete static build,
 then holds only verified asset bytes in memory. It binds127.0.0.1:5173 with no proxy/provider backend.
 [Header evidence](evidence/R-G01K-human-accessibility/server-headers.json): HTTP200, no-store/nosniff,

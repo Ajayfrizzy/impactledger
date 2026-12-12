@@ -134,7 +134,7 @@ for (const distinct of [false, true])
     assert.equal(replay.duplicate, true);
     assert.deepEqual(await readConsistency(h.storage, 'installation-a'), revision);
     await writeFile(
-      `docs/reports/evidence/R-G03C/${distinct ? 'distinct' : 'shared'}-maximum-closure.json`,
+      `docs/archive/reports/evidence/R-G03C/${distinct ? 'distinct' : 'shared'}-maximum-closure.json`,
       JSON.stringify(
         {
           sdk: closureSdk,
@@ -377,7 +377,7 @@ test('eight retained dependency closures keep exact historical proofs within exp
     });
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/retained-closure-history-bytes.json',
+    'docs/archive/reports/evidence/R-G03C/retained-closure-history-bytes.json',
     JSON.stringify(measurements, null, 2) + '\n',
   );
 });
@@ -429,9 +429,9 @@ test('actual full-capacity workspace detail reads 32 children, 32 memberships, s
   assert.equal(sdk.gets, 138);
   assert.equal(sdk.rawRows, 138);
   assert.equal(sdk.pages + sdk.claimAttempts + sdk.transactions, 0);
-  await mkdir('docs/reports/evidence/M3.5A', { recursive: true });
+  await mkdir('docs/archive/reports/evidence/M3.5A', { recursive: true });
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-workspace-observation.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-workspace-observation.json',
     JSON.stringify(
       {
         fixture: 'actual authored 32-node,64-edge,6-parent workspace',
@@ -532,7 +532,7 @@ test('all enrolled participant and independent fulfillment transactions advance 
   assert.equal(request.action, 'accept-completion');
   assert.equal(request.sdk.transactions, 1);
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-initialized-fulfillment.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-initialized-fulfillment.json',
     JSON.stringify(
       {
         request,
@@ -677,7 +677,7 @@ test('M3.8 large retained closure histories remain navigable as exact single-eve
     );
   assert.ok(maxBytes <= 262144);
   await writeFile(
-    'docs/reports/evidence/R-G03C/large-closure-timeline-navigation.json',
+    'docs/archive/reports/evidence/R-G03C/large-closure-timeline-navigation.json',
     JSON.stringify(
       {
         closures: closures.length,
@@ -698,7 +698,7 @@ test('R-G03B actual maximum distinct closure retains all20 original SDK keys plu
   assert.equal(result.ledger.keys, 21);
   assert.equal(result.result.data.case.reviewStatus, 'verified');
   await writeFile(
-    'docs/reports/evidence/R-G03C/hosted-maximum-closure-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/hosted-maximum-closure-ledger.json',
     JSON.stringify(result.ledger, null, 2) + '\n',
   );
 });
@@ -747,7 +747,7 @@ test('R-G03B actual four-prerequisite independent fulfillment retains21 SDK keys
   assert.equal(result.ledger.keys, 22);
   assert.equal(result.result.data.commitment.status, 'fulfilled');
   await writeFile(
-    'docs/reports/evidence/R-G03C/hosted-maximum-fulfillment-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/hosted-maximum-fulfillment-ledger.json',
     JSON.stringify(result.ledger, null, 2) + '\n',
   );
 });
@@ -760,7 +760,7 @@ test('R-G03C JUDGING actual maximum distinct closure retains all20 original SDK 
   assert.equal(result.ledger.keys, 21);
   assert.equal(result.result.data.case.reviewStatus, 'verified');
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-maximum-closure-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/judging-maximum-closure-ledger.json',
     JSON.stringify(result.ledger, null, 2) + '\n',
   );
 });
@@ -809,7 +809,7 @@ test('R-G03C JUDGING actual four-prerequisite independent fulfillment retains21 
   assert.equal(result.ledger.keys, 22);
   assert.equal(result.result.data.commitment.status, 'fulfilled');
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-maximum-fulfillment-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/judging-maximum-fulfillment-ledger.json',
     JSON.stringify(result.ledger, null, 2) + '\n',
   );
 });

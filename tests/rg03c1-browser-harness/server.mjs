@@ -5,7 +5,7 @@ import { build } from '../../static/hello-world/node_modules/vite/dist/node/inde
 import react from '../../static/hello-world/node_modules/@vitejs/plugin-react/dist/index.js';
 const root = new URL('../../', import.meta.url).pathname;
 const out = '/tmp/impactledger-rg03c1-browser-build';
-const evidence = root + 'docs/reports/evidence/R-G03C.1/';
+const evidence = root + 'docs/archive/reports/evidence/R-G03C.1/';
 await mkdir(out, { recursive: true });
 await build({
   configFile: false,

@@ -130,7 +130,7 @@ test('M35-A3 maximum multibyte and JSON escaped terms retain full exact history 
     assert.ok(h.transactionLedgers.at(-1).bytes <= 524288);
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/terms-size-measurements.json',
+    'docs/archive/reports/evidence/R-G03C/terms-size-measurements.json',
     JSON.stringify(measurements, null, 2) + '\n',
   );
 });

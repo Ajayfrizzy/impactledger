@@ -104,7 +104,7 @@ it('renders genuine directed SVG/list parity and current blocked health with saf
   fireEvent.click(screen.getByRole('button', { name: 'Open authorized commitment' }));
   expect(open).toHaveBeenCalledWith(fixture.decision.id, fixture.active.data.nodes[1].commitmentId);
   writeFileSync(
-    '../../docs/reports/evidence/R-G03B/fictional-dependency-ui.html',
+    '../../docs/archive/reports/evidence/R-G03B/fictional-dependency-ui.html',
     '<!-- Fictional automated local fixture; no hosted observation -->\n' + document.body.innerHTML,
   );
 });

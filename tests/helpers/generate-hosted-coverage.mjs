@@ -1,7 +1,7 @@
 import { writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { RESOLVER_CLASSES, SERVICE_OPERATIONS } from '../../src/admission/registry.mjs';
-const output = 'docs/reports/evidence/R-G03C/';
+const output = 'docs/archive/reports/evidence/R-G03C/';
 const denied = new Set([
   'listDecisions',
   'listMyCommitments',
@@ -173,7 +173,7 @@ md += '\n';
 for (const row of special) md += `- ${row.path}: ${row.entry};${row.guard}.\n`;
 md +=
   '\nNo persistent delete/TTL/reset/force-unlock path is added. In-memory repositories are explicit local\nadapters,never the Forge SDK writer. Maintenance accepts no caller key/value/condition/code. Unknown\nleases remain occupied;no recovery/rebind command is authorized. All-viewer exports still omit private\ncontrol/lease/ownership data and protected provider evidence under their unchanged contracts.\n';
-await writeFile('docs/reports/R-G03C-admission-coverage-matrix.md', md);
+await writeFile('docs/archive/reports/R-G03C-admission-coverage-matrix.md', md);
 const sdk = [];
 for (const packageName of ['@forge/api', '@forge/kvs', '@forge/resolver']) {
   const path = `node_modules/${packageName}/package.json`,

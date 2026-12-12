@@ -32,7 +32,7 @@ await build({
   ],
 });
 await writeFile(
-  new URL('../docs/reports/evidence/R-G03A/bundle-composition.json', import.meta.url),
+  new URL('../docs/archive/reports/evidence/R-G03A/bundle-composition.json', import.meta.url),
   JSON.stringify(
     {
       scope:

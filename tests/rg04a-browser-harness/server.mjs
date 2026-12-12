@@ -180,7 +180,7 @@ judge.tick(120000);
 let invocationCount = 0,
   activeInvocations = 0,
   nextWindow = false;
-const evidence = root + 'docs/reports/evidence/R-G03C/';
+const evidence = root + 'docs/archive/reports/evidence/R-G03C/';
 await writeFile(
   evidence + 'browser-seed.json',
   JSON.stringify(

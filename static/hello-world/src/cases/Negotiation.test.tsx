@@ -106,7 +106,7 @@ it('applies only the exact accepted server proposal and displays resulting versi
   expect(screen.getByText(/Applied historical result/)).toBeTruthy();
   expect(vi.mocked(invoke).mock.calls.at(-1)?.[0]).toBe('applyImpactProposal');
   writeFileSync(
-    '../../docs/reports/evidence/R-G03B/fictional-negotiation-ui.html',
+    '../../docs/archive/reports/evidence/R-G03B/fictional-negotiation-ui.html',
     '<!-- Fictional local automated UI; no hosted observation -->\n' + document.body.innerHTML,
   );
 });

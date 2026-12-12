@@ -84,7 +84,7 @@ test('all overview panels are one raw bounded query with zero hidden hydration, 
     assert.ok(Buffer.byteLength(JSON.stringify({ ok: true, data })) <= 262144);
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/overview-ledgers.json',
+    'docs/archive/reports/evidence/R-G03C/overview-ledgers.json',
     JSON.stringify(outputs, null, 2) + '\n',
   );
   await writeFile(
@@ -186,7 +186,7 @@ test('timeline source pages retain actor,time,version and stable distinct event 
       assert.ok(!json.includes(secret));
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/timeline-ledgers.json',
+    'docs/archive/reports/evidence/R-G03C/timeline-ledgers.json',
     JSON.stringify(outputs, null, 2) + '\n',
   );
   await writeFile(
@@ -230,7 +230,7 @@ test('dependency timeline uses exact authorized workspace aggregate and retains 
   assert.equal(ledger.queries, 1);
   assert.equal(ledger.directReads, 2);
   await writeFile(
-    'docs/reports/evidence/R-G03C/dependency-timeline-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/dependency-timeline-ledger.json',
     JSON.stringify({ ledger, data }, null, 2) + '\n',
   );
   assert.equal(
@@ -448,7 +448,7 @@ test('four actual outstanding proposal targets fit the explicit five-read decisi
     true,
   );
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-negotiation-overview.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-negotiation-overview.json',
     JSON.stringify({ sdk, ledger: h.ledgers.at(-1), data }, null, 2) + '\n',
   );
 });
@@ -465,7 +465,7 @@ test('full20-row overview bounds raw candidates without health hydration and pre
   assert.equal(sdk.gets, 0);
   assert.equal(sdk.rawRows, 20);
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-overview-page.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-overview-page.json',
     JSON.stringify(
       {
         sdk: structuredClone(sdk),
@@ -580,7 +580,7 @@ test('maximum change timeline verifies20immutable source audits in exactly21dire
   assert.ok(data.nextCursor);
   assert.equal(sdk.claimAttempts + sdk.transactions, 0);
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-change-timeline.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-change-timeline.json',
     JSON.stringify(
       {
         sdk,
@@ -629,7 +629,7 @@ test('maximum scoped M3 timeline directly validates20distinct immutable proposal
     true,
   );
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-case-timeline.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-case-timeline.json',
     JSON.stringify(
       {
         sdk,
@@ -767,7 +767,7 @@ test('M3.8 maximum multibyte and escaped events navigate at pageSize1 without tr
   );
   assert.equal(following.events.length, 2);
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-timeline-navigation.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-timeline-navigation.json',
     JSON.stringify(
       {
         records: ids.size,

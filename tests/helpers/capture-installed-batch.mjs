@@ -22,7 +22,7 @@ assert.equal(requests.length, 1);
 assert.equal(requests[0].path, '/api/v1/batch/get');
 assert.deepEqual(requests[0].body, items);
 await writeFile(
-  'docs/reports/evidence/R-G03C/installed-native-batch-capture.json',
+  'docs/archive/reports/evidence/R-G03C/installed-native-batch-capture.json',
   JSON.stringify(
     { scope: 'Installed SDK against local response sink;no HTTP/provider call', requests, result },
     null,

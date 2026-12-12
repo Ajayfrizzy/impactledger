@@ -260,7 +260,7 @@ const measurement = {
 if (ledger.storageReads !== sdk.gets + sdk.pages || sdk.writes !== 0)
   throw new Error('SDK ledger mismatch');
 await writeFile(
-  'docs/reports/evidence/M3.3/resource-measurements.json',
+  'docs/archive/reports/evidence/M3.3/resource-measurements.json',
   JSON.stringify(measurement, null, 2) + '\n',
 );
 console.log('Actual fake-SDK operation instrumentation', JSON.stringify(measurement));
@@ -292,7 +292,7 @@ const maximumMeasurement = {
   ),
 };
 await writeFile(
-  'docs/reports/evidence/M3.3/maximum-authored-resource-measurements.json',
+  'docs/archive/reports/evidence/M3.3/maximum-authored-resource-measurements.json',
   JSON.stringify(maximumMeasurement, null, 2) + '\n',
 );
 console.log('Maximum authored allocation with selected change', JSON.stringify(maximumMeasurement));

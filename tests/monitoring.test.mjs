@@ -76,7 +76,7 @@ test('authored monitoring is real stored history, bounded, read-only and has no 
   assert.equal(h.providerCalls.length, 2); // Earlier explicit case creation, never monitoring.
   assert.equal(JSON.stringify(data).includes('creationIdentity'), false);
   await writeFile(
-    'docs/reports/evidence/R-G03C/authored-monitoring-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/authored-monitoring-ledger.json',
     JSON.stringify({ sdk, service: h.monitoringLedgers.at(-1) }, null, 2) + '\n',
   );
   await writeFile(
@@ -250,7 +250,7 @@ test('explicit provider reassessment binds current viewer and consistency withou
   );
   assert.equal(sdk.claimAttempts + sdk.transactions, 0);
   await writeFile(
-    'docs/reports/evidence/R-G03C/provider-reassessment-ledgers.json',
+    'docs/archive/reports/evidence/R-G03C/provider-reassessment-ledgers.json',
     JSON.stringify({ sdk, ledgers }, null, 2) + '\n',
   );
   await writeFile(
@@ -378,7 +378,7 @@ test('monitoring observes nine full-capacity workspaces through three three-chil
   assert.ok(sdk.gets + sdk.pages <= 1664);
   assert.equal(sdk.claimAttempts + sdk.transactions, 0);
   await writeFile(
-    'docs/reports/evidence/R-G03C/maximum-monitoring-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/maximum-monitoring-ledger.json',
     JSON.stringify(
       {
         fixture:
@@ -400,7 +400,7 @@ test('monitoring observes nine full-capacity workspaces through three three-chil
   assert.equal(hosted.business.reads, 1304);
   assert.equal(hosted.business.queries, 14);
   await writeFile(
-    'docs/reports/evidence/R-G03C/hosted-maximum-monitoring-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/hosted-maximum-monitoring-ledger.json',
     JSON.stringify(hosted, null, 2) + '\n',
   );
   const judging = await exerciseJudgingObservation(
@@ -417,11 +417,11 @@ test('monitoring observes nine full-capacity workspaces through three three-chil
   );
   assert.equal(overlap.result.cases.length, 3);
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-overlapping-maximum-monitoring.json',
+    'docs/archive/reports/evidence/R-G03C/judging-overlapping-maximum-monitoring.json',
     JSON.stringify(overlap, null, 2) + '\n',
   );
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-maximum-monitoring-continuation.json',
+    'docs/archive/reports/evidence/R-G03C/judging-maximum-monitoring-continuation.json',
     JSON.stringify(judging, null, 2) + '\n',
   );
 });

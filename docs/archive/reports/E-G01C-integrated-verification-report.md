@@ -28,22 +28,22 @@ Authority is the owner's local E-G01.C request. Historical A/B design/report sta
 remain historical; no old document was silently converted into implementation or release approval.
 Read the approved [A amendment](../architecture/E-G01A-commitment-deletion-inventory.md),
 [checkpoint plan](../plans/E-G01-commitment-deletion-inventory.md),
-[B report](./E-G01B-implementation-report.md), M1.8/M2.4/B01/security/test-matrix contracts and
-[M2.4E assessment](./M2.4E-implementation-report.md). No available persistent skill applies to
+[B report](E-G01B-implementation-report.md), M1.8/M2.4/B01/security/test-matrix contracts and
+[M2.4E assessment](M2.4E-implementation-report.md). No available persistent skill applies to
 this repository verification task.
 
 ## Test architecture and evidence labels
 
-- **I:** [new integrated tests](../../tests/commitment-deletion-integrated.test.mjs), **45 PASS**.
-- **H:** [new test-only journey fixture](../../tests/helpers/eg01c-journey.mjs), composed from the
+- **I:** [new integrated tests](../../../tests/commitment-deletion-integrated.test.mjs), **45 PASS**.
+- **H:** [new test-only journey fixture](../../../tests/helpers/eg01c-journey.mjs), composed from the
   established E journey without changing that original test. Uses actual decision, work-link,
   commitment creation/lifecycle/observation/export services and Forge repositories.
-- **B-inventory:** [existing bounded-inventory tests](../../tests/commitment-deletion-inventory.test.mjs),
+- **B-inventory:** [existing bounded-inventory tests](../../../tests/commitment-deletion-inventory.test.mjs),
   all **130** unchanged tests rerun. Their test names retain EG01-46 labels.
 - **B/C/D/E:** unchanged persistence (132), lifecycle (291), observation (77), integrated-closure
   (16) suites; original legacy backend cases (212) also rerun. Total existing baseline **858**.
 - **UI:** complete frontend suite, **113 PASS** in three files (52 prior + 61 commitment UI).
-- **M:** unchanged [B memory fixture](../../tests/fixtures/eg01b-inventory-memory.mjs), rerun from
+- **M:** unchanged [B memory fixture](../../../tests/fixtures/eg01b-inventory-memory.mjs), rerun from
   fresh processes in I in valid/caps/oversized modes, also rerun by the original B suite.
 
 FakeStorage retains the installed SDK's standalone FAIL_IF_EXISTS, attribute-conditional atomic

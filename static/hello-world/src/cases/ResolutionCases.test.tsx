@@ -106,7 +106,7 @@ it('uses explicit verified closure and displays immutable history with separatel
   fireEvent.click(screen.getByRole('button', { name: 'Load attributable case history' }));
   await screen.findByText(/resolve · case v/);
   writeFileSync(
-    '../../docs/reports/evidence/R-G03B/fictional-resolution-ui.html',
+    '../../docs/archive/reports/evidence/R-G03B/fictional-resolution-ui.html',
     '<!-- Fictional local automated UI; no hosted observation -->\n' + document.body.innerHTML,
   );
 });

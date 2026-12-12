@@ -101,7 +101,7 @@ for (const timing of [
       assert.equal(wire.set.length, 1);
       assert.equal(wire.check.length, 1);
       await writeFile(
-        'docs/reports/evidence/R-G03C/maintenance-completion-native-ledger.json',
+        'docs/archive/reports/evidence/R-G03C/maintenance-completion-native-ledger.json',
         JSON.stringify(
           {
             scope: 'Installed SDK capture/local synthetic only',

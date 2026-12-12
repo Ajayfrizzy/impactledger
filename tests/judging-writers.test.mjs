@@ -255,7 +255,7 @@ for (const [resolver, prepare] of Object.entries(families))
     const result = await exerciseHostedWriter(h, resolver, request, action);
     assert.ok(result.ledger.keys >= 2);
     await writeFile(
-      `docs/reports/evidence/R-G03C/judging-writer-${resolver}.json`,
+      `docs/archive/reports/evidence/R-G03C/judging-writer-${resolver}.json`,
       JSON.stringify(result.ledger, null, 2) + '\n',
     );
   });
@@ -284,7 +284,7 @@ for (const variant of ['equivalent-receipt-only', 'reactivation'])
       service.createWorkLink,
     );
     await writeFile(
-      `docs/reports/evidence/R-G03C/judging-writer-work-link-${variant}.json`,
+      `docs/archive/reports/evidence/R-G03C/judging-writer-work-link-${variant}.json`,
       JSON.stringify(result.ledger, null, 2) + '\n',
     );
   });
@@ -302,7 +302,7 @@ test('R-G03C JUDGING only the approved actImpactCase join to participation propo
   const result = await exerciseHostedWriter(h, 'actImpactCase', request, h.service.actImpactCase);
   assert.equal(result.result.data.proposal.kind, 'participation');
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-writer-composed-participation.json',
+    'docs/archive/reports/evidence/R-G03C/judging-writer-composed-participation.json',
     JSON.stringify(result.ledger, null, 2) + '\n',
   );
 });
@@ -358,7 +358,7 @@ test('R-G03C JUDGING combined enrolled commitment proposal application retains b
     result.ledger.conditions.some((v) => v.entity === 'impactledger-dependency-consistency'),
   );
   await writeFile(
-    'docs/reports/evidence/R-G03C/judging-writer-combined-commitment-application.json',
+    'docs/archive/reports/evidence/R-G03C/judging-writer-combined-commitment-application.json',
     JSON.stringify(result.ledger, null, 2) + '\n',
   );
 });

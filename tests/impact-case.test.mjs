@@ -451,7 +451,7 @@ test('three independently reviewed children use a bounded distinct SDK transacti
   };
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/three-child-closure-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/three-child-closure-ledger.json',
       JSON.stringify(measurement, null, 2) + '\n',
     ),
   );
@@ -530,7 +530,7 @@ test('fresh creation actual SDK reads/writes match the service ledger', async ()
   };
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/creation-resource-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/creation-resource-ledger.json',
       JSON.stringify(value, null, 2) + '\n',
     ),
   );
@@ -765,7 +765,7 @@ test('map with three actual cases,five commitments,successor and change uses exa
   };
   await import('node:fs/promises').then((fs) =>
     fs.writeFile(
-      'docs/reports/evidence/R-G03C/maximum-map-resource-ledger.json',
+      'docs/archive/reports/evidence/R-G03C/maximum-map-resource-ledger.json',
       JSON.stringify(measurement, null, 2) + '\n',
     ),
   );

@@ -114,23 +114,23 @@ and narrowly normalize the private registration facade for the historical finger
 
 ## Implementation and trusted identity evidence
 
-- [policy.mjs](../../src/admission/policy.mjs) is a dependency-free, no-IO/no-log evaluator plus exact
+- [policy.mjs](../../../src/admission/policy.mjs) is a dependency-free, no-IO/no-log evaluator plus exact
   SDK-shape normalization. No environment variable, flag client, KVS control record or remote API.
-- [forge-admission.mjs](../../src/admission/forge-admission.mjs) imports real `getAppContext` from the
+- [forge-admission.mjs](../../../src/admission/forge-admission.mjs) imports real `getAppContext` from the
   installed @forge/api **8.4.0**. `out/api/runtime.d.ts` and `out/api/runtime.js` expose/read
   appAri.appId, environmentAri.environmentId, environmentType, appVersion and
   installationAri.installationId. Only supported uppercase types/exact UUID-shaped IDs are accepted;
   missing/unknown/malformed/throwing context denies. Production always returns false even with valid
   context: no reference string, valid-looking artifact, payload or environment name can enable it.
-- [registry.mjs](../../src/admission/registry.mjs) explicitly classifies all27 public names and maps
+- [registry.mjs](../../../src/admission/registry.mjs) explicitly classifies all27 public names and maps
   the26 domain service methods plus internal planner. getText is the only public exception.
   Unknown names/methods deny even with local capability, before SDK dispatch lookup as well as callbacks. Exact source-registry equality and the
   unchanged strict release verifier fail if a new public resolver is added without review.
-- [boundary.mjs](../../src/admission/boundary.mjs) wraps public registration, service entry and
+- [boundary.mjs](../../../src/admission/boundary.mjs) wraps public registration, service entry and
   service-to-dependency phases with one policy. It never logs denial or probes the domain to decide
   whether a receipt/decision/user exists. Default constructors are closed; arbitrary callbacks,
   booleans, plain objects, serialized/spread copies and client-supplied selector fields are not policy.
-- [local test helper](../../tests/helpers/local-admission.mjs) alone contains positive fixture values.
+- [local test helper](../../../tests/helpers/local-admission.mjs) alone contains positive fixture values.
   Capabilities are opaque frozen objects in a private WeakMap; configuration/identity/build data
   is copied/frozen, clock is explicitly injected, instances have no shared mutable authorization
   flag. The WeakMap is capability identity, not a per-request usage counter or persisted config.

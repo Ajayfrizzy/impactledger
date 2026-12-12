@@ -206,7 +206,7 @@ test('maximum multibyte and escaped authored fields use supported actual SDK con
   const detail = ok(await h.service.getDecision(req({ decisionId: created.decision.id })));
   for (const field of OWNERSHIP) assert.ok(!JSON.stringify(detail).includes(field));
   await writeFile(
-    'docs/reports/evidence/R-G03C/supported-wire-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/supported-wire-ledger.json',
     JSON.stringify(
       {
         wireBytes: bytes(wire),
@@ -386,7 +386,7 @@ test('all parent-facing feature families fail closed on an actual decision reser
   h.storage.entities.get(DECISION_ENTITY).set(h.parent.id, before);
   assert.equal((await h.decisions.getDecision('installation-a', h.parent.id)).id, h.parent.id);
   await writeFile(
-    'docs/reports/evidence/R-G03C/parent-reader-isolation.json',
+    'docs/archive/reports/evidence/R-G03C/parent-reader-isolation.json',
     JSON.stringify(rows, null, 2) + '\n',
   );
 });
@@ -459,7 +459,7 @@ test('SDK-facing request and record-operation ledger is bounded through fresh,re
     });
   }
   await writeFile(
-    'docs/reports/evidence/R-G03C/decision-operation-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/decision-operation-ledger.json',
     JSON.stringify(
       {
         rows,

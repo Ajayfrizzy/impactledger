@@ -77,13 +77,13 @@ it('renders SVG selection, actual viewport controls and equal list inspection/ca
   fireEvent.click(screen.getByRole('button', { name: 'Clear map filters' }));
   expect(within(list).getAllByRole('button').length).toBeGreaterThan(0);
   fireEvent.click(screen.getByRole('button', { name: 'Use visual map' }));
-  mkdirSync('../../docs/reports/evidence/M3.5', { recursive: true });
+  mkdirSync('../../docs/archive/reports/evidence/M3.5', { recursive: true });
   writeFileSync(
-    '../../docs/reports/evidence/R-G03B/fictional-impact-map.svg',
+    '../../docs/archive/reports/evidence/R-G03B/fictional-impact-map.svg',
     view.container.querySelector('svg')!.outerHTML,
   );
   writeFileSync(
-    '../../docs/reports/evidence/R-G03B/fictional-ui.html',
+    '../../docs/archive/reports/evidence/R-G03B/fictional-ui.html',
     '<!-- Fictional local automated fixture; not hosted verification -->\n' +
       view.container.innerHTML,
   );

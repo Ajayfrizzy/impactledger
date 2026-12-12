@@ -591,7 +591,7 @@ for (const mode of ['valid', 'caps', 'oversized'])
   });
 
 test('C8 / EG01-46-19/20: original 53 IDs, private registration and schema remain compatibility gates', () => {
-  const matrix = readFileSync('docs/testing/M2.4-test-matrix.md', 'utf8');
+  const matrix = readFileSync('docs/archive/testing/M2.4-test-matrix.md', 'utf8');
   const ids = new Set([...matrix.matchAll(/\| (M24-\d\d)\s*\|/g)].map((m) => m[1]));
   assert.equal(ids.size, 53);
   const index = readFileSync('src/index.js', 'utf8');

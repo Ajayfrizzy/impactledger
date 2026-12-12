@@ -17,15 +17,15 @@ No developer credentials or terminal commands are required for the hosted evalua
 
 ## Suggested evaluation journey
 
-| Step | Observe |
-| --- | --- |
-| Record a decision | Its rationale, owner, lifecycle and versioned history. |
-| Link an existing Jira work item | Explicit association and current-viewer work context. |
+| Step                                        | Observe                                                                       |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| Record a decision                           | Its rationale, owner, lifecycle and versioned history.                        |
+| Link an existing Jira work item             | Explicit association and current-viewer work context.                         |
 | Inspect impact assessment and Graph context | Evidence-backed candidates and available work, project, team or goal context. |
-| Create a resolution case and commitments | A durable response, responsibilities and participation. |
-| Explore dependency workspaces | Proposed relationships, approvals and readiness information. |
-| Review progress and outcomes | Completion evidence, independent review and historical outcomes. |
-| Inspect monitoring, timeline and exports | Traceability, reassessment and bounded portable records. |
+| Create a resolution case and commitments    | A durable response, responsibilities and participation.                       |
+| Explore dependency workspaces               | Proposed relationships, approvals and readiness information.                  |
+| Review progress and outcomes                | Completion evidence, independent review and historical outcomes.              |
+| Inspect monitoring, timeline and exports    | Traceability, reassessment and bounded portable records.                      |
 
 Observed impact candidates are not proof of causation. A Jira work item being Done does not by itself establish independent commitment fulfillment.
 

@@ -129,7 +129,7 @@ test('R-G03C finite Graph-candidate case flow uses actual guarded services and c
     await format(JSON.stringify(fixture), { parser: 'json', printWidth: 100, tabWidth: 2 }),
   );
   await writeFile(
-    'docs/reports/evidence/R-G03C/verification-workflow-ledger.json',
+    'docs/archive/reports/evidence/R-G03C/verification-workflow-ledger.json',
     JSON.stringify(
       {
         scope: fixture.scope,
