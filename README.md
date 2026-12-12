@@ -78,7 +78,7 @@ Frontend development: `npm --prefix static/hello-world run dev`.
 - Exports are bounded observations, not complete transactional backups. Graph coverage depends on available provider data and permissions.
 - Evaluation access is scheduled to end on **February 4, 2027 at 01:00 UTC**, subject to earlier resource or security limits.
 
-[Technical documentation](docs/README.md) · [Contact support](mailto:ajayholuwaseun@gmail.com)
+[Judge guide](docs/JUDGE-GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Release and verification](docs/RELEASE.md) · [Documentation archive](docs/archive/README.md) · [Contact support](mailto:ajayholuwaseun@gmail.com)
 
 [privacy]: https://github.com/Ajayfrizzy/impactledger-legal/blob/main/PRIVACY.md
 [terms]: https://github.com/Ajayfrizzy/impactledger-legal/blob/main/TERMS.md
